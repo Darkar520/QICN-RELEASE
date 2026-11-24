@@ -15,6 +15,7 @@ controls += ['../ETAPA2_PAPERS_IV_X_BRIDGE_MONOLITH_2026-11-14/check_etapa2_down
 controls += ['../FASE_CIENTIFICA_ATOMICO_PUENTE_2026-11-17/check_atomic_coupled.py']
 controls += ['../DESEMPATE_HIBRIDO_2026-11-18/check_late_transcript.py']
 controls += ['../FRENTE_A1_NUCLEO_MATEMATICO_2026-11-23/check_frente_a_math.py']
+controls += ['../FRENTE_A2_CONTRATOS_Y_PRUEBAS_2026-11-23/check_frente_a2_math.py']
 for name in controls:
     run=subprocess.run([sys.executable,str(TESTS/name)],cwd=ROOT,capture_output=True,text=True,encoding='utf-8',errors='replace')
     (CACHE/(Path(name).name+'.log')).write_text(run.stdout+run.stderr,encoding='utf-8')

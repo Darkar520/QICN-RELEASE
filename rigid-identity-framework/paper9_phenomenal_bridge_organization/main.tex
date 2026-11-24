@@ -120,7 +120,7 @@ The paper also organizes the operational realization of the bridge program into 
 \end{abstract}
 
 \paragraph{Constructive results and remaining burden.}
-The manuscript also constructs a four-state body--world extension, local six-port certificates, transport-cycle obstructions and a safe bilinear extension. The coordinate-additive rival gap is $1/4096$ with the declared noisy lower bound $15/65536$; a full interacting rival ties exactly. These are local mathematical results in the stated classes. They retain their local scope. The later indexed quartic construction closes one fully specified operational binding under a proper-ancestry comparator grammar; enlarging that grammar to a full interacting replica removes its strict margin. A further retained-prefix coupling gives a five-root architectural contrast against the declared proper-ancestry closure and an exact equal-cost total-replica obstruction. None of these constructions reports external evidence.
+The manuscript also constructs a four-state body--world extension, local six-port certificates, transport-cycle obstructions and a safe bilinear extension. The coordinate-additive rival gap is $1/4096$ with the declared noisy lower bound $15/65536$; a full interacting rival ties exactly. These are local mathematical results in the stated classes. They retain their local scope. The later indexed quartic construction closes one fully specified operational binding under a proper-ancestry comparator grammar; enlarging that grammar to a full interacting replica removes its strict margin. A further retained-prefix coupling gives a five-root architectural contrast against the declared proper-ancestry closure and an exact equal-cost total-replica obstruction. A bidirectional variant preserves a seven-channel split-product margin and admits an explicit fibrewise small-gain bound. Its world pulse changes a core phase on a specified step and permits an exact feedback ablation. These are model results.
 
 % BEGIN_OPERATIONAL_SCOPE
 \section*{Scope and Operational Postulate}
@@ -2174,6 +2174,214 @@ not establish that the full class of Paper IX defeats all equal-cost
 functional architectures. The existing four-root obstruction is preserved,
 now with a constructive enlargement and its own exact obstruction.
 
+
+\subsection{Bidirectional Core--Port Feedback under Small-Gain Stability}
+
+\begin{definition}[Bidirectional Indexed Port Plant]
+\label{def:bridge-bidirectional-plant}
+Use the support and seven readouts of
+Definition~\ref{def:bridge-indexed-quartic-plant} and the force
+$f_\eta$ of Proposition~\ref{prop:bridge-prefix-coupling-safety}.
+Let $(\theta_D,b_D,z_D)=D_c(\theta,b,z)$ be the nominal core update,
+with $\sigma=2b_9-1$ taken before the step. Use the feedback gains
+$0\leq\varepsilon_{\rm fb}\leq1/128$ and
+$0\leq\eta_\theta\leq1/64$ on a D-step. The new update differs in
+the following components:
+\begin{align*}
+ \theta' &= \theta_D+\varepsilon_{\rm fb}\sigma w_1\pmod 1,\\
+ z^{\rm self\prime}_2
+   &= (z_D)^{\rm self}_2+\varepsilon_{\rm fb}a_2 b_1^{\rm port}/4,\\
+ \mathbf b' &= \mathbf b'_{\rm port}
+                 +\eta_\theta\sin(2\pi\theta)\mathbf e_1 .
+\end{align*}
+Here $a_2=1/4$, the self coordinate is selected by the pre-step
+index, and $b_1^{\rm port}$ is the first body coordinate, distinct
+from the head bit of the tape. All right-hand sides use pre-step
+state on the new arrows. The port term $\mathbf b'_{\rm port}$
+uses the same bounded inputs, evaluation switch and retained
+prefix as before. The world update and all tape updates are as
+in the nominal plant. The gains are exogenous settings. Native
+protocols can use both settings zero, with evaluation off
+when prescribed, including the head-flip target. An active
+feedback trial uses D-steps. Angles are in turns and the port
+variables use the normalized readout scales.
+\end{definition}
+
+\begin{theorem}[Fibre Small Gain and Global Operational Certificate]
+\label{thm:bridge-bidirectional-small-gain}
+The bidirectional plant preserves the declared compact support
+and its six operational predicates. Its uniform split-product
+infimum satisfies $e_\ast\geq1/39366$, witnessed also by
+experiments with both gains active. In particular the strict
+certificate $1/78732$ remains valid.
+
+For basic exogenous D commands use the common-prefix fibres
+fixing bits one through nine and therefore $b_8,\sigma$.
+Let $d_{\rm core}$ be the maximum of circle, ternary-code and
+Hilbert distances, with unit cross-index separation, and put
+$d_{\rm port}=\|(\Delta\mathbf b,\Delta\mathbf w)\|_\infty/4$.
+On a common fibre the component distances are bounded after
+one common-command step by the nonnegative matrix
+\[
+ M_{\rm bi}=
+ \begin{pmatrix}
+ 1/2&4\varepsilon_{\rm fb}\\
+ 2\eta_\theta&105/128
+ \end{pmatrix}.
+\]
+Its row sums are at most $Q=109/128<7/8$. With common discrete
+command settings but possibly different continuous inputs, let
+$D_t=\max(d_{{\rm core},t},d_{{\rm port},t})$ and
+\[
+ \delta_t=\max\{\rho(u_t,\widetilde u_t),\|\Delta v_t\|/4,
+                 \|\Delta a_{{\rm b},t}\|_\infty/4,
+                 \|\Delta d_t\|_\infty/4\}.
+\]
+Then $D_n\leq Q^nD_0+\sum_{j=0}^{n-1}Q^{n-1-j}\delta_j$.
+In this inequality the compared schedules use the same feedback
+gains and the same scripted prefix writes.
+\end{theorem}
+
+\begin{proof}
+On the invariant cube the body norm is bounded by
+$489/512+1/64=497/512<1$ and the world bound is $3/4$.
+On the ambient cube the body bound becomes
+$57/32+1/64=115/64<2$. The core coordinate magnitude bound
+$35a_2/64$ before feedback grows by at most
+$\varepsilon_{\rm fb}a_2/2$ even on the ambient cube.
+This sum is less than $a_2$, and other Hilbert coordinates
+retain their nominal bounds. The phase stays on the circle.
+These arguments also apply when the bounded port drives
+come from the declared within-step input template.
+
+For the gain estimate, a common basic D-step agrees on the
+retained bits and contracts the tail by $1/3$ in code distance.
+The basic core phase row is bounded by $\lambda\|\ell\|/4<1/64$,
+and the Hilbert row by $17/64+\|w\|/4<1/2$, using
+$2\pi<8$ and $\|w\|<7/8$ for the fixed return vector of Paper V.
+The two new terms from ports to core have gains at most
+$4\varepsilon_{\rm fb}$ and $\varepsilon_{\rm fb}a_2$,
+respectively. They enter separate coordinates of the maximum
+metric. The phase term added to body has gain at most
+$2\eta_\theta$ in port distance. The native prefix force gives
+the diagonal port estimate of
+Proposition~\ref{prop:bridge-prefix-coupling-safety}.
+The row estimates give the matrix and show
+$(4\varepsilon_{\rm fb})(2\eta_\theta)\leq1/1024
+<(1-1/2)(1-105/128)$. With a fixed input state, additive
+continuous input changes have next-state distance at most $\delta_t$.
+Common discrete settings preserve equality of the retained
+prefixes, so iteration yields the stated bound. A standalone
+head flip or a state-dependent port drive would require its
+own gain estimate.
+
+For the global product bound, first suppose the three core
+channels are split. The factor assigned the code must determine
+the head bit at observation time zero when the maximum error
+is less than $1/384$. For a phase port on the other factor,
+consider two plant states with the same coordinate on that factor
+and apply the two basic commands $D_{0,\pm1,0}$ separately.
+The difference of the two signed phase updates cancels the
+added world term at each preparation. With different head bits,
+the resulting phase contrasts are separated by at least
+$\lambda=1/32$ because $|\ell(z)|\leq1$ and the maximal
+circular contrast difference is $3\lambda<1/2$. With channel
+weight at least $1/3$, a common comparator prediction for
+each signed command instead bounds this difference by
+$4e/(1/3)$ for a comparator of reproduction error $e$.
+Thus error below $1/384$ forces the phase factor to determine
+the same head bit. Onto product encoding contradicts that
+shared nonconstant bit.
+
+If all core channels belong to one factor, error below
+$3^{-9}/2$ forces it to determine the retained index by the
+initial code. The other factor contains a port coordinate.
+Use the six-step washout and opposite-port pulse of
+Theorem~\ref{thm:bridge-quartic-global-certificate}, with evaluation
+off. On each fixed-index branch the open-loop port reference
+has gain $3/8$. The added body term changes its output in
+port distance by at most $\eta_\theta/4$ per step, regardless
+of core history. Thus each port trajectory differs from its
+zero-feedback reference by at most $(1/64)/(4(1-3/8))=1/160$.
+The clean indexed contrast now has lower bound
+\[
+ 1/32-729/524288-1/80>1/64 .
+\]
+An error less than $1/128$ makes the other factor determine
+the index. The product corner again yields a contradiction.
+The core--port coordinate product with a fixed bounded
+independent port law is a comparator in the declared sector,
+so the sector is nonempty. The two cases prove the stated
+infimal bound.
+
+The support and its distance from the constant-profile set
+give the persistence geometry. The native zero-feedback
+sham retains its attracting set. In the active basic sham
+the nominal phase-zero, zero-port equilibrium still solves
+the equations because the sine and world return vanish.
+After the leading stabilizing updates, on each fixed
+head/index/switch fibre the small-gain bound attracts to it.
+The identity diagram, its two presentation alternatives,
+non-finite determination and $1/16$ separation use the same
+support and observation coordinates. The code and normalized
+Hilbert/port regime assignment has the same compatibility
+component and step bound $2/3$: a D-step retains the head bit,
+and the Hilbert and scaled port jumps are less than $2/3$.
+The head-bit separation, null exclusion, threshold noise
+radius $1/16$, target and sham head-bit transitions and one-bit
+compression all follow from the same tape law. This verifies
+the other five predicates on the same support as the global
+product bound.
+\end{proof}
+
+\begin{proposition}[World Pulse, Core Response and Feedback Ablation]
+\label{prop:bridge-bidirectional-nonepiphenomenal}
+Under basic core sham $D_{0,0,0}$, with evaluation off, $Q=I$
+and $g=1$, prepare identical states of fixed index with phase
+zero and zero ports. Apply a world pulse $d=(h,0)$ with
+$h=1/4$ only on the transition from $t$ to $t+1$ in one arm,
+with zero body drive in both arms. The signed difference of
+the early core phases at $t+2$ is exactly
+\[
+ \Delta r_0=\varepsilon_{\rm fb}\sigma h
+\]
+as a short lift in turns. It is nonzero for positive return
+gain. At $t+3$ the contrast due to phase sensing in the first
+body coordinate is $\eta_\theta\sin(2\pi\varepsilon_{\rm fb}\sigma h)$
+after controlling for the direct port path. At $t+4$ this
+contrast contributes $\beta\sigma$ times its value to the
+first world coordinate. With $\varepsilon_{\rm fb}=0$ the
+world pulse has zero phase effect at all times.
+\end{proposition}
+
+\begin{proof}
+The structural equations take the pulse as an exogenous change
+to the world input with the initial state and all other
+commands matched. At $t+1$ only the world state differs, by
+$h$ in its first coordinate. The next phase command has
+$q=0$, so the two native phase updates match and the world
+return produces the stated difference. The reference phase
+and ports stay zero. At $t+2$ both runs agree with their
+versions having $\eta_\theta=0$ up to this time, since the
+previous sensor phases are zero. Comparing the same pulse
+with and without this sensing term isolates its contribution
+to body at $t+3$. The world at $t+3$ is still the same in
+both sensing settings, so the $\beta P_\sigma^{-1}$ arrow
+gives the isolated $t+4$ effect. The sine is nonzero because
+$0<|\varepsilon_{\rm fb}h|<1/2$ for positive return gain.
+For the return ablation, the core is autonomous under the
+same commands and initial core state, so its phase histories
+coincide. Each equation uses the earlier state at its source,
+making the intervention order explicit.
+\end{proof}
+
+For the deterministic phase test use circular distance,
+the matched pulse-minus-sham readout in turns and threshold
+$|\varepsilon_{\rm fb}h|/2$. Strictly less than
+$|\varepsilon_{\rm fb}h|/4$ adversarial error in each of the
+two readings preserves the distinction from the zero-return
+control. The measured predicate here is causal sensitivity
+of the defined core coordinate to the specified port input.
 
 \subsection{Late Queries with a Bounded History Transcript}
 

@@ -2399,3 +2399,9 @@ Reanudación Lean y cierre técnico local (`2026-11-18`): tras liberar memoria f
 ## 2026-11-23 · Fortalecimiento matemático A1
 
 En BaseCore se derivan criterios variacionales para H5 en el régimen parcial convexo, un modelo espectral de rango infinito, un puente conjunto por pequeña ganancia y una obstrucción a productos por Jacobianos comunes. Paper V prueba un margen para cartas con regularidad acotada y un contraejemplo exacto que delimita la clase bi-Lipschitz. Ver el [dossier A1](docs/ai-platform-outputs/repair-plans/FRENTE_A1_NUCLEO_MATEMATICO_2026-11-23/EJECUCION.md) para pruebas y controles. A2 incluye los contratos descendentes, el registro y el monolito. La mecanización se abre tras la revisión del Frente A.
+
+## 2026-11-23 · Frente A2 verificado localmente
+
+Bridge construye la equivariancia exacta de prefijo y su control de memoria insuficiente. Paper IX prueba pequeña ganancia con retorno bidireccional, un contraste de pulso y su ablación, conservando el margen global de integración en el sector declarado. Se incorporan siete pruebas y se concilian 952 entradas del FCR, 462 objetivos de Lean y un monolito de 454 páginas. Las regresiones, la conservación y los veredictos crudos están en el [dossier A2](docs/ai-platform-outputs/repair-plans/FRENTE_A2_CONTRATOS_Y_PRUEBAS_2026-11-23/EJECUCION.md).
+
+La revisión matemática de A1 y A2 precede a B0. La referencia local de Etapa 3B es `5fd9d01`. `cn3_erased_history=false` y `external_support_certified=false`.

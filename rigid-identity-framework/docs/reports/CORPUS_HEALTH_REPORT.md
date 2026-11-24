@@ -4,15 +4,15 @@ Status: FCR structural registry generated from active LaTeX sources. This report
 
 ## Metrics
 
-- Formal registry entries: 921
+- Formal registry entries: 952
 - Macro registry entries: 383
-- Theorem entries: 156
+- Theorem entries: 169
 - Hypothesis entries: 22
 - Conjecture entries: 0
 - Audit v5 overlays: 21
 - False-status entries with required counterexample metadata: 0
-- Proved-status entries: 360
-- Conditional-status entries: 405
+- Proved-status entries: 386
+- Conditional-status entries: 410
 - Heuristic-status entries: 156
 - Active macro-collision entries: 0
 - Active macro-collision groups: 0
@@ -32,18 +32,18 @@ Status: FCR structural registry generated from active LaTeX sources. This report
 | paper1:theorem:thm-aleph-unique | conditional | present | corrected_with_strict_convexity_hypothesis | paper1/main.tex:1182 |
 | paper1:theorem:thm-info-isolation | proved | present | corrected_to_epistemic_boundary | paper1/main.tex:1210 |
 | paper1:theorem:thm-stone-classification | proved | present | corrected_to_boundary_remark | paper1/main.tex:1294 |
-| paper10:theorem:thm-null-forced | conditional | present | corrected_forced_choice_variant | paper10_external_adjudication/main.tex:525 |
+| paper10:theorem:thm-null-forced | conditional | present | corrected_forced_choice_variant | paper10_external_adjudication/main.tex:543 |
 | paper2:hypothesis:hyp-phi-paper2 | conditional | not_applicable | corrected_from_false_theorem | paper2/main.tex:629 |
 | paper3:theorem:thm-instability | conditional | present | corrected_pointwise_c3 | paper3/main.tex:454 |
 | paper3:proposition:conditional-profinite-bound-l448 | conditional | present | conditional_profinite_coercive_proof_reviewed | paper3/main.tex:623 |
 | paper3:theorem:thm-sim-cond | conditional | present | corrected_to_conditional | paper3/main.tex:1172 |
-| paper5:proposition:prop-integration-transfer | conditional | present | conditional_factorization_category_and_response_separator | paper5_operational_consciousness/main.tex:998 |
+| paper5:proposition:prop-integration-transfer | conditional | present | conditional_factorization_category_and_response_separator | paper5_operational_consciousness/main.tex:1238 |
 | paper8:criterion:thm-selfindex-emergence | conditional | present | conditional_compact_loss_margin_proved | paper8_first_person_subjectivity/main.tex:472 |
 | paper8:criterion:thm-ownership-nontransfer | conditional | present | conditional_structural_path_transport_proved | paper8_first_person_subjectivity/main.tex:516 |
 | paper8:criterion:thm-five-field-reduction | conditional | present | conditional_fibre_reconstruction_proved | paper8_first_person_subjectivity/main.tex:564 |
-| paper9:conjecture:thm-predicate-independence | conditional | present | conditional_calibrated_instrument_class_independence | paper9_phenomenal_bridge_organization/main.tex:2255 |
-| paper9:conjecture:thm-registry-independence | conditional | present | conditional_faithful_row_local_transport | paper9_phenomenal_bridge_organization/main.tex:2281 |
-| paper9:criterion:thm-bridge-realization-exists | conditional | present | conditional_proper_ancestry_operational_realization | paper9_phenomenal_bridge_organization/main.tex:2307 |
+| paper9:conjecture:thm-predicate-independence | conditional | present | conditional_calibrated_instrument_class_independence | paper9_phenomenal_bridge_organization/main.tex:2702 |
+| paper9:conjecture:thm-registry-independence | conditional | present | conditional_faithful_row_local_transport | paper9_phenomenal_bridge_organization/main.tex:2728 |
+| paper9:criterion:thm-bridge-realization-exists | conditional | present | conditional_proper_ancestry_operational_realization | paper9_phenomenal_bridge_organization/main.tex:2754 |
 
 ## Blockers
 
@@ -68,6 +68,7 @@ graph TD
     basecore_hypothesis_hyp_h4["basecore:hypothesis:hyp-h4"] --> basecore_theorem_thm_compactness["basecore:theorem:thm-compactness"]
     basecore_hypothesis_hyp_h1["basecore:hypothesis:hyp-h1"] --> basecore_theorem_thm_noncollapse["basecore:theorem:thm-noncollapse"]
     basecore_hypothesis_hyp_h5["basecore:hypothesis:hyp-h5"] --> basecore_theorem_thm_noncollapse["basecore:theorem:thm-noncollapse"]
+    basecore_theorem_thm_variational_h5_equivalence["basecore:theorem:thm-variational-h5-equivalence"] --> basecore_theorem_thm_variational_quantitative_noncollapse["basecore:theorem:thm-variational-quantitative-noncollapse"]
     basecore_theorem_thm_spectrum["basecore:theorem:thm-spectrum"] --> basecore_theorem_thm_relaxation["basecore:theorem:thm-relaxation"]
     basecore_hypothesis_hyp_nfd["basecore:hypothesis:hyp-nfd"] --> basecore_theorem_prop_nonlocality["basecore:theorem:prop-nonlocality"]
     basecore_hypothesis_hyp_topo["basecore:hypothesis:hyp-topo"] --> basecore_theorem_prop_nonlocality["basecore:theorem:prop-nonlocality"]
@@ -95,6 +96,8 @@ graph TD
     basecore_hypothesis_hyp_h1["basecore:hypothesis:hyp-h1"] --> basecore_theorem_thm_bridge["basecore:theorem:thm-bridge"]
     basecore_hypothesis_hyp_h4["basecore:hypothesis:hyp-h4"] --> basecore_theorem_thm_bridge["basecore:theorem:thm-bridge"]
     basecore_lemma_lem_cell_average_error["basecore:lemma:lem-cell-average-error"] --> basecore_theorem_thm_realized_nonconstant_bridge["basecore:theorem:thm-realized-nonconstant-bridge"]
+    basecore_lemma_lem_cell_average_error["basecore:lemma:lem-cell-average-error"] --> basecore_theorem_thm_joint_energy_phase_bridge["basecore:theorem:thm-joint-energy-phase-bridge"]
+    basecore_proposition_prop_coupled_energy_phase_bridge["basecore:proposition:prop-coupled-energy-phase-bridge"] --> basecore_theorem_thm_joint_energy_phase_bridge["basecore:theorem:thm-joint-energy-phase-bridge"]
     basecore_theorem_thm_joint_transport_readout["basecore:theorem:thm-joint-transport-readout"] --> basecore_theorem_thm_projective_dissipation["basecore:theorem:thm-projective-dissipation"]
     bridge_theorem_thm_sigma_common_fixed_point["bridge:theorem:thm-sigma-common-fixed-point"] --> bridge_theorem_thm_sigma_approximate_displacement["bridge:theorem:thm-sigma-approximate-displacement"]
     bridge_definition_def_bridge_cop["bridge:definition:def-bridge-cop"] --> bridge_theorem_thm_cop_entails_pi["bridge:theorem:thm-cop-entails-pi"]
@@ -118,6 +121,7 @@ graph TD
     bridge_definition_def_bridge_cop["bridge:definition:def-bridge-cop"] --> bridge_theorem_thm_nonentailment_library["bridge:theorem:thm-nonentailment-library"]
     bridge_proposition_prop_cop_not_ccr["bridge:proposition:prop-cop-not-ccr"] --> bridge_theorem_thm_nonentailment_library["bridge:theorem:thm-nonentailment-library"]
     bridge_proposition_prop_sigma_not_entailed["bridge:proposition:prop-sigma-not-entailed"] --> bridge_theorem_thm_nonentailment_library["bridge:theorem:thm-nonentailment-library"]
+    bridge_theorem_thm_sigma_common_fixed_point["bridge:theorem:thm-sigma-common-fixed-point"] --> bridge_theorem_thm_sigma_chain["bridge:theorem:thm-sigma-chain"]
     paper1_theorem_thm_collapse["paper1:theorem:thm-collapse"] --> paper1_theorem_thm_noprogressive["paper1:theorem:thm-noprogressive"]
     paper1_axiom_ax_state_space_regularity["paper1:axiom:ax-state-space-regularity"] --> paper1_hypothesis_hyp_h2["paper1:hypothesis:hyp-h2"]
     paper1_lemma_lem_stability["paper1:lemma:lem-stability"] --> paper1_hypothesis_hyp_h2["paper1:hypothesis:hyp-h2"]
@@ -142,17 +146,12 @@ graph TD
     paper2_definition_def_protection["paper2:definition:def-protection"] --> paper2_theorem_thm_asymmetry["paper2:theorem:thm-asymmetry"]
     paper2_theorem_thm_dichotomy["paper2:theorem:thm-dichotomy"] --> paper2_theorem_thm_asymmetry["paper2:theorem:thm-asymmetry"]
     paper2_theorem_thm_loss["paper2:theorem:thm-loss"] --> paper2_theorem_thm_asymmetry["paper2:theorem:thm-asymmetry"]
+    paper3_theorem_thm_compact_polish_consistency["paper3:theorem:thm-compact-polish-consistency"] --> paper3_theorem_thm_channel_projection_detectability["paper3:theorem:thm-channel-projection-detectability"]
     paper3_theorem_thm_instability["paper3:theorem:thm-instability"] --> paper3_theorem_thm_bound["paper3:theorem:thm-bound"]
     paper3_corollary_cor_intensity["paper3:corollary:cor-intensity"] --> paper3_theorem_thm_closure["paper3:theorem:thm-closure"]
     paper3_theorem_thm_bound["paper3:theorem:thm-bound"] --> paper3_theorem_thm_closure["paper3:theorem:thm-closure"]
     paper3_theorem_thm_instability["paper3:theorem:thm-instability"] --> paper3_theorem_thm_closure["paper3:theorem:thm-closure"]
     paper3_theorem_thm_minimal["paper3:theorem:thm-minimal"] --> paper3_theorem_thm_closure["paper3:theorem:thm-closure"]
-    paper5_theorem_thm_circle_prefix_cofinal_margin["paper5:theorem:thm-circle-prefix-cofinal-margin"] --> paper5_theorem_thm_paired_integration_rupture["paper5:theorem:thm-paired-integration-rupture"]
-    paper5_theorem_thm_circle_prefix_cofinal_margin["paper5:theorem:thm-circle-prefix-cofinal-margin"] --> paper5_theorem_thm_integration_all_identity_channels["paper5:theorem:thm-integration-all-identity-channels"]
-    paper5_definition_def_ileg["paper5:definition:def-ileg"] --> paper5_theorem_thm_matched_integration_legibility["paper5:theorem:thm-matched-integration-legibility"]
-    paper5_definition_def_matched_paired_response_window["paper5:definition:def-matched-paired-response-window"] --> paper5_theorem_thm_matched_integration_legibility["paper5:theorem:thm-matched-integration-legibility"]
-    paper5_theorem_thm_paired_integration_rupture["paper5:theorem:thm-paired-integration-rupture"] --> paper5_theorem_thm_matched_integration_legibility["paper5:theorem:thm-matched-integration-legibility"]
-    paper5_definition_def_cop["paper5:definition:def-cop"] --> paper5_theorem_thm_existence["paper5:theorem:thm-existence"]
-    paper5_proposition_prop_qop_welldefined["paper5:proposition:prop-qop-welldefined"] --> paper5_theorem_thm_existence["paper5:theorem:thm-existence"]
-    paper5_definition_def_hilbert_prefix_system["paper5:definition:def-hilbert-prefix-system"] --> paper5_theorem_thm_infinite_six_predicate_witness["paper5:theorem:thm-infinite-six-predicate-witness"]
+    basecore_theorem_thm_basecore_irreducible_observation["basecore:theorem:thm-basecore-irreducible-observation"] --> paper5_theorem_thm_iint_irreducible_derivation["paper5:theorem:thm-iint-irreducible-derivation"]
+    paper5_theorem_thm_response_atomic_factorization["paper5:theorem:thm-response-atomic-factorization"] --> paper5_theorem_thm_iint_irreducible_derivation["paper5:theorem:thm-iint-irreducible-derivation"]
 ```

@@ -257,6 +257,17 @@ Severe runs are excluded from support counting and marked hard failures.
 If admissibility fails, inferential significance is non-actionable.
 \end{proposition}
 
+\begin{proof}
+The integrity gate excludes severe violations from eligible packets.
+For every other required admissibility check, let $a(K)$ be the
+indicator that the packet $K$ passes all checks. In BaseCore's
+typed decision rule \cite{core}, support authorization is the
+product of $a(K)$ and the indicator of the support condition.
+Failed admissibility sets the first factor to zero regardless of
+the numerical significance. The inadmissible packet can document
+the failure, and cannot contribute to an actionable support count.
+\end{proof}
+
 \section{Pre-Registered Prediction Set}
 \begin{definition}[Prediction Set]
 $P=\{P_1,P_2,P_3,P_4,P_5\}$ with pre-registered statements, effect-size floors, and failure rules.
@@ -300,6 +311,16 @@ A claim without these contrasts is inadmissible for tier upgrade.
 \begin{corollary}
 If QICN FULL does not reliably exceed ABLATION QICN POLICY OFF, integration-level claims are weakened and cannot be escalated.
 \end{corollary}
+
+\begin{proof}
+The policy-off contrast is a required comparison for a claim of
+integration beyond the remaining components. Escalation of that
+claim requires admissibility and a directional advantage over the
+ablation at the frozen significance and effect-size floors.
+Failure of the contrast leaves this required conjunction false.
+Other favorable endpoints may retain their own narrower support
+status, with no escalation of the integration claim.
+\end{proof}
 
 \subsection{Comparator Adequacy}
 The comparator set is adequate only if each alternative removes or weakens a

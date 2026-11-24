@@ -14,16 +14,16 @@ se conservan como respaldo.
 
 El paquete formal autónomo [QICNLean](rigid-identity-framework/lean/README.md)
 expone las fuentes Lean 4.31.0, sus instrucciones de reproducción y la
-[matriz de cobertura (419 iniciales; 444 activos)](rigid-identity-framework/docs/ai-platform-outputs/repair-plans/RUTA6_PAQUETE_LEAN_Y_MECANIZACION_2026-11-14/COVERAGE_MATRIX_419.md).
+[matriz de cobertura (419 iniciales, 462 activos)](rigid-identity-framework/docs/ai-platform-outputs/repair-plans/RUTA6_PAQUETE_LEAN_Y_MECANIZACION_2026-11-14/COVERAGE_MATRIX_419.md).
 La prueba del kernel es evidencia matemática interna bajo hipótesis; no aporta
 validación empírica. El CI de gobierno actual no ejecuta Lean.
 Etapa 3A añade cinco módulos (40 fuentes incluido el agregado y 348
 declaraciones públicas); la rama `codex/desempate-hibrido` añade dos módulos
 verificados (`QICNHybridBoundary` y `QICNIrreducibleObservation`), elevando el
 paquete a **42 fuentes incluido el agregado y 367 teoremas/lemas públicos
-auditados** (cobertura de los 444 objetivos activos: 14 `EXACT_MATCH`, 61
-`FINITE_OR_PARTIAL_KERNEL`, 353 `PENDING_MATHLIB` y 16
-`EMPIRICAL_OR_PROTOCOL_BOUNDED`). Alcance y comprobación fresca en
+auditados**. La cobertura de los 462 objetivos del Frente A comprende
+14 `EXACT_MATCH`, 61 `FINITE_OR_PARTIAL_KERNEL`, 371 `PENDING_MATHLIB`
+y 16 `EMPIRICAL_OR_PROTOCOL_BOUNDED`. La comprobación del paquete está en
 [la ejecución de Etapa 3A](rigid-identity-framework/docs/ai-platform-outputs/repair-plans/ETAPA3_MECANIZACION_QICNLEAN_2026-11-15/EJECUCION.md)
 y en [el dossier de desempate híbrido](rigid-identity-framework/docs/ai-platform-outputs/repair-plans/DESEMPATE_HIBRIDO_2026-11-18/EJECUCION.md).
 

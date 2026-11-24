@@ -92,7 +92,7 @@
 \begin{abstract}
 This paper builds a constructive bridge between the six-invariant operational criterion of Paper 5 and the indexed continuity-and-control taxonomy of Paper 7. Its question is deliberately narrow: given an admissible system $S$ such that $S \in \Cop$, what subjecthood-adjacent structural properties are forced, what properties are merely well-defined, and what properties require hypotheses not contained in $\Cop$?
 
-The answer is partial rather than inflationary. Membership in $\Cop$ entails a unified operational perspective $\Piop$, operational intentionality $\Iotaop$ in the intervention-fidelity sense, a well-defined quotient of certified responses $\Qop(S)$, and a non-null operational phenomenology fragment $\Phiop$ on admissible support. The implications established here concern the named structural properties. Self-reference requires its separate self-model hypothesis; the other interpretive targets are outside these implications. A self-model condition $\Sigma1$ is isolated as an additional hypothesis. With that hypothesis one obtains a bridge class $\Subbridge$, a proper subclass of $\Cop$ under the non-entailment assumption. The fuller Paper 7 notion $\Subop$ remains stronger: it also requires viability-and-recovery criterion and subject-specific descriptors.
+Membership in $\Cop$ entails a unified operational perspective $\Piop$, operational intentionality $\Iotaop$ in the intervention-fidelity sense, a well-defined quotient of certified responses $\Qop(S)$, and a non-null operational phenomenology fragment $\Phiop$ on admissible support. The autonomous self-model hypothesis $\Sigma1$ gives the bridge class $\Subbridge$, a proper subclass of $\Cop$ under the stated non-entailment assumption. A control-conditioned model gives exact finite-prefix equivariance on the writable tower, with explicit reconstruction and tracking bounds. The fuller Paper 7 notion $\Subop$ also requires viability and recovery and subject-specific descriptors.
 
 The paper therefore avoids a common category error. It does not argue that six-predicate operational criterion is subjecthood. It proves which formal burdens already follow from $\Cop$, identifies the missing self-reference burden, and marks the remaining gap between structural subjecthood analogues and any phenomenal or human reading.
 Global strict contraction commuting with all interventions requires a common fixed point and is obstructed by the stated phase controls. A separate fibrewise truncation realizes an explicitly bounded defect. The directional-response guarantee is population-relative under L4, and quotient nontriviality uses decoder-visible separation rather than a raw state gap.
@@ -205,8 +205,8 @@ Without Definition~\ref{def:bridge-implication}, the paper would risk conflating
 \subsection{Motivation}
 Self-reference is often described informally as a system having access to itself. Inside this framework the usable version cannot be a slogan. It must be a map on admissible support with stability and intervention-compatibility properties.
 
-\begin{definition}[Operational Self-Reference $\Sigmaop$]\label{def:sigma-op}
-An admissible system $S$ admits operational self-reference, written $\Sigmaop(S)=1$, if there exists a map
+\begin{definition}[Autonomous Commuting Self-Model $\Sigmaop$]\label{def:sigma-op}
+The autonomous condition $\Sigmaop(S)=1$ holds if an admissible system $S$ has a map
 \[
 \Sigma:\Aset\to\Aset
 \]
@@ -293,6 +293,173 @@ If a complete admissible support witnessing $\Cop$ has no common fixed point of 
 \end{proposition}
 \begin{proof}
 Apply Theorem~\ref{thm:sigma-common-fixed-point}. The tower counterexample to the common fixed point condition does not supply a joint Paper V certificate. Absence of a map symbol from a signature does not establish absence of an endomorphism.
+\end{proof}
+
+\subsection{Control-Conditioned Equivariance}
+
+\begin{definition}[Control-Conditioned Model]\label{def:sigma-equivariant}
+Fix a compact metric support $A_S$ with controlled dynamics $\Phi_c$,
+a declared set of branch labels $P$, and a branch map $p_X:A_S\to P$.
+Each command has a known branch update $p_X\Phi_c=\bar\Phi_c p_X$.
+The model contract $\Sigma1_{\rm eq}(\varepsilon_\Sigma,\varepsilon_{\rm eq},L)$
+uses an admitted compact metric space $\mathcal M$ with a branch map
+$p_M:\mathcal M\to P$, a measurable encoding $\Sigma:A_S\to\mathcal M$,
+an $L_\rho$-Lipschitz reconstruction $\rho:\mathcal M\to A_S$, and
+transitions $\Psi_c:\mathcal M\to\mathcal M$. Encoding and reconstruction
+preserve branch labels and $p_M\Psi_c=\bar\Phi_c p_M$.
+The admitted model resources, tolerances and branch interface are
+fixed for the comparison. The conditions are
+\begin{align*}
+ d_X(\rho\Sigma x,x)&\leq\varepsilon_\Sigma &&(x\in A_S),\\
+ d_M(\Sigma\Phi_c x,\Psi_c\Sigma x)&\leq\varepsilon_{\rm eq} &&(x\in A_S),\\
+ d_M(\Psi_c m,\Psi_c m')&\leq Ld_M(m,m') &&(p_Mm=p_Mm').
+\end{align*}
+Here $0\leq L<1$ and the bounds are uniform in $c$. The equivariance
+contract is exact when $\varepsilon_{\rm eq}=0$.
+\end{definition}
+
+\begin{theorem}[Tracking under a Common Command Schedule]
+\label{thm:sigma-equivariant-tracking}
+Initialize $x_0\in A_S$ and $\widehat m_0$ in the branch of $\Sigma x_0$,
+and iterate $x_{j+1}=\Phi_{c_j}x_j$ and
+$\widehat m_{j+1}=\Psi_{c_j}\widehat m_j$. If the control-conditioned
+contract holds, then with $e_0=d_M(\widehat m_0,\Sigma x_0)$,
+\begin{align*}
+ e_n=d_M(\widehat m_n,\Sigma x_n)
+ &\leq L^n e_0+\varepsilon_{\rm eq}\frac{1-L^n}{1-L},\\
+ d_X(\rho\widehat m_n,x_n)&\leq\varepsilon_\Sigma+L_\rho e_n .
+\end{align*}
+These bounds are uniform over finite command histories of length $n$.
+\end{theorem}
+
+\begin{proof}
+Both trajectories have the same branch after every command by the
+branch identities. Insert $\Psi_{c_j}\Sigma x_j$ between
+$\widehat m_{j+1}$ and $\Sigma x_{j+1}$ and apply the two model
+bounds. This gives $e_{j+1}\leq Le_j+\varepsilon_{\rm eq}$, whose
+iteration is the stated geometric sum. Insert $\rho\Sigma x_n$
+to bound the reconstruction error. The argument applies even to
+commands with disjoint fixed-point sets.
+\end{proof}
+
+\begin{theorem}[Exact Prefix Models for the Writable Towers]
+\label{thm:sigma-equivariant-tower-realization}
+On the writable phase--code--memory support of Paper V \cite{paper5},
+for every $d\geq7$ let $T_d$ retain profile, phase, memory and the
+first $d$ bits, filling later bits with the alternating reference tail.
+Take $\mathcal M_d=T_d(A_S)$, $\Sigma=T_d$,
+$\rho$ the inclusion and $\Psi_c=T_d\Phi_c|_{\mathcal M_d}$.
+Then the model contract has $\varepsilon_\Sigma\leq3^{-d}$,
+$\varepsilon_{\rm eq}=0$ and $L\leq9/16$ on each common-profile branch.
+The compatible prefix models have an exact projective limit.
+
+On the asymmetric Hilbert--prefix plant of Paper V the construction
+retains the entire continuous Hilbert state and truncates only tape.
+For $d\geq9$ it is exact for the basic exogenous D commands, optionally
+preceded by a head flip and with scripted writes through bit nine.
+At this epoch clock the model has $L\leq1/2$ within each common
+nine-bit input prefix and $\varepsilon_\Sigma\leq3^{-d}$.
+The same epoch plant satisfies the six Paper V predicates with
+fragmentation bound $5/4$ per epoch in its original regime metric.
+\end{theorem}
+
+\begin{proof}
+In the model use the first-disagreement distance $d_B(b,b')=3^{-k}$
+for distinct tapes first differing at $k$, and zero for equal tapes.
+The scalar ternary distance lies between $d_B$ and $3d_B$.
+Use the maximum with the plant distances on phase and memory and
+profile distance across branches. This metric gives the original
+topology, so the models are compact and inclusion is at most
+$3$-Lipschitz. Discarding a tail changes its scalar code by at most
+$\sum_{j>d}2\cdot3^{-j}=3^{-d}$.
+
+The native shift and a common scripted write preserve agreement
+through every retained output prefix. A phase probe reads only
+bits through seven, and the other continuous updates read only
+retained quantities. Hence $T_d\Phi_c T_d=T_d\Phi_c$, giving exact
+equivariance. The common shift increases the first differing
+index by one, and a write or truncation can only increase it
+further. The tape gain is at most $1/3$. In the distance using
+memory divided by four, the neutral phase gain is at most
+$4(1/8)+3^7/(16\cdot3^7)=9/16$. A nonneutral phase has gain at
+most $3/12$, and the memory gain is at most $1/2+3/(4\cdot12)=9/16$.
+These estimates apply to $\Psi_c$ on each profile. If $d'\geq d$,
+truncation from $d'$ to $d$ intertwines the two model updates by
+the same prefix identity. A compatible family fixes the continuous
+coordinates and specifies each bit once its index is retained.
+Thus the projective limit reconstructs the full tower with its
+exact dynamics.
+
+For the asymmetric plant use the unscaled Hilbert norm in the
+model maximum metric and keep the original unit distance for
+opposite index bits. The fibre label is the first nine bits, which
+have a known update under each scripted command. On common fibres
+the optional head flip preserves distances. The basic D step moves
+any first tail disagreement one position later. Its phase gain is
+at most $\lambda\|\ell\|/4$ and the Hilbert row gain is at most
+$17/64+\|w\|/4<1/2$, with $\lambda=1/32$ and
+$\|w\|=\sqrt{2/3}<7/8$. Truncation preserves the relevant prefix
+and all continuous calculations. The resulting exact model follows
+from the same composition identity. The singleton head-flip step
+preserves continuous-coordinate distances, so the strict gain
+pertains to the D-step epoch.
+
+For the joint certificate, each epoch is composed of native
+support-preserving operations. The em\-bedded support,
+its separation from collapse, the attracting basic sham and
+the two identity diagrams are the original ones. The split-channel
+sector still includes the native phase versus code--Hilbert
+product, and all comparators must reproduce the original
+single-D integration challenge since it has no optional head
+flip. Hence the original positive split bound applies. The
+maximum jump of the code is at most one per epoch, and the
+normalized Hilbert jump is at most $2\|w\|/16<1$.
+This gives the stated fragmentation bound in the same
+compatibility component. In the null neighborhood
+$c_B<1/27$, the first two bits are zero. An optional head flip
+then exposes a nonzero head, while without it the D-step
+sets the third bit. Both cases leave the neighborhood.
+Opposite head bits give the original positive readout
+separation. An epoch with a head flip reverses that class,
+and the sham preserves it at every horizon. The same
+threshold $1/2$, noise radius $1/16$ and one-bit compression
+verify legibility. These witnesses coexist with the exact
+prefix model at the declared epoch clock.
+\end{proof}
+
+The positive ambient defect of Proposition~\ref{prop:sigma-tower-defect-floor}
+is compatible with this exact model. The ambient update of an already
+truncated state can write a different digit at $d+1$. The codomain of
+the model update deletes that digit. The model retains continuous phase
+and memory, and its compactness does not constitute an implementation
+with finitely many total states.
+
+\begin{proposition}[Memory and Cut Obstructions]
+\label{prop:sigma-equivariant-memory-control}
+On the asymmetric support with all six Paper V witnesses, any model
+limited to $k\geq1$ internal states and no auxiliary reconstruction
+input has $\varepsilon_\Sigma\geq1/(2k)$ in a metric dominating
+circle distance. On the writable tower, a prefix cut omitting a
+bit read by a role probe cannot exactly predict the retained phase.
+For a standard probe at omitted site $i$, its defect in a model metric
+dominating the phase distance is at least $1/(32\cdot3^7)$.
+\end{proposition}
+
+\begin{proof}
+The support contains a full phase circle at a fixed tape and
+Hilbert state. The reconstructed phases of $k$ internal states
+give at most $k$ points. Their balls of radius $\varepsilon_\Sigma$
+must cover the circle. A circle of circumference one requires
+$2k\varepsilon_\Sigma\geq1$ by arc length. Thus a reconstruction
+budget below this floor fails even in the presence of all six
+independently proved upstream predicates.
+
+For the cut control use the matching role profile and two preparations
+identical in retained data that differ only at the probed omitted bit.
+The probe changes their phases by different amounts, with circular
+separation $1/(16\cdot3^7)$ in the outputs. Their common model input
+gives just one prediction. The triangle inequality gives half that
+distance as a lower bound on the larger defect.
 \end{proof}
 
 \begin{remark}[Interpretation boundary for $\Sigmaop$]
@@ -794,8 +961,9 @@ is an $\Ileg$ burden. Self-reference is not supplied by any invariant.
 
 \section{Self-Model Burden Variants}
 
-The earlier definition of $\Sigma1$ is intentionally strong. For future work it
-is useful to separate three grades.
+The autonomous contract and the control-conditioned contract impose
+different constraints. In the graded comparison below the weak clause
+uses a prescribed reconstruction tolerance.
 
 \begin{definition}[Weak self-model burden $\Sigma1_{\mathrm{weak}}$]\label{def:sigma-weak}
 A system satisfies $\Sigma1_{\mathrm{weak}}$ if there exists a measurable map
@@ -820,7 +988,8 @@ $\Sigma1_{\mathrm{strong}}$ and, for every admissible intervention $u\in U$,
 whenever both sides are defined on $\Aset$.
 \end{definition}
 
-\begin{theorem}[Self-model strength chain]\label{thm:sigma-chain}
+\begin{theorem}[Self-Model Strength Chains]\label{thm:sigma-chain}
+At fixed reconstruction tolerance the autonomous grades obey
 \[
 \Sigma1_{\mathrm{comm}}
 \Rightarrow
@@ -828,17 +997,44 @@ whenever both sides are defined on $\Aset$.
 \Rightarrow
 \Sigma1_{\mathrm{weak}}.
 \]
-The converses are not valid in general.
+For the control-conditioned contract, fix the branch interface and
+admitted model resources, and bound $L\leq L_0<1$ and
+$L_\rho\leq L_{\rho,0}>0$. Then
+\[
+ \Sigma1_{\mathrm{eq}}(\varepsilon_\Sigma,0,L_0)
+ \ \Rightarrow\
+ \Sigma1_{\mathrm{eq}}(\varepsilon_\Sigma,\varepsilon_{\rm eq},L_0)
+ \ \Rightarrow\ \Sigma1_{\mathrm{weak}}
+ \qquad(\varepsilon_{\rm eq}>0).
+\]
+The converses of the control-conditioned implications fail for some
+choices of tolerances. The weak grade alone does not imply the
+autonomous strong grade, and the latter does not imply commutation.
 \end{theorem}
 
 \begin{proof}
-The forward implications are immediate from the definitions: the commutative
-burden includes the strong burden, and the strong burden includes the weak
-approximation burden. For non-converses, a weak map can approximate the identity
-while having Lipschitz constant at least one, so it need not be strong. A
-contractive map can fail commutation by choosing an admissible intervention that
-moves states along a direction not preserved by $\Sigma$. Hence neither reverse
-implication is derivable.
+The autonomous implications follow by removing constraints.
+An exact model meets every larger defect budget. The measurable
+map $\rho\Sigma$ gives the weak approximation from a model.
+
+For strictness take the single-branch plant $[0,1]$ with the identity
+command, $\varepsilon_\Sigma=0$, $L_0=0$ and $L_{\rho,0}=1$.
+The weak identity reconstruction exists. For any admitted model,
+its endpoint codes have distance at least one because reconstruction
+is exact and $1$-Lipschitz. The model transition is constant.
+The larger of its two endpoint defects is therefore at least $1/2$.
+This separates the weak grade from defect budgets below $1/2$.
+The model $\Sigma=\rho=\operatorname{Id}$ with constant update
+$1/2$ meets defect budget $1/2$, giving an approximate grade
+without an exact model at the same other bounds.
+
+For the first autonomous converse, exact reconstruction at zero
+tolerance forces the identity, which has Lipschitz constant one on
+$[0,1]$. For the second use $[-1,1]$ with both constant commands
+$-1$ and $1$ and reconstruction budget one. The constant map to
+zero gives the strong grade. The commands have no common fixed
+point, so Theorem~\ref{thm:sigma-common-fixed-point} excludes the
+commutative grade.
 \end{proof}
 
 \begin{remark}[Emergence question for $\Sigma1$]
@@ -862,8 +1058,8 @@ Level & Definition & Added burden over previous level \\
 \midrule
 Level 0 & $\Cop$ & six Paper 5 invariants \\
 Level 1 & $\Cop+\Sigma1_{\mathrm{weak}}$ & approximate self-model \\
-Level 2 & $\Cop+\Sigma1_{\mathrm{strong}}$ & contractive self-model \\
-Level 3 & $\Cop+\Sigma1_{\mathrm{comm}}$ / $\Subbridge$ & intervention-commuting self-model \\
+Level 2 & $\Cop+\Sigma1_{\mathrm{eq}}$ at positive defect budget & control-conditioned tracking \\
+Level 3 & $\Cop+\Sigma1_{\mathrm{eq}}$ at zero defect budget & exact induced intervention dynamics \\
 Level 4 & $\Cop+\mathrm{OSSI}$ & open-system self-maintaining individuation \\
 Level 5 & $\Subop$ & Paper 7 life plus subject-specific descriptors \\
 Level 6 & $\Subfp$ & Paper 8 indexed fields and rival defeat \\
@@ -871,6 +1067,14 @@ Level 7 & $\mathrm{BridgeOrg}_{\mathrm{ph}}$ & Paper 9 bridge predicates and BPF
 \bottomrule
 \end{tabularx}
 \end{table}
+
+Levels 1--3 use declared control-conditioned tolerances. The original
+$\Subbridge$ is the autonomous comparison of Definition~\ref{def:subbridge},
+to which the common-fixed-point obstruction still applies. The prefix
+model realizes the equivariance contract. The asymmetric epoch plant
+realizes Level 3 at the declared tape depth. A finite-state budget can
+exclude it even when all six predicates hold, by
+Proposition~\ref{prop:sigma-equivariant-memory-control}.
 
 \begin{proposition}[OSSI and $\Sigma1$ are orthogonal additions]\label{prop:ossi-sigma-orthogonal}
 The open-system individuation burden OSSI and the self-model burden $\Sigma1$

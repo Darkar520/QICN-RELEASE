@@ -1185,6 +1185,16 @@ Every prefix fiber has two completions with tails all zero or all one, whose ima
 In this prefix model, worst-case error at most $\varepsilon$ requires $1/(2\,3^{N+1})\leq\varepsilon$. Hence $N$ must diverge as $\varepsilon\downarrow0$. This does not forbid a real-valued encoding with unbounded precision.
 \end{corollary}
 
+\begin{proof}
+Theorem~\ref{thm:sim-cond} identifies the attained optimal error.
+For $\varepsilon>0$, the error condition is equivalent to
+$3^{N+1}\geq1/(2\varepsilon)$, or
+$N\geq\log_3(1/(2\varepsilon))-1$ by monotonicity of the logarithm.
+The right-hand side diverges as $\varepsilon$ decreases to zero.
+The theorem constrains decoders of the declared prefix, so this
+argument gives no bound for a different encoder.
+\end{proof}
+
 % =============================================================================
 % APPENDIX F: FINAL CLOSURE
 % =============================================================================

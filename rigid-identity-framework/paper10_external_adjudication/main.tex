@@ -234,6 +234,24 @@ precondition for comparative interpretation, not a claim of consciousness,
 identity, or substrate equivalence.
 \end{proposition}
 
+\begin{proof}
+A measurable $T$ sends each empirical probability measure to a
+probability measure on the common feature space. For nonempty finite
+aligned samples their first moments are finite, and the independent
+coupling already has finite transport cost by the triangle inequality.
+Thus the $W_1$ term is defined. On the frozen finite alphabet the
+KL term has zero contributions from zero source mass and is finite
+when the source distribution is supported by the comparison
+distribution. An active KL term with unsupported source mass is
+$+\infty$ and cannot meet a finite budget. Terms with zero calibrated
+weight are omitted. The maximum of a nonempty finite list of
+defined real contrasts is finite. With nonnegative frozen weights,
+these are the quantities to which the stated budget applies.
+Without a common measurable alignment or a defined active term
+there is no comparable score. A defined score above the frozen
+budget violates the closure condition.
+\end{proof}
+
 
 \paragraph{Trace alignment and foundation scope.}
 The alignment map must be measurable on the declared history population.
@@ -540,6 +558,27 @@ With a balanced posterior, any covered guess has conditional risk $1/2$ and abst
 \begin{proposition}[Alternative detectability criterion]
 Evidence for distinguishability under $H_1$ requires a preregistered rule $a^\star$, minimum coverage $C_{\min}>0$, a justified null bound $B_0$ accounting for the leakage budget, and margin $\eta>0$. On admissible held-out bundles require $C\ge C_{\min}$ and $R_\gamma(a^\star)\le B_0-\eta$ after sampling uncertainty and multiple-comparison corrections. Forced-choice, balanced label permutations, always abstaining and known-leak controls are evaluated under the same loss and coverage protocol. The manuscript reports no campaign satisfying this criterion.
 \end{proposition}
+
+\begin{proof}
+Under the preregistered clean-stratum or coupling null,
+Theorem~\ref{thm:coverage-sensitive-leakage} gives
+$R_\gamma\geq B(C,p_0)$ using its corresponding bound $B$
+and declared leak upper bound $p_0$. The null floors are
+nonincreasing in the leak allowance. Let $I_C$ and the
+simultaneous upper risk endpoint $R_{\rm up}$ be those of
+Theorem~\ref{thm:independent-block-risk-intervals}
+on the held-out blocks. One sufficient decision rule is
+$I_C\subseteq[C_{\min},1]$ and
+$R_{\rm up}\leq\inf_{c\in I_C} B(c,p_0)-\eta$.
+If the confidence bounds cover the true parameters, this
+rule implies a positive violation of the null floor. Thus
+under the null any such declaration requires failure of the
+simultaneous coverage event. Its probability is at most the
+allocated error level. A prespecified union bound over
+tested rules controls multiple comparisons. Always abstaining
+fails the coverage condition, and the other controls must
+be assessed under the same declared null and loss protocol.
+\end{proof}
 
 
 For the architectural comparisons of Paper IX, a distinct use of this loss

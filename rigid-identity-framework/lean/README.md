@@ -59,7 +59,7 @@ that fresh check. Root Docker/CI run governance and release, not Lean.
 
 ## Coverage and fidelity
 
-The [coverage matrix (419 initial targets, 444 active)](../docs/ai-platform-outputs/repair-plans/RUTA6_PAQUETE_LEAN_Y_MECANIZACION_2026-11-14/COVERAGE_MATRIX_419.md)
+The [coverage matrix (419 initial targets, 462 active)](../docs/ai-platform-outputs/repair-plans/RUTA6_PAQUETE_LEAN_Y_MECANIZACION_2026-11-14/COVERAGE_MATRIX_419.md)
 links exact registry IDs to Lean symbols, source hashes, hypotheses, dependencies,
 priority and remaining obligations. Its adjacent JSON is checked by
 `verify-lean-coverage.py`. Public Lean declarations and manuscript entries have
@@ -90,9 +90,9 @@ denominator was 436 in Etapa 3A, 442 in the preceding scientific phase, and 444
 in the late-query phase. Five of the eight recent additions now have verified
 partial/finite-component witnesses (`FINITE_OR_PARTIAL_KERNEL`), while three
 remain `PENDING_MATHLIB`.
-Coverage: 14 `EXACT_MATCH`, 61 `FINITE_OR_PARTIAL_KERNEL`, 353 `PENDING_MATHLIB`
-and 16 `EMPIRICAL_OR_PROTOCOL_BOUNDED`. Ten prior exact matches and the four
-Etapa 3A exact matches are preserved.
+Frente A adds 18 manuscript targets in `PENDING_MATHLIB`. The resulting
+coverage comprises 14 `EXACT_MATCH`, 61 `FINITE_OR_PARTIAL_KERNEL`,
+371 `PENDING_MATHLIB` and 16 `EMPIRICAL_OR_PROTOCOL_BOUNDED`.
 
 | Module | General scope | Main registry anchors |
 |---|---|---|
@@ -142,4 +142,8 @@ not kernel conclusions. `external_support_certified=false` remains in force.
 
 ## Scientific branch concordance
 
-The current registry contains 929 entries and 383 macros. Its 444 source targets comprise 14 `EXACT_MATCH`, 61 `FINITE_OR_PARTIAL_KERNEL`, 353 `PENDING_MATHLIB` and 16 `EMPIRICAL_OR_PROTOCOL_BOUNDED`. Five of the eight recent manuscript results are linked as `FINITE_OR_PARTIAL_KERNEL` via `QICNHybridBoundary` and `QICNIrreducibleObservation`, expanding the active package to 42 sources and 367 audited public theorems/lemmas; the experimental Etapa 3B checkpoint is preserved on its separate branch. Reproduction status is recorded in `DESEMPATE_HIBRIDO_2026-11-18/RESUMPTION/LEAN_REPRODUCTION.json` and is not inferred from these counts. `external_support_certified=false`.
+The Frente A registry contains 952 entries and 383 macros. The package
+reproduction receipt for the 42-source, 367-declaration checkpoint is
+`DESEMPATE_HIBRIDO_2026-11-18/RESUMPTION/LEAN_REPRODUCTION.json`.
+The Frente A proofs await review before the Lean integration campaign.
+`external_support_certified=false`.

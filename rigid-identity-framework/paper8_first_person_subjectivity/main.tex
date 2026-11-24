@@ -679,7 +679,8 @@ Raising to the positive exponents and using $\alpha+\beta+\gamma+\delta+\epsilon
 \end{proof}
 
 \begin{corollary}[Threshold stability under bounded estimator drift]\label{cor:thresholdrobust}
-Under the hypotheses of Proposition~\ref{prop:localrobust}, if
+Under the hypotheses of Proposition~\ref{prop:localrobust}, including
+$m>0$ and $0\leq\varepsilon<m$ for its scalar bound, if
 \[
 \GateSubj(S,\tau)\ge \lambda_G+\varepsilon
 \qquad\text{and}\qquad
@@ -687,6 +688,13 @@ Under the hypotheses of Proposition~\ref{prop:localrobust}, if
 \]
 then $S'$ still satisfies the gate and scalar threshold clauses of Definition~\ref{def:subfp}.
 \end{corollary}
+
+\begin{proof}
+The gate can drop by at most $\varepsilon$, so it remains at least
+$\lambda_G$. The scalar lower bound multiplies the original value
+by $1-\varepsilon/m>0$. This gives at least $\lambda_\Phi$ by the
+second premise.
+\end{proof}
 
 \begin{remark}[Why the paper uses both a gate and a scalar]
 The gate decides whether the class is even live. The scalar compares stronger and weaker instances among systems that have already crossed the constitutive threshold. Collapsing the two roles would obscure whether a system is outside the class or merely low inside it.

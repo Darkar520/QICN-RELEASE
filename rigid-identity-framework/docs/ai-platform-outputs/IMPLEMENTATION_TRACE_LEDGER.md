@@ -11785,3 +11785,13 @@ Verificación:
 Riesgos residuales y siguiente paso:
 - La cota inferior media aleatoria $G(1-\sqrt{2^{B-m}})$, el recíproco de observabilidad universal $\Rightarrow$ irreducibilidad del polinomio característico, y el ínfimo penalizado sobre toda la clase rival quedan explícitamente como obligaciones de `FINITE_OR_PARTIAL_KERNEL`.
 - Siguiente paso: commit local limpio en `codex/desempate-hibrido` (sin push ni merge a `main`), dejando la rama lista para revisión humana o campaña experimental en `QICN-SYSTEM`. `external_support_certified=false`.
+
+## 2026-11-23 · Codex · Etapa 0 y Frente A1
+
+Solicitud «PROCEDE CON EL PLAN». Revisión base `e3ee6bf` y rama local `codex/frente-a1-nucleo-matematico`. Se leyeron los cinco documentos de canon de raíz, el registro de claims de release, `INSTRUCCIONES.md`, `ROADMAP.md`, el plan adjunto, los recibos de Desempate y las secciones 01, 02, 06 y 11 de BaseCore y las interfaces de Paper V.
+
+Se editaron esas cuatro secciones, el resumen de BaseCore, el sector de comparación de Paper V, la bibliografía activa y `scripts/verify-math-regressions.py`. Se adoptaron los PDF autónomos de BaseCore y Paper V desde la copia aislada. El [dossier A1](repair-plans/FRENTE_A1_NUCLEO_MATEMATICO_2026-11-23/EJECUCION.md) contiene el prerregistro, controles racionales, los cuatro cambios de diseño, hashes y páginas.
+
+Puertas ejecutadas desde la raíz con `node scripts/verify-canonical-{integrity,release}.cjs` y `node scripts/verify-claim-registry.cjs`. Validadores internos y `npm run verify:release` sobre copia byte a byte de E:. `python -X utf8 scripts/verify-math-regressions.py` pasó 37/37. Compilaciones con pdfLaTeX y biber, cero referencias indefinidas, etiquetas duplicadas o desbordes de caja finales. Una copia con finales CRLF fue rechazada en preflight. Los 82 archivos congelados cotejados quedaron intactos.
+
+Veredictos v26 `INTERNAL_DIAGNOSTIC_PASS_SYNTHETIC_ONLY`, v27/v28/v30 `BLOCKED_MULTIPLE_GATES`, v31 `BLOCKED_FOUNDATION_FIRST_GATES`. `cn3_erased_history=false` y `external_support_certified=false`. La separación numérica de H5 se refiere al corte admisible y la de Paper V depende de un módulo de Taylor común. El FCR emitió cuatro advertencias previstas por nuevos IDs aún sin incorporar. A2 concilia los registros, prueba los contratos descendentes y reconstruye el monolito antes de la revisión matemática del Frente A.

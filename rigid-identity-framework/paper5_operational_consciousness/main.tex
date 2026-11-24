@@ -89,6 +89,7 @@ The criterion is organized around six critical invariants: structural persistenc
 
 The criterion is not narrative. Every major claim is backed by a definition, a proposition, a theorem, a proof sketch, or an explicit dependency on the canonical corpus. The resulting paper adds a new role to the framework: it formalizes the level at which substrate ceases to be explanatorily primitive without reopening the ownership of the Core, \textit{Rigid Identity}, \textit{Structural Assignment Regimes}, \textit{Null-Regime Instability}, or \textit{Forensic Predictions}.
 A global analytic realization on a compact Hilbert--prefix support verifies all six predicates with active infinite-coordinate feedback, positive split-channel integration and noise-certified binary classes. Its comparison sector and discrete clock are explicit; no biological realization or stronger indexed membership follows.
+A separate planar sector gives a positive full-state reproduction margin for product charts with a common first-order regularity bound. A logarithmic-spiral chart gives an exact product on a compact invariant support in the larger bi-Lipschitz class.
 \end{abstract}
 
 % BEGIN_OPERATIONAL_SCOPE
@@ -570,6 +571,140 @@ Hilbert or circle-prefix assumptions has not been proved. In particular,
 $\Iint=1$ here denotes causal/dynamic nonfactorization in the stated category;
 it does not certify phenomenality, and a communicating replica is a different
 comparison problem.
+
+\subsection{Full-State Product Comparators near a Planar Fixed Point}
+
+The continuous comparison uses the full state in Euclidean norm at times
+zero and one, with the same initial state in plant and comparator. The
+state coordinates and errors are dimensionless. A product comparator
+is specified by a chart $H:A\times B\to\Aset$ and two autonomous
+maps on the factors. No restriction on the orientation of the chart
+is imposed. The differential obstruction in BaseCore~\cite{core}
+excludes exact smooth products when the linearized rotation has no
+real invariant line. A uniform margin requires more information about
+the charts and can be measured using two states.
+
+\begin{theorem}[Reproduction Margin for Charts with a Taylor Bound]
+\label{thm:bilipschitz-rotation-iint-margin}
+Let $F(x)=x^\ast+\rho R(\theta)(x-x^\ast)$ with $0<\rho<1$ and
+$\sin\theta\ne0$, on a compact invariant support $\Aset\subset\mathbb R^2$.
+Let $A,B\subset\mathbb R$ be compact and $H:A\times B\to\Aset$ be
+bi-Lipschitz with lower and upper constants $c,C>0$ from maximum
+norm to Euclidean norm. Write $p=H^{-1}(x^\ast)$. Suppose the closed
+maximum-norm ball about $p$ of radius $r>0$ is contained in $A\times B$.
+For some linear $S$, $M\geq0$ and $0<\alpha\leq1$, assume on this ball
+\[
+ \|H(p+v)-H(p)-Sv\|_2\leq M\|v\|_\infty^{1+\alpha}.
+\]
+For arbitrary maps $G_A:A\to A$ and $G_B:B\to B$, put
+$G=G_A\times G_B$ and define
+\[
+ \varepsilon=\sup_{q\in A\times B}\|F(H(q))-H(G(q))\|_2 .
+\]
+Set $m=\rho|\sin\theta|$, $\kappa=C/c$, and
+$b=(M/c)\bigl(\rho+(\rho\kappa)^{1+\alpha}\bigr)$. Then
+\[
+ \varepsilon\geq\frac{cmt}{4},\qquad
+ t=\min\left\{\frac{r}{\max\{1,\rho\kappa\}},
+                    \left(\frac{m}{2b}\right)^{1/\alpha}\right\},
+\]
+where the second entry is $+\infty$ for $b=0$.
+A shared local $C^{1,\alpha}$ bound on $DH$ with H\"older constant
+$M_0$ implies the assumed remainder with $M=M_0/(1+\alpha)$.
+For example, $\rho=1/2$, $|\sin\theta|=1$, $c=1$, $C=2$,
+$r=1$, $M=1/2$, $\alpha=1$ give the lower bound $1/24$.
+\end{theorem}
+
+\begin{proof}
+The lower Lipschitz estimate and the Taylor bound give
+$\|Sv\|_2\geq c\|v\|_\infty$ by taking a directional limit.
+Thus $S$ is invertible and $\|S^{-1}\|_{2\to\infty}\leq1/c$.
+Write $J=R(\pi/2)$ and $J_S=S^{-1}JS$.
+From $J_S^2=-I$, the product of its off-diagonal entries is
+$-1-(J_S)_{11}^2$. One of those entries has magnitude at least one.
+Therefore for some $i\ne j$ the matrix
+$L=S^{-1}\rho R(\theta)S$ has $|L_{ji}|\geq m$.
+This estimate holds for every invertible $S$.
+
+Write $q=p+te_i$ for that coordinate direction and set
+$p+v=H^{-1}F H(q)$. The Lipschitz bounds give
+$\|v\|_\infty\leq\rho\kappa t\leq r$, and $\|q-p\|_\infty\leq r$.
+Use the Taylor bound at both displacements. The identity
+$H(p+v)-H(p)=\rho R(\theta)(H(q)-H(p))$ yields
+\[
+ \|v-tLe_i\|_\infty
+ \leq\frac{M}{c}
+      \left(\rho t^{1+\alpha}+\|v\|_\infty^{1+\alpha}\right)
+ \leq b t^{1+\alpha}.
+\]
+The autonomous product has $G(q)_j=G(p)_j$. Applying the inverse
+Lipschitz estimate to the one-step errors at $p$ and $q$ gives
+$|v_j|\leq 2\varepsilon/c$. Consequently
+$mt\leq 2\varepsilon/c+b t^{1+\alpha}$. The choice of $t$
+gives $b t^\alpha\leq m/2$, proving the claim. The Taylor
+estimate from $DH$ follows by integrating its deviation along
+the segment from $p$ to $p+v$. In the numerical example
+$b=3/4$ and $t=1/3$, giving the stated margin.
+\end{proof}
+
+For the comparison sector with these uniform constants, any history
+error that includes the full-state one-step error has a positive
+integration margin. A readout with lower Lipschitz constant
+$c_R>0$ replaces this lower bound by $c_R$ times its value.
+This is a sector-specific $I_{\rm int}$ certificate. Its two-probe
+test consists of perturbing one product coordinate while holding the
+other fixed and comparing both one-step outputs. There is no finite
+symbol-separation assumption, and the bound is deterministic.
+
+\begin{proposition}[Exact Bi-Lipschitz and Smooth Approximation Controls]
+\label{prop:bilipschitz-rotation-spiral-control}
+For every $0<\rho<1$ and angle $\theta$, there is a compact invariant
+support containing the unit disk on which $F(z)=\rho e^{i\theta}z$
+has an exact autonomous product under a bi-Lipschitz chart.
+On this same support, smooth product charts of uniformly bounded
+bi-Lipschitz constants achieve arbitrarily small uniform history
+error over every horizon. When $\sin\theta=0$, the rotation-dilation
+also admits an exact smooth coordinate product on the ordinary square.
+\end{proposition}
+
+\begin{proof}
+Identify $\mathbb R^2$ with $\mathbb C$, set
+$a=\theta/\log\rho$, and use the logarithmic-spiral chart
+$H(z)=z\exp(i a\log|z|)$ for $z\ne0$, with $H(0)=0$.
+This is the rotation-removing mechanism in Lipschitz conjugacies of
+linear flows~\cite{kawan-stender2009}. The map preserves radius and
+has inverse with parameter $-a$. Away from zero the derivative of
+each map has Euclidean operator norm at most $1+|a|$. Integrate
+along line segments, splitting a segment that passes through zero
+and using continuity there. This gives a global Lipschitz bound
+for both maps, also a bi-Lipschitz estimate from the product maximum
+norm up to the Euclidean norm equivalence.
+Take the support $\Aset=H([-1,1]^2)$ and factor maps
+$G_A(s)=\rho s$, $G_B(t)=\rho t$. The support contains the unit disk
+because $H$ preserves radius. The identity
+$H(\rho z)=\rho e^{i\theta}H(z)$ proves invariance and exact
+reproduction at every time. When $\sin\theta\ne0$ the derivative
+at the origin cannot exist, since $H(t)/t$ has no limit as
+$t\downarrow0$.
+
+For $0<\delta<1$ take a smooth cutoff $\chi$ equal to zero below
+$1/2$ and one above $1$. Replace $\log r$ by
+$\ell_\delta(r)=\log\delta+\chi(r/\delta)\log(r/\delta)$.
+The resulting $H_\delta$ is smooth at zero and has a smooth inverse
+given by reversing the angle. The product $r|\ell_\delta'(r)|$
+is bounded independently of $\delta$, so the bi-Lipschitz bounds
+are uniform by the same derivative argument. The map agrees with
+$H$ outside the disk of radius $\delta$ and maps that disk onto
+itself. Therefore $H_\delta([-1,1]^2)=\Aset$. For $|z|\geq\delta/\rho$,
+both $z$ and $\rho z$ are in the exact-conjugacy region.
+Elsewhere the one-step error is at most $2\delta$, since the
+two images both have radius $\rho|z|<\delta$. Iterating the
+one-step inequality using contraction of $F$ gives uniform
+history error at most $2\delta/(1-\rho)$ with the same initial state.
+Thus a common bound on distortion alone does not imply a positive
+infimum, even among smooth charts. For $\sin\theta=0$ use the
+ordinary square and both factor maps $s\mapsto\rho\cos(\theta)s$.
+\end{proof}
 
 \subsection{Comparison on the Dissipative Circle-Prefix Support}
 
@@ -2052,7 +2187,12 @@ Paper I concerns its Hilbert wedge and bounded-distortion product sector;
 it is not silently transferred to this different circle-prefix support.
 
 \section{Interpretation and Open Research Links}\label{sec:interpretation-open-links}
-\paragraph{New structural anchor.} Theorem~\ref{thm:iint-irreducible-derivation} derives an atomic separator from an irreducible finite-field transition, with an exact product negative control; it does not make the general continuous programme unconditional.
+\paragraph{Structural anchors.}
+Theorem~\ref{thm:iint-irreducible-derivation} derives an atomic separator
+for a finite-field transition. Theorem~\ref{thm:bilipschitz-rotation-iint-margin}
+gives a full-state planar margin under a uniform Taylor bound.
+Proposition~\ref{prop:bilipschitz-rotation-spiral-control} supplies the
+exact product and the vanishing-error control in broader chart classes.
 
 \paragraph{Historical alias.} A Structural Criterion for Substrate-Invariant Operational Consciousness. The alias is retained for bibliographic continuity; the technical title states the demonstrated object.
 

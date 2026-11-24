@@ -227,6 +227,124 @@ contradicting Hypothesis~\ref{hyp:H5}. Therefore $f_u^\ast\notin\mathcal{N}$.
 Hypothesis~\ref{hyp:H5} is parameterwise. It does not merely say that \emph{some} parameter breaks constant collapse. It excludes constant fixed points for \emph{every} parameter. This is exactly the quantifier strength needed for Theorem~\ref{thm:noncollapse}.
 \end{remark}
 
+\subsection{Variational criteria for partial convex intersections}
+
+\begin{definition}[Normal Cone]\label{def:normal-cone}
+For $c\in C_{\mathrm{proj}}$, define the normal cone of the projection set at $c$ by
+\[
+N_{C_{\mathrm{proj}}}(c)=
+\{v\in\Hilb:\inner{v}{y-c}\leq0\text{ for every }y\in C_{\mathrm{proj}}\}.
+\]
+\end{definition}
+
+\begin{theorem}[Variational Characterization of H5]\label{thm:variational-h5-equivalence}
+Under H1--H3, let $v_u(c)=(K-\operatorname{Id})c+\Gamma(u)$.
+For every $u\in\U$ and $c\in C_{\mathrm{proj}}$,
+\[
+ T_u(c)=c \quad\Longleftrightarrow\quad v_u(c)\in N_{C_{\mathrm{proj}}}(c).
+\]
+In particular H5 holds exactly when $v_u(c)$ lies outside that cone for
+every $(u,c)\in\U\times(C_{\mathrm{proj}}\cap\mathcal N)$.
+\end{theorem}
+
+\begin{proof}
+Write $z=Kc+\Gamma(u)$. If $c=\aleph(z)$, the segment from $c$ to any
+$y\in C_{\mathrm{proj}}$ is admissible. The right derivative at zero of
+$t\mapsto\|z-c-t(y-c)\|^2$ is nonnegative, giving
+$\inner{z-c}{y-c}\leq0$. Conversely, this inequality gives
+$\|z-y\|^2\geq\|z-c\|^2+\|y-c\|^2$ by expansion. Thus $c=\aleph(z)$.
+Every fixed point already belongs to $C_{\mathrm{proj}}$, so constants
+outside the intersection cannot violate H5.
+\end{proof}
+
+\begin{theorem}[Quantitative Non-Collapse by Admissible Directions]
+\label{thm:variational-quantitative-noncollapse}
+Assume H1--H4 and let $\U$ and $D=C_{\mathrm{proj}}\cap\mathcal N$ be
+nonempty. Suppose $R,\alpha>0$ satisfy the following test. For every
+$(u,c)\in\U\times D$ there exists $y\in C_{\mathrm{proj}}$ with
+\[
+ \|y-c\|\leq R,\qquad \inner{v_u(c)}{y-c}\geq\alpha.
+\]
+For $q=\|K\|$ and $M=\sup_{u\in\U}\|v_u(f_u^\ast)\|$, H5 follows and
+\[
+ \dist(f_u^\ast,D)\geq\frac{\alpha}{(1+q)R+M}\qquad(u\in\U).
+\]
+Every $z_0\in C_{\mathrm{proj}}$ gives the explicit estimate
+$M\leq\sup_u\|v_u(z_0)\|/(1-q)<\infty$.
+The equilibria also have strictly positive uniform distance from $\mathcal N$.
+\end{theorem}
+
+\begin{proof}
+The positive pairing violates the normal-cone condition at every $c\in D$,
+so Theorem~\ref{thm:variational-h5-equivalence} gives H5. Set $p=f_u^\ast$.
+Then $v_u(p)\in N_{C_{\mathrm{proj}}}(p)$. In particular
+$\inner{v_u(p)}{y-p}\leq0$. Decomposition and Cauchy--Schwarz yield
+\begin{align*}
+ \alpha &\leq \inner{v_u(c)-v_u(p)}{y-c}
+              +\inner{v_u(p)}{y-p}+\inner{v_u(p)}{p-c}\\
+ &\leq \bigl((1+q)R+\|v_u(p)\|\bigr)\|p-c\|.
+\end{align*}
+Take the infimum over $c\in D$. From contractivity and non-expansiveness,
+$(1-q)\|p-z_0\|\leq\|T_u(z_0)-z_0\|\leq\|v_u(z_0)\|$.
+Since $z_0$ is admissible, the distance from $Kp+\Gamma(u)$ to the
+projection set is at most $\|Kp+\Gamma(u)-z_0\|$. Hence
+\[
+ \|v_u(p)\|\leq q\|p-z_0\|+\|v_u(z_0)\|
+ \leq \frac{\|v_u(z_0)\|}{1-q}.
+\]
+The supremum is finite by H4. Finally the compact equilibrium family
+is disjoint from the closed subspace $\mathcal N$, so the continuous
+function $\dist(\cdot,\mathcal N)$ attains a positive minimum on it.
+The displayed numerical bound concerns $D$, which can be smaller than
+$\mathcal N$.
+\end{proof}
+
+\begin{corollary}[Orthogonal Forcing in a Transverse Tube]
+\label{cor:partial-regime-orthogonal-forcing}
+Under H1--H4, suppose $\U,D\ne\varnothing$ and every $c\in D$ admits
+$c+\{h\in\mathcal N^\perp:\|h\|\leq r_0\}\subseteq C_{\mathrm{proj}}$,
+where $r_0>0$. If
+$\|P_{\mathcal N^\perp}(Kc+\Gamma(u))\|\geq\mu>0$ for all $(u,c)$,
+then Theorem~\ref{thm:variational-quantitative-noncollapse} applies with
+$R=r_0$ and $\alpha=r_0\mu$. This includes cylinders of the form
+$D_0+\{h\in\mathcal N^\perp:\|h\|\leq r_0\}$ with a nonempty proper
+closed convex base $D_0\subset\mathcal N$.
+\end{corollary}
+
+\begin{proof}
+Let $g=P_{\mathcal N^\perp}(Kc+\Gamma(u))$ and choose $y=c+r_0g/\|g\|$.
+Since $c\in\mathcal N$, the resulting pairing is $r_0\|g\|$. In the
+cylinder, orthogonal decomposition gives the constant intersection $D_0$.
+\end{proof}
+
+\begin{proposition}[Partial-Intersection Controls at an Active Face]
+\label{prop:normal-cone-collapse-control}
+Let $\Hilb=\mathbb R^2$, $C_{\mathrm{proj}}=[0,1]^2$,
+$\mathcal N=\{(t,t):t\in\mathbb R\}$, $K=0$ and $\U=\{0\}$.
+For $\Gamma(0)=(-1,0)$ the equilibrium is the constant origin even
+though the transverse component of the forcing is nonzero. For
+$\Gamma(0)=(1,0)$ the equilibrium satisfies
+$\dist(f_0^\ast,D)\geq1/2$. In both cases $D$ is a nonempty proper
+subset of $\mathcal N$.
+\end{proposition}
+
+\begin{proof}
+Projection onto the square clips each coordinate. The first forcing
+belongs to the cone at the origin, since its pairing with $(y_1,y_2)$
+is $-y_1\leq0$. Its transverse component is $(-1/2,1/2)$.
+For the second forcing, $p=(1,0)$ and $v_0(p)=0$. For
+$c=(t,t)$ with $0\leq t\leq1$ choose $y=p$. Then
+$\|y-c\|^2=(1-t)^2+t^2$ lies in $[1/2,1]$, so $R=1$ and
+$\alpha=1/2$ give the claimed lower bound. The exact distance is
+$1/\sqrt2$, obtained at $t=1/2$.
+\end{proof}
+
+The tube condition requires every transverse displacement in the
+indicated ball. In the $L^2$ box $\{0\leq f\leq1\}$, mean-zero spikes
+of arbitrarily small $L^2$ norm can exceed the pointwise limits.
+The directional pairing test can be used there with an individually
+admissible $y$.
+
 \begin{proposition}[H5 Is Not Implied by H1--H4]\label{prop:h5-not-derived}
 There exists a family satisfying H1--H4 for which H5 fails and its unique equilibrium is constant. There also exists a family satisfying H1--H4 for which H5 holds with a positive uniform distance of the equilibria from the constant subspace.
 \end{proposition}
@@ -241,7 +359,7 @@ For the second assertion, Theorem~\ref{thm:realized-nonconstant-bridge} and Exam
 
 \begin{enumerate}[leftmargin=*]
 \item H1--H4 give a complete theorem-tight base for projection existence, strict contraction, unique fixed points, and compact attractor families.
-\item H5 is a separate anti-constant assumption block used only for parameterwise non-collapse.
+\item H5 selects the non-collapse regime. The normal-cone test and admissible-direction margin give geometric criteria for that regime on closed convex projection sets.
 \item No empirical, phenomenological, biological, or runtime claim is inferred at this level.
 \item Later sections may add conditional identity, rigidity, and criterion theorems, but only by introducing their own explicit assumption blocks.
 \end{enumerate}

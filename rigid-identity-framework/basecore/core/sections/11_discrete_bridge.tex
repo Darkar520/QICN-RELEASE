@@ -380,6 +380,206 @@ values. Each frozen-profile model has compact $u$-domain and continuous forcing,
 so H1--H4 hold, and the positive equilibrium gap proves H5 in that model.
 \end{proof}
 
+\subsection{Simultaneous Evolution of Coherence, Energy and Phase}
+
+\begin{definition}[Joint Clipped Kernel Dynamics]
+\label{def:joint-coupled-bridge-system}
+Use the closed box $\mathcal D$ in $L^2([0,1])^3$ defined a.e. by
+$0\leq f\leq1$, $0\leq e\leq E_0$, $|\phi|\leq\theta_0/2$,
+with $E_0,\nu>0$ and $0<\theta_0<\pi/2$. Energy and $\nu$ are
+in the same normalized unit and $\phi$ is a real phase in radians.
+For $X=(f,e,\phi)\in\mathcal D$ write
+\[
+ w_{e,\phi}(s,t)=
+ \frac{\exp(-|e(s)-e(t)|/\nu)}{\cos(\phi(s)-\phi(t))},
+ \qquad K_{e,\phi}f=\kappa\int_0^1 w_{e,\phi}(\cdot,t) f(t)\,dt .
+\]
+Here $\kappa>0$. Write $B_ev(s)=\int_0^1 k_e(s,t)v(t)\,dt$ and
+$B_\phi v(s)=\int_0^1 k_\phi(s,t)v(t)\,dt$ for bounded Lipschitz
+kernels. Let $a,e_0,\phi_0$ be Lipschitz biases and let $u$ range in a
+compact real control interval. The map $\mathcal T_u$ applies the
+three coordinate clamps of $\mathcal D$ to the following inputs
+computed from the current state:
+\[
+ \begin{aligned}
+ f &: K_{e,\phi}f+a+u,\\
+ e &: \gamma_e e+\beta_e B_ef+e_0,\\
+ \phi &: \gamma_\phi\phi+\beta_\phi B_\phi(f+\eta_\phi e)+\phi_0 .
+ \end{aligned}
+\]
+All six scalar gains are fixed, real and dimensionless in these
+coordinates. The map is well-defined on $L^2$ equivalence classes,
+since changes of representatives affect the integrands only on null
+sets of rows or columns. In the finite box, $\widehat{\mathcal T}_{N,u}$
+uses midpoint samples of the kernels and biases, normalized sums
+$N^{-1}\sum_j$, and the current nodal energy and phase in $w$.
+The isometry $\mathcal J_N$ and its adjoint act by $J_N$ and
+$J_N^\dagger$ in each block.
+\end{definition}
+
+\begin{theorem}[Joint Small Gain and Mesh Consistency]
+\label{thm:joint-energy-phase-bridge}
+Put $q=\kappa\sec\theta_0$ and let $M$ be the following nonnegative
+matrix, where $m_e=|\beta_e|\|k_e\|_\infty$ and
+$m_\phi=|\beta_\phi|\|k_\phi\|_\infty$:
+\[
+ M=\begin{pmatrix}
+ q & 2q/\nu & 2q\tan\theta_0\\
+ m_e & |\gamma_e| & 0\\
+ m_\phi & |\eta_\phi|m_\phi & |\gamma_\phi|
+ \end{pmatrix}.
+\]
+For $\omega_f,\omega_e,\omega_\phi>0$ let
+$\|X\|_\omega=\max_r\omega_r\|X_r\|_2$ and use the normalized
+finite block norms in its discrete counterpart. If
+$Q=\max_r\sum_j(\omega_r/\omega_j)M_{rj}<1$, both maps are
+$Q$-contractive with unique equilibria $X_u^\ast,\widehat X_{N,u}^\ast$.
+Such weights exist exactly when $\rho(M)<1$.
+
+Let $L_e^k,L_\phi^k$ be the Lipschitz constants of the kernels
+for $|s-s'|+|t-t'|$, and write $L_a,L_{e_0},L_{\phi_0}$ for those
+of the biases. Define
+\[
+ D_\omega=\max\left\{
+ \frac{\omega_f L_a}{2},\
+ \omega_e\left(|\beta_e|L_e^k+\frac{L_{e_0}}{2}\right),\
+ \omega_\phi\left(
+ |\beta_\phi|L_\phi^k(1+|\eta_\phi|E_0)+\frac{L_{\phi_0}}{2}
+ \right)\right\}.
+\]
+With $\mathcal P_N=\mathcal J_N\mathcal J_N^\dagger$, for all $X\in\mathcal D$
+and all $u$,
+\begin{align*}
+ \|\mathcal J_N\widehat{\mathcal T}_{N,u}\mathcal J_N^\dagger X
+          -\mathcal T_uX\|_\omega
+ &\leq \frac{D_\omega}{N}+Q\|X-\mathcal P_N X\|_\omega,\\
+ \|\mathcal J_N\widehat X_{N,u}^\ast-X_u^\ast\|_\omega
+ &\leq \frac{D_\omega}{(1-Q)N}.
+\end{align*}
+The first estimate implies strong pointwise consistency and an $O(1/N)$
+rate on bounded Lipschitz classes. The second holds for the entire
+declared box of fixed points.
+\end{theorem}
+
+\begin{proof}
+The Schur estimate gives $\|K_{e,\phi}\|\leq q$ for all profiles
+and on every finite mesh. With $\Delta e=e_1-e_2$ and
+$\Delta\phi=\phi_1-\phi_2$, the difference of two weights at $(s,t)$
+is bounded in absolute value by
+\[
+ \sec\theta_0\left(
+ \frac{|\Delta e(s)|+|\Delta e(t)|}{\nu}
+ +\tan\theta_0\bigl(|\Delta\phi(s)|+|\Delta\phi(t)|\bigr)\right).
+\]
+This follows from the two scalar derivative bounds used for
+Proposition~\ref{prop:coupled-energy-phase-bridge}. Apply it to
+$|f_2|\leq1$, integrate, and use $\|g\|_1\leq\|g\|_2$ on a
+probability space. The coherence difference before clipping is at most
+$q\|\Delta f\|_2+(2q/\nu)\|\Delta e\|_2+
+ 2q\tan\theta_0\|\Delta\phi\|_2$.
+The same calculation with uniform sums applies to the nodal
+weights. The other rows follow directly from the bounded kernel
+operators. The clamps are non-expansive, so the weighted row sums
+prove the two contraction estimates. The boxes are complete, giving
+the equilibria by Banach's theorem. The weighted maximum matrix norm
+bounds the spectral radius. In the other direction, if $\rho(M)<1$,
+the vector $v=\sum_{j\geq0}M^j\mathbf 1$ has entries at least one
+and $Mv=v-\mathbf 1$. Weights $\omega_r=1/v_r$ give $Q<1$.
+
+On piecewise constant profiles the nonlinear weight $w$ is exactly
+constant on product cells and equals the finite weight there.
+The local memory terms also lift exactly. For the two remaining
+kernels the error between $(s,t)$ and the cell midpoint pair is at
+most $L^k/N$. Each bias has midpoint error at most its Lipschitz
+constant divided by $2N$. Clipping is non-expansive, and
+$|f+\eta_\phi e|\leq1+|\eta_\phi|E_0$. The uniform error on the grid
+box is therefore at most $D_\omega/N$. For a general $X$, compare
+with $\mathcal T_u(\mathcal P_N X)$ and use its $Q$-contraction.
+Cell averages converge in $L^2$ by density of continuous functions
+and boundedness of $\mathcal P_N$. For Lipschitz profiles
+Lemma~\ref{lem:cell-average-error} supplies the rate.
+
+The lifted discrete equilibrium $Y=\mathcal J_N\widehat X_{N,u}^\ast$
+is in the grid box. Evaluating the grid error at $Y$ gives
+$\|Y-\mathcal T_uY\|_\omega\leq D_\omega/N$. Comparing its residual
+with the continuum equilibrium and rearranging proves the stated
+fixed-point estimate.
+\end{proof}
+
+\begin{proposition}[Rational Joint Sector with Nonconstant Equilibria]
+\label{prop:joint-energy-phase-rational-sector}
+Take $\kappa=1/4$, $\nu=1$, $E_0=\theta_0=1/32$,
+$\gamma_e=\gamma_\phi=1/4$, $\beta_e=\beta_\phi=1/256$ and
+$\eta_\phi=1$. Let $k_e=k_\phi=1$,
+$(a,e_0,\phi_0)(s)=(s/4,s/128,s/256)$ and $\U=[0,1/4]$.
+The weights $(1,4,4)$ give $Q<2/5$ and $D_\omega=1/8$.
+Then the equilibrium error is at most $5/(24N)$.
+In both the continuum and each mesh with $N\geq2$, the coherence
+equilibrium has distance at least $5/96$ from the respective
+constant subspace in normalized $L^2$. The two other equilibrium
+profiles are also nonconstant.
+\end{proposition}
+
+\begin{proof}
+The inequalities $\cos\theta_0\geq1-\theta_0^2/2$ and
+$\sin\theta_0\leq\theta_0$ give $\sec\theta_0\leq33/32$ and
+$\tan\theta_0\leq1/16$. The weighted row sums are at most
+$1617/4096$, $17/64$, and $69/256$. The bias slopes give the
+stated consistency constant and hence the fixed-point bound.
+For all admissible states the pre-clamp coherence lies in
+$[0,1/2+33/128]$. The energy pre-clamp interval is contained in
+$[0,5/256]$, and the phase in $[-1/256,97/8192]$. These intervals
+lie in the required boxes. Thus at equilibrium the energy and
+phase equal a constant plus $s/96$ and $s/192$, respectively,
+or the same profiles evaluated at the midpoints. Their present
+values enter the coherence kernel. For distinct locations the
+resulting weight is $e^{-r/96}/\cos(r/192)$, where
+$r=|s-t|\in(0,1]$. It is strictly decreasing since its logarithmic
+derivative is $-1/96+\tan(r/192)/192<0$. The energy and phase
+updates also depend on the current coherence through nonzero gains.
+
+For every admissible energy and phase profile, $|w-1|\leq1/32$,
+using $1-e^{-E_0}\leq E_0$ and $\sec\theta_0\leq33/32$.
+Let $f_{\rm mean}^\ast$ be the equilibrium with kernel identically
+one and the same bias and control. At the joint equilibrium $f^\ast$
+the residual under the mean map is bounded by $\kappa/32$ in
+normalized $L^2$. Contractivity of that mean map gives
+$\|f^\ast-f_{\rm mean}^\ast\|_2\leq(\kappa/32)/(1-\kappa)=1/96$.
+The mean model has distance $1/(4\sqrt{12})$ from the constants
+in the continuum and $1/(4\sqrt{12})\sqrt{1-N^{-2}}$ on the mesh,
+since its nonconstant part is the bias with its mean removed.
+Both distances are at least $1/16$ for $N\geq2$. The distance to
+the constant subspace is $1$-Lipschitz, giving the claimed $5/96$.
+\end{proof}
+
+\begin{proposition}[Joint Bridge Failure Controls]
+\label{prop:joint-energy-phase-controls}
+A positive local memory gain can prevent uniform consistency on
+the full $L^2$ box. A unit local gain can prevent strict
+contractivity. A large spectral radius of an upper-bound matrix
+alone decides only whether that matrix certifies contraction.
+\end{proposition}
+
+\begin{proof}
+Set $e_0=\beta_e=0$ and $\gamma_e=1/4$. In every cell take the
+energy profile equal to $E_0$ on its left half and zero on its
+right half. Its finite lifted energy update is $\gamma_e E_0/2$,
+while its continuum energy update is $\gamma_e$ times the profile.
+Their $L^2$ distance is the constant $\gamma_e E_0/2$ for all $N$.
+If instead $\gamma_e=1$, the energy update is the identity on the
+box. Two inputs differing only in energy preserve their energy
+distance, so no strictly contractive weighted maximum norm is possible.
+
+For the certificate control use the rational sector with
+$\gamma_\phi=0$, $\phi_0=\theta_0/2$ and any $\beta_\phi\geq0$.
+The phase update is identically $\theta_0/2$ after clipping.
+The first two rows keep their original bounds and the zero last
+row certifies strict contraction. The matrix using unclipped
+upper bounds instead has $\rho(M)\geq\sqrt{M_{13}M_{31}}$,
+by comparison with the nonnegative matrix containing only
+these two entries. This bound exceeds one for large $\beta_\phi$.
+\end{proof}
+
 \section{Projective Dissipation on the Circle-Prefix Towers}
 
 Fix the two towers of Theorem~\ref{thm:joint-transport-readout}, with $w_t=3^{-t}$, jump $a$ at stage $k$, and branch $s\in\{0,1\}$. Write $\beta_k=3^{-(k+1)}$. A history is specified by an initial angle $\theta$ and an infinite bit sequence $b$, with stage-$t$ angle $\theta+sa\mathbf{1}_{t>k}$. The depth $t$ is distinct from the iteration index $n$. For a fixed parameter $u\in\mathbb T=\mathbb R/\mathbb Z$, put

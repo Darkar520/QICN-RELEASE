@@ -145,3 +145,61 @@ This export supplies carrier, operator, horizon, units and a negative control.
 The integration interpretation belongs to Paper V's independent-factor
 category. Neither phenomenal properties nor an unrestricted no-simulation
 claim belongs to this export.
+
+\section{Differential Obstruction to Independent Products}
+
+\begin{theorem}[Common Jacobian Obstruction to a Local Product]
+\label{thm:c1-irreducible-nonfactorization}
+Let $(F_u)_{u\in U}$ be $C^1$ maps on an open set in $\mathbb R^d$
+with a common fixed point $x^\ast$, and put $A_u=DF_u(x^\ast)$.
+Suppose the $A_u$ have no common nonzero proper real invariant
+subspace. Then there is no single local $C^1$ product chart $H$
+with $C^1$ inverse at $x^\ast$ that conjugates all $F_u$ to maps
+$G_{1,u}\times G_{2,u}$ on a product of open sets of positive
+dimensions. For a single planar $A_u=\rho R(\theta)$ with
+$\rho>0$ and $\sin\theta\ne0$, the hypothesis holds.
+\end{theorem}
+
+\begin{proof}
+Take $p=H^{-1}(x^\ast)$ and $S=DH(p)$. Each conjugated map
+fixes $p$. The product identity makes each factor differentiable
+near its coordinate of $p$ by restriction of the conjugated
+map to a slice. At $p$ the chain rule gives
+\[
+ S^{-1}A_u S=D(G_{1,u}\times G_{2,u})(p)
+             =\operatorname{diag}(DG_{1,u}(p_1),DG_{2,u}(p_2)).
+\]
+The image under $S$ of the first coordinate tangent space is
+therefore common, proper, nonzero and invariant. In the single
+planar case the eigenvalues are $\rho e^{\pm i\theta}$ and no
+real line is invariant.
+\end{proof}
+
+\begin{proposition}[Two Contractive Controls in Every Finite Dimension]
+\label{prop:c1-jacobian-family-controls}
+For $d\geq2$ a two-control family of linear contractions on
+$\mathbb R^d$ can satisfy the common-subspace hypothesis, even
+though each command has a proper invariant subspace. Removing
+the cyclic command in the following construction admits an exact
+coordinate product.
+\end{proposition}
+
+\begin{proof}
+Take $A_0=\operatorname{diag}(1,\ldots,d)/(2d)$ and
+$A_1=P/2$ for the cyclic permutation $P$ of the coordinate
+vectors. Both have norm $1/2$ in Euclidean norm and fix zero.
+The coordinate projections are polynomials in $A_0$ by
+interpolation at its distinct diagonal entries. Every
+$A_0$-invariant subspace is consequently spanned by a subset of
+the coordinate vectors. Cyclic invariance of such a subset makes
+it empty or full. Separately $A_0$ preserves each coordinate
+line, while $A_1$ preserves the all-ones line. For the command
+$A_0$ alone, any nonempty proper coordinate subset gives a
+product with zero reproduction error.
+\end{proof}
+
+The obstruction is local at a fixed point and applies to a common
+change of coordinates for the declared controls. The finite-field
+criterion above concerns distinct states at a positive minimum
+symbol distance. A continuous approximation margin needs a specified
+observer and control of the comparator class near the fixed point.

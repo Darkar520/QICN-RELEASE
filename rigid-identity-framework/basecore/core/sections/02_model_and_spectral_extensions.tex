@@ -413,3 +413,120 @@ The state-transition spectrum is defined for the linearization of $T_u$ at fixed
 \begin{remark}[What has been removed]
 The previous text incorrectly mixed strict contraction with a state-spectrum eigenvalue $\lambda=1$. BaseCore no longer does that. Any neutral or persistent mode must now be interpreted as a mode of variation across the parameter family, not as an eigenmode of the contractive state Jacobian.
 \end{remark}
+
+\section{An Infinite-Dimensional Hilbert Spectral Model}
+
+\begin{definition}[Compact Rotation Blocks on Vector-Valued $L^2$]
+\label{def:hilbert-compact-model}
+Let $(e_n)_{n\geq0}$ be a scalar real trigonometric orthonormal basis of
+$L^2([0,1])$ with $e_0=1$, and write
+$f_n=\int_0^1 f(s)e_n(s)\,ds\in\mathbb R^2$ for the coefficients of
+$f\in\Hilb=L^2([0,1];\mathbb R^2)$. Thus the constant subspace
+$\mathcal N$ is the entire block $n=0$. Let $R(\theta)$ denote planar
+rotation through $\theta$ radians. For $0<q<1$, choose real
+$\lambda_n\ne0$ with $\sup_n|\lambda_n|=q$ and
+$\sum_n\lambda_n^2<\infty$, and angles $0<\theta_n<\pi$. Set
+\[
+ K_\infty f=\sum_{n\geq0}e_n\lambda_n R(\theta_n)f_n,\qquad
+ T_u(f)=P_{B_1}(K_\infty f+\Gamma(u)),
+ \qquad B_1=\{f:\|f\|_2\leq1\}.
+\]
+For instance, $\lambda_n=q2^{-n}$ and $\theta_n=\pi/2$ meet all these
+conditions. Here $P_{B_1}(z)=z/\max\{1,\|z\|_2\}$.
+\end{definition}
+
+\begin{theorem}[Compact Spectrum and Three Projection Regimes]
+\label{thm:hilbert-compact-spectrum}
+The operator $K_\infty$ is Hilbert--Schmidt, injective, of dense range,
+and of norm $q$. Its complexified spectrum is
+\[
+ \sigma(K_\infty)=\{0\}\cup\{\lambda_n e^{\pm i\theta_n}:n\geq0\}.
+\]
+It has infinitely many nonzero eigenvalues and gap $1-q$ from the unit
+circle. On $\mathcal N^\perp$ the gap is $1-\sup_{n\geq1}|\lambda_n|$,
+and no nonzero mode there is annihilated by any finite power.
+
+Write $p=f_u^\ast$ for the unique equilibrium of $T_u$ and
+$z_u=K_\infty p+\Gamma(u)$. Globally $\operatorname{Lip}(T_u)\leq q$.
+\begin{enumerate}[leftmargin=*]
+\item If $\|z_u\|_2<1$, then $T_u$ is affine near $p$ and
+$DT_u(p)=K_\infty$. In particular $\|\Gamma(u)\|_2<1-q$ suffices.
+\item If $\|z_u\|_2>1$, then $T_u$ is smooth near $p$ with
+\[
+ DT_u(p)=\|z_u\|_2^{-1}(I-\widehat z_u\otimes\widehat z_u)K_\infty,
+ \qquad \widehat z_u=z_u/\|z_u\|_2 .
+\]
+The derivative is compact with dense range in $\widehat z_u^\perp$
+and spectral radius at most $q/\|z_u\|_2<q$.
+\item If $\|z_u\|_2=1$, then the one-sided Hadamard directional derivative is
+\[
+ D^+T_u(p;h)=K_\infty h-
+ \max\{\inner{z_u}{K_\infty h},0\}z_u .
+\]
+This map of directions is $q$-Lipschitz and nonlinear, so there is no
+Fr\'echet derivative at $p$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Parseval's identity gives $\|K_\infty\|=\sup_n|\lambda_n|$ and the
+Hilbert--Schmidt sum $2\sum_n\lambda_n^2$. The truncation to the first
+$m+1$ blocks converges in operator norm with error
+$\sup_{n>m}|\lambda_n|$. Every block is invertible, proving injectivity
+and inclusion of all finite block sequences in the range. In the
+complexification each rotation is unitarily diagonalizable with the
+two stated eigenvalues after scaling. The only possible accumulation
+of the eigenvalues is zero, and there are infinitely many distinct
+nonzero values because their moduli tend to zero. At a complex
+number outside the displayed closed set the diagonal inverse is
+bounded by the reciprocal distance to that set. Zero itself is
+spectral, since unit block vectors have images tending to zero.
+Restriction to the nonconstant blocks gives the stated gap and
+finite-power assertion.
+
+Metric projection is non-expansive, so Banach's fixed-point theorem
+applies and $\|p\|_2\leq1$. The sufficient interior test follows
+from $\|z_u\|_2\leq q+\|\Gamma(u)\|_2$. On the interior the
+projection is the identity. On the exterior it is the smooth map
+$z\mapsto z/\|z\|_2$, whose derivative is the scaled orthogonal
+projection in the formula. Composing it with the compact $K_\infty$
+gives compactness. Its range is dense in $\widehat z_u^\perp$
+because the orthogonal projection maps the dense range of
+$K_\infty$ densely into $\widehat z_u^\perp$. Its norm bounds the
+complexified spectral radius.
+
+For the sphere, let $t_j\downarrow0$ and $h_j\to h$ in $\Hilb$.
+For $z=z_u$ and $v_j=K_\infty h_j$, differentiability of the norm
+at $z$ gives
+\[
+ \|z+t_jv_j\|_2=1+t_j\inner{z}{v_j}+o(t_j).
+\]
+Insert this expansion in the radial projection formula to obtain the
+directional limit for all such sequences. Non-expansiveness before
+taking the limit gives the Lipschitz bound in $h$. By density there
+is $h$ with $\inner{z}{K_\infty h}>0$. The sum of the limits in
+directions $h$ and $-h$ is $-\inner{z}{K_\infty h}z\ne0$, which
+excludes a linear derivative.
+\end{proof}
+
+\begin{proposition}[Realization of the Three Regimes and Rank Ablation]
+\label{prop:hilbert-compact-spectrum-controls}
+For any unit $v\in\mathcal N^\perp$, the forcing
+$\Gamma(t)=tv-K_\infty P_{B_1}(tv)$ on $0\leq t\leq2$ realizes
+the interior, sphere and exterior at $t<1$, $t=1$ and $t>1$,
+respectively. Its equilibrium is nonconstant for $t>0$.
+Replacing $K_\infty$ by the single block $K_{\mathrm{mean}} f=qf_0 e_0$
+gives spectrum $\{0,q\}$ and a one-step annihilation of every
+nonconstant mode of the linear operator.
+\end{proposition}
+
+\begin{proof}
+The stated forcing is continuous and makes $P_{B_1}(tv)$ a fixed
+point with pre-projection value $tv$. Uniqueness and
+$P_{B_1}(tv)=\min\{t,1\}v$ prove the assertions about equilibria.
+The single block acts by $q$ on $\mathcal N$ and by zero on
+$\mathcal N^\perp$, which gives its spectrum and annihilation.
+In the corresponding affine projected map, two states with the same
+mean have identical outputs. The retained nonconstant Fourier modes
+in $K_\infty$ distinguish the infinite-rank model from this control.
+\end{proof}

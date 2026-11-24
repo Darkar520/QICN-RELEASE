@@ -63,3 +63,7 @@ import QICNLean.QICNRealDerivativeNorms
 import QICNLean.QICNStateSpectralBounds
 import QICNLean.QICNTypedRelaxation
 import QICNLean.QICNTypedSpectrum
+import QICNLean.QICNVariationalH5
+import QICNLean.QICNC1Nonfactorization
+import QICNLean.QICNBridgeEquivariant
+import QICNLean.QICNBridgeBidirectional

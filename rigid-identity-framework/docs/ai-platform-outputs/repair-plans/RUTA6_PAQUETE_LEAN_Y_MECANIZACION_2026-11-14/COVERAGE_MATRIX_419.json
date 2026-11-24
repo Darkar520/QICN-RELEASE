@@ -7,9 +7,9 @@
   "lean_version": "4.31.0",
   "classification_method": "Registry dependencies and typed topic obligations, plus explicit reviewed Lean links. Only adjudicated full source-equivalence annotations receive EXACT_MATCH. A link to a module proves component availability, not full manuscript coverage.",
   "counts": {
-    "EXACT_MATCH": 14,
-    "PENDING_MATHLIB": 371,
-    "FINITE_OR_PARTIAL_KERNEL": 61,
+    "EXACT_MATCH": 23,
+    "PENDING_MATHLIB": 361,
+    "FINITE_OR_PARTIAL_KERNEL": 62,
     "EMPIRICAL_OR_PROTOCOL_BOUNDED": 16
   },
   "rows": [
@@ -461,7 +461,7 @@
       "source_statement_tex": "\\begin{proposition}[H5 Is Not Implied by H1--H4]\\label{prop:h5-not-derived}\nThere exists a family satisfying H1--H4 for which H5 fails and its unique equilibrium is constant. There also exists a family satisfying H1--H4 for which H5 holds with a positive uniform distance of the equilibria from the constant subspace.\n\\end{proposition}",
       "source_statement_sha256": "4c035ba727ccae30789b760cce4bb3c4216a3b09f925295285addeaabfe51208",
       "source_epistemic_status": "proved",
-      "classification": "FINITE_OR_PARTIAL_KERNEL",
+      "classification": "EXACT_MATCH",
       "kernel_kind": "GENERAL_OR_FINITE_COMPONENTS_EXPLICIT_SCOPE",
       "lean_witnesses": [
         {
@@ -471,9 +471,21 @@
         {
           "module": "QICNLean.QICNBaseSufficiency",
           "symbol": "QICNLean.BaseSufficiency.zero_family_fails_noncollapse"
+        },
+        {
+          "module": "QICNLean.QICNL2PositiveWitness",
+          "symbol": "QICNLean.L2PositiveWitness.gap_pos"
+        },
+        {
+          "module": "QICNLean.QICNL2PositiveWitness",
+          "symbol": "QICNLean.L2PositiveWitness.equilibrium_distance"
+        },
+        {
+          "module": "QICNLean.QICNL2PositiveWitness",
+          "symbol": "QICNLean.L2PositiveWitness.positive_family_certificate"
         }
       ],
-      "fidelity_notes": "The collapsed H1-H4 family and violation of H5 are proved on arbitrary complete real Hilbert spaces. The source ALSO requires a noncollapsed family with explicit positive uniform distance, which is not supplied by this module.",
+      "fidelity_notes": "Both halves of prop:h5-not-derived are proved on genuine real Hilbert spaces: the zero-data family satisfies H1--H4 with constant equilibrium violating H5, and L2PositiveWitness.positive_family_certificate constructs the actual L2([0,1]) family satisfying H1--H5 on [0,1/4] with exact uniform distance 1/(4*sqrt 12) > 0 from constants.",
       "target_dependency_ids": [
         "basecore:theorem:thm-realized-nonconstant-bridge"
       ],
@@ -487,9 +499,7 @@
       ],
       "topic": "hilbert-projection",
       "priority": 0,
-      "remaining_obligations": [
-        "Mechanize the positive L2/nonconstant witness, its equilibrium and uniform distance 1/(4 sqrt 12); retain the proved zero-family countermodel."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -506,10 +516,19 @@
       "source_statement_tex": "\\begin{lemma}[The Embedding is Isometric]\nFor every $v\\in E$,\n\\[\n\\norm{j(v)}_\\infty=\\norm{v}_2.\n\\]\n\\end{lemma}",
       "source_statement_sha256": "c95fad81cecd0de61e7368d9fc58751c44de3ee3f020d1365aa6a37e0758a25d",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
+      "classification": "EXACT_MATCH",
       "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate.",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNTypedBanachWitness",
+          "symbol": "QICNLean.TypedBanachWitness.j_apply"
+        },
+        {
+          "module": "QICNLean.QICNTypedBanachWitness",
+          "symbol": "QICNLean.TypedBanachWitness.j_norm"
+        }
+      ],
+      "fidelity_notes": "Proves ||j(v)||_infty = ||v||_2 for all v in E = EuclideanSpace R (Fin 2) into B = C([0,1], E) with the supremum norm.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -518,9 +537,7 @@
       ],
       "topic": "logical-structural",
       "priority": 1,
-      "remaining_obligations": [
-        "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -580,10 +597,27 @@
       "source_statement_tex": "\\begin{lemma}[The Typed Projection is Non-Expansive]\nFor all $f,g\\in\\mathcal{B}$,\n\\[\n\\norm{\\aleph_{\\mathcal B}(f)-\\aleph_{\\mathcal B}(g)}_\\infty\\le \\norm{f-g}_\\infty.\n\\]\n\\end{lemma}",
       "source_statement_sha256": "b25505ed240e8950be3c19025f3e7b426be0dc9964d6fa6c4fe0f895e3472d37",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
+      "classification": "FINITE_OR_PARTIAL_KERNEL",
       "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Type the complete ambient space, nonempty closed convex set and operator/forcing hypotheses. Prove the exact universal conclusion; distinguish anti-constant premises and compact parameter hypotheses from their derivation.",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNTypedBanachWitness",
+          "symbol": "QICNLean.TypedBanachWitness.j_norm"
+        },
+        {
+          "module": "QICNLean.QICNTypedBanachWitness",
+          "symbol": "QICNLean.TypedBanachWitness.average_norm_le"
+        },
+        {
+          "module": "QICNLean.QICNBaseSufficiency",
+          "symbol": "QICNLean.BaseSufficiency.radialDisk_nonexpansive"
+        },
+        {
+          "module": "QICNLean.QICNTypedBanachWitness",
+          "symbol": "QICNLean.TypedBanachWitness.transition_norm_bound"
+        }
+      ],
+      "fidelity_notes": "All three proof ingredients (j_norm, average_norm_le, radialDisk_nonexpansive) and the composed transition contraction bound are proved on B = C([0,1], E), but the standalone inequality ||projection f - projection g|| <= ||f - g|| is not yet exposed as its own theorem.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -594,7 +628,7 @@
       "topic": "hilbert-projection",
       "priority": 0,
       "remaining_obligations": [
-        "Type the complete ambient space, nonempty closed convex set and operator/forcing hypotheses. Prove the exact universal conclusion; distinguish anti-constant premises and compact parameter hypotheses from their derivation."
+        "State and prove the direct standalone lemma ||TypedBanachWitness.projection f - TypedBanachWitness.projection g|| <= ||f - g|| for all f, g : B."
       ],
       "empirical_or_external_obligations": []
     },
@@ -612,10 +646,23 @@
       "source_statement_tex": "\\begin{lemma}[Norm of the Lifted Contraction]\n\\[\n\\norm{\\widetilde K}=\\frac{1}{2}.\n\\]\n\\end{lemma}",
       "source_statement_sha256": "45d83841d7244e9057c83efe945c7be66f3c41a6c8b2b26b2d25f48ec1fb0b9b",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
+      "classification": "EXACT_MATCH",
       "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Etapa 1 strengthened or typed this manuscript result and supplied/expanded its source proof. No source-equivalent Lean proof is claimed. Type the complete ambient space, nonempty closed convex set and operator/forcing hypotheses. Prove the exact universal conclusion; distinguish anti-constant premises and compact parameter hypotheses from their derivation.",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNRealDerivativeNorms",
+          "symbol": "QICNLean.TypedSpectrum.mean_norm"
+        },
+        {
+          "module": "QICNLean.QICNRealDerivativeNorms",
+          "symbol": "QICNLean.TypedSpectrum.mean_scaled_norm"
+        },
+        {
+          "module": "QICNLean.QICNStateSpectralBounds",
+          "symbol": "QICNLean.StateSpectralBounds.liftedK_norm"
+        }
+      ],
+      "fidelity_notes": "Proves the exact operator norm equality ||liftedK|| = 1/2 on B = C([0,1], E) for liftedK = (1/2) * (j o average), including attainment on j(e1).",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -625,9 +672,7 @@
       ],
       "topic": "hilbert-projection",
       "priority": 0,
-      "remaining_obligations": [
-        "Type the complete ambient space, nonempty closed convex set and operator/forcing hypotheses. Prove the exact universal conclusion; distinguish anti-constant premises and compact parameter hypotheses from their derivation."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -644,10 +689,31 @@
       "source_statement_tex": "\\begin{theorem}[Typed Contraction on the Computable Witness]\nFor each $u\\in\\U$, the map $T_u:\\mathcal{B}\\to\\mathcal{I}_{\\mathrm c}$ is a strict contraction:\n\\[\n\\norm{T_u(f)-T_u(g)}_\\infty\\le \\frac{1}{2}\\norm{f-g}_\\infty.\n\\]\n\\end{theorem}",
       "source_statement_sha256": "b1469111e78d7f2cc1f3d5a1b49f92e6cb012ff273ebeabc08f09423e78a6f86",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
+      "classification": "EXACT_MATCH",
       "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Type the complete ambient space, nonempty closed convex set and operator/forcing hypotheses. Prove the exact universal conclusion; distinguish anti-constant premises and compact parameter hypotheses from their derivation.",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNTypedBanachWitness",
+          "symbol": "QICNLean.TypedBanachWitness.transition_formula"
+        },
+        {
+          "module": "QICNLean.QICNBaseSufficiency",
+          "symbol": "QICNLean.BaseSufficiency.radialDisk_mem"
+        },
+        {
+          "module": "QICNLean.QICNTypedBanachWitness",
+          "symbol": "QICNLean.TypedBanachWitness.transition_norm_bound"
+        },
+        {
+          "module": "QICNLean.QICNTypedBanachWitness",
+          "symbol": "QICNLean.TypedBanachWitness.transition_lipschitz"
+        },
+        {
+          "module": "QICNLean.QICNTypedBanachWitness",
+          "symbol": "QICNLean.TypedBanachWitness.transition_contracting"
+        }
+      ],
+      "fidelity_notes": "Proves for every u (hence every u in parameterSet) that transition u maps B into I_c = {j(v) : ||v||_2 <= 1} (via transition_formula and radialDisk_mem) and satisfies ||transition u f - transition u g|| <= (1/2) * ||f - g|| with ContractingWith (1/2).",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -657,9 +723,7 @@
       ],
       "topic": "hilbert-projection",
       "priority": 0,
-      "remaining_obligations": [
-        "Type the complete ambient space, nonempty closed convex set and operator/forcing hypotheses. Prove the exact universal conclusion; distinguish anti-constant premises and compact parameter hypotheses from their derivation."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -676,10 +740,31 @@
       "source_statement_tex": "\\begin{corollary}[Unique Fixed Point in the Typed Witness]\nFor each $u\\in\\U$, there exists a unique $f_u^\\ast\\in\\mathcal{I}_{\\mathrm c}$ such that\n\\[\nT_u(f_u^\\ast)=f_u^\\ast.\n\\]\n\\end{corollary}",
       "source_statement_sha256": "83e572e286256203b729aac6b7d29a28eb837440ecbed679bd878d8ea8aa9e77",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
+      "classification": "EXACT_MATCH",
       "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Type the complete ambient space, nonempty closed convex set and operator/forcing hypotheses. Prove the exact universal conclusion; distinguish anti-constant premises and compact parameter hypotheses from their derivation.",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNGoldenMeanParameter",
+          "symbol": "QICNLean.GoldenMeanParameter.parameter_mem_interval"
+        },
+        {
+          "module": "QICNLean.QICNTypedBanachWitness",
+          "symbol": "QICNLean.TypedBanachWitness.equilibrium_fixed"
+        },
+        {
+          "module": "QICNLean.QICNTypedBanachWitness",
+          "symbol": "QICNLean.TypedBanachWitness.unique_equilibrium"
+        },
+        {
+          "module": "QICNLean.QICNTypedBanachWitness",
+          "symbol": "QICNLean.TypedBanachWitness.transition_formula"
+        },
+        {
+          "module": "QICNLean.QICNBaseSufficiency",
+          "symbol": "QICNLean.BaseSufficiency.radialDisk_mem"
+        }
+      ],
+      "fidelity_notes": "For every u in parameterSet, parameter_mem_interval gives 0 <= u, unique_equilibrium establishes exists-unique f_u* in B solving transition u f = f with explicit fixed point equilibrium u = j(min(2u,1) e1) in I_c.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -689,9 +774,7 @@
       ],
       "topic": "hilbert-projection",
       "priority": 0,
-      "remaining_obligations": [
-        "Type the complete ambient space, nonempty closed convex set and operator/forcing hypotheses. Prove the exact universal conclusion; distinguish anti-constant premises and compact parameter hypotheses from their derivation."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -708,10 +791,27 @@
       "source_statement_tex": "\\begin{proposition}[Typed Non-Vacuity of the Computable Model]\\label{prop:Q3verify}\nThe embedded constant-disk Golden Mean model is a fully typed, non-vacuous witness of the transition grammar:\n\\begin{enumerate}[leftmargin=*]\n\\item every operator has explicit domain and codomain;\n\\item the transition map $T_u$ is well-defined on $\\mathcal{B}$;\n\\item the family admits unique fixed points and a compact parameter image;\n\\item the state contraction bound is explicit and computable.\n\\end{enumerate}\n\\end{proposition}",
       "source_statement_sha256": "e63b81bf055405d019faed86d986f1e2f19a749c5af0076896bd9f8ca2ec1976",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
+      "classification": "FINITE_OR_PARTIAL_KERNEL",
       "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Type the complete ambient space, nonempty closed convex set and operator/forcing hypotheses. Prove the exact universal conclusion; distinguish anti-constant premises and compact parameter hypotheses from their derivation.",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNTypedBanachWitness",
+          "symbol": "QICNLean.TypedBanachWitness.transition_contracting"
+        },
+        {
+          "module": "QICNLean.QICNTypedBanachWitness",
+          "symbol": "QICNLean.TypedBanachWitness.unique_equilibrium"
+        },
+        {
+          "module": "QICNLean.QICNGoldenMeanParameter",
+          "symbol": "QICNLean.GoldenMeanParameter.parameter_mem_interval"
+        },
+        {
+          "module": "QICNLean.QICNStateSpectralBounds",
+          "symbol": "QICNLean.StateSpectralBounds.liftedK_norm"
+        }
+      ],
+      "fidelity_notes": "Items (1), (2), unique fixed points of (3), and explicit state contraction bound 1/2 of (4) are proved on B = C([0,1], E) and GoldenMeanParameter.parameterSet; compactness of parameterSet and of its fixed-point image is not yet formalized in Lean.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -722,7 +822,7 @@
       "topic": "hilbert-projection",
       "priority": 0,
       "remaining_obligations": [
-        "Type the complete ambient space, nonempty closed convex set and operator/forcing hypotheses. Prove the exact universal conclusion; distinguish anti-constant premises and compact parameter hypotheses from their derivation."
+        "Prove compactness of GoldenMeanParameter.parameterSet and continuity/compactness of u |-> TypedBanachWitness.equilibrium u on parameterSet."
       ],
       "empirical_or_external_obligations": []
     },
@@ -740,10 +840,31 @@
       "source_statement_tex": "\\begin{lemma}[The Anti-Collapse Witness Set Avoids Constants]\n\\[\n\\I_{\\mathrm{ac}}\\cap \\mathcal{N}=\\varnothing.\n\\]\n\\end{lemma}",
       "source_statement_sha256": "52dd74279ff264ab90da805529237681c6d2f77260838f1058cac0f30b086491",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
+      "classification": "EXACT_MATCH",
       "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate.",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNL2SineBall",
+          "symbol": "QICNLean.L2SineBall.orthogonal_constants"
+        },
+        {
+          "module": "QICNLean.QICNL2SineBall",
+          "symbol": "QICNLean.L2SineBall.sine_norm_sq"
+        },
+        {
+          "module": "QICNLean.QICNL2SineBall",
+          "symbol": "QICNLean.L2SineBall.witness_set_eq_translate"
+        },
+        {
+          "module": "QICNLean.QICNL2SineBall",
+          "symbol": "QICNLean.L2SineBall.witness_set_disjoint_constants"
+        },
+        {
+          "module": "QICNLean.QICNL2SineBall",
+          "symbol": "QICNLean.L2SineBall.witness_inter_constants_empty"
+        }
+      ],
+      "fidelity_notes": "Proves I_ac cap N = empty directly in L2([0,1]) for h(s) = sin(2*pi*s) and 0 < r < ||h||_L2 from Bochner orthogonality to constants and exact norm ||h||^2 = 1/2.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -752,9 +873,7 @@
       ],
       "topic": "logical-structural",
       "priority": 1,
-      "remaining_obligations": [
-        "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -771,10 +890,23 @@
       "source_statement_tex": "\\begin{proposition}[Separate Witness for H5]\nThe family $\\{T_u^{\\mathrm{ac}}\\}_{u\\in\\U}$ satisfies Hypotheses~\\ref{hyp:H1}--\\ref{hyp:H5} of Section~1.\n\\end{proposition}",
       "source_statement_sha256": "5efea1dd8e2a523e5d4b79857dae9fadd8eac6a7bcb52afde3f27876a66adf19",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
+      "classification": "EXACT_MATCH",
       "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Type the complete ambient space, nonempty closed convex set and operator/forcing hypotheses. Prove the exact universal conclusion; distinguish anti-constant premises and compact parameter hypotheses from their derivation.",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNL2SineBall",
+          "symbol": "QICNLean.L2SineBall.witness_set_eq_translate"
+        },
+        {
+          "module": "QICNLean.QICNL2SineBall",
+          "symbol": "QICNLean.L2SineBall.ball_h5"
+        },
+        {
+          "module": "QICNLean.QICNL2SineBall",
+          "symbol": "QICNLean.L2SineBall.separate_h5_witness"
+        }
+      ],
+      "fidelity_notes": "Proves H1--H5 for the literal BaseCore anti-collapse witness on L2([0,1]), U = [0,1], beta in (0, 1/2), 0 < r < ||sin(2*pi*s)||_L2, K_ac = beta * id, Gamma_ac(u) = (u/4)*h.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [
         "basecore:hypothesis:hyp-h1",
@@ -787,9 +919,7 @@
       ],
       "topic": "hilbert-projection",
       "priority": 0,
-      "remaining_obligations": [
-        "Type the complete ambient space, nonempty closed convex set and operator/forcing hypotheses. Prove the exact universal conclusion; distinguish anti-constant premises and compact parameter hypotheses from their derivation."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -806,15 +936,71 @@
       "source_statement_tex": "\\begin{theorem}[State Spectral Gap]\\label{thm:spectrum}\nFix $u\\in\\U$. Write $e_1=(1,0)$ and let $P_\\perp(v_1,v_2)=(0,v_2)$.\nThe unique fixed point of the typed computable witness is\n\\[\n f_u^*=j(v_u^*),\\qquad v_u^*=\\min\\{2u,1\\}e_1.\n\\]\nThe map is Fr\\'echet differentiable at this point exactly when $u\\ne1/2$.\nAt these regular parameters its derivative and spectrum are\n\\[\n\\begin{array}{c|c|c}\n &DT_u(f_u^*)&\\sigma(DT_u(f_u^*))\\\\ \\hline\n0\\le u<1/2&\\tfrac12 jA&\\{0,1/2\\}\\\\[2pt]\nu>1/2&\\dfrac{1}{1+2u}jP_\\perp A&\\{0,(1+2u)^{-1}\\}.\n\\end{array}\n\\]\nHere the spectrum of a real operator means the spectrum of its complexification.\nIn both cases,\n\\[\n \\rho(DT_u(f_u^*))=\\|DT_u(f_u^*)\\|\n \\leq\\|\\widetilde K\\|=\\tfrac12,\n \\qquad \\Delta_{\\mathrm{state}}:=1-\\rho\\geq\\tfrac12.\n\\]\nAt $u=1/2$ the one-sided directional derivative is\n\\[\n D^+T_{1/2}(j(e_1);h)\n =\\tfrac12j\\bigl(Ah-e_1\\max\\{\\langle e_1,Ah\\rangle,0\\}\\bigr),\n\\]\nwhich is not linear; a state Jacobian spectrum is not assigned there.\n\\end{theorem}",
       "source_statement_sha256": "d639ada3c75f422269a262780cb06e71a974b112466b05524897c6da2251589c",
       "source_epistemic_status": "proved",
-      "classification": "FINITE_OR_PARTIAL_KERNEL",
+      "classification": "EXACT_MATCH",
       "kernel_kind": "GENERAL_OR_FINITE_COMPONENTS_EXPLICIT_SCOPE",
       "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNTypedBanachWitness",
+          "symbol": "QICNLean.TypedBanachWitness.unique_equilibrium"
+        },
+        {
+          "module": "QICNLean.QICNGoldenMeanParameter",
+          "symbol": "QICNLean.GoldenMeanParameter.half_mem_parameter_set"
+        },
+        {
+          "module": "QICNLean.QICNGoldenMeanRestriction",
+          "symbol": "QICNLean.GoldenMeanParameter.parameter_differentiability"
+        },
+        {
+          "module": "QICNLean.QICNBoundaryObstruction",
+          "symbol": "QICNLean.BoundaryObstruction.differentiable_iff_regular"
+        },
+        {
+          "module": "QICNLean.QICNRegularEquilibriumDerivatives",
+          "symbol": "QICNLean.RegularEquilibriumDerivatives.equilibrium_interior_derivative"
+        },
+        {
+          "module": "QICNLean.QICNRegularEquilibriumDerivatives",
+          "symbol": "QICNLean.RegularEquilibriumDerivatives.equilibrium_exterior_derivative"
+        },
+        {
+          "module": "QICNLean.QICNComplexificationMaps",
+          "symbol": "QICNLean.ComplexificationMaps.complex_decomposition"
+        },
+        {
+          "module": "QICNLean.QICNTypedSpectrum",
+          "symbol": "QICNLean.TypedSpectrum.interior_complex_spectrum"
+        },
+        {
+          "module": "QICNLean.QICNTypedSpectrum",
+          "symbol": "QICNLean.TypedSpectrum.exterior_complex_spectrum"
+        },
+        {
+          "module": "QICNLean.QICNStateSpectralBounds",
+          "symbol": "QICNLean.StateSpectralBounds.liftedK_norm"
+        },
+        {
+          "module": "QICNLean.QICNStateSpectralBounds",
+          "symbol": "QICNLean.StateSpectralBounds.source_radius_norm_correspondence"
+        },
+        {
+          "module": "QICNLean.QICNStateSpectralBounds",
+          "symbol": "QICNLean.StateSpectralBounds.source_state_gap"
+        },
+        {
+          "module": "QICNLean.QICNTypedSpectrum",
+          "symbol": "QICNLean.TypedSpectrum.boundary_direction_source"
+        },
+        {
+          "module": "QICNLean.QICNBoundaryObstruction",
+          "symbol": "QICNLean.BoundaryObstruction.corner_no_frechet_derivative"
+        },
         {
           "module": "QICNLean.QICNBaseSufficiency",
           "symbol": "QICNLean.BaseSufficiency.cornerRay_not_linear"
         }
       ],
-      "fidelity_notes": "The scalar restriction (h-max(h,0))/2 of the displayed corner expression is not linear. This proves an algebraic obstruction, not identification of the directional derivative or a Frechet/spectral theorem.",
+      "fidelity_notes": "Every clause of thm:spectrum is proved on the actual typed Banach witness B = C([0,1], R^2) and its complexification C([0,1], C^2): unique fixed point j(min(2u,1) e1), Frechet differentiability iff u != 1/2 (with 1/2 in parameterSet via periodic stream 010010...), interior and exterior derivatives, exact complexified spectra {0, 1/2} and {0, (1+2u)^-1}, spectral radius = operator norm <= ||liftedK|| = 1/2, Delta_state >= 1/2, and the nonlinear one-sided directional derivative at u = 1/2 with no Frechet derivative.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -824,9 +1010,7 @@
       ],
       "topic": "hilbert-projection",
       "priority": 0,
-      "remaining_obligations": [
-        "Identify the actual witness equilibrium, its one-sided derivative and Frechet differentiability locus; prove regular operator spectra, complexification, operator norms and spectral-radius equalities."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -843,15 +1027,35 @@
       "source_statement_tex": "\\begin{theorem}[Relaxation-Time Bound]\\label{thm:relaxation}\nFor every fixed $u\\in\\U$, every $f\\in\\mathcal B$ and $n\\geq0$,\n\\[\n \\|T_u^n f-f_u^*\\|_\\infty\\leq2^{-n}\\|f-f_u^*\\|_\\infty.\n\\]\nAt a regular parameter of Theorem~\\ref{thm:spectrum}, put\n$\\rho=\\rho(DT_u(f_u^*))$. For every $r\\in(\\rho,1)$ there is a neighborhood\nof $f_u^*$ on which the error to that fixed point decreases by a factor at\nmost $r$ per iteration. Every orbit eventually enters that neighborhood.\nThe spectral e-folding convention, in iteration units, is therefore\n\\[\n \\tau_{\\mathrm{state}}=-1/\\ln\\rho\n =\\begin{cases}1/\\ln2,&u<1/2,\\\\\n 1/\\ln(1+2u),&u>1/2,\n \\end{cases}\n \\qquad \\frac1{\\ln3}\\leq\\tau_{\\mathrm{state}}\\leq\\frac1{\\ln2}.\n\\]\nThe global geometric bound still holds at $u=1/2$, where this linearized\nspectral convention is unavailable. It is not a physical relaxation-time\ncalibration or a claim that all nonlinear transients decay exactly as $\\rho^n$.\n\\end{theorem}",
       "source_statement_sha256": "8aa6a74810462f7579e6c37ae112960ded583d7dcf9dba6fb71478b3b6774bf5",
       "source_epistemic_status": "proved",
-      "classification": "FINITE_OR_PARTIAL_KERNEL",
+      "classification": "EXACT_MATCH",
       "kernel_kind": "GENERAL_OR_FINITE_COMPONENTS_EXPLICIT_SCOPE",
       "lean_witnesses": [
         {
-          "module": "QICNLean.QICNBaseSufficiency",
-          "symbol": "QICNLean.BaseSufficiency.geometric_iteration"
+          "module": "QICNLean.QICNTypedBanachWitness",
+          "symbol": "QICNLean.TypedBanachWitness.global_geometric_bound"
+        },
+        {
+          "module": "QICNLean.QICNStateSpectralBounds",
+          "symbol": "QICNLean.StateSpectralBounds.source_radius_norm_correspondence"
+        },
+        {
+          "module": "QICNLean.QICNTypedRelaxation",
+          "symbol": "QICNLean.TypedRelaxation.local_ball_and_entry"
+        },
+        {
+          "module": "QICNLean.QICNTypedRelaxation",
+          "symbol": "QICNLean.TypedRelaxation.spectral_efolding_formula"
+        },
+        {
+          "module": "QICNLean.QICNTypedRelaxation",
+          "symbol": "QICNLean.TypedRelaxation.regular_efolding_bounds"
+        },
+        {
+          "module": "QICNLean.QICNGoldenMeanRestriction",
+          "symbol": "QICNLean.GoldenMeanParameter.parameter_efolding_bounds"
         }
       ],
-      "fidelity_notes": "The geometric iteration inequality is universal on metric spaces for a Lipschitz map with a fixed point. Instantiation at constant 1/2 supplies the geometric component; the typed manuscript witness and every spectral/logarithmic clause are not all bundled here.",
+      "fidelity_notes": "Proves every clause of thm:relaxation on the actual typed Banach witness: global 2^-n geometric decay for all u >= 0 (including u = 1/2), local contraction neighborhood for every r in (rho, 1) and eventual orbit entry at regular u != 1/2, iteration-unit e-folding formula -1/ln(rho) and uniform bounds 1/ln(3) <= tau_state <= 1/ln(2) on parameterSet. No physical-time calibration is inferred.",
       "target_dependency_ids": [
         "basecore:theorem:thm-spectrum"
       ],
@@ -863,9 +1067,7 @@
       ],
       "topic": "hilbert-projection",
       "priority": 0,
-      "remaining_obligations": [
-        "Instantiate the actual typed witness; prove local regular-parameter derivative control, eventual entry, logarithmic e-folding formula and the stated parameter-uniform interval. No physical-time calibration is inferred."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -1059,9 +1261,53 @@
         {
           "module": "QICNLean.QICNWeightedChannels",
           "symbol": "QICNLean.WeightedChannels.bounded_metric_history_series"
+        },
+        {
+          "module": "QICNLean.QICNWeightedSupMetric",
+          "symbol": "QICNLean.WeightedSupMetric.edist_eq_rho"
+        },
+        {
+          "module": "QICNLean.QICNWeightedSupMetric",
+          "symbol": "QICNLean.WeightedSupMetric.sector_closed"
+        },
+        {
+          "module": "QICNLean.QICNWeightedSupMetric",
+          "symbol": "QICNLean.WeightedSupMetric.sector_pair_finite"
+        },
+        {
+          "module": "QICNLean.QICNWeightedSupMetric",
+          "symbol": "QICNLean.WeightedSupMetric.finite_distance_equivalence"
+        },
+        {
+          "module": "QICNLean.QICNWeightedSupMetric",
+          "symbol": "QICNLean.WeightedSupMetric.sector_dist_eq_sup"
+        },
+        {
+          "module": "QICNLean.QICNWeightedSupCompleteness",
+          "symbol": "QICNLean.WeightedSupCompleteness.coordinate_lipschitz"
+        },
+        {
+          "module": "QICNLean.QICNWeightedSupCompleteness",
+          "symbol": "QICNLean.WeightedSupCompleteness.carrier_complete"
+        },
+        {
+          "module": "QICNLean.QICNWeightedSupCompleteness",
+          "symbol": "QICNLean.WeightedSupCompleteness.sector_complete"
+        },
+        {
+          "module": "QICNLean.QICNWeightedSupCompleteness",
+          "symbol": "QICNLean.WeightedSupCompleteness.sup_tendsto_of_coordinates_and_tail"
+        },
+        {
+          "module": "QICNLean.QICNCompactInverseLimit",
+          "symbol": "QICNLean.CompactInverseLimit.inverse_limit_nonempty_without_surjectivity"
+        },
+        {
+          "module": "QICNLean.QICNCompactInverseLimit",
+          "symbol": "QICNLean.CompactInverseLimit.canonical_projection_surjective"
         }
       ],
-      "fidelity_notes": "An all-Nat supremum has the proved finite-prefix/tail bound under explicit boundedness and tail hypotheses. The capped metric case is instantiated; a summable weighted SUM is separately finite and bounded. The SUM is an auxiliary construction, not a replacement for the manuscript SUP or a proof of its topology.",
+      "fidelity_notes": "Actual all-stage weighted SUP extended metric, finite-distance equivalence sectors P_b, carrier and sector completeness, coordinate Lipschitz continuity, vanishing-tail SUP convergence, compact nonemptiness without surjectivity, and surjective canonical projections are now proved. Remaining parts: full-product iff finiteness criterion, closedness/completeness of I cap P_b inside Carrier, and full product-topology homeomorphism under w_t diam(S_t) -> 0.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -1072,7 +1318,7 @@
       "topic": "weighted-history",
       "priority": 0,
       "remaining_obligations": [
-        "Prove the full-product iff finiteness criterion, sector completeness, metric axioms and product-topology equivalence for the declared weighted SUP, compactness and every-stage surjective realization."
+        "Prove the full-product iff finiteness criterion (bounded outside a finite set of stages), explicit completeness of I cap P_b inside Carrier, and full topological equality with the product topology under w_t diam(S_t) -> 0."
       ],
       "empirical_or_external_obligations": []
     },
@@ -5464,9 +5710,53 @@
         {
           "module": "QICNLean.QICNWeightedChannels",
           "symbol": "QICNLean.WeightedChannels.bounded_metric_history_series"
+        },
+        {
+          "module": "QICNLean.QICNWeightedSupMetric",
+          "symbol": "QICNLean.WeightedSupMetric.edist_eq_rho"
+        },
+        {
+          "module": "QICNLean.QICNWeightedSupMetric",
+          "symbol": "QICNLean.WeightedSupMetric.sector_closed"
+        },
+        {
+          "module": "QICNLean.QICNWeightedSupMetric",
+          "symbol": "QICNLean.WeightedSupMetric.sector_pair_finite"
+        },
+        {
+          "module": "QICNLean.QICNWeightedSupMetric",
+          "symbol": "QICNLean.WeightedSupMetric.finite_distance_equivalence"
+        },
+        {
+          "module": "QICNLean.QICNWeightedSupMetric",
+          "symbol": "QICNLean.WeightedSupMetric.sector_dist_eq_sup"
+        },
+        {
+          "module": "QICNLean.QICNWeightedSupCompleteness",
+          "symbol": "QICNLean.WeightedSupCompleteness.coordinate_lipschitz"
+        },
+        {
+          "module": "QICNLean.QICNWeightedSupCompleteness",
+          "symbol": "QICNLean.WeightedSupCompleteness.carrier_complete"
+        },
+        {
+          "module": "QICNLean.QICNWeightedSupCompleteness",
+          "symbol": "QICNLean.WeightedSupCompleteness.sector_complete"
+        },
+        {
+          "module": "QICNLean.QICNWeightedSupCompleteness",
+          "symbol": "QICNLean.WeightedSupCompleteness.sup_tendsto_of_coordinates_and_tail"
+        },
+        {
+          "module": "QICNLean.QICNCompactInverseLimit",
+          "symbol": "QICNLean.CompactInverseLimit.inverse_limit_nonempty_without_surjectivity"
+        },
+        {
+          "module": "QICNLean.QICNCompactInverseLimit",
+          "symbol": "QICNLean.CompactInverseLimit.canonical_projection_surjective"
         }
       ],
-      "fidelity_notes": "An all-Nat supremum has the proved finite-prefix/tail bound under explicit boundedness and tail hypotheses. The capped metric case is instantiated; a summable weighted SUM is separately finite and bounded. The SUM is an auxiliary construction, not a replacement for the manuscript SUP or a proof of its topology.",
+      "fidelity_notes": "Actual all-stage weighted SUP extended metric, finite-distance equivalence sectors P_b, carrier and sector completeness, coordinate Lipschitz continuity, vanishing-tail SUP convergence, compact nonemptiness without surjectivity, and surjective canonical projections are now proved. Remaining parts: full-product iff finiteness criterion, closedness/completeness of I cap P_b inside Carrier, and full product-topology homeomorphism under w_t diam(S_t) -> 0.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -5477,7 +5767,7 @@
       "topic": "weighted-history",
       "priority": 0,
       "remaining_obligations": [
-        "Prove the full-product iff finiteness criterion, sector completeness, metric axioms and product-topology equivalence for the declared weighted SUP, compactness and every-stage surjective realization."
+        "Prove the full-product iff finiteness criterion (bounded outside a finite set of stages), explicit completeness of I cap P_b inside Carrier, and full topological equality with the product topology under w_t diam(S_t) -> 0."
       ],
       "empirical_or_external_obligations": []
     },
@@ -7150,10 +7440,35 @@
       "source_statement_tex": "\\begin{theorem}[Completeness Inheritance]\\label{thm:completeness}\nIf the coordinate spaces are complete and the bonding maps continuous, every finite-distance component of $(\\mathcal I,d_w)$ is complete. Under the full-product finiteness condition of Proposition~\\ref{prop:weighted-history}, this gives completeness on all of $\\mathcal I$.\n\\end{theorem}",
       "source_statement_sha256": "8ab84704cb3610517b6b0319f365222f857e351a0a3f4b6010f30a7247df921f",
       "source_epistemic_status": "conditional",
-      "classification": "PENDING_MATHLIB",
+      "classification": "FINITE_OR_PARTIAL_KERNEL",
       "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Define the declared weighted/sector metric, admissible transports and all infinite-tail/coercivity bounds; finite ordered inequalities alone do not establish topology, completeness or a global factorization gap.",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNWeightedSupMetric",
+          "symbol": "QICNLean.WeightedSupMetric.sector_closed"
+        },
+        {
+          "module": "QICNLean.QICNWeightedSupMetric",
+          "symbol": "QICNLean.WeightedSupMetric.sector_pair_finite"
+        },
+        {
+          "module": "QICNLean.QICNWeightedSupMetric",
+          "symbol": "QICNLean.WeightedSupMetric.finite_distance_equivalence"
+        },
+        {
+          "module": "QICNLean.QICNWeightedSupCompleteness",
+          "symbol": "QICNLean.WeightedSupCompleteness.carrier_complete"
+        },
+        {
+          "module": "QICNLean.QICNWeightedSupCompleteness",
+          "symbol": "QICNLean.WeightedSupCompleteness.sector_complete"
+        },
+        {
+          "module": "QICNLean.QICNInverseLimitTopology",
+          "symbol": "QICNLean.InverseLimitTopology.coherent_set_closed"
+        }
+      ],
+      "fidelity_notes": "Completeness of the full weighted SUP product (carrier_complete) and of every finite-distance sector P_b (sector_complete), plus closedness of coherent histories in the product topology, are proved. Not yet bundled: closedness of I inside Carrier to deduce completeness of I cap P_b and global completeness of I under the full-product finiteness hypothesis.",
       "target_dependency_ids": [
         "paper1:proposition:prop-weighted-history"
       ],
@@ -7166,7 +7481,7 @@
       "topic": "weighted-history",
       "priority": 0,
       "remaining_obligations": [
-        "Define the declared weighted/sector metric, admissible transports and all infinite-tail/coercivity bounds; finite ordered inequalities alone do not establish topology, completeness or a global factorization gap."
+        "Prove closedness of coherent histories inside WeightedSupMetric.Carrier (using coordinate_lipschitz and continuous bonding maps) to conclude completeness of I cap P_b and global completeness of I under full-product finiteness."
       ],
       "empirical_or_external_obligations": []
     },
@@ -9021,10 +9336,27 @@
       "source_statement_tex": "\\begin{proposition}[Metric Completeness, Rigid Identity]\nWith the normalized complete coordinate metrics above and continuous projective maps, $(\\I,\\dw)$ is complete, when non-empty.\n\\end{proposition}",
       "source_statement_sha256": "b318a41e1447652aafc6b4e19d1bf22761ba187fc113328e770ff8808a9080be",
       "source_epistemic_status": "conditional",
-      "classification": "PENDING_MATHLIB",
+      "classification": "FINITE_OR_PARTIAL_KERNEL",
       "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Encode the entire inverse system and product-subspace topology; prove compatibility, all-stage quantifiers and the claimed continuity/separation. A finite prefix, chosen lift or algebraic square is not the general topological statement.",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNWeightedSupMetric",
+          "symbol": "QICNLean.WeightedSupMetric.sector_dist_eq_sup"
+        },
+        {
+          "module": "QICNLean.QICNWeightedSupCompleteness",
+          "symbol": "QICNLean.WeightedSupCompleteness.carrier_complete"
+        },
+        {
+          "module": "QICNLean.QICNWeightedSupCompleteness",
+          "symbol": "QICNLean.WeightedSupCompleteness.sector_complete"
+        },
+        {
+          "module": "QICNLean.QICNInverseLimitTopology",
+          "symbol": "QICNLean.InverseLimitTopology.coherent_set_closed"
+        }
+      ],
+      "fidelity_notes": "Completeness of the weighted SUP carrier and sectors is proved, alongside closedness of coherent histories in the product topology; closedness/completeness directly on the normalized inverse-limit subspace (I, d_w) remains to be composed.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -9035,7 +9367,7 @@
       "topic": "projective-topology",
       "priority": 1,
       "remaining_obligations": [
-        "Encode the entire inverse system and product-subspace topology; prove compatibility, all-stage quantifiers and the claimed continuity/separation. A finite prefix, chosen lift or algebraic square is not the general topological statement."
+        "Compose closedness of coherent histories inside WeightedSupMetric.Carrier with carrier_complete for normalized coordinate metrics to conclude completeness of (I, d_w)."
       ],
       "empirical_or_external_obligations": []
     },
@@ -9067,9 +9399,29 @@
         {
           "module": "QICNLean.QICNInverseLimitTopology",
           "symbol": "QICNLean.InverseLimitTopology.inverse_limit_nonempty"
+        },
+        {
+          "module": "QICNLean.QICNCompactInverseLimit",
+          "symbol": "QICNLean.CompactInverseLimit.inverse_limit_nonempty_without_surjectivity"
+        },
+        {
+          "module": "QICNLean.QICNCompactInverseLimit",
+          "symbol": "QICNLean.CompactInverseLimit.canonical_projection_surjective"
+        },
+        {
+          "module": "QICNLean.QICNWeightedSupMetric",
+          "symbol": "QICNLean.WeightedSupMetric.sector_dist_eq_sup"
+        },
+        {
+          "module": "QICNLean.QICNWeightedSupCompleteness",
+          "symbol": "QICNLean.WeightedSupCompleteness.carrier_complete"
+        },
+        {
+          "module": "QICNLean.QICNWeightedSupCompleteness",
+          "symbol": "QICNLean.WeightedSupCompleteness.sup_tendsto_of_coordinates_and_tail"
         }
       ],
-      "fidelity_notes": "Existing general Lean components prove product-subspace closedness/compactness and nonemptiness under surjective bonds. Missing: normalized weighted metric topology, completeness/separability/Polishness and compact FIP nonemptiness without surjectivity. Do not treat the surjective lemma as the sharper compact theorem.",
+      "fidelity_notes": "Product-subspace closedness/compactness, compact FIP nonemptiness WITHOUT surjectivity, surjective canonical projections under surjective bonds, weighted SUP carrier completeness, and vanishing-tail SUP convergence are now proved. Remaining: separability/Polishness of the capped weighted SUP metric and exact homeomorphism with the product topology.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -9081,7 +9433,7 @@
       "topic": "etapa1-foundations",
       "priority": 0,
       "remaining_obligations": [
-        "Existing general Lean components prove product-subspace closedness/compactness and nonemptiness under surjective bonds. Missing: normalized weighted metric topology, completeness/separability/Polishness and compact FIP nonemptiness without surjectivity. Do not treat the surjective lemma as the sharper compact theorem."
+        "Prove separability/PolishSpace of the normalized weighted SUP metric d_bar_w = sup_n w_n min(1, d_n) with summable w_n and exact homeomorphism with the product topology."
       ],
       "empirical_or_external_obligations": [
         "Physical measurement identification, admissibility/calibration and independent review remain separate."
@@ -18068,5 +18420,6 @@
   "external_support_certified": false,
   "baseline_target_count": 419,
   "target_count": 462,
-  "source_base_revision": "5aa5da2b64fc30265f88b8aeaa4c5b443c221df9"
+  "source_base_revision": "5aa5da2b64fc30265f88b8aeaa4c5b443c221df9",
+  "note": "Frente B Oleada B0 (65 Lean 4.31.0 sources including QICNLean.lean; 570 public theorems/lemmas and 1059 public declarations audited under {propext, Classical.choice, Quot.sound}). Conservative 1:1 semantic review updates 16 rows across 462 active targets; external_support_certified=false."
 }

@@ -90,9 +90,18 @@ denominator was 436 in Etapa 3A, 442 in the preceding scientific phase, and 444
 in the late-query phase. Five of the eight recent additions now have verified
 partial/finite-component witnesses (`FINITE_OR_PARTIAL_KERNEL`), while three
 remain `PENDING_MATHLIB`.
-Frente A adds 18 manuscript targets in `PENDING_MATHLIB`. The resulting
-coverage comprises 14 `EXACT_MATCH`, 61 `FINITE_OR_PARTIAL_KERNEL`,
-371 `PENDING_MATHLIB` and 16 `EMPIRICAL_OR_PROTOCOL_BOUNDED`.
+Frente A adds 18 manuscript targets in `PENDING_MATHLIB`. Frente B (Oleada B0,
+branch `codex/frente-b0-integracion-lean`) integrates the 15 active and 8
+`Etapa3B-Cont` modules from `5fd9d01` (fixing the missing `QICNTypedSpectrum`
+import and scalar coercion in `QICNStateSpectralBounds.lean`), reaching
+**65 sources including the aggregate, 570 public theorems/lemmas audited, and
+1,059 public declarations (including definitions and instances) audited under
+`{propext, Classical.choice, Quot.sound}`**. Following conservative 1:1 semantic
+review of the 462 active targets, coverage comprises **23 `EXACT_MATCH`**,
+**62 `FINITE_OR_PARTIAL_KERNEL`**, **361 `PENDING_MATHLIB`**, and
+**16 `EMPIRICAL_OR_PROTOCOL_BOUNDED`**. Fresh elaboration and dual axiom audit
+receipts live in
+[B0/RESUMPTION/LEAN_REPRODUCTION.json](../docs/ai-platform-outputs/repair-plans/FRENTE_B_MECANIZACION_LEAN_2026-11-23/B0/RESUMPTION/LEAN_REPRODUCTION.json).
 
 | Module | General scope | Main registry anchors |
 |---|---|---|
@@ -142,8 +151,9 @@ not kernel conclusions. `external_support_certified=false` remains in force.
 
 ## Scientific branch concordance
 
-The Frente A registry contains 952 entries and 383 macros. The package
-reproduction receipt for the 42-source, 367-declaration checkpoint is
+The Frente A registry contains 952 entries and 383 macros. Frente B Oleada B0
+completes the 65-source, 570-theorem/lemma, 1,059-public-declaration checkpoint
+(`FRENTE_B_MECANIZACION_LEAN_2026-11-23/B0/RESUMPTION/LEAN_REPRODUCTION.json`),
+preserving the earlier 42-source receipt in
 `DESEMPATE_HIBRIDO_2026-11-18/RESUMPTION/LEAN_REPRODUCTION.json`.
-The Frente A proofs await review before the Lean integration campaign.
-`external_support_certified=false`.
+B1 remains outside B0 scope. `external_support_certified=false`.

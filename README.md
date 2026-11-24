@@ -18,14 +18,18 @@ expone las fuentes Lean 4.31.0, sus instrucciones de reproducción y la
 La prueba del kernel es evidencia matemática interna bajo hipótesis; no aporta
 validación empírica. El CI de gobierno actual no ejecuta Lean.
 Etapa 3A añade cinco módulos (40 fuentes incluido el agregado y 348
-declaraciones públicas); la rama `codex/desempate-hibrido` añade dos módulos
-verificados (`QICNHybridBoundary` y `QICNIrreducibleObservation`), elevando el
-paquete a **42 fuentes incluido el agregado y 367 teoremas/lemas públicos
-auditados**. La cobertura de los 462 objetivos del Frente A comprende
-14 `EXACT_MATCH`, 61 `FINITE_OR_PARTIAL_KERNEL`, 371 `PENDING_MATHLIB`
-y 16 `EMPIRICAL_OR_PROTOCOL_BOUNDED`. La comprobación del paquete está en
-[la ejecución de Etapa 3A](rigid-identity-framework/docs/ai-platform-outputs/repair-plans/ETAPA3_MECANIZACION_QICNLEAN_2026-11-15/EJECUCION.md)
-y en [el dossier de desempate híbrido](rigid-identity-framework/docs/ai-platform-outputs/repair-plans/DESEMPATE_HIBRIDO_2026-11-18/EJECUCION.md).
+declaraciones públicas); `codex/desempate-hibrido` eleva el paquete a 42
+fuentes y 367 teoremas/lemas; y la oleada **Frente B — B0**
+(`codex/frente-b0-integracion-lean`) integra y elabora en serie las 23 fuentes
+de `5fd9d01`, elevando el paquete a **65 fuentes incluido el agregado, 570
+teoremas/lemas públicos y 1,059 declaraciones públicas auditadas** bajo
+`{Classical.choice, Quot.sound, propext}`. La cobertura de los 462 objetivos
+activos comprende **23 `EXACT_MATCH`**, **62 `FINITE_OR_PARTIAL_KERNEL`**,
+**361 `PENDING_MATHLIB`** y **16 `EMPIRICAL_OR_PROTOCOL_BOUNDED`**. La
+comprobación del paquete está en
+[la ejecución de Etapa 3A](rigid-identity-framework/docs/ai-platform-outputs/repair-plans/ETAPA3_MECANIZACION_QICNLEAN_2026-11-15/EJECUCION.md),
+[el dossier de desempate híbrido](rigid-identity-framework/docs/ai-platform-outputs/repair-plans/DESEMPATE_HIBRIDO_2026-11-18/EJECUCION.md)
+y [el dossier de Frente B — B0](rigid-identity-framework/docs/ai-platform-outputs/repair-plans/FRENTE_B_MECANIZACION_LEAN_2026-11-23/B0/EJECUCION.md).
 
 El [plan completo de fortalecimiento](rigid-identity-framework/ROADMAP.md#plan-de-fortalecimiento-completo-2026-11-08)
 vive en el roadmap existente. La [verificación Lean](rigid-identity-framework/docs/ai-platform-outputs/reports/REORGANIZACION_QICN_2026-11-08.md#repetir-lean)

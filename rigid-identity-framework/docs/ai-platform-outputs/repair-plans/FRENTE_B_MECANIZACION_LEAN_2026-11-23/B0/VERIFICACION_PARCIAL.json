@@ -1,0 +1,49 @@
+{
+  "status": "STOPPED_MANDATORY_GATE_FAILURE",
+  "reference": "44160ad",
+  "branch": "codex/frente-b0-integracion-lean",
+  "compiled_and_audited": false,
+  "sources_staged_for_local_verification": 65,
+  "conservation_files": 82,
+  "root_gates": {
+    "verify-canonical-integrity": "PASS",
+    "verify-claim-registry": "PASS",
+    "verify-canonical-release": "PASS"
+  },
+  "release": {
+    "schema_version": "1.0.0",
+    "generated_at": "2026-11-24T03:11:20.229Z",
+    "governance_boundary": "This v35 legacy verification runner checks backward-compatible internal gates only. It does not certify external support, consciousness, phenomenality, identity transfer, bridge-burden closure, peer review, or human mathematical review.",
+    "steps": [
+      {
+        "name": "verify:v25",
+        "command": "npm run verify:v25",
+        "started_at": "2026-11-24T03:11:17.186Z",
+        "finished_at": "2026-11-24T03:11:20.228Z",
+        "status": 4294963202,
+        "error": null,
+        "pass": false,
+        "stdout_tail": [
+          "> qicn-rigid-identity-framework@0.0.0-fcr verify:v25",
+          "> npm run adjudicate:external-session-zero-self-test && npm run propose:fcr-downgrades:self-test && npm run audit:operational-term-promotions && npm run audit:v25-superior-gaps"
+        ],
+        "stderr_tail": []
+      }
+    ],
+    "result": "FAIL",
+    "external_support_certified": false
+  },
+  "windows_lean": {
+    "exit": 1,
+    "first_failed_module": "QICNLean.Basic",
+    "error": "failed to read file Lean/Compiler/NameMangling.olean",
+    "toolchain_component_exists": true
+  },
+  "wsl_lean": {
+    "toolchain_pin_checks_passed": true,
+    "missing_mathlib_direct_imports_in_wsl_cache": 16,
+    "fresh_package_build_completed": false
+  },
+  "raw_adjudicator_results_this_wave": null,
+  "external_support_certified": false
+}

@@ -99,12 +99,17 @@ Frente A. Véanse las hipótesis,
 brechas y límites en la guía del paquete y en la matriz enlazada allí.
 Etapa 3A: 40 fuentes con agregado y 348 declaraciones públicas; la rama
 `codex/desempate-hibrido` añade dos módulos verificados (`QICNHybridBoundary` y
-`QICNIrreducibleObservation`) para un total de **42 fuentes con agregado y 367
-teoremas/lemas públicos auditados**. La cobertura sobre 462 objetivos comprende
-14 exactos, 61 parciales, 371 pendientes y 16 de protocolo. La comprobación
-fresca y los límites se registran en
-[Etapa 3A](docs/ai-platform-outputs/repair-plans/ETAPA3_MECANIZACION_QICNLEAN_2026-11-15/EJECUCION.md)
-y en [Desempate Híbrido](docs/ai-platform-outputs/repair-plans/DESEMPATE_HIBRIDO_2026-11-18/EJECUCION.md).
+`QICNIrreducibleObservation`) para 42 fuentes y 367 teoremas/lemas; la oleada
+**Frente B — B0** (`codex/frente-b0-integracion-lean`) integra y elabora en
+serie las 23 fuentes de `5fd9d01` para un total de **65 fuentes con agregado,
+570 teoremas/lemas públicos y 1,059 declaraciones públicas auditadas** bajo
+`{Classical.choice, Quot.sound, propext}`. La cobertura sobre 462 objetivos
+comprende **23 `EXACT_MATCH`**, **62 `FINITE_OR_PARTIAL_KERNEL`**,
+**361 `PENDING_MATHLIB`** y **16 `EMPIRICAL_OR_PROTOCOL_BOUNDED`**. La
+comprobación fresca y los límites se registran en
+[Etapa 3A](docs/ai-platform-outputs/repair-plans/ETAPA3_MECANIZACION_QICNLEAN_2026-11-15/EJECUCION.md),
+[Desempate Híbrido](docs/ai-platform-outputs/repair-plans/DESEMPATE_HIBRIDO_2026-11-18/EJECUCION.md)
+y [Frente B — B0](docs/ai-platform-outputs/repair-plans/FRENTE_B_MECANIZACION_LEAN_2026-11-23/B0/EJECUCION.md).
 
 ## Tier raíz (repositorio git)
 
@@ -144,9 +149,10 @@ Every mathematical change must identify its definition/theorem owner, altered hy
 Technical names describe demonstrated objects. Historical aliases remain traceable; interpretation is placed at the end of each paper with formal anchors, additional hypotheses, differential tests and evidence obligations. A finite certificate, an open conjecture and a proved global result remain distinct. Automated prose checks assist review and do not certify mathematical coherence.
 
 El registro del Frente A contiene 952 entradas y 383 macros. Sus
-18 nuevos resultados matemáticos están pendientes de mecanización.
-El paquete Lean activo incluye los módulos de Desempate Híbrido,
-con 42 fuentes con agregado y 367 teoremas y lemas públicos auditados.
-El checkpoint de Etapa 3B vive en su rama local.
+18 nuevos resultados matemáticos permanecen pendientes de mecanización (B1).
+El paquete Lean activo tras la oleada B0 integra los módulos de Etapa 3B y
+`Etapa3B-Cont`, con **65 fuentes con agregado, 570 teoremas/lemas públicos y
+1,059 declaraciones públicas auditadas** (`23` exactos, `62` parciales, `361`
+pendientes y `16` de protocolo sobre `462` objetivos).
 `cn3_erased_history=false` es el resultado histórico.
 `external_support_certified=false`.

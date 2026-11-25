@@ -1,5 +1,46 @@
 # I_leg Measurement Specification v1
 
+## Frente D · Binary decoder on matched windows
+
+The [shared contract](RUNTIME_BINDING_GAP.md) governs the executable
+`I_leg` binding. Here a block contains readout trajectories from
+matched preparations with a predeclared binary score class $c$,
+a target expected to switch to $1-c$, and a sham expected to retain $c$.
+The observable is one frozen normalized coordinate and both arm windows
+start at the same post-intervention delay. Preparation labels come from the
+design, and the frozen scalar decoder reads only the calibrated coordinate.
+Matching assumes the same preparation, command timing and nuisance needs
+across arms, with reset or modeled carryover between blocks.
+
+The implementation returns six separate signed-margin diagnostics,
+clipped at zero and measured on the dimensionless normalized chart.
+
+| Clause | Executable quantity |
+| --- | --- |
+| L1 | Smallest high-class value minus largest low-class value, using the prescribed labels. |
+| L2 | Minimum correct-side clearance from the decoder threshold, less the frozen input noise radius. |
+| L3 | Minimum correct-side clearance over the entire duration of each sham window. |
+| L4 | Minimum clearance for the switched class at the first target readout, matching the sign fixed in the design. |
+| L5 | Minimum clearance for an unchanged class between the original reading and the first matched sham reading. |
+| L6 | Minimum correct-side clearance at the cut of the frozen two-code, one-bit quantizer. Its code-to-class map recovers the binary labels whenever the margin is positive. |
+
+The block score is their minimum. Inter-class separation is
+$2$-Lipschitz in the maximum chart error and each other clause is
+$1$-Lipschitz. The simultaneous interval for the block score therefore
+includes a deterministic radius of twice the instrument bound.
+An erroneous sham switch gives zero L5 margin and vetoes a positive
+finite-panel claim. A target reproducing the input labels rather than
+the declared response gives zero L4 margin. The decision uses the
+shared lower and upper bounds and a frozen threshold, without
+averaging away a failed clause.
+
+This is a binary specialization of Paper V `def:ileg` and
+`thm:matched-integration-legibility`. L5 tests matched-sham false
+shifts. The scaffold retained below described a distinct null-class
+diagnostic in that slot. Wider decoder and compressor classes, matching
+transitivity across protocols, and claims about unobserved classes require
+their own records.
+
 Status: executable specification scaffold for the six legibility clauses.  
 Boundary: defines candidate estimators; it does not certify consciousness,
 phenomenality, or external validation.

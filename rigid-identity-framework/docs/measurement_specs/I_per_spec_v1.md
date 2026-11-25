@@ -1,5 +1,38 @@
 # I_per Measurement Specification v1
 
+## Frente D · Executable binding
+
+Use the shared [measurement contract](RUNTIME_BINDING_GAP.md) and
+the `I_per` output of `evaluateMeasurements`. The original scaffold
+below records the previous proposal.
+
+The unit is an independently initialized intervention block. One block
+contains one normalized trajectory per frozen perturbation ID, including
+the matched sham, from time zero through the fixed horizon. Each state is
+in the declared chart $[0,1]^d$ with the maximum metric. Freeze a safe box
+$S$ and a nonempty finite union of closed collapse boxes $N$. For state $x$,
+the clearance is $\min(\operatorname{dist}(x,N),\operatorname{dist}(x,S^c))$
+with distance to $S^c$ zero outside $S$. Take the minimum clearance over all
+states and perturbations in the block. The normalized score is dimensionless.
+This functional is $1$-Lipschitz in the maximum error over all readings
+when the sets and chart are fixed. Perturbation IDs are checked exactly.
+
+The null preparation places one tested state in $N$ or on the unsafe
+boundary. Its score is zero even if the other trajectories retain a
+positive clearance. A demonstrated finite-panel breach of the frozen
+clearance, or an upper bound at or below the preregistered expected-block
+floor, defeats the corresponding operational witness. A panel pass and
+a lower population bound above the floor support the finite-horizon claim.
+The intervention contrast assumes randomized matched perturbations
+conditional on the preparation, common sensor calibration, and no
+interference between blocks. The positivity of the distance does not
+by itself prove forward invariance, convergence, or exclusion on an
+untested trajectory.
+
+Mathematical anchors are BaseCore `thm:variational-quantitative-noncollapse`
+and Paper V `def:iper`. The executable chart and box geometry have their
+own declared physical calibration and scope.
+
 Status: executable specification scaffold.  
 Boundary: defines a computable estimator for persistence. It does not freeze a
 final empirical threshold and does not validate a system externally.

@@ -34,6 +34,14 @@ comprobación del paquete está en
 [el dossier de Frente B — B0](rigid-identity-framework/docs/ai-platform-outputs/repair-plans/FRENTE_B_MECANIZACION_LEAN_2026-11-23/B0/EJECUCION.md)
 y [el dossier de Frente B — B1](rigid-identity-framework/docs/ai-platform-outputs/repair-plans/FRENTE_B_MECANIZACION_LEAN_2026-11-23/B1/EJECUCION.md).
 
+El **Frente D** implementa medición operacional para seis invariantes,
+adjudicación reproducible en una campaña simulada y contratos causales
+prospectivos para 14 predicciones. La elegibilidad de una campaña externa
+requiere adquisición independiente, calibración instrumental y revisión
+humana. El estado científico es `external_support_certified=false`.
+[Protocolo](rigid-identity-framework/docs/protocols/EXTERNAL_EMPIRICAL_CAMPAIGN_MINIMAL.md) ·
+[Dossier](rigid-identity-framework/docs/ai-platform-outputs/repair-plans/FRENTE_D_FRONTERA_CIENTIFICA_2026-11-24/EJECUCION.md).
+
 El [plan completo de fortalecimiento](rigid-identity-framework/ROADMAP.md#plan-de-fortalecimiento-completo-2026-11-08)
 vive en el roadmap existente. La [verificación Lean](rigid-identity-framework/docs/ai-platform-outputs/reports/REORGANIZACION_QICN_2026-11-08.md#repetir-lean)
 documenta la cobertura mecanizada y cómo repetir la comprobación.

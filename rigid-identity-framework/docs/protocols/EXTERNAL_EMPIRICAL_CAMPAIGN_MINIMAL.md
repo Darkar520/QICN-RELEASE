@@ -1,58 +1,58 @@
-# External Empirical Campaign Minimal Protocol
+# Protocolo maestro de campaña externa v1
 
-Status: NOT_EXECUTED / REQUIRES_EXTERNAL_DATA / REQUIRES_HUMAN_OR_THIRD_PARTY_REVIEW / NO_EXTERNAL_SUPPORT_CLAIM  
-Date: 2026-05-26
+Estado del protocolo `method_defined_pending_external_campaign`. La ejecución de ingeniería lleva la etiqueta `internal_dry_run_not_external_evidence`. El campo `external_support_certified` vale `false` en todas las rutas. Los resultados se refieren a los observables del instrumento, al dominio y a las clases de comparación inscritos. Una firma automatizada acredita integridad y posesión de una clave. La identidad, separación de custodios, fecha de publicación, calibración, auditoría de fugas y procedencia de la reserva requieren comprobación independiente.
 
-## Boundary
+## Reproducción interna
 
-This is a protocol scaffold only. It does not create or simulate external data,
-does not execute an empirical campaign, and does not validate consciousness,
-phenomenality, subjectivity, identity transfer, agency, moral status, bridge
-admissibility, or the QICN framework.
+Desde `rigid-identity-framework/`, usar Node.js 20 o posterior y una ruta de salida nueva. El ensayo escribe los paquetes sintéticos, el informe positivo y el resumen adversario. Repite los cálculos sobre las mismas particiones del simulador. Los artefactos de firma y el compromiso salado pueden variar entre corridas.
 
-## Required external artifacts
-
-1. External dataset manifest with independent provenance.
-2. Perturbation source independent of QICN authors and synthetic generators.
-3. Frozen evaluator version and hash.
-4. Blinded labels and documented unblinding rule.
-5. External rival suite not authored solely by QICN maintainers.
-6. Preregistered decision rule with support, weakening, destruction,
-   inconclusive, and abort outcomes.
-7. Negative controls generated outside QICN.
-8. Signed reviewer/adjudicator report.
-
-## Minimal campaign design
-
-```text
-input: external finite-state or measured transition traces
-precondition: labels blinded, thresholds frozen, evaluator hash frozen
-primary observable: preregistered transition/selectivity observable
-rivals: trace-memory, entropy/frequency diagnostics, third-party comparator
-controls: complexity-only, memory-only, narrative/report-only, role-shuffled,
-          perturbation-shuffled, externally generated sham
-output: signed decision record
+```powershell
+node scripts/run-external-campaign-kit.js --self-test --output E:/QICN-PRESERVACION/campana-simulada-v1
 ```
 
-## Failure conditions
+El criterio de ingeniería exige `TECHNICAL_GATES_CLEAR_INTERNAL_DRY_RUN`, cero bloqueos en el adaptador de `v31`, rechazo de cada control por su código designado y `external_support_certified=false`. La verificación ejecuta v30 y `foundationChecks` de v31. La excepción explícita de linaje interno acepta solo la reserva simulada autenticada y conserva `external_holdout_used=false` para ella. El adjudicador histórico `v31 --self-test` deja su veredicto `BLOCKED_FOUNDATION_FIRST_GATES` sobre el fixture v27.
 
-- Any negative control satisfies the support rule.
-- Any rival meets or beats QICN under preregistered penalized loss.
-- Labels are unblinded before frozen scoring.
-- Thresholds or exclusions change after execution starts.
-- Dataset provenance cannot be verified.
-- Required artifacts are missing or hashes mismatch.
+## Preparación y custodia
 
-## No-support outcomes
+| Fase | Ficheros que firma el custodio | Condición de apertura |
+| --- | --- | --- |
+| `freeze` | `design.json`, `calibration.json`, `schedule.json`, `predictions.json` | Registrar unidad, tamaño, hipótesis, asignación, carácter ciego, instrumentación, reglas de exclusión, rivales, costos, márgenes y huella exacta del evaluador. Depositar el SHA del recibo y las cinco claves públicas fuera del paquete. |
+| `acquisition` | `observations_sealed.json`, `label_commitment.json`, `acquisition_lineage.json` | Adquirir solo unidades inscritas con instrumento y reserva separados del ajuste. Mantener `labels.json` con su sal de 32 bytes en custodia de `unblind`. Firmar los bytes de las observaciones y el compromiso. |
+| `score` | `blind_scores.json` | Ejecutar sobre una vista que contiene solo congelación y adquisición. Validar íntegramente los recibos y escribir el puntaje en un archivo nuevo. Firmarlo antes de entregar la clave de descegado. |
+| `unblind` | `labels.json` | Abrir el compromiso tras publicarse la firma del puntaje. Reconstruir asignaciones, grupos de permutación, IDs y brazos. |
+| `review` | Decisión y motivos en `review.record.json` | Revisar procedencia, instrumento, supuestos de independencia y cegamiento, conflictos, controles y resultados. `veto` y `request_revision` ponen el paquete en cuarentena. |
 
-A clean failure, inconclusive result, or rival win must be recorded as such and
-must not be reinterpreted as support. The permitted outcomes are:
+Cada `*.record.json` contiene el origen, campaña, tipo de fase, instante UTC creciente, SHA-256 del recibo previo, hashes SHA-256 de los archivos de esa fase y una firma Ed25519. Firmas y compromisos de objetos usan el JSON compacto de `stableJson` con claves ordenadas y orden de matrices preservado. Los hashes de archivo usan los bytes exactos. El verificador exige claves distintas y el anclaje de congelación publicado. El custodio de la reserva debe suministrar una constancia identificada por `acquisition_receipt_sha256`. La constatación documental y la identificación del responsable de cada clave quedan como obligaciones del árbitro externo.
 
-```text
-external_support_candidate
-external_no_support
-external_weakening_candidate
-external_destruction_candidate
-external_inconclusive
-protocol_violation_quarantine
+La [forma versionada del expediente](external-campaign-v1.schema.json) acompaña a los validadores. `trust.json` se construye fuera del paquete con `schema="qicn.external-campaign-trust.v1"`, las cinco `role_public_keys` en PEM y el `freeze_record_sha256` publicado. Mantener las claves privadas en los dispositivos de sus titulares. Cada custodio opera con sus propios insumos y su propia clave. La puntuación devuelve cuarentena si el directorio incluye etiquetas o recibos de descegado. Las etiquetas deben tener exactamente los IDs inscritos y no pueden duplicar unidades ni donantes. Cualquier cambio de diseño exige una nueva campaña y una nueva congelación.
+
+```powershell
+node scripts/run-external-campaign-kit.js --fingerprint
+node scripts/run-external-campaign-kit.js --sign-phase <paquete> --phase freeze --key <custodio.pem> --context <congelacion.json>
+node scripts/run-external-campaign-kit.js --sign-phase <paquete> --phase acquisition --key <adquisicion.pem>
+node scripts/run-external-campaign-kit.js --score-blind <vista-ciega> --trust <confianza-externa.json> --out <blind_scores.json>
+node scripts/run-external-campaign-kit.js --sign-phase <paquete> --phase score --key <puntuacion.pem>
+node scripts/run-external-campaign-kit.js --sign-phase <paquete> --phase unblind --key <descegado.pem>
+node scripts/run-external-campaign-kit.js --sign-phase <paquete> --phase review --key <arbitro.pem> --context <revision.json>
+node scripts/run-external-campaign-kit.js --evaluate <paquete> --trust <confianza-externa.json> --out <veredicto.json>
 ```
+
+En la congelación, el contexto contiene `campaign_id` y `origin`. En el uso externo inscribir `external_candidate_unverified` y `acquisition_lineage.kind="independent_external_attested"`. El contexto del árbitro contiene `decision` y `rationale`. El verificador acepta `authorize_protocol_review` como permiso para computar y examinar resultados. La condición de candidatura, incluido `external_support_certified=false`, se mantiene aunque todas las puertas técnicas se despejen. Los valores declarados `fixture_blind` y `external_holdout_used` del adaptador describen el linaje firmado por sus custodios en el expediente externo. Verificar esa declaración y la calidad de su custodia requiere abrir la constancia original ante el árbitro. La firma permite detectar un cambio posterior del expediente.
+
+## Instrumento, estimandos y comparadores
+
+- **Unidad y dominio.** Un bloque contiene los cinco brazos CN3 y los tres controles de pulso emparejados. Los bloques se generan o muestrean por unidad independiente. El reloj, entradas, ruidos comunes, sujeto y donantes compartidos entre brazos permanecen dentro del bloque. El tamaño, dominio de pulso, trayectoria prescrita y reglas de parada se congelan. Una unidad faltante, un ID repetido o una salida fuera del calendario exige cuarentena. Cada unidad de canal se expresa como margen normalizado en `[0,1]`, excepto el giro y las unidades de puerto declarados para efectos de ruta.
+- **Medición.** En cada brazo se captura el vector de siete canales `f` y, mediante un instrumento con calibración separada, la serie `serial_observations` de `Z_op`. El punto en `time_series.score_step` debe coincidir con `z_op`. La versión v1 evalúa protocolos en los que el pronóstico congelado `h(F)=F[0]` puede definirse antes de la exposición a `Z_op`; comprueba la concordancia de la coordenada registrada y el pronóstico serial con ese valor. Las seis escalas operacionales D1 tienen sus propios instrumentos. El adaptador legacy usa seis canales de calibración con alcance finito y conserva sus nombres de proxy; su compatibilidad no establece equivalencia con D1.
+- **Rivales.** Inscribir `history_free` y `uncoupled`, más cualquier familia adicional que cumpla el esquema de calibración v1. El primero construye una predicción competitiva usando una proyección preexistente de los puertos sin acceso a historia declarada (H). El segundo usa una proyección observable previa a la intervención de acoplamiento y no ejecuta la actualización cruzada. En la simulación ambos ajustan medias condicionales distintas por un canal binario con error 0.14 y 0.22. Para `input=0` rige el valor neutral preinscrito. Se recalculan todas las medias desde la partición de ajuste y sus pronósticos desde las covariables congeladas. Cada rival debe mejorar al predictor de media calibrada en suma de errores cuadrados y alcanzar `variance_ratio>=0.10`. Compartir calendario, horizonte, unidades capturadas, política de exclusión y presupuesto total verificable. Las restricciones a (H) y al bucle son parte de la clase inscrita. El control de réplica total admite el mismo vector de pronósticos y el mismo costo.
+- **Inferencia.** Para (z,hat zin[0,1]), la pérdida es ((z-hat z)^2+\lambda c), con el mismo costo por brazo para los modelos inscritos. Condicionalmente a pronósticos congelados, la diferencia de pérdidas de dos predictores fijos (a,b) tiene ancho (2|a-b|). Se obtienen cotas simultáneas de Hoeffding sobre los promedios de bloques, con los anchos declarados antes de observar (Z_{op}). Esta estimación se refiere al diseño de pronósticos evaluado y necesita independencia de los resultados entre bloques bajo ese diseño. Las muestras temporales solo aportan el respectivo agregado. La comprobación AR(1) deriva residuos de trayectorias observadas menos pronosticadas, llama a la cuasiverosimilitud gaussiana por bloque y evalúa el rezago de las innovaciones sin concatenar fronteras. El simulador usa innovaciones uniformes acotadas y quema inicial, por lo que el perfil gaussiano se reporta como diagnóstico. La prueba principal admite dependencia arbitraria dentro de bloque.
+- **Separabilidad operacional interna.** Un diagnóstico adicional ejecuta una decisión o abstención por bloque sobre la clase de pulso asignada. Usa los intervalos binomiales exactos de Paper X para cobertura y error condicional y los cuatro extremos para riesgo, con piso nulo dependiente del modelo de fuga inscrito. El conteo de permutaciones preserva el número de etiquetas por estrato y devuelve una fracción exacta. La inferencia de cobertura/riesgo supone bloques elegibles i.i.d. y la permutación asume intercambiabilidad condicional bajo su nulo. El presupuesto de fuga se justifica dentro de la simulación de asignación. Una aplicación externa requiere auditoría de fugas y del mecanismo de asignación.
+
+## `bridge_cn3_extension_v1`
+
+Grafo causal declarado: el brazo (I_H) modifica la historia (H), el brazo de plasticidad (I_L) cambia la actualización de (E), y ((P,H,E,U_{\rm futuro})) produce la trayectoria y sus lecturas (F,Z_{op}). El instrumento afecta la lectura, y la asignación y las claves de emparejamiento se inscriben antes de puntuar. Igual (P), entradas futuras, contexto, reloj y aleatoriedad por bloque permiten atribuir efectos a (I_H) si se verifica fidelidad y ausencia de interferencia entre bloques. El trasplante exige donante preinscrito y distinto, historia transferida y un (P) inicial conservado.
+
+Los brazos son `sham`, `erase`, `transplant`, `sham_off` y `erase_off`. Para cada brazo se computa (R_a=\min_r L_r(a)-L_h(a)). Requerir un límite inferior sobre `delta_base` para `sham`, sobre `delta_drop` para `sham-erase` y `sham_off-erase_off`, y sobre `delta_transplant` para `transplant-erase`. Los contrastes de diferencia de mínimos combinan intervalos marginales y emparejados por rival. La interacción de plasticidad se evalúa por equivalencia del contraste de (Z_{op}) dentro de `specificity_margin`. Un intervalo completamente del lado prohibido falsifica la conjunción en el diseño; si el intervalo cruza un umbral, la decisión queda inconclusa. Un digest físico distinto o linaje inválido es una violación del protocolo. Cuando se admite una réplica total al mismo costo, su brecha de pérdida es cero y (R_a\leq0) por el mínimo. Cerrar la familia sin ese rival no permite una conclusión sobre una clase más amplia.
+
+Los controles `no_pulse`, `feedback_off` y `sensing_off` prueban el pulso de Paper IX con (Q=I,g=1) y evaluación apagada. El contraste activo esperado a (t+2) es (\varepsilon_{\mathrm{fb}}\sigma h) giros. Se exige efecto mínimo en el instrumento y equivalencia con cero bajo el corte de retorno. Los contrastes de cuerpo a (t+3) y mundo a (t+4) se evalúan con tolerancia metrológica que distingue el efecto nominal de cero. El simulador verifica la conmutación truncación–desplazamiento sobre los prefijos de su restricción finita. El contrato de torre completo y el certificado global de Paper IX conservan sus hipótesis y dominios matemáticos.
+
+En la reserva sintética los presupuestos de error familiar son `0.0125` para rivales, CN3, pulso y asignación. El control de permutación tiene umbral `0.01`. El archivo registra brazos, límites, controles y paradas. La observación histórica `cn3_erased_history=false` con `3/5` semillas y el déficit `H4=-0.45` se conservan por separado. Para un uso externo, el instrumento, su calibración, los umbrales y una razón de potencia del tamaño deberán quedar inscritos con la misma información y presupuesto para los rivales y con controles de fuentes independientes. Una dependencia temporal entre bloques obliga a agrupar la fuente común en la unidad o inscribir otro diseño antes de adquirir la reserva.

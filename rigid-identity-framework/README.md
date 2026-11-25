@@ -79,6 +79,16 @@ Para compilar un paper individual, compilar su `main.tex` in situ con
 pdflatex+biber+pdflatex (los papers usan `../../release/references.bib` por ruta
 relativa al tier raíz del repo git).
 
+## Campaña empírica y preregistros
+
+El Frente D reúne la [guía de campaña](docs/protocols/EXTERNAL_EMPIRICAL_CAMPAIGN_MINIMAL.md),
+las [especificaciones de medición](docs/measurement_specs/RUNTIME_BINDING_GAP.md)
+y los [14 contratos prospectivos](docs/preregistrations/FRONT_D_PROSPECTIVE_PROTOCOLS_v1.md).
+La inferencia de Paper X usa una decisión por bloque independiente. La verificación
+del puente certifica H1–H4 sobre un dominio finito declarado y exhaustivo. La
+campaña de prueba usa datos sintéticos y mantiene `external_support_certified=false`.
+[Ejecución y verificación](docs/ai-platform-outputs/repair-plans/FRENTE_D_FRONTERA_CIENTIFICA_2026-11-24/EJECUCION.md).
+
 ## Lean4
 
 El paquete autónomo está en [lean/](lean/README.md), con toolchain Lean 4.31.0,

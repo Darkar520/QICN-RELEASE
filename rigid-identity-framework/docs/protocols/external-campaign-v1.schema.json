@@ -1,0 +1,284 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "QICN external campaign v1 assembled document model",
+  "description": "Each named artifact and phase record is stored separately. Cross-file hashes, signatures, exact arm sets and analytic checks are validated by the executable kit.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "design",
+    "calibration",
+    "schedule",
+    "predictions",
+    "observations_sealed",
+    "label_commitment",
+    "acquisition_lineage",
+    "blind_scores",
+    "labels",
+    "records",
+    "trust"
+  ],
+  "properties": {
+    "design": {
+      "$ref": "#/$defs/design"
+    },
+    "calibration": {
+      "$ref": "#/$defs/calibration"
+    },
+    "schedule": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/scheduleRow"
+      }
+    },
+    "predictions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/prediction"
+      }
+    },
+    "observations_sealed": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/observation"
+      }
+    },
+    "label_commitment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label_sha256"
+      ],
+      "properties": {
+        "label_sha256": {
+          "$ref": "#/$defs/digest"
+        }
+      }
+    },
+    "acquisition_lineage": {
+      "$ref": "#/$defs/lineage"
+    },
+    "blind_scores": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/blindScore"
+      }
+    },
+    "labels": {
+      "$ref": "#/$defs/labels"
+    },
+    "records": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "$ref": "#/$defs/phaseRecord"
+      }
+    },
+    "trust": {
+      "$ref": "#/$defs/trust"
+    }
+  },
+  "$defs": {
+    "id": {"type": "string", "minLength": 1},
+    "digest": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "unit": {"type": "number", "minimum": 0, "maximum": 1},
+    "positive": {"type": "number", "exclusiveMinimum": 0},
+    "vote": {"enum": ["authorize_protocol_review", "veto", "request_revision"]},
+    "origin": {"enum": ["internal_dry_run_not_external_evidence", "external_candidate_unverified"]},
+    "phase": {"enum": ["freeze", "acquisition", "score", "unblind", "review"]},
+    "scoreArray": {"type": "array", "minItems": 5, "items": {"$ref": "#/$defs/unit"}},
+    "F": {"type": "array", "minItems": 7, "maxItems": 7, "items": {"$ref": "#/$defs/unit"}},
+    "forecasts": {"type": "object", "minProperties": 2, "additionalProperties": {"$ref": "#/$defs/unit"}},
+    "inputs": {"type": "object", "minProperties": 2, "additionalProperties": {"enum": [-1, 0, 1]}},
+    "costs": {"type": "object", "minProperties": 2, "additionalProperties": {"type": "number", "minimum": 0}},
+    "phaseRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema", "type", "campaign_id", "origin", "previous_sha256", "issued_at", "artifacts", "signature_base64"],
+      "properties": {
+        "schema": {"const": "qicn.external-campaign.v1"},
+        "type": {"$ref": "#/$defs/phase"},
+        "campaign_id": {"$ref": "#/$defs/id"},
+        "origin": {"$ref": "#/$defs/origin"},
+        "previous_sha256": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/digest"}]},
+        "issued_at": {"type": "string", "format": "date-time"},
+        "artifacts": {"type": "object", "additionalProperties": {"$ref": "#/$defs/digest"}},
+        "signature_base64": {"type": "string", "pattern": "^[A-Za-z0-9+/]{86}==$"},
+        "decision": {"$ref": "#/$defs/vote"},
+        "rationale": {"$ref": "#/$defs/id"}
+      },
+      "if": {"properties": {"type": {"const": "review"}}},
+      "then": {"required": ["decision", "rationale"]},
+      "else": {"not": {"anyOf": [{"required": ["decision"]}, {"required": ["rationale"]}]}}
+    },
+    "trust": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema", "role_public_keys", "freeze_record_sha256"],
+      "properties": {
+        "schema": {"const": "qicn.external-campaign-trust.v1"},
+        "role_public_keys": {
+          "type": "object", "required": ["freeze", "acquisition", "score", "unblind", "review"],
+          "maxProperties": 5, "additionalProperties": {"type": "string", "minLength": 1}
+        },
+        "freeze_record_sha256": {"$ref": "#/$defs/digest"}
+      }
+    },
+    "lineage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "calibration_source_id", "reserve_source_id", "instrument_id", "labels_custody", "acquisition_receipt_sha256"],
+      "properties": {
+        "kind": {"enum": ["separate_simulator_stream", "independent_external_attested"]},
+        "calibration_source_id": {"$ref": "#/$defs/id"},
+        "reserve_source_id": {"$ref": "#/$defs/id"},
+        "instrument_id": {"$ref": "#/$defs/id"},
+        "labels_custody": {"const": "unblind"},
+        "acquisition_receipt_sha256": {"$ref": "#/$defs/digest"}
+      }
+    },
+    "calibration": {
+      "type": "object", "additionalProperties": false,
+      "required": ["schema", "source_id", "h", "rivals", "calibration_mean", "calibration_blocks"],
+      "properties": {
+        "schema": {"const": "qicn.campaign-calibration.v1"},
+        "source_id": {"$ref": "#/$defs/id"},
+        "h": {"const": {"coordinate": 0}},
+        "rivals": {
+          "type": "object", "required": ["history_free", "uncoupled"],
+          "additionalProperties": {
+            "type": "object", "additionalProperties": false, "required": ["model", "lookup", "neutral"],
+            "properties": {
+              "model": {"const": "calibrated_binary_conditional_mean"},
+              "lookup": {"$ref": "#/$defs/forecasts", "required": ["-1", "1"], "maxProperties": 2},
+              "neutral": {"const": 0.5}
+            }
+          }
+        },
+        "calibration_mean": {"$ref": "#/$defs/unit"},
+        "calibration_blocks": {
+          "type": "array", "minItems": 20,
+          "items": {"type": "object", "additionalProperties": false, "required": ["id", "inputs", "score"],
+            "properties": {
+              "id": {"$ref": "#/$defs/id"}, "score": {"$ref": "#/$defs/unit"},
+              "inputs": {"$ref": "#/$defs/inputs", "additionalProperties": {"enum": [-1, 1]}}
+            }}
+        }
+      }
+    },
+    "design": {
+      "type": "object", "additionalProperties": false,
+      "required": ["schema", "evidence_label", "evaluator_sha256", "instrument_role", "alpha", "minimum_margin",
+        "minimum_pulse_contrast", "response_noise_sigma", "mi_ceiling", "tolerance_budget", "time_series", "pulse",
+        "assignment_risk", "missingness", "stopping", "rival_ids", "cn3", "bridge_model", "types", "theorem_anchors"],
+      "properties": {
+        "schema": {"const": "qicn.campaign-design.v1"}, "evidence_label": {"$ref": "#/$defs/origin"},
+        "evaluator_sha256": {"$ref": "#/$defs/digest"}, "instrument_role": {"$ref": "#/$defs/id"},
+        "alpha": {"$ref": "#/$defs/positive", "maximum": 0.05},
+        "minimum_margin": {"$ref": "#/$defs/positive", "maximum": 1},
+        "minimum_pulse_contrast": {"$ref": "#/$defs/positive", "maximum": 1},
+        "response_noise_sigma": {"$ref": "#/$defs/positive", "maximum": 1},
+        "mi_ceiling": {"$ref": "#/$defs/positive", "maximum": 0.8},
+        "tolerance_budget": {"$ref": "#/$defs/positive", "maximum": 1},
+        "time_series": {"type": "object", "required": ["kind", "ar1_within_block", "rho", "time_points", "score_step"],
+          "additionalProperties": false, "properties": {
+            "kind": {"const": "independent_matched_blocks"}, "ar1_within_block": {"const": true},
+            "rho": {"type": "number", "exclusiveMinimum": -0.98, "exclusiveMaximum": 0.98},
+            "time_points": {"type": "integer", "minimum": 5}, "score_step": {"const": 2}
+          }},
+        "pulse": {"type": "object", "minProperties": 7, "maxProperties": 7,
+          "required": ["negative_equivalence_margin", "return_gain", "sensing_gain", "amplitude", "beta", "path_tolerance", "readout_phase_scale"],
+          "additionalProperties": {"$ref": "#/$defs/positive"}},
+        "assignment_risk": {"type": "object", "additionalProperties": false,
+          "required": ["gamma", "abstain_radius", "cut", "minimum_coverage", "margin", "permutation_alpha", "leak_model", "leak_cap"],
+          "properties": {
+            "gamma": {"$ref": "#/$defs/unit", "minimum": 0.5}, "abstain_radius": {"$ref": "#/$defs/unit"},
+            "cut": {"$ref": "#/$defs/unit", "exclusiveMinimum": 0, "exclusiveMaximum": 1},
+            "minimum_coverage": {"$ref": "#/$defs/positive", "maximum": 1}, "margin": {"$ref": "#/$defs/positive", "maximum": 1},
+            "permutation_alpha": {"$ref": "#/$defs/positive", "exclusiveMaximum": 0.05},
+            "leak_model": {"enum": ["clean", "coupling"]}, "leak_cap": {"$ref": "#/$defs/unit"}
+          }},
+        "missingness": {"const": "quarantine_missing_or_out_of_schedule"}, "stopping": {"const": "fixed_independent_block_count"},
+        "rival_ids": {"type": "array", "minItems": 2, "uniqueItems": true, "items": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"}},
+        "cn3": {"type": "object", "additionalProperties": false,
+          "required": ["protocol", "independent_blocks", "delta_base", "delta_drop", "delta_transplant", "specificity_margin", "cost_weight"],
+          "properties": {
+            "protocol": {"const": "bridge_cn3_extension_v1"}, "independent_blocks": {"type": "integer", "minimum": 20},
+            "delta_base": {"$ref": "#/$defs/positive"}, "delta_drop": {"$ref": "#/$defs/positive"},
+            "delta_transplant": {"$ref": "#/$defs/positive"}, "specificity_margin": {"$ref": "#/$defs/positive"},
+            "cost_weight": {"$ref": "#/$defs/positive"}
+          }},
+        "bridge_model": {"$ref": "#/$defs/finiteBridge"}, "prefix_restriction_checks": {"type": "integer", "minimum": 1},
+        "types": {"type": "object", "additionalProperties": false, "required": ["internal_perturbations", "external_witnesses"],
+          "properties": {
+            "internal_perturbations": {"type": "array", "minItems": 1, "items": {
+              "type": "object", "additionalProperties": false, "required": ["id", "metric"],
+              "properties": {"id": {"$ref": "#/$defs/id"}, "metric": {"$ref": "#/$defs/id"}}}},
+            "external_witnesses": {"type": "array", "minItems": 1, "items": {
+              "type": "object", "additionalProperties": false, "required": ["id", "origin"],
+              "properties": {"id": {"$ref": "#/$defs/id"}, "origin": {"$ref": "#/$defs/origin"}}}}
+          }},
+        "theorem_anchors": {"type": "object", "required": ["H1", "H2", "H3", "H4"], "maxProperties": 4,
+          "additionalProperties": {"$ref": "#/$defs/id"}}
+      }
+    },
+    "sixInvariants": {
+      "type": "object", "required": ["I_per", "I_id", "I_cont", "I_diff", "I_int", "I_leg"], "maxProperties": 6,
+      "additionalProperties": {"type": "number"}
+    },
+    "finiteBridge": {
+      "type": "object", "additionalProperties": false, "required": ["states", "epsilon", "decision"],
+      "properties": {
+        "states": {"type": "array", "minItems": 2, "items": {
+          "type": "object", "additionalProperties": false, "required": ["id", "observationId", "latent", "invariants", "target"],
+          "properties": {
+            "id": {"$ref": "#/$defs/id"}, "observationId": {"$ref": "#/$defs/id"},
+            "latent": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/unit"}},
+            "invariants": {"$ref": "#/$defs/sixInvariants", "additionalProperties": {"$ref": "#/$defs/unit"}},
+            "target": {"enum": [0, 1]}
+          }}},
+        "epsilon": {"$ref": "#/$defs/sixInvariants", "additionalProperties": {"$ref": "#/$defs/unit"}},
+        "decision": {"type": "object", "additionalProperties": false, "required": ["weights", "threshold"],
+          "properties": {"weights": {"$ref": "#/$defs/sixInvariants"}, "threshold": {"type": "number"}}}
+      }
+    },
+    "scheduleRow": {"type": "object", "additionalProperties": false, "required": ["id", "unit"],
+      "properties": {"id": {"$ref": "#/$defs/id"}, "unit": {"const": "normalized phase-score"}}},
+    "prediction": {"type": "object", "additionalProperties": false,
+      "required": ["id", "fitted_prediction", "rival_predictions", "rival_inputs", "qicn_cost", "rival_costs", "serial_predictions"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"}, "fitted_prediction": {"$ref": "#/$defs/unit"}, "rival_predictions": {"$ref": "#/$defs/forecasts"},
+        "rival_inputs": {"$ref": "#/$defs/inputs"}, "qicn_cost": {"type": "number", "minimum": 0},
+        "rival_costs": {"$ref": "#/$defs/costs"}, "serial_predictions": {"$ref": "#/$defs/scoreArray"}
+      }},
+    "observation": {"type": "object", "additionalProperties": false, "required": ["id", "f", "z_op", "serial_observations"],
+      "properties": {"id": {"$ref": "#/$defs/id"}, "f": {"$ref": "#/$defs/F"}, "z_op": {"$ref": "#/$defs/unit"},
+        "serial_observations": {"$ref": "#/$defs/scoreArray"}}},
+    "blindScore": {"type": "object", "minProperties": 10, "maxProperties": 10,
+      "required": ["id", "f", "z_op", "serial_observations", "fitted_prediction", "rival_predictions", "rival_inputs",
+        "qicn_cost", "rival_costs", "serial_predictions"]},
+    "labels": {"type": "object", "additionalProperties": false, "required": ["salt", "blocks"],
+      "properties": {"salt": {"$ref": "#/$defs/digest"}, "blocks": {"type": "array", "minItems": 20,
+        "items": {"$ref": "#/$defs/matchedBlock"}}}},
+    "matchedBlock": {"type": "object", "additionalProperties": false,
+      "required": ["id", "assigned_class", "exchangeability_group", "donor_id", "donor_history_sha256", "arms"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"}, "assigned_class": {"enum": [0, 1]}, "exchangeability_group": {"$ref": "#/$defs/id"},
+        "donor_id": {"$ref": "#/$defs/id"}, "donor_history_sha256": {"$ref": "#/$defs/digest"},
+        "arms": {"type": "array", "minItems": 8, "maxItems": 8, "items": {"$ref": "#/$defs/arm"}}
+      }},
+    "arm": {"type": "object", "additionalProperties": false,
+      "required": ["id", "name", "plasticity", "physical_sha256", "future_input_sha256", "context_sha256", "clock_randomness_sha256", "history_sha256"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "name": {"enum": ["sham", "erase", "transplant", "sham_off", "erase_off", "no_pulse", "feedback_off", "sensing_off"]},
+        "plasticity": {"enum": ["on", "off"]}, "physical_sha256": {"$ref": "#/$defs/digest"},
+        "future_input_sha256": {"$ref": "#/$defs/digest"}, "context_sha256": {"$ref": "#/$defs/digest"},
+        "clock_randomness_sha256": {"$ref": "#/$defs/digest"}, "history_sha256": {"$ref": "#/$defs/digest"}
+      }}
+  }
+}

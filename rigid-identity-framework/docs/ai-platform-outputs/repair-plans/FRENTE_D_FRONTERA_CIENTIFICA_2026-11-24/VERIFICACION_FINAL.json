@@ -1,0 +1,689 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at_utc": "2026-11-25T05:17:35.496358+00:00",
+  "base_commit": "ea50e331eb4820ca067f61f3fa98b47dc83b2929",
+  "branch": "codex/frente-d-frontera-cientifica",
+  "result": "PASS",
+  "external_support_certified": false,
+  "code_verification_scope": "Operational implementation, synthetic feasibility and preserved legacy decisions",
+  "environment": {
+    "candidate": "E:/QICN-PRESERVACION/2026-11-24-frente-d/candidate",
+    "temporary_root": "E:/QICN-PRESERVACION/tmp-d",
+    "governance_blinded": true,
+    "node_version": "v24.6.0"
+  },
+  "exact_snapshot": {
+    "files": 1050,
+    "path": "E:/QICN-PRESERVACION/2026-11-24-frente-d/snapshot-sha256.json",
+    "sha256": "1b281b1476b3ce18cff91d3734b3213c5f2e138f2f9afe4472d37a7e2f1de679",
+    "junction_copied": false,
+    "receipt_added_after_verification": true
+  },
+  "conservation": {
+    "frozen": 82,
+    "historic_contracts_and_fixtures": 5,
+    "academic_sources_and_pdfs": {
+      ".pdf": 52,
+      ".tex": 38,
+      ".lean": 75
+    },
+    "academic_total": 165,
+    "coverage_counts": {
+      "EXACT_MATCH": 39,
+      "FINITE_OR_PARTIAL_KERNEL": 64,
+      "PENDING_MATHLIB": 343,
+      "EMPIRICAL_OR_PROTOCOL_BOUNDED": 16
+    },
+    "coverage_targets": 462,
+    "coverage_sha256": "f2d2bad23755065666149b4f4c386eda9379377a3d747e50f47efc96a6082523",
+    "fcr": 952,
+    "fcr_sha256": "0f941adb51e8a2d8b5c8eb63a057ac902d5afa9a8b622b8d1f43999201a58600",
+    "macros": 383,
+    "macros_sha256": "3aad745b88f02c7b4eb83dd0cb85df4a344143363fb4ad5d7b3a021fc54827eb",
+    "active_lean_sources": 72,
+    "lean_reelaborated_in_this_phase": false
+  },
+  "root_checks": [
+    3,
+    3
+  ],
+  "mathematical_regressions": [
+    38,
+    38
+  ],
+  "prospective_contracts": {
+    "predictions": 14,
+    "required_sections_per_prediction": 8,
+    "negative_contract_mutations": 6
+  },
+  "cli_reproduction": {
+    "score": {
+      "path": "E:/QICN-PRESERVACION/2026-11-24-frente-d/cli-reproduction/blind.log",
+      "sha256": "cac40cc872d6db85a0ac3c74e22b822084b79eaed0fa43ea28961cf70e1c3ffe"
+    },
+    "opened_label_quarantine": {
+      "path": "E:/QICN-PRESERVACION/2026-11-24-frente-d/cli-reproduction/quarantine.log",
+      "sha256": "1bb5fb6f928abc3ef28de57bd7598a0092683ced390d419a4dbaeaca10eb3ace"
+    },
+    "evaluate": {
+      "path": "E:/QICN-PRESERVACION/2026-11-24-frente-d/cli-reproduction/evaluation.log",
+      "sha256": "6d39cba55801e3c7304f6088aed70a9da8ad0d8e4a8a01f2c8f305d235bb18fd"
+    },
+    "fingerprint": "5814dd9794ef928767990fa49b10f6b0cb1b45c2f1e80c10d87055e6ac90586b"
+  },
+  "commands": [
+    {
+      "gate": "root-canonical-integrity",
+      "args": [
+        "node",
+        "scripts/verify-canonical-integrity.cjs"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 0.25,
+      "log": "E:\\QICN-PRESERVACION\\2026-11-24-frente-d\\logs\\root-canonical-integrity.log",
+      "log_sha256": "ce28f524bd4acf2253b799192f23a50ab1979cbccb5c4be483a9bfab358f5151",
+      "output_tail": [
+        "    \"upstream_pin_status\": \"resolved\"",
+        "  },",
+        "  \"failures\": [],",
+        "  \"warnings\": [],",
+        "  \"provenance_notes\": [",
+        "    \"working_tree_not_clean_at_hardening_start\"",
+        "  ]",
+        "}"
+      ]
+    },
+    {
+      "gate": "root-claim-registry",
+      "args": [
+        "node",
+        "scripts/verify-claim-registry.cjs"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 0.139,
+      "log": "E:\\QICN-PRESERVACION\\2026-11-24-frente-d\\logs\\root-claim-registry.log",
+      "log_sha256": "00b3c8c2b03ae189119ef9b044c94859c3c4926d525edcb1c2d9b1dbca96f990",
+      "output_tail": [
+        "  \"counts\": {",
+        "    \"entries\": 17,",
+        "    \"unique_ids\": 17,",
+        "    \"allowed_classes\": 6",
+        "  },",
+        "  \"failures\": [],",
+        "  \"warnings\": []",
+        "}"
+      ]
+    },
+    {
+      "gate": "root-canonical-release",
+      "args": [
+        "node",
+        "scripts/verify-canonical-release.cjs"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 1.229,
+      "log": "E:\\QICN-PRESERVACION\\2026-11-24-frente-d\\logs\\root-canonical-release.log",
+      "log_sha256": "34c978b18c4bb08ccf40aaf67cae10339fbfa34044a68b5e3c3ef092d6d103e6",
+      "output_tail": [
+        "  \"status\": \"PASS\",",
+        "  \"bundle\": {",
+        "    \"bundleDir\": \"_build/canonical_release_bundle_2026-11-25T05-10-16-027Z\",",
+        "    \"manifestPath\": \"_build/canonical_release_bundle_2026-11-25T05-10-16-027Z/canonical_release_manifest.json\"",
+        "  },",
+        "  \"failures\": [],",
+        "  \"warnings\": []",
+        "}"
+      ]
+    },
+    {
+      "gate": "validate-corpus",
+      "args": [
+        "node",
+        "scripts/validate-corpus.js"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 0.457,
+      "log": "E:\\QICN-PRESERVACION\\2026-11-24-frente-d\\logs\\validate-corpus.log",
+      "log_sha256": "6c629b2b2cab3f9ff3ddf5c8162838144af85b1d9e9a3241eb719e61571e9483",
+      "output_tail": [
+        "- Conditional-status entries: 410",
+        "- Heuristic-status entries: 156",
+        "- Active macro-collision entries: 0",
+        "- Active macro-collision groups: 0",
+        "## Blockers",
+        "None.",
+        "## Warnings",
+        "None."
+      ]
+    },
+    {
+      "gate": "validate-macros",
+      "args": [
+        "node",
+        "scripts/validate-macros.js"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 0.135,
+      "log": "E:\\QICN-PRESERVACION\\2026-11-24-frente-d\\logs\\validate-macros.log",
+      "log_sha256": "5d7b3de0423a6c44b4db5a1a2067ecd1d6f79de867531eee58ad0ae86578026b",
+      "output_tail": [
+        "- Macro entries: 383",
+        "- Canonical macro entries: 40",
+        "- Blockers: 0",
+        "- Warnings: 0",
+        "## Blockers",
+        "None.",
+        "## Warnings",
+        "None."
+      ]
+    },
+    {
+      "gate": "validate-prediction-registry",
+      "args": [
+        "node",
+        "scripts/validate-prediction-registry.js"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 0.125,
+      "log": "E:\\QICN-PRESERVACION\\2026-11-24-frente-d\\logs\\validate-prediction-registry.log",
+      "log_sha256": "928fe8408512b9386a02cc8b3a90aab153bb9a0c9d1f6e66a6b6d100e2a3e5fd",
+      "output_tail": [
+        "Validated 14 predictions, 0 errors.",
+        "Prediction canon map: 11 LaTeX rows, 1 registry extension(s)."
+      ]
+    },
+    {
+      "gate": "validate-preregistration-coverage",
+      "args": [
+        "node",
+        "scripts/validate-preregistration-coverage.js"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 0.127,
+      "log": "E:\\QICN-PRESERVACION\\2026-11-24-frente-d\\logs\\validate-preregistration-coverage.log",
+      "log_sha256": "8127b1b80ed3b457b46ff779e1136c8721ae268fe4e5af7c3119336836a428ec",
+      "output_tail": [
+        "[PASS] 14/14 predictions have preregistration coverage.",
+        "[PASS] 14 prospective protocols contain all 8 sections."
+      ]
+    },
+    {
+      "gate": "verify-prose-sync",
+      "args": [
+        "C:\\Users\\irisp\\AppData\\Local\\hermes\\hermes-agent\\venv\\Scripts\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "scripts/verify-prose-sync.py"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 0.567,
+      "log": "E:\\QICN-PRESERVACION\\2026-11-24-frente-d\\logs\\verify-prose-sync.log",
+      "log_sha256": "bbc6288f19c43f5988dce3b146598c9054c2a0613f5c499909b69624bba8a63d",
+      "output_tail": [
+        "      \"labels\": 61",
+        "    }",
+        "  ],",
+        "  \"errors\": [],",
+        "  \"manual_reference_review\": [],",
+        "  \"scope\": \"Encoding, stale assertion snippets, local refs and interpretation sections only; mathematical review remains required.\",",
+        "  \"external_support_certified\": false",
+        "}"
+      ]
+    },
+    {
+      "gate": "verify-lean-coverage",
+      "args": [
+        "C:\\Users\\irisp\\AppData\\Local\\hermes\\hermes-agent\\venv\\Scripts\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "scripts/verify-lean-coverage.py"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 0.482,
+      "log": "E:\\QICN-PRESERVACION\\2026-11-24-frente-d\\logs\\verify-lean-coverage.log",
+      "log_sha256": "181c879f2b98a58e44120a4b57fcf48685e0ed6153e16b3255d04a84d0f40724",
+      "output_tail": [
+        "    \"FINITE_OR_PARTIAL_KERNEL\": 64,",
+        "    \"PENDING_MATHLIB\": 343,",
+        "    \"EMPIRICAL_OR_PROTOCOL_BOUNDED\": 16",
+        "  },",
+        "  \"public_lean_declarations\": 799,",
+        "  \"scope\": \"ID/hash/symbol bookkeeping; semantic fidelity requires mathematical review\",",
+        "  \"external_support_certified\": false",
+        "}"
+      ]
+    },
+    {
+      "gate": "verify-math-regressions",
+      "args": [
+        "C:\\Users\\irisp\\AppData\\Local\\hermes\\hermes-agent\\venv\\Scripts\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "scripts/verify-math-regressions.py"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 176.573,
+      "log": "E:\\QICN-PRESERVACION\\2026-11-24-frente-d\\logs\\verify-math-regressions.log",
+      "log_sha256": "f773fb0f81b0fa6795bb3c88ef8f1c846612455a20e9f55e9d52db6a1e48015a",
+      "output_tail": [
+        "../RUTA3_NO_VACUIDAD_ESTABILIDAD_2026-11-12/check_wedge_stability.py: PASS",
+        "../RUTA3_NO_VACUIDAD_ESTABILIDAD_2026-11-12/check_native_subfp.py: PASS",
+        "../ETAPA1_BASECORE_PAPERS_I_III_2026-11-14/check_etapa1_foundations.py: PASS",
+        "../ETAPA2_PAPERS_IV_X_BRIDGE_MONOLITH_2026-11-14/check_etapa2_downstream.py: PASS",
+        "../FASE_CIENTIFICA_ATOMICO_PUENTE_2026-11-17/check_atomic_coupled.py: PASS",
+        "../DESEMPATE_HIBRIDO_2026-11-18/check_late_transcript.py: PASS",
+        "../FRENTE_A1_NUCLEO_MATEMATICO_2026-11-23/check_frente_a_math.py: PASS",
+        "../FRENTE_A2_CONTRATOS_Y_PRUEBAS_2026-11-23/check_frente_a2_math.py: PASS"
+      ]
+    },
+    {
+      "gate": "lint-nonclaims",
+      "args": [
+        "node",
+        "scripts/lint-nonclaims.js"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 1.752,
+      "log": "E:\\QICN-PRESERVACION\\2026-11-24-frente-d\\logs\\lint-nonclaims.log",
+      "log_sha256": "d3004736e3497501c68f5ee2c7180ba7339f64aae0a5cc5db1c2fff4cf06c5ff",
+      "output_tail": [
+        "Non-claim lint: 0 violations."
+      ]
+    },
+    {
+      "gate": "audit-semantic-inflation",
+      "args": [
+        "node",
+        "scripts/audit-semantic-inflation.js"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 0.44,
+      "log": "E:\\QICN-PRESERVACION\\2026-11-24-frente-d\\logs\\audit-semantic-inflation.log",
+      "log_sha256": "217f63cbfdf71f33a1d2552a4535cb3ba512d4942458ce12b1a34d773ac12b9a",
+      "output_tail": [
+        "Semantic inflation audit v40: PASS; files=326; below_threshold=consciousness,phenomenal,subjective,moral_status; report=docs/SEMANTIC_INFLATION_AUDIT_v40.md"
+      ]
+    },
+    {
+      "gate": "front-d-unit-tests",
+      "args": [
+        "node",
+        "--test",
+        "scripts/test-independent-block-inference.js",
+        "scripts/test-operational-measurements.js",
+        "scripts/test-prospective-preregistration.js"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 0.444,
+      "log": "E:\\QICN-PRESERVACION\\2026-11-24-frente-d\\logs\\front-d-unit-tests.log",
+      "log_sha256": "74e2957b6cb4ec2871d771974526dcaa443d7db3136b836d2248198956d251d5",
+      "output_tail": [
+        "ℹ tests 7",
+        "ℹ suites 0",
+        "ℹ pass 7",
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ todo 0",
+        "ℹ duration_ms 315.0414"
+      ]
+    },
+    {
+      "gate": "front-d-dry-run",
+      "args": [
+        "node",
+        "scripts/run-external-campaign-kit.js",
+        "--self-test",
+        "--output",
+        "E:\\QICN-PRESERVACION\\2026-11-24-frente-d\\dry-run-final"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 147.676,
+      "log": "E:\\QICN-PRESERVACION\\2026-11-24-frente-d\\logs\\front-d-dry-run.log",
+      "log_sha256": "d3c68b3bde6952450c567cb1878a37ac538ab26a15a0156d21842db202aad843",
+      "output_tail": [
+        "      \"expected\": \"BLOCKED_BLINDING_QUARANTINE\",",
+        "      \"blocked\": true,",
+        "      \"blocking_reasons\": [",
+        "        \"BLOCKED_BLINDING_QUARANTINE\"",
+        "      ]",
+        "    }",
+        "  ]",
+        "}"
+      ]
+    },
+    {
+      "gate": "front-d-campaign-schema",
+      "args": [
+        "C:\\Users\\irisp\\AppData\\Local\\hermes\\hermes-agent\\venv\\Scripts\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "E:\\QICN-PRESERVACION\\2026-11-24-frente-d\\check-campaign-schema.py",
+        "E:\\QICN-PRESERVACION\\2026-11-24-frente-d\\candidate\\rigid-identity-framework",
+        "E:\\QICN-PRESERVACION\\2026-11-24-frente-d\\dry-run-final"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 48.984,
+      "log": "E:\\QICN-PRESERVACION\\2026-11-24-frente-d\\logs\\front-d-campaign-schema.log",
+      "log_sha256": "ba7166c784a86b6bbc1acebdf6871cc037cdaa1e959e4c31e7a3ffeab4e20904",
+      "output_tail": [
+        "[PASS] Campaign schema and positive bundle, 2048 blocks, 16384 scores"
+      ]
+    },
+    {
+      "gate": "verify-release-isolated",
+      "args": [
+        "cmd.exe",
+        "/d",
+        "/c",
+        "npm.cmd",
+        "run",
+        "verify:release"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 47.17,
+      "log": "E:\\QICN-PRESERVACION\\2026-11-24-frente-d\\logs\\verify-release-isolated.log",
+      "log_sha256": "938a379f0bce4c93e2489737e73918172a2ba3d4f9db0815195c59f2429ba19f",
+      "output_tail": [
+        "> qicn-rigid-identity-framework@0.0.0-fcr verify:all-legacy",
+        "> node scripts/legacy/run-all-legacy-verifications.js",
+        "V35 all legacy verification: PASS; passed=6/6",
+        "npm notice",
+        "npm notice New minor version of npm available! 11.5.1 -> 11.21.3",
+        "npm notice Changelog: https://github.com/npm/cli/releases/tag/v11.21.3",
+        "npm notice To update run: npm install -g npm@11.21.3",
+        "npm notice"
+      ]
+    }
+  ],
+  "legacy_release": {
+    "passed": 6,
+    "total": 6,
+    "path": "E:/QICN-PRESERVACION/2026-11-24-frente-d/candidate/rigid-identity-framework/docs/reports/V35_ALL_LEGACY_VERIFICATION.json",
+    "sha256": "d9b2a7b2dbcafed174cadf97c8735956237673c4c79dbea55fef408c7f71087f",
+    "raw_adjudications": {
+      "v26": {
+        "path": "E:/QICN-PRESERVACION/2026-11-24-frente-d/candidate/rigid-identity-framework/docs/reports/SESSION_ZERO_SYNTHETIC_FIXTURE_ADJUDICATION_v26.json",
+        "sha256": "0214f4686b4fb2fb6bb36af0270125f6626b2e83c60ee11b18392e0d88d518b7",
+        "result": "PASS",
+        "verdict": "INTERNAL_DIAGNOSTIC_PASS_SYNTHETIC_ONLY",
+        "blocking_reasons": [],
+        "external_support_certified": false
+      },
+      "v27": {
+        "path": "E:/QICN-PRESERVACION/2026-11-24-frente-d/candidate/rigid-identity-framework/docs/reports/SESSION_ZERO_SYNTHETIC_FIXTURE_ADJUDICATION_v27.json",
+        "sha256": "a399310559da01db3797b5f3fa872a104cea08cc548423633597f9390908de4e",
+        "result": "PASS",
+        "verdict": "BLOCKED_MULTIPLE_GATES",
+        "blocking_reasons": [
+          "BLOCKED_AFFINE_LEAKAGE",
+          "BLOCKED_MI_LEAKAGE",
+          "BLOCKED_STRAW_MAN_RIVAL"
+        ],
+        "external_support_certified": false
+      },
+      "v28": {
+        "path": "E:/QICN-PRESERVACION/2026-11-24-frente-d/candidate/rigid-identity-framework/docs/reports/SESSION_ZERO_SYNTHETIC_FIXTURE_ADJUDICATION_v28.json",
+        "sha256": "fc7094d066d2b9b6e5dc18e9cf233ab4bd8c621a5e3d7804937aeb813ace3120",
+        "result": "PASS",
+        "verdict": "BLOCKED_MULTIPLE_GATES",
+        "blocking_reasons": [
+          "BLOCKED_AFFINE_LEAKAGE",
+          "BLOCKED_MI_LEAKAGE_MILLER_MADOW",
+          "BLOCKED_STRAW_MAN_RIVAL",
+          "BLOCKED_TEMPORAL_DEPENDENCE_STRICT"
+        ],
+        "external_support_certified": false
+      },
+      "v30": {
+        "path": "E:/QICN-PRESERVACION/2026-11-24-frente-d/candidate/rigid-identity-framework/docs/reports/SESSION_ZERO_SYNTHETIC_FIXTURE_ADJUDICATION_v30.json",
+        "sha256": "62986937e1258a277acb28e69e71bc89b783f964004dd0af6ff2d5cc52d39f12",
+        "result": "PASS",
+        "verdict": "BLOCKED_MULTIPLE_GATES",
+        "blocking_reasons": [
+          "BLOCKED_AFFINE_LEAKAGE",
+          "BLOCKED_MI_LEAKAGE_MILLER_MADOW",
+          "BLOCKED_STRAW_MAN_RIVAL",
+          "BLOCKED_TEMPORAL_DEPENDENCE_STRICT"
+        ],
+        "external_support_certified": false
+      },
+      "v31": {
+        "path": "E:/QICN-PRESERVACION/2026-11-24-frente-d/candidate/rigid-identity-framework/docs/reports/SESSION_ZERO_SYNTHETIC_FIXTURE_ADJUDICATION_v31.json",
+        "sha256": "007690727a189ae5a6521316243d3990cb3012a15edfcf41ec03e3f25f28112f",
+        "result": "PASS",
+        "verdict": "BLOCKED_FOUNDATION_FIRST_GATES",
+        "blocking_reasons": [
+          "BLOCKED_AFFINE_LEAKAGE",
+          "BLOCKED_MI_LEAKAGE_MILLER_MADOW",
+          "BLOCKED_STRAW_MAN_RIVAL",
+          "BLOCKED_TEMPORAL_DEPENDENCE_STRICT",
+          "BLOCKED_TYPE_CONFUSION",
+          "BLOCKED_CIRCULAR_CALIBRATION",
+          "BLOCKED_BRIDGE_HYPOTHESES_UNVERIFIED",
+          "BLOCKED_ESTIMATOR_UNVERIFIED",
+          "BLOCKED_STRAW_MAN_RIVAL_VARIANCE"
+        ],
+        "external_support_certified": false
+      }
+    }
+  },
+  "historic_controls": {
+    "cn3_erased_history": false,
+    "cn3_advantage_seed_count": [
+      3,
+      5
+    ],
+    "cn3_action_divergence_seed_count": [
+      3,
+      5
+    ],
+    "h4_margin_excess": -0.44999999999999996,
+    "cn3_source": {
+      "path": "C:/Users/irisp/OneDrive/Escritorio/qicn-framework-ordenado/rigid-identity-framework/docs/ai-platform-outputs/repair-plans/FASE_CIENTIFICA_ATOMICO_PUENTE_2026-11-17/CN3_ADDENDUM/CN3_SOURCE_CONTRACT.json",
+      "sha256": "3c20dda655e8957547862c78a245a8f1be400ab13916541a282d27021fa47969"
+    },
+    "h4_fixture": {
+      "path": "C:/Users/irisp/OneDrive/Escritorio/qicn-framework-ordenado/rigid-identity-framework/docs/fixtures/EXTERNAL_SESSION_ZERO_SYNTHETIC_FIXTURE_v27_BRIDGE_H2_H4_COMPLETION.json",
+      "sha256": "74a1da417473faef38ce2cf822f5fc7ffc31933a0517417b61217c41112f3aec"
+    }
+  },
+  "development_prototype": {
+    "blocks": 640,
+    "path": "E:/QICN-PRESERVACION/2026-11-24-frente-d/d2-run-01/suite-summary.json",
+    "sha256": "c00b37aca39c12b4a80cb2396924da6c38cb73be1bf2b845f644fbae21c5a854",
+    "technical_blockers": [
+      "BLOCKED_CN3_FALSIFICATION_OR_UNCERTAINTY",
+      "BLOCKED_BIDIRECTIONAL_ABLATION"
+    ]
+  },
+  "dry_run": {
+    "evidence_label": "internal_dry_run_not_external_evidence",
+    "external_support_certified": false,
+    "verdict": "TECHNICAL_GATES_CLEAR_INTERNAL_DRY_RUN",
+    "blockers": [],
+    "v31_blockers": [],
+    "v31_raw_verdict": "INTERNAL_DIAGNOSTIC_PASS_SYNTHETIC_ONLY",
+    "scope_gate": "BLOCKED_EXTERNAL_INDEPENDENCE_UNVERIFIED",
+    "positive_report": {
+      "path": "E:/QICN-PRESERVACION/2026-11-24-frente-d/dry-run-final/positive-report.json",
+      "sha256": "d6ba41ce1a57544abe1af35bd5a0f51079a366235a6ad11b982e6563c576b10a"
+    },
+    "suite": {
+      "path": "E:/QICN-PRESERVACION/2026-11-24-frente-d/dry-run-final/suite-summary.json",
+      "sha256": "35d7d836eba0699a981318edee2f09e609b15aa0dd8ca9a020c7ac434cea4e12"
+    },
+    "independent_simulated_blocks": 2048,
+    "arms_per_block": 8,
+    "prefix_restriction_checks": 320,
+    "positive_pulse_lower": 0.17235279791201918,
+    "feedback_off_interval": {
+      "estimate": 0,
+      "lower": -0.07764720208798083,
+      "upper": 0.07764720208798083
+    },
+    "cn3_protocol": "bridge_cn3_extension_v1",
+    "cn3_sham_margin_lower": 0.015058734880008817,
+    "cn3_erasure_drop_lower": 0.015058734880008817,
+    "cn3_transplant_gain_lower": 0.015108721883012627,
+    "cn3_plasticity_off_drop_lower": 0.015058734880008817,
+    "finite_h4_margin_excess": 0.2499994,
+    "rival_variance_ratios": {
+      "history_free": 0.4376303476019495,
+      "uncoupled": 0.353685304210912
+    },
+    "ar1": {
+      "pass": true,
+      "rho": 0.625,
+      "residual_lag1": 0.5594369577019485,
+      "innovation_lag1": 0.0015590594666067203,
+      "innovation_durbin_watson_within_blocks": 1.7416903269979136,
+      "ar1_gaussian_profile_quasilikelihood_sum_diagnostic": -62591.88198671505,
+      "independent_block_count": 2048
+    },
+    "total_replica_signed_margin": 0,
+    "negative_rejections": 27,
+    "negative_trials": 27,
+    "controls": [
+      {
+        "name": "affine_leakage",
+        "expected": "BLOCKED_AFFINE_LEAKAGE",
+        "blocked": true
+      },
+      {
+        "name": "miller_madow_leakage",
+        "expected": "BLOCKED_MI_LEAKAGE_MILLER_MADOW",
+        "blocked": true
+      },
+      {
+        "name": "straw_man",
+        "expected": "BLOCKED_STRAW_MAN_RIVAL",
+        "blocked": true
+      },
+      {
+        "name": "low_variance_rival",
+        "expected": "BLOCKED_STRAW_MAN_RIVAL_VARIANCE",
+        "blocked": true
+      },
+      {
+        "name": "unmodeled_ar1",
+        "expected": "BLOCKED_TEMPORAL_DEPENDENCE_STRICT",
+        "blocked": true
+      },
+      {
+        "name": "serial_between_blocks",
+        "expected": "BLOCKED_TEMPORAL_DEPENDENCE_STRICT",
+        "blocked": true
+      },
+      {
+        "name": "type_confusion",
+        "expected": "BLOCKED_TYPE_CONFUSION",
+        "blocked": true
+      },
+      {
+        "name": "missing_witness_type",
+        "expected": "BLOCKED_TYPE_CONFUSION",
+        "blocked": true
+      },
+      {
+        "name": "circular_fitting",
+        "expected": "BLOCKED_CIRCULAR_CALIBRATION",
+        "blocked": true
+      },
+      {
+        "name": "h2_fiber_oscillation",
+        "expected": "BLOCKED_ESTIMATOR_UNVERIFIED",
+        "blocked": true
+      },
+      {
+        "name": "h4_insufficient_margin",
+        "expected": "BLOCKED_ESTIMATOR_UNVERIFIED",
+        "blocked": true
+      },
+      {
+        "name": "complexity_without_identity",
+        "expected": "BLOCKED_BRIDGE_HYPOTHESES_UNVERIFIED",
+        "blocked": true
+      },
+      {
+        "name": "memory_without_integration",
+        "expected": "BLOCKED_BIDIRECTIONAL_ABLATION",
+        "blocked": true
+      },
+      {
+        "name": "report_without_dynamics",
+        "expected": "BLOCKED_BIDIRECTIONAL_ABLATION",
+        "blocked": true
+      },
+      {
+        "name": "paired_permutation",
+        "expected": "BLOCKED_CN3_FALSIFICATION_OR_UNCERTAINTY",
+        "blocked": true
+      },
+      {
+        "name": "block_label_permutation",
+        "expected": "BLOCKED_RANDOMIZED_BLOCK_RISK_OR_PERMUTATION",
+        "blocked": true
+      },
+      {
+        "name": "feedback_cut",
+        "expected": "BLOCKED_BIDIRECTIONAL_ABLATION",
+        "blocked": true
+      },
+      {
+        "name": "total_replica",
+        "expected": "BLOCKED_TOTAL_REPLICA_OR_INSUFFICIENT_MARGIN",
+        "blocked": true
+      },
+      {
+        "name": "preregistration_sha256",
+        "expected": "BLOCKED_PREREGISTRATION_SHA256",
+        "blocked": true
+      },
+      {
+        "name": "early_unblind",
+        "expected": "BLOCKED_BLINDING_QUARANTINE",
+        "blocked": true
+      },
+      {
+        "name": "refreeze_without_published_anchor",
+        "expected": "BLOCKED_PREREGISTRATION_FREEZE_ANCHOR",
+        "blocked": true
+      },
+      {
+        "name": "wrong_evaluator",
+        "expected": "BLOCKED_EVALUATOR_FINGERPRINT",
+        "blocked": true
+      },
+      {
+        "name": "compromised_block_independence",
+        "expected": "BLOCKED_CAMPAIGN_BLOCK_INDEPENDENCE",
+        "blocked": true
+      },
+      {
+        "name": "unmatched_physical_state",
+        "expected": "BLOCKED_CN3_MATCHING",
+        "blocked": true
+      },
+      {
+        "name": "reviewer_veto",
+        "expected": "BLOCKED_HUMAN_VETO",
+        "blocked": true
+      },
+      {
+        "name": "reviewer_signature_tamper",
+        "expected": "BLOCKED_HUMAN_VETO_SIGNATURE",
+        "blocked": true
+      },
+      {
+        "name": "labels_present_during_blind_scoring",
+        "expected": "BLOCKED_BLINDING_QUARANTINE",
+        "blocked": true
+      }
+    ]
+  }
+}

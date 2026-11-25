@@ -43,7 +43,7 @@ function admissiblePoints(manifest) {
   return (manifest.measurement_points || []).filter((point) => !excluded.has(point.id));
 }
 
-function foundationChecks(manifest, v30Report) {
+function foundationChecks(manifest, v30Report, options = {}) {
   const points = admissiblePoints(manifest);
   const observed = points.map((point) => point.observed_delta);
   const rival = points.map((point) => point.rival_prediction);
@@ -61,11 +61,16 @@ function foundationChecks(manifest, v30Report) {
 
   const calibration = manifest.decision_thresholds || {};
   const calibrationLineage = calibration.threshold_calibration_lineage || null;
+  const simulatedHoldout = options.internalDryRunHoldoutVerified === true
+    && manifest.status === "synthetic_fixture"
+    && manifest.evidence_label === "internal_dry_run_not_external_evidence"
+    && calibrationLineage?.external_holdout_used === false
+    && calibrationLineage?.internal_reserved_role_verified === true;
   const circularCalibrationOk = Boolean(
     calibrationLineage
     && calibrationLineage.fixture_blind === true
     && calibrationLineage.generated_before_fixture_scoring === true
-    && calibrationLineage.external_holdout_used === true
+    && (calibrationLineage.external_holdout_used === true || simulatedHoldout)
   );
 
   const bridge = v30Report.validation_summary?.bridge_certificate_admissibility || {};
@@ -87,7 +92,10 @@ function foundationChecks(manifest, v30Report) {
     },
     calibration_lineage: {
       ok: circularCalibrationOk,
-      rule: "threshold calibration must be fixture-blind, generated before scoring, and tied to an external holdout before it can support inference",
+      ...(simulatedHoldout ? { scope: "simulated reserved role only; no external holdout" } : {}),
+      rule: simulatedHoldout
+        ? "internal dry-run checks role separation using a distinct synthetic reserve"
+        : "threshold calibration must be fixture-blind, generated before scoring, and tied to an external holdout before it can support inference",
       status_if_failed: "BLOCKED_CIRCULAR_CALIBRATION"
     },
     bridge_hypotheses: {

@@ -102,6 +102,20 @@ review of the 462 active targets, coverage comprises **23 `EXACT_MATCH`**,
 **16 `EMPIRICAL_OR_PROTOCOL_BOUNDED`**. Fresh elaboration and dual axiom audit
 receipts live in
 [B0/RESUMPTION/LEAN_REPRODUCTION.json](../docs/ai-platform-outputs/repair-plans/FRENTE_B_MECANIZACION_LEAN_2026-11-23/B0/RESUMPTION/LEAN_REPRODUCTION.json).
+Frente B (Oleada B1, branch `codex/frente-b1-mecanizacion-frente-a` from `2dd0e9f`)
+mechanizes all 18 Frente A P0 results across 7 new modules (`QICNVariationalH5`,
+`QICNC1Nonfactorization`, `QICNBridgeEquivariant`, `QICNBridgeBidirectional`,
+`QICNHilbertCompactSpectrum`, `QICNJointEnergyPhaseBridge`, `QICNPaperVTaylorSpiral`),
+reaching **72 sources including the aggregate, 799 public theorems/lemmas audited,
+and 1,770 public declarations (including definitions and instances) audited under
+`{propext, Classical.choice, Quot.sound}`**. Conservative 1:1 semantic review of the
+18 Frente A targets promotes 16 to `EXACT_MATCH` and 2 (`thm-sigma-equivariant-tower-realization`,
+`thm-bridge-bidirectional-small-gain`) to `FINITE_OR_PARTIAL_KERNEL`, bringing the
+462 active targets to **39 `EXACT_MATCH`**, **64 `FINITE_OR_PARTIAL_KERNEL`**,
+**343 `PENDING_MATHLIB`**, and **16 `EMPIRICAL_OR_PROTOCOL_BOUNDED`**. Fresh elaboration
+and dual axiom audit receipts live in
+[B1/LEAN_REPRODUCTION.json](../docs/ai-platform-outputs/repair-plans/FRENTE_B_MECANIZACION_LEAN_2026-11-23/B1/LEAN_REPRODUCTION.json)
+and [B1/EJECUCION.md](../docs/ai-platform-outputs/repair-plans/FRENTE_B_MECANIZACION_LEAN_2026-11-23/B1/EJECUCION.md).
 
 | Module | General scope | Main registry anchors |
 |---|---|---|
@@ -154,6 +168,9 @@ not kernel conclusions. `external_support_certified=false` remains in force.
 The Frente A registry contains 952 entries and 383 macros. Frente B Oleada B0
 completes the 65-source, 570-theorem/lemma, 1,059-public-declaration checkpoint
 (`FRENTE_B_MECANIZACION_LEAN_2026-11-23/B0/RESUMPTION/LEAN_REPRODUCTION.json`),
+and Frente B Oleada B1 completes the **72-source, 799-theorem/lemma,
+1,770-public-declaration** checkpoint mechanizing all 18 Frente A P0 results
+(`FRENTE_B_MECANIZACION_LEAN_2026-11-23/B1/LEAN_REPRODUCTION.json`),
 preserving the earlier 42-source receipt in
 `DESEMPATE_HIBRIDO_2026-11-18/RESUMPTION/LEAN_REPRODUCTION.json`.
-B1 remains outside B0 scope. `external_support_certified=false`.
+B2 and B3 remain outside B1 scope. `external_support_certified=false`.

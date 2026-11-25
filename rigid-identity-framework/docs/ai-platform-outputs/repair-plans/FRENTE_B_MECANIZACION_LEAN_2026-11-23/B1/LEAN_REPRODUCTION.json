@@ -1,0 +1,1768 @@
+{
+  "wave": "Frente B - Oleada B1 (Mecanizacion Lean 4.31.0 de los 18 resultados P0 del Frente A)",
+  "generated_at": "2026-11-25T01:22:01.696132Z",
+  "branch": "codex/frente-b1-mecanizacion-frente-a",
+  "base_commit": "2dd0e9f",
+  "commit_b1a": "035c4a2",
+  "execution_environment": {
+    "platform": "WSL2 Ubuntu Linux with E:-hosted native ext4 image (/mnt/e/QICN-PRESERVACION/tmp-b0/lean_ext4.img, zero writes to C:)",
+    "lean_executable": "/mnt/qicn_lean_ext4/lean-linux/lean-4.31.0-linux/bin/lean",
+    "lean_version": "Lean (version 4.31.0, x86_64-unknown-linux-gnu, commit 68218e876d2a38b1985b8590fff244a83c321783, Release)",
+    "packages_dir": "/mnt/qicn_lean_ext4/packages (9/9 lake-manifest.json git revisions verified)",
+    "fresh_object_root": "/mnt/qicn_lean_ext4/work/.cache/qicn-lean/kernel-objects-rf4ah1iv"
+  },
+  "verify_lean_summary": {
+    "passed": true,
+    "external_support_certified": false,
+    "steps": [
+      {
+        "name": "version",
+        "command": [
+          "/mnt/qicn_lean_ext4/lean-linux/lean-4.31.0-linux/bin/lean",
+          "--version"
+        ],
+        "exit": 0,
+        "seconds": 0.17
+      },
+      {
+        "name": "builtin-library",
+        "command": [
+          "/mnt/qicn_lean_ext4/lean-linux/lean-4.31.0-linux/bin/lean",
+          "--print-libdir"
+        ],
+        "exit": 0,
+        "seconds": 0.12
+      },
+      {
+        "name": "pin-mathlib",
+        "command": [
+          "git",
+          "-C",
+          "/mnt/qicn_lean_ext4/packages/mathlib",
+          "rev-parse",
+          "HEAD"
+        ],
+        "exit": 0,
+        "seconds": 0.63
+      },
+      {
+        "name": "pin-plausible",
+        "command": [
+          "git",
+          "-C",
+          "/mnt/qicn_lean_ext4/packages/plausible",
+          "rev-parse",
+          "HEAD"
+        ],
+        "exit": 0,
+        "seconds": 0.32
+      },
+      {
+        "name": "pin-LeanSearchClient",
+        "command": [
+          "git",
+          "-C",
+          "/mnt/qicn_lean_ext4/packages/LeanSearchClient",
+          "rev-parse",
+          "HEAD"
+        ],
+        "exit": 0,
+        "seconds": 0.43
+      },
+      {
+        "name": "pin-importGraph",
+        "command": [
+          "git",
+          "-C",
+          "/mnt/qicn_lean_ext4/packages/importGraph",
+          "rev-parse",
+          "HEAD"
+        ],
+        "exit": 0,
+        "seconds": 0.32
+      },
+      {
+        "name": "pin-proofwidgets",
+        "command": [
+          "git",
+          "-C",
+          "/mnt/qicn_lean_ext4/packages/proofwidgets",
+          "rev-parse",
+          "HEAD"
+        ],
+        "exit": 0,
+        "seconds": 0.32
+      },
+      {
+        "name": "pin-aesop",
+        "command": [
+          "git",
+          "-C",
+          "/mnt/qicn_lean_ext4/packages/aesop",
+          "rev-parse",
+          "HEAD"
+        ],
+        "exit": 0,
+        "seconds": 0.37
+      },
+      {
+        "name": "pin-Qq",
+        "command": [
+          "git",
+          "-C",
+          "/mnt/qicn_lean_ext4/packages/Qq",
+          "rev-parse",
+          "HEAD"
+        ],
+        "exit": 0,
+        "seconds": 0.32
+      },
+      {
+        "name": "pin-batteries",
+        "command": [
+          "git",
+          "-C",
+          "/mnt/qicn_lean_ext4/packages/batteries",
+          "rev-parse",
+          "HEAD"
+        ],
+        "exit": 0,
+        "seconds": 0.33
+      },
+      {
+        "name": "pin-Cli",
+        "command": [
+          "git",
+          "-C",
+          "/mnt/qicn_lean_ext4/packages/Cli",
+          "rev-parse",
+          "HEAD"
+        ],
+        "exit": 0,
+        "seconds": 0.37
+      },
+      {
+        "name": "kernel-QICNLean.Basic",
+        "command": [
+          "/mnt/qicn_lean_ext4/lean-linux/lean-4.31.0-linux/bin/lean",
+          "-j",
+          "1",
+          "-Dpp.unicode.fun=true",
+          "-DrelaxedAutoImplicit=false",
+          "-Dweak.linter.mathlibStandardSet=true",
+          "-DmaxSynthPendingDepth=3",
+          "-o",
+          "/mnt/qicn_lean_ext4/work/.cache/qicn-lean/kernel-objects-rf4ah1iv/QICNLean/Basic.olean",
+          "QICNLean/Basic.lean"
+        ],
+        "exit": 0,
+        "seconds": 9.05
+      },
+      {
+        "name": "kernel-QICNLean.QICNContraction",
+        "command": [
+          "/mnt/qicn_lean_ext4/lean-linux/lean-4.31.0-linux/bin/lean",
+          "-j",
+          "1",
+          "-Dpp.unicode.fun=true",
+          "-DrelaxedAutoImplicit=false",
+          "-Dweak.linter.mathlibStandardSet=true",
+          "-DmaxSynthPendingDepth=3",
+          "-o",
+          "/mnt/qicn_lean_ext4/work/.cache/qicn-lean/kernel-objects-rf4ah1iv/QICNLean/QICNContraction.olean",
+          "QICNLean/QICNContraction.lean"
+        ],
+        "exit": 0,
+        "seconds": 2.98
+      },
+      {
+        "name": "kernel-QICNLean.QICNHilbertInstance",
+        "command": [
+          "/mnt/qicn_lean_ext4/lean-linux/lean-4.31.0-linux/bin/lean",
+          "-j",
+          "1",
+          "-Dpp.unicode.fun=true",
+          "-DrelaxedAutoImplicit=false",
+          "-Dweak.linter.mathlibStandardSet=true",
+          "-DmaxSynthPendingDepth=3",
+          "-o",
+          "/mnt/qicn_lean_ext4/work/.cache/qicn-lean/kernel-objects-rf4ah1iv/QICNLean/QICNHilbertInstance.olean",
+          "QICNLean/QICNHilbertInstance.lean"
+        ],
+        "exit": 0,
+        "seconds": 4.99
+      },
+      {
+        "name": "kernel-QICNLean.QICNConvexProjection",
+        "command": [
+          "/mnt/qicn_lean_ext4/lean-linux/lean-4.31.0-linux/bin/lean",
+          "-j",
+          "1",
+          "-Dpp.unicode.fun=true",
+          "-DrelaxedAutoImplicit=false",
+          "-Dweak.linter.mathlibStandardSet=true",
+          "-DmaxSynthPendingDepth=3",
+          "-o",
+          "/mnt/qicn_lean_ext4/work/.cache/qicn-lean/kernel-objects-rf4ah1iv/QICNLean/QICNConvexProjection.olean",
+          "QICNLean/QICNConvexProjection.lean"
+        ],
+        "exit": 0,
+        "seconds": 7.9
+      },
+      {
+        "name": "kernel-QICNLean.QICNAttractorCompact",
+        "command": [
+          "/mnt/qicn_lean_ext4/lean-linux/lean-4.31.0-linux/bin/lean",
+          "-j",
+          "1",
+          "-Dpp.unicode.fun=true",
+          "-DrelaxedAutoImplicit=false",
+          "-Dweak.linter.mathlibStandardSet=true",
+          "-DmaxSynthPendingDepth=3",
+          "-o",
+          "/mnt/qicn_lean_ext4/work/.cache/qicn-lean/kernel-objects-rf4ah1iv/QICNLean/QICNAttractorCompact.olean",
+          "QICNLean/QICNAttractorCompact.lean"
+        ],
+        "exit": 0,
+        "seconds": 5.74
+      },
+      {
+        "name": "kernel-QICNLean.QICNAttractorConcrete",
+        "command": [
+          "/mnt/qicn_lean_ext4/lean-linux/lean-4.31.0-linux/bin/lean",
+          "-j",
+          "1",
+          "-Dpp.unicode.fun=true",
+          "-DrelaxedAutoImplicit=false",
+          "-Dweak.linter.mathlibStandardSet=true",
+          "-DmaxSynthPendingDepth=3",
+          "-o",
+          "/mnt/qicn_lean_ext4/work/.cache/qicn-lean/kernel-objects-rf4ah1iv/QICNLean/QICNAttractorConcrete.olean",
+          "QICNLean/QICNAttractorConcrete.lean"
+        ],
+        "exit": 0,
+        "seconds": 6.85
+      },
+      {
+        "name": "kernel-QICNLean.QICNNonCollapse",
+        "command": [
+          "/mnt/qicn_lean_ext4/lean-linux/lean-4.31.0-linux/bin/lean",
+          "-j",
+          "1",
+          "-Dpp.unicode.fun=true",
+          "-DrelaxedAutoImplicit=false",
+          "-Dweak.linter.mathlibStandardSet=true",
+          "-DmaxSynthPendingDepth=3",
+          "-o",
+          "/mnt/qicn_lean_ext4/work/.cache/qicn-lean/kernel-objects-rf4ah1iv/QICNLean/QICNNonCollapse.olean",
+          "QICNLean/QICNNonCollapse.lean"
+        ],
+        "exit": 0,
+        "seconds": 4.13
+      },
+      {
+        "name": "kernel-QICNLean.QICNH5Derivation",
+        "command": [
+          "/mnt/qicn_lean_ext4/lean-linux/lean-4.31.0-linux/bin/lean",
+          "-j",
+          "1",
+          "-Dpp.unicode.fun=true",
+          "-DrelaxedAutoImplicit=false",
+          "-Dweak.linter.mathlibStandardSet=true",
+          "-DmaxSynthPendingDepth=3",
+          "-o",
+          "/mnt/qicn_lean_ext4/work/.cache/qicn-lean/kernel-objects-rf4ah1iv/QICNLean/QICNH5Derivation.olean",
+          "QICNLean/QICNH5Derivation.lean"
+        ],
+        "exit": 0,
+        "seconds": 6.34
+      },
+      {
+        "name": "kernel-QICNLean.QICNH5Convex",
+        "command": [
+          "/mnt/qicn_lean_ext4/lean-linux/lean-4.31.0-linux/bin/lean",
+          "-j",
+          "1",
+          "-Dpp.unicode.fun=true",
+          "-DrelaxedAutoImplicit=false",
+          "-Dweak.linter.mathlibStandardSet=true",
+          "-DmaxSynthPendingDepth=3",
+          "-o",
+          "/mnt/qicn_lean_ext4/work/.cache/qicn-lean/kernel-objects-rf4ah1iv/QICNLean/QICNH5Convex.olean",
+          "QICNLean/QICNH5Convex.lean"
+        ],
+        "exit": 0,
+        "seconds": 5.74
+      },
+      {
+        "name": "kernel-QICNLean.QICNH5ConvexExclusion",
+        "command": [
+          "/mnt/qicn_lean_ext4/lean-linux/lean-4.31.0-linux/bin/lean",
+          "-j",
+          "1",
+          "-Dpp.unicode.fun=true",
+          "-DrelaxedAutoImplicit=false",
+          "-Dweak.linter.mathlibStandardSet=true",
+          "-DmaxSynthPendingDepth=3",
+          "-o",
+          "/mnt/qicn_lean_ext4/work/.cache/qicn-lean/kernel-objects-rf4ah1iv/QICNLean/QICNH5ConvexExclusion.olean",
+          "QICNLean/QICNH5ConvexExclusion.lean"
+        ],
+        "exit": 0,
+        "seconds": 7.75
+      },
+      {
+        "name": "kernel-QICNLean.QICNH5QuotientDynamics",
+        "command": [
+          "/mnt/qicn_lean_ext4/lean-linux/lean-4.31.0-linux/bin/lean",
+          "-j",
+          "1",
+          "-Dpp.unicode.fun=true",
+          "-DrelaxedAutoImplicit=false",
+          "-Dweak.linter.mathlibStandardSet=true",
+          "-DmaxSynthPendingDepth=3",
+          "-o",
+          "/mnt/qicn_lean_ext4/work/.cache/qicn-lean/kernel-objects-rf4ah1iv/QICNLean/QICNH5QuotientDynamics.olean",
+          "QICNLean/QICNH5QuotientDynamics.lean"
+        ],
+        "exit": 0,
+        "seconds": 9.06
+      },
+      {
+        "name": "kernel-QICNLean.QICNH5QuotientDisplacement",
+        "command": [
+          "/mnt/qicn_lean_ext4/lean-linux/lean-4.31.0-linux/bin/lean",
+          "-j",
+          "1",
+          "-Dpp.unicode.fun=true",
+          "-DrelaxedAutoImplicit=false",
+          "-Dweak.linter.mathlibStandardSet=true",
+          "-DmaxSynthPendingDepth=3",
+          "-o",
+          "/mnt/qicn_lean_ext4/work/.cache/qicn-lean/kernel-objects-rf4ah1iv/QICNLean/QICNH5QuotientDisplacement.olean",
+          "QICNLean/QICNH5QuotientDisplacement.lean"
+        ],
+        "exit": 0,
+        "seconds": 17.09
+      },
+      {
+        "name": "kernel-QICNLean.QICNH5UnilateralBridge",
+        "command": [
+          "/mnt/qicn_lean_ext4/lean-linux/lean-4.31.0-linux/bin/lean",
+          "-j",
+          "1",
+          "-Dpp.unicode.fun=true",
+          "-DrelaxedAutoImplicit=false",
+          "-Dweak.linter.mathlibStandardSet=true",
+          "-DmaxSynthPendingDepth=3",
+          "-o",
+          "/mnt/qicn_lean_ext4/work/.cache/qicn-lean/kernel-objects-rf4ah1iv/QICNLean/QICNH5UnilateralBridge.olean",
+          "QICNLean/QICNH5UnilateralBridge.lean"
+        ],
+        "exit": 0,
+        "seconds": 5.64
+      },
+      {
+        "name": "kernel-QICNLean.QICNSInstance",
+        "command": [
+          "/mnt/qicn_lean_ext4/lean-linux/lean-4.31.0-linux/bin/lean",
+          "-j",
+          "1",
+          "-Dpp.unicode.fun=true",
+          "-DrelaxedAutoImplicit=false",
+          "-Dweak.linter.mathlibStandardSet=true",
+          "-DmaxSynthPendingDepth=3",
+          "-o",
+          "/mnt/qicn_lean_ext4/work/.cache/qicn-lean/kernel-objects-rf4ah1iv/QICNLean/QICNSInstance.olean",
+          "QICNLean/QICNSInstance.lean"
+        ],
+        "exit": 0,
+        "seconds": 5.94
+      },
+      {
+        "name": "kernel-QICNLean.QICNSCoupledInstance",
+        "command": [
+          "/mnt/qicn_lean_ext4/lean-linux/lean-4.31.0-linux/bin/lean",
+          "-j",
+          "1",
+          "-Dpp.unicode.fun=true",
+          "-DrelaxedAutoImplicit=false",
+          "-Dweak.linter.mathlibStandardSet=true",
+          "-DmaxSynthPendingDepth=3",
+          "-o",
+          "/mnt/qicn_lean_ext4/work/.cache/qicn-lean/kernel-objects-rf4ah1iv/QICNLean/QICNSCoupledInstance.olean",
+          "QICNLean/QICNSCoupledInstance.lean"
+        ],
+        "exit": 0,
+        "seconds": 6.75
+      },
+      {
+        "name": "kernel-QICNLean.QICNRotationSpectral",
+        "command": [
+          "/mnt/qicn_lean_ext4/lean-linux/lean-4.31.0-linux/bin/lean",
+          "-j",
+          "1",
+          "-Dpp.unicode.fun=true",
+          "-DrelaxedAutoImplicit=false",
+          "-Dweak.linter.mathlibStandardSet=true",
+          "-DmaxSynthPendingDepth=3",
+          "-o",
+          "/mnt/qicn_lean_ext4/work/.cache/qicn-lean/kernel-objects-rf4ah1iv/QICNLean/QICNRotationSpectral.olean",
+          "QICNLean/QICNRotationSpectral.lean"
+        ],
+        "exit": 0,
+        "seconds": 6.75
+      },
+      {
+        "name": "kernel-QICNLean.QICNCoupledSplitMargin",
+        "command": [
+          "/mnt/qicn_lean_ext4/lean-linux/lean-4.31.0-linux/bin/lean",
+          "-j",
+          "1",
+          "-Dpp.unicode.fun=true",
+          "-DrelaxedAutoImplicit=false",
+          "-Dweak.linter.mathlibStandardSet=true",
+          "-DmaxSynthPendingDepth=3",
+          "-o",
+          "/mnt/qicn_lean_ext4/work/.cache/qicn-lean/kernel-objects-rf4ah1iv/QICNLean/QICNCoupledSplitMargin.olean",
+          "QICNLean/QICNCoupledSplitMargin.lean"
+        ],
+        "exit": 0,
+        "seconds": 9.91
+      },
+      {
+        "name": "kernel-QICNLean.QICNCoupledSplitMarginUniversal",
+        "command": [
+          "/mnt/qicn_lean_ext4/lean-linux/lean-4.31.0-linux/bin/lean",
+          "-j",
+          "1",
+          "-Dpp.unicode.fun=true",
+          "-DrelaxedAutoImplicit=false",
+          "-Dweak.linter.mathlibStandardSet=true",
+          "-DmaxSynthPendingDepth=3",
+          "-o",
+          "/mnt/qicn_lean_ext4/work/.cache/qicn-lean/kernel-objects-rf4ah1iv/QICNLean/QICNCoupledSplitMarginUniversal.olean",
+          "QICNLean/QICNCoupledSplitMarginUniversal.lean"
+        ],
+        "exit": 0,
+        "seconds": 5.29
+      },
+      {
+        "name": "kernel-QICNLean.QICNProjectiveTransport",
+        "command": [
+          "/mnt/qicn_lean_ext4/lean-linux/lean-4.31.0-linux/bin/lean",
+          "-j",
+          "1",
+          "-Dpp.unicode.fun=true",
+          "-DrelaxedAutoImplicit=false",
+          "-Dweak.linter.mathlibStandardSet=true",
+          "-DmaxSynthPendingDepth=3",
+          "-o",
+          "/mnt/qicn_lean_ext4/work/.cache/qicn-lean/kernel-objects-rf4ah1iv/QICNLean/QICNProjectiveTransport.olean",
+          "QICNLean/QICNProjectiveTransport.lean"
+        ],
+        "exit": 0,
+        "seconds": 0.92
+      },
+      {
+        "name": "kernel-QICNLean.QICNObservationBudget",
+        "command": [
+          "/mnt/qicn_lean_ext4/lean-linux/lean-4.31.0-linux/bin/lean",
+          "-j",
+          "1",
+          "-Dpp.unicode.fun=true",
+          "-DrelaxedAutoImplicit=false",
+          "-Dweak.linter.mathlibStandardSet=true",
+          "-DmaxSynthPendingDepth=3",
+          "-o",
+          "/mnt/qicn_lean_ext4/work/.cache/qicn-lean/kernel-objects-rf4ah1iv/QICNLean/QICNObservationBudget.olean",
+          "QICNLean/QICNObservationBudget.lean"
+        ],
+        "exit": 0,
+        "seconds": 0.97
+      },
+      {
+        "name": "kernel-QICNLean.QICNFiniteP4",
+        "command": [
+          "/mnt/qicn_lean_ext4/lean-linux/lean-4.31.0-linux/bin/lean",
+          "-j",
+          "1",
+          "-Dpp.unicode.fun=true",
+          "-DrelaxedAutoImplicit=false",
+          "-Dweak.linter.mathlibStandardSet=true",
+          "-DmaxSynthPendingDepth=3",
+          "-o",
+          "/mnt/qicn_lean_ext4/work/.cache/qicn-lean/kernel-objects-rf4ah1iv/QICNLean/QICNFiniteP4.olean",
+          "QICNLean/QICNFiniteP4.lean"
+        ],
+        "exit": 0,
+        "seconds": 0.87
+      },
+      {
+        "name": "kernel-QICNLean.QICNMetricFronts",
+        "command": [
+          "/mnt/qicn_lean_ext4/lean-linux/lean-4.31.0-linux/bin/lean",
+          "-j",
+          "1",
+          "-Dpp.unicode.fun=true",
+          "-DrelaxedAutoImplicit=false",
+          "-Dweak.linter.mathlibStandardSet=true",
+          "-DmaxSynthPendingDepth=3",
+          "-o",
+          "/mnt/qicn_lean_ext4/work/.cache/qicn-lean/kernel-objects-rf4ah1iv/QICNLean/QICNMetricFronts.olean",
+          "QICNLean/QICNMetricFronts.lean"
+        ],
+        "exit": 0,
+        "seconds": 3.48
+      },
+      {
+        "name": "kernel-QICNLean.QICNFiniteFronts",
+        "command": [
+          "/mnt/qicn_lean_ext4/lean-linux/lean-4.31.0-linux/bin/lean",
+          "-j",
+          "1",
+          "-Dpp.unicode.fun=true",
+          "-DrelaxedAutoImplicit=false",
+          "-Dweak.linter.mathlibStandardSet=true",
+          "-DmaxSynthPendingDepth=3",
+          "-o",
+          "/mnt/qicn_lean_ext4/work/.cache/qicn-lean/kernel-objects-rf4ah1iv/QICNLean/QICNFiniteFronts.olean",
+          "QICNLean/QICNFiniteFronts.lean"
+        ],
+        "exit": 0,
+        "seconds": 5.94
+      },
+      {
+        "name": "kernel-QICNLean.QICNBodyWorldDynamics",
+        "command": [
+          "/mnt/qicn_lean_ext4/lean-linux/lean-4.31.0-linux/bin/lean",
+          "-j",
+          "1",
+          "-Dpp.unicode.fun=true",
+          "-DrelaxedAutoImplicit=false",
+          "-Dweak.linter.mathlibStandardSet=true",
+          "-DmaxSynthPendingDepth=3",
+          "-o",
+          "/mnt/qicn_lean_ext4/work/.cache/qicn-lean/kernel-objects-rf4ah1iv/QICNLean/QICNBodyWorldDynamics.olean",
+          "QICNLean/QICNBodyWorldDynamics.lean"
+        ],
+        "exit": 0,
+        "seconds": 19.75
+      },
+      {
+        "name": "kernel-QICNLean.QICNBodyWorldFinite",
+        "command": [
+          "/mnt/qicn_lean_ext4/lean-linux/lean-4.31.0-linux/bin/lean",
+          "-j",
+          "1",
+          "-Dpp.unicode.fun=true",
+          "-DrelaxedAutoImplicit=false",
+          "-Dweak.linter.mathlibStandardSet=true",
+          "-DmaxSynthPendingDepth=3",
+          "-o",
+          "/mnt/qicn_lean_ext4/work/.cache/qicn-lean/kernel-objects-rf4ah1iv/QICNLean/QICNBodyWorldFinite.olean",
+          "QICNLean/QICNBodyWorldFinite.lean"
+        ],
+        "exit": 0,
+        "seconds": 35.27
+      },
+      {
+        "name": "kernel-QICNLean.QICNBodyWorldEvaluation",
+        "command": [
+          "/mnt/qicn_lean_ext4/lean-linux/lean-4.31.0-linux/bin/lean",
+          "-j",
+          "1",
+          "-Dpp.unicode.fun=true",
+          "-DrelaxedAutoImplicit=false",
+          "-Dweak.linter.mathlibStandardSet=true",
+          "-DmaxSynthPendingDepth=3",
+          "-o",
+          "/mnt/qicn_lean_ext4/work/.cache/qicn-lean/kernel-objects-rf4ah1iv/QICNLean/QICNBodyWorldEvaluation.olean",
+          "QICNLean/QICNBodyWorldEvaluation.lean"
+        ],
+        "exit": 0,
+        "seconds": 17.44
+      },
+      {
+        "name": "kernel-QICNLean.QICNEpistemicAtomicity",
+        "command": [
+          "/mnt/qicn_lean_ext4/lean-linux/lean-4.31.0-linux/bin/lean",
+          "-j",
+          "1",
+          "-Dpp.unicode.fun=true",
+          "-DrelaxedAutoImplicit=false",
+          "-Dweak.linter.mathlibStandardSet=true",
+          "-DmaxSynthPendingDepth=3",
+          "-o",
+          "/mnt/qicn_lean_ext4/work/.cache/qicn-lean/kernel-objects-rf4ah1iv/QICNLean/QICNEpistemicAtomicity.olean",
+          "QICNLean/QICNEpistemicAtomicity.lean"
+        ],
+        "exit": 0,
+        "seconds": 2.73
+      },
+      {
+        "name": "kernel-QICNLean.QICNEpistemicWitness",
+        "command": [
+          "/mnt/qicn_lean_ext4/lean-linux/lean-4.31.0-linux/bin/lean",
+          "-j",
+          "1",
+          "-Dpp.unicode.fun=true",
+          "-DrelaxedAutoImplicit=false",
+          "-Dweak.linter.mathlibStandardSet=true",
+          "-DmaxSynthPendingDepth=3",
+          "-o",
+          "/mnt/qicn_lean_ext4/work/.cache/qicn-lean/kernel-objects-rf4ah1iv/QICNLean/QICNEpistemicWitness.olean",
+          "QICNLean/QICNEpistemicWitness.lean"
+        ],
+        "exit": 0,
+        "seconds": 7.15
+      },
+      {
+        "name": "kernel-QICNLean.QICNEpistemicInterface",
+        "command": [
+          "/mnt/qicn_lean_ext4/lean-linux/lean-4.31.0-linux/bin/lean",
+          "-j",
+          "1",
+          "-Dpp.unicode.fun=true",
+          "-DrelaxedAutoImplicit=false",
+          "-Dweak.linter.mathlibStandardSet=true",
+          "-DmaxSynthPendingDepth=3",
+          "-o",
+          "/mnt/qicn_lean_ext4/work/.cache/qicn-lean/kernel-objects-rf4ah1iv/QICNLean/QICNEpistemicInterface.olean",
+          "QICNLean/QICNEpistemicInterface.lean"
+        ],
+        "exit": 0,
+        "seconds": 4.84
+      },
+      {
+        "name": "kernel-QICNLean.QICNEpistemicWedgeStability",
+        "command": [
+          "/mnt/qicn_lean_ext4/lean-linux/lean-4.31.0-linux/bin/lean",
+          "-j",
+          "1",
+          "-Dpp.unicode.fun=true",
+          "-DrelaxedAutoImplicit=false",
+          "-Dweak.linter.mathlibStandardSet=true",
+          "-DmaxSynthPendingDepth=3",
+          "-o",
+          "/mnt/qicn_lean_ext4/work/.cache/qicn-lean/kernel-objects-rf4ah1iv/QICNLean/QICNEpistemicWedgeStability.olean",
+          "QICNLean/QICNEpistemicWedgeStability.lean"
+        ],
+        "exit": 0,
+        "seconds": 10.31
+      },
+      {
+        "name": "kernel-QICNLean.QICNEpistemicSubfp",
+        "command": [
+          "/mnt/qicn_lean_ext4/lean-linux/lean-4.31.0-linux/bin/lean",
+          "-j",
+          "1",
+          "-Dpp.unicode.fun=true",
+          "-DrelaxedAutoImplicit=false",
+          "-Dweak.linter.mathlibStandardSet=true",
+          "-DmaxSynthPendingDepth=3",
+          "-o",
+          "/mnt/qicn_lean_ext4/work/.cache/qicn-lean/kernel-objects-rf4ah1iv/QICNLean/QICNEpistemicSubfp.olean",
+          "QICNLean/QICNEpistemicSubfp.lean"
+        ],
+        "exit": 0,
+        "seconds": 8.15
+      },
+      {
+        "name": "kernel-QICNLean.QICNAnalyticProjection",
+        "command": [
+          "/mnt/qicn_lean_ext4/lean-linux/lean-4.31.0-linux/bin/lean",
+          "-j",
+          "1",
+          "-Dpp.unicode.fun=true",
+          "-DrelaxedAutoImplicit=false",
+          "-Dweak.linter.mathlibStandardSet=true",
+          "-DmaxSynthPendingDepth=3",
+          "-o",
+          "/mnt/qicn_lean_ext4/work/.cache/qicn-lean/kernel-objects-rf4ah1iv/QICNLean/QICNAnalyticProjection.olean",
+          "QICNLean/QICNAnalyticProjection.lean"
+        ],
+        "exit": 0,
+        "seconds": 4.79
+      },
+      {
+        "name": "kernel-QICNLean.QICNParametricContraction",
+        "command": [
+          "/mnt/qicn_lean_ext4/lean-linux/lean-4.31.0-linux/bin/lean",
+          "-j",
+          "1",
+          "-Dpp.unicode.fun=true",
+          "-DrelaxedAutoImplicit=false",
+          "-Dweak.linter.mathlibStandardSet=true",
+          "-DmaxSynthPendingDepth=3",
+          "-o",
+          "/mnt/qicn_lean_ext4/work/.cache/qicn-lean/kernel-objects-rf4ah1iv/QICNLean/QICNParametricContraction.olean",
+          "QICNLean/QICNParametricContraction.lean"
+        ],
+        "exit": 0,
+        "seconds": 6.45
+      },
+      {
+        "name": "kernel-QICNLean.QICNInverseLimitTopology",
+        "command": [
+          "/mnt/qicn_lean_ext4/lean-linux/lean-4.31.0-linux/bin/lean",
+          "-j",
+          "1",
+          "-Dpp.unicode.fun=true",
+          "-DrelaxedAutoImplicit=false",
+          "-Dweak.linter.mathlibStandardSet=true",
+          "-DmaxSynthPendingDepth=3",
+          "-o",
+          "/mnt/qicn_lean_ext4/work/.cache/qicn-lean/kernel-objects-rf4ah1iv/QICNLean/QICNInverseLimitTopology.olean",
+          "QICNLean/QICNInverseLimitTopology.lean"
+        ],
+        "exit": 0,
+        "seconds": 3.48
+      },
+      {
+        "name": "kernel-QICNLean.QICNBaseSufficiency",
+        "command": [
+          "/mnt/qicn_lean_ext4/lean-linux/lean-4.31.0-linux/bin/lean",
+          "-j",
+          "1",
+          "-Dpp.unicode.fun=true",
+          "-DrelaxedAutoImplicit=false",
+          "-Dweak.linter.mathlibStandardSet=true",
+          "-DmaxSynthPendingDepth=3",
+          "-o",
+          "/mnt/qicn_lean_ext4/work/.cache/qicn-lean/kernel-objects-rf4ah1iv/QICNLean/QICNBaseSufficiency.olean",
+          "QICNLean/QICNBaseSufficiency.lean"
+        ],
+        "exit": 0,
+        "seconds": 7.2
+      },
+      {
+        "name": "kernel-QICNLean.QICNWeightedChannels",
+        "command": [
+          "/mnt/qicn_lean_ext4/lean-linux/lean-4.31.0-linux/bin/lean",
+          "-j",
+          "1",
+          "-Dpp.unicode.fun=true",
+          "-DrelaxedAutoImplicit=false",
+          "-Dweak.linter.mathlibStandardSet=true",
+          "-DmaxSynthPendingDepth=3",
+          "-o",
+          "/mnt/qicn_lean_ext4/work/.cache/qicn-lean/kernel-objects-rf4ah1iv/QICNLean/QICNWeightedChannels.olean",
+          "QICNLean/QICNWeightedChannels.lean"
+        ],
+        "exit": 0,
+        "seconds": 7.29
+      },
+      {
+        "name": "kernel-QICNLean.QICNMooreFactorization",
+        "command": [
+          "/mnt/qicn_lean_ext4/lean-linux/lean-4.31.0-linux/bin/lean",
+          "-j",
+          "1",
+          "-Dpp.unicode.fun=true",
+          "-DrelaxedAutoImplicit=false",
+          "-Dweak.linter.mathlibStandardSet=true",
+          "-DmaxSynthPendingDepth=3",
+          "-o",
+          "/mnt/qicn_lean_ext4/work/.cache/qicn-lean/kernel-objects-rf4ah1iv/QICNLean/QICNMooreFactorization.olean",
+          "QICNLean/QICNMooreFactorization.lean"
+        ],
+        "exit": 0,
+        "seconds": 7.72
+      },
+      {
+        "name": "kernel-QICNLean.QICNFourRootContrast",
+        "command": [
+          "/mnt/qicn_lean_ext4/lean-linux/lean-4.31.0-linux/bin/lean",
+          "-j",
+          "1",
+          "-Dpp.unicode.fun=true",
+          "-DrelaxedAutoImplicit=false",
+          "-Dweak.linter.mathlibStandardSet=true",
+          "-DmaxSynthPendingDepth=3",
+          "-o",
+          "/mnt/qicn_lean_ext4/work/.cache/qicn-lean/kernel-objects-rf4ah1iv/QICNLean/QICNFourRootContrast.olean",
+          "QICNLean/QICNFourRootContrast.lean"
+        ],
+        "exit": 0,
+        "seconds": 6.84
+      },
+      {
+        "name": "kernel-QICNLean.QICNFiniteAdjudication",
+        "command": [
+          "/mnt/qicn_lean_ext4/lean-linux/lean-4.31.0-linux/bin/lean",
+          "-j",
+          "1",
+          "-Dpp.unicode.fun=true",
+          "-DrelaxedAutoImplicit=false",
+          "-Dweak.linter.mathlibStandardSet=true",
+          "-DmaxSynthPendingDepth=3",
+          "-o",
+          "/mnt/qicn_lean_ext4/work/.cache/qicn-lean/kernel-objects-rf4ah1iv/QICNLean/QICNFiniteAdjudication.olean",
+          "QICNLean/QICNFiniteAdjudication.lean"
+        ],
+        "exit": 0,
+        "seconds": 11.77
+      },
+      {
+        "name": "kernel-QICNLean.QICNHybridBoundary",
+        "command": [
+          "/mnt/qicn_lean_ext4/lean-linux/lean-4.31.0-linux/bin/lean",
+          "-j",
+          "1",
+          "-Dpp.unicode.fun=true",
+          "-DrelaxedAutoImplicit=false",
+          "-Dweak.linter.mathlibStandardSet=true",
+          "-DmaxSynthPendingDepth=3",
+          "-o",
+          "/mnt/qicn_lean_ext4/work/.cache/qicn-lean/kernel-objects-rf4ah1iv/QICNLean/QICNHybridBoundary.olean",
+          "QICNLean/QICNHybridBoundary.lean"
+        ],
+        "exit": 0,
+        "seconds": 11.52
+      },
+      {
+        "name": "kernel-QICNLean.QICNIrreducibleObservation",
+        "command": [
+          "/mnt/qicn_lean_ext4/lean-linux/lean-4.31.0-linux/bin/lean",
+          "-j",
+          "1",
+          "-Dpp.unicode.fun=true",
+          "-DrelaxedAutoImplicit=false",
+          "-Dweak.linter.mathlibStandardSet=true",
+          "-DmaxSynthPendingDepth=3",
+          "-o",
+          "/mnt/qicn_lean_ext4/work/.cache/qicn-lean/kernel-objects-rf4ah1iv/QICNLean/QICNIrreducibleObservation.olean",
+          "QICNLean/QICNIrreducibleObservation.lean"
+        ],
+        "exit": 0,
+        "seconds": 6.6
+      },
+      {
+        "name": "kernel-QICNLean.QICNTypedBanachWitness",
+        "command": [
+          "/mnt/qicn_lean_ext4/lean-linux/lean-4.31.0-linux/bin/lean",
+          "-j",
+          "1",
+          "-Dpp.unicode.fun=true",
+          "-DrelaxedAutoImplicit=false",
+          "-Dweak.linter.mathlibStandardSet=true",
+          "-DmaxSynthPendingDepth=3",
+          "-o",
+          "/mnt/qicn_lean_ext4/work/.cache/qicn-lean/kernel-objects-rf4ah1iv/QICNLean/QICNTypedBanachWitness.olean",
+          "QICNLean/QICNTypedBanachWitness.lean"
+        ],
+        "exit": 0,
+        "seconds": 14.78
+      },
+      {
+        "name": "kernel-QICNLean.QICNFrechetRadialDisk",
+        "command": [
+          "/mnt/qicn_lean_ext4/lean-linux/lean-4.31.0-linux/bin/lean",
+          "-j",
+          "1",
+          "-Dpp.unicode.fun=true",
+          "-DrelaxedAutoImplicit=false",
+          "-Dweak.linter.mathlibStandardSet=true",
+          "-DmaxSynthPendingDepth=3",
+          "-o",
+          "/mnt/qicn_lean_ext4/work/.cache/qicn-lean/kernel-objects-rf4ah1iv/QICNLean/QICNFrechetRadialDisk.olean",
+          "QICNLean/QICNFrechetRadialDisk.lean"
+        ],
+        "exit": 0,
+        "seconds": 10.96
+      },
+      {
+        "name": "kernel-QICNLean.QICNBoundaryRadialDerivative",
+        "command": [
+          "/mnt/qicn_lean_ext4/lean-linux/lean-4.31.0-linux/bin/lean",
+          "-j",
+          "1",
+          "-Dpp.unicode.fun=true",
+          "-DrelaxedAutoImplicit=false",
+          "-Dweak.linter.mathlibStandardSet=true",
+          "-DmaxSynthPendingDepth=3",
+          "-o",
+          "/mnt/qicn_lean_ext4/work/.cache/qicn-lean/kernel-objects-rf4ah1iv/QICNLean/QICNBoundaryRadialDerivative.olean",
+          "QICNLean/QICNBoundaryRadialDerivative.lean"
+        ],
+        "exit": 0,
+        "seconds": 16.19
+      },
+      {
+        "name": "kernel-QICNLean.QICNRegularEquilibriumDerivatives",
+        "command": [
+          "/mnt/qicn_lean_ext4/lean-linux/lean-4.31.0-linux/bin/lean",
+          "-j",
+          "1",
+          "-Dpp.unicode.fun=true",
+          "-DrelaxedAutoImplicit=false",
+          "-Dweak.linter.mathlibStandardSet=true",
+          "-DmaxSynthPendingDepth=3",
+          "-o",
+          "/mnt/qicn_lean_ext4/work/.cache/qicn-lean/kernel-objects-rf4ah1iv/QICNLean/QICNRegularEquilibriumDerivatives.olean",
+          "QICNLean/QICNRegularEquilibriumDerivatives.lean"
+        ],
+        "exit": 0,
+        "seconds": 11.41
+      },
+      {
+        "name": "kernel-QICNLean.QICNBoundaryObstruction",
+        "command": [
+          "/mnt/qicn_lean_ext4/lean-linux/lean-4.31.0-linux/bin/lean",
+          "-j",
+          "1",
+          "-Dpp.unicode.fun=true",
+          "-DrelaxedAutoImplicit=false",
+          "-Dweak.linter.mathlibStandardSet=true",
+          "-DmaxSynthPendingDepth=3",
+          "-o",
+          "/mnt/qicn_lean_ext4/work/.cache/qicn-lean/kernel-objects-rf4ah1iv/QICNLean/QICNBoundaryObstruction.olean",
+          "QICNLean/QICNBoundaryObstruction.lean"
+        ],
+        "exit": 0,
+        "seconds": 10.91
+      },
+      {
+        "name": "kernel-QICNLean.QICNCompactInverseLimit",
+        "command": [
+          "/mnt/qicn_lean_ext4/lean-linux/lean-4.31.0-linux/bin/lean",
+          "-j",
+          "1",
+          "-Dpp.unicode.fun=true",
+          "-DrelaxedAutoImplicit=false",
+          "-Dweak.linter.mathlibStandardSet=true",
+          "-DmaxSynthPendingDepth=3",
+          "-o",
+          "/mnt/qicn_lean_ext4/work/.cache/qicn-lean/kernel-objects-rf4ah1iv/QICNLean/QICNCompactInverseLimit.olean",
+          "QICNLean/QICNCompactInverseLimit.lean"
+        ],
+        "exit": 0,
+        "seconds": 2.93
+      },
+      {
+        "name": "kernel-QICNLean.QICNComplexBanachWitness",
+        "command": [
+          "/mnt/qicn_lean_ext4/lean-linux/lean-4.31.0-linux/bin/lean",
+          "-j",
+          "1",
+          "-Dpp.unicode.fun=true",
+          "-DrelaxedAutoImplicit=false",
+          "-Dweak.linter.mathlibStandardSet=true",
+          "-DmaxSynthPendingDepth=3",
+          "-o",
+          "/mnt/qicn_lean_ext4/work/.cache/qicn-lean/kernel-objects-rf4ah1iv/QICNLean/QICNComplexBanachWitness.olean",
+          "QICNLean/QICNComplexBanachWitness.lean"
+        ],
+        "exit": 0,
+        "seconds": 10.96
+      },
+      {
+        "name": "kernel-QICNLean.QICNProjectionSpectrum",
+        "command": [
+          "/mnt/qicn_lean_ext4/lean-linux/lean-4.31.0-linux/bin/lean",
+          "-j",
+          "1",
+          "-Dpp.unicode.fun=true",
+          "-DrelaxedAutoImplicit=false",
+          "-Dweak.linter.mathlibStandardSet=true",
+          "-DmaxSynthPendingDepth=3",
+          "-o",
+          "/mnt/qicn_lean_ext4/work/.cache/qicn-lean/kernel-objects-rf4ah1iv/QICNLean/QICNProjectionSpectrum.olean",
+          "QICNLean/QICNProjectionSpectrum.lean"
+        ],
+        "exit": 0,
+        "seconds": 6.24
+      },
+      {
+        "name": "kernel-QICNLean.QICNComplexProjectionSpectrum",
+        "command": [
+          "/mnt/qicn_lean_ext4/lean-linux/lean-4.31.0-linux/bin/lean",
+          "-j",
+          "1",
+          "-Dpp.unicode.fun=true",
+          "-DrelaxedAutoImplicit=false",
+          "-Dweak.linter.mathlibStandardSet=true",
+          "-DmaxSynthPendingDepth=3",
+          "-o",
+          "/mnt/qicn_lean_ext4/work/.cache/qicn-lean/kernel-objects-rf4ah1iv/QICNLean/QICNComplexProjectionSpectrum.olean",
+          "QICNLean/QICNComplexProjectionSpectrum.lean"
+        ],
+        "exit": 0,
+        "seconds": 14.88
+      },
+      {
+        "name": "kernel-QICNLean.QICNComplexificationMaps",
+        "command": [
+          "/mnt/qicn_lean_ext4/lean-linux/lean-4.31.0-linux/bin/lean",
+          "-j",
+          "1",
+          "-Dpp.unicode.fun=true",
+          "-DrelaxedAutoImplicit=false",
+          "-Dweak.linter.mathlibStandardSet=true",
+          "-DmaxSynthPendingDepth=3",
+          "-o",
+          "/mnt/qicn_lean_ext4/work/.cache/qicn-lean/kernel-objects-rf4ah1iv/QICNLean/QICNComplexificationMaps.olean",
+          "QICNLean/QICNComplexificationMaps.lean"
+        ],
+        "exit": 0,
+        "seconds": 8.71
+      },
+      {
+        "name": "kernel-QICNLean.QICNComplexifiedDerivatives",
+        "command": [
+          "/mnt/qicn_lean_ext4/lean-linux/lean-4.31.0-linux/bin/lean",
+          "-j",
+          "1",
+          "-Dpp.unicode.fun=true",
+          "-DrelaxedAutoImplicit=false",
+          "-Dweak.linter.mathlibStandardSet=true",
+          "-DmaxSynthPendingDepth=3",
+          "-o",
+          "/mnt/qicn_lean_ext4/work/.cache/qicn-lean/kernel-objects-rf4ah1iv/QICNLean/QICNComplexifiedDerivatives.olean",
+          "QICNLean/QICNComplexifiedDerivatives.lean"
+        ],
+        "exit": 0,
+        "seconds": 5.79
+      },
+      {
+        "name": "kernel-QICNLean.QICNL2PositiveWitness",
+        "command": [
+          "/mnt/qicn_lean_ext4/lean-linux/lean-4.31.0-linux/bin/lean",
+          "-j",
+          "1",
+          "-Dpp.unicode.fun=true",
+          "-DrelaxedAutoImplicit=false",
+          "-Dweak.linter.mathlibStandardSet=true",
+          "-DmaxSynthPendingDepth=3",
+          "-o",
+          "/mnt/qicn_lean_ext4/work/.cache/qicn-lean/kernel-objects-rf4ah1iv/QICNLean/QICNL2PositiveWitness.olean",
+          "QICNLean/QICNL2PositiveWitness.lean"
+        ],
+        "exit": 0,
+        "seconds": 23.67
+      },
+      {
+        "name": "kernel-QICNLean.QICNL2SineBall",
+        "command": [
+          "/mnt/qicn_lean_ext4/lean-linux/lean-4.31.0-linux/bin/lean",
+          "-j",
+          "1",
+          "-Dpp.unicode.fun=true",
+          "-DrelaxedAutoImplicit=false",
+          "-Dweak.linter.mathlibStandardSet=true",
+          "-DmaxSynthPendingDepth=3",
+          "-o",
+          "/mnt/qicn_lean_ext4/work/.cache/qicn-lean/kernel-objects-rf4ah1iv/QICNLean/QICNL2SineBall.olean",
+          "QICNLean/QICNL2SineBall.lean"
+        ],
+        "exit": 0,
+        "seconds": 11.21
+      },
+      {
+        "name": "kernel-QICNLean.QICNWeightedSupMetric",
+        "command": [
+          "/mnt/qicn_lean_ext4/lean-linux/lean-4.31.0-linux/bin/lean",
+          "-j",
+          "1",
+          "-Dpp.unicode.fun=true",
+          "-DrelaxedAutoImplicit=false",
+          "-Dweak.linter.mathlibStandardSet=true",
+          "-DmaxSynthPendingDepth=3",
+          "-o",
+          "/mnt/qicn_lean_ext4/work/.cache/qicn-lean/kernel-objects-rf4ah1iv/QICNLean/QICNWeightedSupMetric.olean",
+          "QICNLean/QICNWeightedSupMetric.lean"
+        ],
+        "exit": 0,
+        "seconds": 4.43
+      },
+      {
+        "name": "kernel-QICNLean.QICNWeightedSupCompleteness",
+        "command": [
+          "/mnt/qicn_lean_ext4/lean-linux/lean-4.31.0-linux/bin/lean",
+          "-j",
+          "1",
+          "-Dpp.unicode.fun=true",
+          "-DrelaxedAutoImplicit=false",
+          "-Dweak.linter.mathlibStandardSet=true",
+          "-DmaxSynthPendingDepth=3",
+          "-o",
+          "/mnt/qicn_lean_ext4/work/.cache/qicn-lean/kernel-objects-rf4ah1iv/QICNLean/QICNWeightedSupCompleteness.olean",
+          "QICNLean/QICNWeightedSupCompleteness.lean"
+        ],
+        "exit": 0,
+        "seconds": 5.54
+      },
+      {
+        "name": "kernel-QICNLean.QICNGoldenMeanDomain",
+        "command": [
+          "/mnt/qicn_lean_ext4/lean-linux/lean-4.31.0-linux/bin/lean",
+          "-j",
+          "1",
+          "-Dpp.unicode.fun=true",
+          "-DrelaxedAutoImplicit=false",
+          "-Dweak.linter.mathlibStandardSet=true",
+          "-DmaxSynthPendingDepth=3",
+          "-o",
+          "/mnt/qicn_lean_ext4/work/.cache/qicn-lean/kernel-objects-rf4ah1iv/QICNLean/QICNGoldenMeanDomain.olean",
+          "QICNLean/QICNGoldenMeanDomain.lean"
+        ],
+        "exit": 0,
+        "seconds": 5.94
+      },
+      {
+        "name": "kernel-QICNLean.QICNGoldenMeanBoundary",
+        "command": [
+          "/mnt/qicn_lean_ext4/lean-linux/lean-4.31.0-linux/bin/lean",
+          "-j",
+          "1",
+          "-Dpp.unicode.fun=true",
+          "-DrelaxedAutoImplicit=false",
+          "-Dweak.linter.mathlibStandardSet=true",
+          "-DmaxSynthPendingDepth=3",
+          "-o",
+          "/mnt/qicn_lean_ext4/work/.cache/qicn-lean/kernel-objects-rf4ah1iv/QICNLean/QICNGoldenMeanBoundary.olean",
+          "QICNLean/QICNGoldenMeanBoundary.lean"
+        ],
+        "exit": 0,
+        "seconds": 5.79
+      },
+      {
+        "name": "kernel-QICNLean.QICNGoldenMeanParameter",
+        "command": [
+          "/mnt/qicn_lean_ext4/lean-linux/lean-4.31.0-linux/bin/lean",
+          "-j",
+          "1",
+          "-Dpp.unicode.fun=true",
+          "-DrelaxedAutoImplicit=false",
+          "-Dweak.linter.mathlibStandardSet=true",
+          "-DmaxSynthPendingDepth=3",
+          "-o",
+          "/mnt/qicn_lean_ext4/work/.cache/qicn-lean/kernel-objects-rf4ah1iv/QICNLean/QICNGoldenMeanParameter.olean",
+          "QICNLean/QICNGoldenMeanParameter.lean"
+        ],
+        "exit": 0,
+        "seconds": 3.63
+      },
+      {
+        "name": "kernel-QICNLean.QICNRealDerivativeNorms",
+        "command": [
+          "/mnt/qicn_lean_ext4/lean-linux/lean-4.31.0-linux/bin/lean",
+          "-j",
+          "1",
+          "-Dpp.unicode.fun=true",
+          "-DrelaxedAutoImplicit=false",
+          "-Dweak.linter.mathlibStandardSet=true",
+          "-DmaxSynthPendingDepth=3",
+          "-o",
+          "/mnt/qicn_lean_ext4/work/.cache/qicn-lean/kernel-objects-rf4ah1iv/QICNLean/QICNRealDerivativeNorms.olean",
+          "QICNLean/QICNRealDerivativeNorms.lean"
+        ],
+        "exit": 0,
+        "seconds": 10.16
+      },
+      {
+        "name": "kernel-QICNLean.QICNTypedRelaxation",
+        "command": [
+          "/mnt/qicn_lean_ext4/lean-linux/lean-4.31.0-linux/bin/lean",
+          "-j",
+          "1",
+          "-Dpp.unicode.fun=true",
+          "-DrelaxedAutoImplicit=false",
+          "-Dweak.linter.mathlibStandardSet=true",
+          "-DmaxSynthPendingDepth=3",
+          "-o",
+          "/mnt/qicn_lean_ext4/work/.cache/qicn-lean/kernel-objects-rf4ah1iv/QICNLean/QICNTypedRelaxation.olean",
+          "QICNLean/QICNTypedRelaxation.lean"
+        ],
+        "exit": 0,
+        "seconds": 6.59
+      },
+      {
+        "name": "kernel-QICNLean.QICNGoldenMeanRestriction",
+        "command": [
+          "/mnt/qicn_lean_ext4/lean-linux/lean-4.31.0-linux/bin/lean",
+          "-j",
+          "1",
+          "-Dpp.unicode.fun=true",
+          "-DrelaxedAutoImplicit=false",
+          "-Dweak.linter.mathlibStandardSet=true",
+          "-DmaxSynthPendingDepth=3",
+          "-o",
+          "/mnt/qicn_lean_ext4/work/.cache/qicn-lean/kernel-objects-rf4ah1iv/QICNLean/QICNGoldenMeanRestriction.olean",
+          "QICNLean/QICNGoldenMeanRestriction.lean"
+        ],
+        "exit": 0,
+        "seconds": 5.89
+      },
+      {
+        "name": "kernel-QICNLean.QICNTypedSpectrum",
+        "command": [
+          "/mnt/qicn_lean_ext4/lean-linux/lean-4.31.0-linux/bin/lean",
+          "-j",
+          "1",
+          "-Dpp.unicode.fun=true",
+          "-DrelaxedAutoImplicit=false",
+          "-Dweak.linter.mathlibStandardSet=true",
+          "-DmaxSynthPendingDepth=3",
+          "-o",
+          "/mnt/qicn_lean_ext4/work/.cache/qicn-lean/kernel-objects-rf4ah1iv/QICNLean/QICNTypedSpectrum.olean",
+          "QICNLean/QICNTypedSpectrum.lean"
+        ],
+        "exit": 0,
+        "seconds": 12.27
+      },
+      {
+        "name": "kernel-QICNLean.QICNStateSpectralBounds",
+        "command": [
+          "/mnt/qicn_lean_ext4/lean-linux/lean-4.31.0-linux/bin/lean",
+          "-j",
+          "1",
+          "-Dpp.unicode.fun=true",
+          "-DrelaxedAutoImplicit=false",
+          "-Dweak.linter.mathlibStandardSet=true",
+          "-DmaxSynthPendingDepth=3",
+          "-o",
+          "/mnt/qicn_lean_ext4/work/.cache/qicn-lean/kernel-objects-rf4ah1iv/QICNLean/QICNStateSpectralBounds.olean",
+          "QICNLean/QICNStateSpectralBounds.lean"
+        ],
+        "exit": 0,
+        "seconds": 16.69
+      },
+      {
+        "name": "kernel-QICNLean.QICNVariationalH5",
+        "command": [
+          "/mnt/qicn_lean_ext4/lean-linux/lean-4.31.0-linux/bin/lean",
+          "-j",
+          "1",
+          "-Dpp.unicode.fun=true",
+          "-DrelaxedAutoImplicit=false",
+          "-Dweak.linter.mathlibStandardSet=true",
+          "-DmaxSynthPendingDepth=3",
+          "-o",
+          "/mnt/qicn_lean_ext4/work/.cache/qicn-lean/kernel-objects-rf4ah1iv/QICNLean/QICNVariationalH5.olean",
+          "QICNLean/QICNVariationalH5.lean"
+        ],
+        "exit": 0,
+        "seconds": 43.66
+      },
+      {
+        "name": "kernel-QICNLean.QICNC1Nonfactorization",
+        "command": [
+          "/mnt/qicn_lean_ext4/lean-linux/lean-4.31.0-linux/bin/lean",
+          "-j",
+          "1",
+          "-Dpp.unicode.fun=true",
+          "-DrelaxedAutoImplicit=false",
+          "-Dweak.linter.mathlibStandardSet=true",
+          "-DmaxSynthPendingDepth=3",
+          "-o",
+          "/mnt/qicn_lean_ext4/work/.cache/qicn-lean/kernel-objects-rf4ah1iv/QICNLean/QICNC1Nonfactorization.olean",
+          "QICNLean/QICNC1Nonfactorization.lean"
+        ],
+        "exit": 0,
+        "seconds": 33.16
+      },
+      {
+        "name": "kernel-QICNLean.QICNBridgeEquivariant",
+        "command": [
+          "/mnt/qicn_lean_ext4/lean-linux/lean-4.31.0-linux/bin/lean",
+          "-j",
+          "1",
+          "-Dpp.unicode.fun=true",
+          "-DrelaxedAutoImplicit=false",
+          "-Dweak.linter.mathlibStandardSet=true",
+          "-DmaxSynthPendingDepth=3",
+          "-o",
+          "/mnt/qicn_lean_ext4/work/.cache/qicn-lean/kernel-objects-rf4ah1iv/QICNLean/QICNBridgeEquivariant.olean",
+          "QICNLean/QICNBridgeEquivariant.lean"
+        ],
+        "exit": 0,
+        "seconds": 62.09
+      },
+      {
+        "name": "kernel-QICNLean.QICNBridgeBidirectional",
+        "command": [
+          "/mnt/qicn_lean_ext4/lean-linux/lean-4.31.0-linux/bin/lean",
+          "-j",
+          "1",
+          "-Dpp.unicode.fun=true",
+          "-DrelaxedAutoImplicit=false",
+          "-Dweak.linter.mathlibStandardSet=true",
+          "-DmaxSynthPendingDepth=3",
+          "-o",
+          "/mnt/qicn_lean_ext4/work/.cache/qicn-lean/kernel-objects-rf4ah1iv/QICNLean/QICNBridgeBidirectional.olean",
+          "QICNLean/QICNBridgeBidirectional.lean"
+        ],
+        "exit": 0,
+        "seconds": 18.7
+      },
+      {
+        "name": "kernel-QICNLean.QICNHilbertCompactSpectrum",
+        "command": [
+          "/mnt/qicn_lean_ext4/lean-linux/lean-4.31.0-linux/bin/lean",
+          "-j",
+          "1",
+          "-Dpp.unicode.fun=true",
+          "-DrelaxedAutoImplicit=false",
+          "-Dweak.linter.mathlibStandardSet=true",
+          "-DmaxSynthPendingDepth=3",
+          "-o",
+          "/mnt/qicn_lean_ext4/work/.cache/qicn-lean/kernel-objects-rf4ah1iv/QICNLean/QICNHilbertCompactSpectrum.olean",
+          "QICNLean/QICNHilbertCompactSpectrum.lean"
+        ],
+        "exit": 0,
+        "seconds": 144.7
+      },
+      {
+        "name": "kernel-QICNLean.QICNJointEnergyPhaseBridge",
+        "command": [
+          "/mnt/qicn_lean_ext4/lean-linux/lean-4.31.0-linux/bin/lean",
+          "-j",
+          "1",
+          "-Dpp.unicode.fun=true",
+          "-DrelaxedAutoImplicit=false",
+          "-Dweak.linter.mathlibStandardSet=true",
+          "-DmaxSynthPendingDepth=3",
+          "-o",
+          "/mnt/qicn_lean_ext4/work/.cache/qicn-lean/kernel-objects-rf4ah1iv/QICNLean/QICNJointEnergyPhaseBridge.olean",
+          "QICNLean/QICNJointEnergyPhaseBridge.lean"
+        ],
+        "exit": 0,
+        "seconds": 383.63
+      },
+      {
+        "name": "kernel-QICNLean.QICNPaperVTaylorSpiral",
+        "command": [
+          "/mnt/qicn_lean_ext4/lean-linux/lean-4.31.0-linux/bin/lean",
+          "-j",
+          "1",
+          "-Dpp.unicode.fun=true",
+          "-DrelaxedAutoImplicit=false",
+          "-Dweak.linter.mathlibStandardSet=true",
+          "-DmaxSynthPendingDepth=3",
+          "-o",
+          "/mnt/qicn_lean_ext4/work/.cache/qicn-lean/kernel-objects-rf4ah1iv/QICNLean/QICNPaperVTaylorSpiral.olean",
+          "QICNLean/QICNPaperVTaylorSpiral.lean"
+        ],
+        "exit": 0,
+        "seconds": 132.38
+      },
+      {
+        "name": "kernel-QICNLean",
+        "command": [
+          "/mnt/qicn_lean_ext4/lean-linux/lean-4.31.0-linux/bin/lean",
+          "-j",
+          "1",
+          "-Dpp.unicode.fun=true",
+          "-DrelaxedAutoImplicit=false",
+          "-Dweak.linter.mathlibStandardSet=true",
+          "-DmaxSynthPendingDepth=3",
+          "-o",
+          "/mnt/qicn_lean_ext4/work/.cache/qicn-lean/kernel-objects-rf4ah1iv/QICNLean.olean",
+          "QICNLean.lean"
+        ],
+        "exit": 0,
+        "seconds": 8.0
+      },
+      {
+        "name": "axioms",
+        "command": [
+          "/mnt/qicn_lean_ext4/lean-linux/lean-4.31.0-linux/bin/lean",
+          "-j",
+          "1",
+          "/mnt/qicn_lean_ext4/work/.cache/qicn-lean/AuditAxioms.lean"
+        ],
+        "exit": 0,
+        "seconds": 5.69
+      }
+    ],
+    "lean": "Lean (version 4.31.0, x86_64-unknown-linux-gnu, commit 68218e876d2a38b1985b8590fff244a83c321783, Release)",
+    "mode": "kernel-only",
+    "modules": [
+      {
+        "source": "QICNLean/Basic.lean",
+        "sha256": "265e4023cec03dc33bd91c90e5f6072420e4eb0ecae2dffa8b66b01489db8acb",
+        "olean_sha256": "aee6e2b88af90fa7d5d4862f838bcbe668b3ce56468d74a1705beb5b36c76cc0"
+      },
+      {
+        "source": "QICNLean/QICNAnalyticProjection.lean",
+        "sha256": "f694b21c59bf3737bf9b80b011220738dc75f1136205ef60e1b9f6e307a2eb49",
+        "olean_sha256": "4670b6fac16a49e975990a25e30fa9228a480ecf54e77e83e6e711a09620397e"
+      },
+      {
+        "source": "QICNLean/QICNAttractorCompact.lean",
+        "sha256": "d97969baa1736963790e009f6368e4d81f34c3447e5c5d45ff97268e9b1d8347",
+        "olean_sha256": "83010d0eac7ce46152e69316bf432afb48c465f2692514534238157e150a40ef"
+      },
+      {
+        "source": "QICNLean/QICNAttractorConcrete.lean",
+        "sha256": "2b6e7419ad365e3633a91489c05b912dd7b8d36649d1db18915c91ac3d44011e",
+        "olean_sha256": "bcce481b9132bfa5a81c93661dc703084fd38bde78121c3050a2a9e4634cbb24"
+      },
+      {
+        "source": "QICNLean/QICNBaseSufficiency.lean",
+        "sha256": "40d8759cc87a8baac6ad43c2682435437f17d6dca28360a67cc265a30eb72a4c",
+        "olean_sha256": "58acf1b658cbfe51a82b0b7e0a9eea86ea30671428a05451cbbd48fef31b4b1c"
+      },
+      {
+        "source": "QICNLean/QICNBodyWorldDynamics.lean",
+        "sha256": "9d85f3aa62788c491d0357c25a15507fa3a029854ea3b7f2446e649709df68f9",
+        "olean_sha256": "4564e6e491358eb51c01d731569d14b7110d2b59000f4160e8b5f8c47dcf0645"
+      },
+      {
+        "source": "QICNLean/QICNBodyWorldEvaluation.lean",
+        "sha256": "aca064433f09a94e8f2c269b4e3d0e7a80891232974964e6202529dcf16e55e3",
+        "olean_sha256": "b8ebbfe2fc4f9de89ee7fe5947fe943a62213c5cdfcf621152253813319a95d8"
+      },
+      {
+        "source": "QICNLean/QICNBodyWorldFinite.lean",
+        "sha256": "92b167161f9f5834649ea8071deac7efc7644febb6984438969e01cde6c13c02",
+        "olean_sha256": "a3f0e6ba03e2fd386ab58b22dd5bab6019df72271f38ae5849fd595e4ba3bfee"
+      },
+      {
+        "source": "QICNLean/QICNBoundaryObstruction.lean",
+        "sha256": "96fe3307bced254f9a2abad1f7ced7c0939b4668f0864e0c2f075516717e3cfa",
+        "olean_sha256": "5a39f55fe6a1c28f7d4dc2af38b6eaaa86754bbd6cebd66158f41a580e896a6c"
+      },
+      {
+        "source": "QICNLean/QICNBoundaryRadialDerivative.lean",
+        "sha256": "78aac50649c5c8de1f6dd91a8117edc8e796887d2ab3a89fbb8765f65d93656c",
+        "olean_sha256": "d7107df0a7e96ad5a6476a0a00ff01be1bd722b60d89626837a4966d8e166cc3"
+      },
+      {
+        "source": "QICNLean/QICNBridgeBidirectional.lean",
+        "sha256": "1c36b8cc72359d9bbfc22baad4e19ac48a6fd0ff2c2aa715012611a3877eb991",
+        "olean_sha256": "489465aa31dbd0d50054fe02f6808301a24ab5bf85f4075954022805f23d226a"
+      },
+      {
+        "source": "QICNLean/QICNBridgeEquivariant.lean",
+        "sha256": "c34e140865bdfdc5e1a6bb3f42c6e5ec52ed3cb723cf6f231f2fdf6143e9e236",
+        "olean_sha256": "6b1f2e8904fd06c235b79d68db3078bba9d950a15ebb8fb73ce27d8440476d03"
+      },
+      {
+        "source": "QICNLean/QICNC1Nonfactorization.lean",
+        "sha256": "9465893b7d1cf41f21a0a1e689b0f4f27373064ff6588906e150346627cfb801",
+        "olean_sha256": "8cdb69b3dc8512280f7a10f91f704a3a77822685d530df8b3652917136bc8ee4"
+      },
+      {
+        "source": "QICNLean/QICNCompactInverseLimit.lean",
+        "sha256": "411854f5e4f6cc59a95ff1889af26f6a63b87375e9056c935bf101e4e5f0c7e1",
+        "olean_sha256": "c1fbae1ef3eea9be4297f3b6a27e1124b375ea07fc380792e3ee0d1dbb3b7331"
+      },
+      {
+        "source": "QICNLean/QICNComplexBanachWitness.lean",
+        "sha256": "89889a79b4cc412d188b5b9248931bbb9c88e3218f0e2c23aeb0ffacd50e0b75",
+        "olean_sha256": "99c401ed508367e0d27a42f4d152c2bb7dce3908186388b645f2e8ac3d09e9de"
+      },
+      {
+        "source": "QICNLean/QICNComplexProjectionSpectrum.lean",
+        "sha256": "15c5f73774e16dc3bf9fbef879d07ddbb343083330233ff1af91e595d8e018d1",
+        "olean_sha256": "d5fd5929a70ec9047509ea52011c5cd58fa8a063bdc761b7041538aa1260f109"
+      },
+      {
+        "source": "QICNLean/QICNComplexificationMaps.lean",
+        "sha256": "8d28ab89db27a8c572683e7c2805647ac5f35f52a4203c2b56f29b9a00b184f1",
+        "olean_sha256": "187a3fa184c2e199063e35dc14b79e2731b12f764170411df114bc2b6c64457a"
+      },
+      {
+        "source": "QICNLean/QICNComplexifiedDerivatives.lean",
+        "sha256": "74b8a66be237b0ceacd5e525f5c46e95dad664f885af2f3dd45fdf4170078aae",
+        "olean_sha256": "f7c017bf32c7279e4b6a9f48daa9af6330934809b8c2b633c5fe6e5d4179179a"
+      },
+      {
+        "source": "QICNLean/QICNContraction.lean",
+        "sha256": "ec5d490b26402faa7095ea42ef646700a4f67fc91af3330e7cb55a0839becbec",
+        "olean_sha256": "a397147084c95666875495a8572e7af704bfc6b098f73edc0a7c3112955078f0"
+      },
+      {
+        "source": "QICNLean/QICNConvexProjection.lean",
+        "sha256": "cef90e049c0ffdd6b2eaacdc8794eb4ce4740b11c489d2aff909229623dad052",
+        "olean_sha256": "d13f0ab669b5676e2a887145fbf769a42e927034aa3eabb3eeedcd5e363ef371"
+      },
+      {
+        "source": "QICNLean/QICNCoupledSplitMargin.lean",
+        "sha256": "a693929e8911ccda76952a5d6766bc443a58ff50d8ae07924b7f54e1d4a9bdd8",
+        "olean_sha256": "256ae9ef02978c46788f5e5f27e98002c908d69e8dda7c62055096ed56addf03"
+      },
+      {
+        "source": "QICNLean/QICNCoupledSplitMarginUniversal.lean",
+        "sha256": "dc19e27f6ea203cf4b5b293dc3b6927f4e451976516ec7f8a213d56aaec6a3d9",
+        "olean_sha256": "7ec975b528381c37c528cb55160727409482a6bd04cd63ee7220ba6f447f7039"
+      },
+      {
+        "source": "QICNLean/QICNEpistemicAtomicity.lean",
+        "sha256": "ae2cd01283685cf877a8a5d670904ae28db604ece26a793cc07f166c25be5a80",
+        "olean_sha256": "e2536ca57c45379632280d43e20d3f54195259198a04de89d69a2e95b66512d1"
+      },
+      {
+        "source": "QICNLean/QICNEpistemicInterface.lean",
+        "sha256": "2582730eb2933232ff4960b5a0ead7a3a657b8171fc6ed3adaf129151582697e",
+        "olean_sha256": "39539d2dfd7a9bdcf2becc9bfed3a1fa829c99233647c63369fd19674d046193"
+      },
+      {
+        "source": "QICNLean/QICNEpistemicSubfp.lean",
+        "sha256": "080baf4e27c02f4bb8a6dca1fcdaa56838edced0ca8b460e9bdc8a72e3caf50c",
+        "olean_sha256": "3417ef76049d73120a26456f175c877d20acb78106b3fafadd835b1c8dc34d51"
+      },
+      {
+        "source": "QICNLean/QICNEpistemicWedgeStability.lean",
+        "sha256": "20157883187a7f40e9dc8c275e7584388f24c4129ef322fa911a5c6c1778714d",
+        "olean_sha256": "bc41c8e6ed9d484a89473cdd1576cc24a08e28c2b31f592f224166173d301970"
+      },
+      {
+        "source": "QICNLean/QICNEpistemicWitness.lean",
+        "sha256": "e26d8fa9cff7abbc9ad203998e148052fbb64679a9aaabc63d3ec3f10e5e8dd7",
+        "olean_sha256": "225fb6442e684bae0fb196bb95f1117a5041f05f56e678f50b2a67126069c3c1"
+      },
+      {
+        "source": "QICNLean/QICNFiniteAdjudication.lean",
+        "sha256": "f2fd8c1186be3c8802c0abf1c55cd691b71703deff4d83169a822bd67d7c765b",
+        "olean_sha256": "f98c8aeba55f20339a979729ba7a5d00bf253b7d19e9054b30a68f18986e1e2b"
+      },
+      {
+        "source": "QICNLean/QICNFiniteFronts.lean",
+        "sha256": "752c0c32bd402f13eb23eb1726d39abb250912ce7d4d216608d2fd6f6008722e",
+        "olean_sha256": "3da666c5c94c13ce78c156f4d5493356607b427eccefd150bb9858a31087e398"
+      },
+      {
+        "source": "QICNLean/QICNFiniteP4.lean",
+        "sha256": "a5028368b21eb31c654062cd12e905bf0ec67828a3218d4d89d86aa679fa1457",
+        "olean_sha256": "b1b3959cb304f806d2c53df17358de718f08c40d190838a3e2f961fdaf6f9c0e"
+      },
+      {
+        "source": "QICNLean/QICNFourRootContrast.lean",
+        "sha256": "18de19f04f39b802a6699a51377844748caf348ae8f242ea57d555a2f79ae0a3",
+        "olean_sha256": "601324f458ec57adb910d13dd6b13f097f372729837df4f08f20d6b9156a4014"
+      },
+      {
+        "source": "QICNLean/QICNFrechetRadialDisk.lean",
+        "sha256": "c5fb1672d8b92b6eb9b002e7fe1766b3e3719a534c245db7e2899e3d0308549e",
+        "olean_sha256": "641fe18d0f47ca67b5d36d69e1a6abbb93f67b7e09f0c92164fd417499138726"
+      },
+      {
+        "source": "QICNLean/QICNGoldenMeanBoundary.lean",
+        "sha256": "00dcf21c7e36cefb7484c84183723476989f3f6ab319dda0dcfffa1708f1f26d",
+        "olean_sha256": "4ed999528427543aaaf241a8a5ebf3a2206d0715503b74f172b634a1b2270777"
+      },
+      {
+        "source": "QICNLean/QICNGoldenMeanDomain.lean",
+        "sha256": "00aae2c53b435fb5a6c335d76ab0e9123f7ebcad99c0910c0853867d14b893c5",
+        "olean_sha256": "ea58e45ac426a7a0f3ffc042234f60e9ca702550c2c1489911f082a5988f704b"
+      },
+      {
+        "source": "QICNLean/QICNGoldenMeanParameter.lean",
+        "sha256": "1f211dfa087c402d0b22465b505f9f726bfa3960f32baa075c39b463bf88f999",
+        "olean_sha256": "ba6f349a873dcc07ef6e369acdee1acf8c24ff334ce2c6742b59ceeac9144c03"
+      },
+      {
+        "source": "QICNLean/QICNGoldenMeanRestriction.lean",
+        "sha256": "89007df7e909d594a5d77b74f0bf74483babe9b0c169a32c68bcd59fd59d99b0",
+        "olean_sha256": "1951b19a43aa4fb3534fce6085823b235f505dff5347f9e480610713583bde60"
+      },
+      {
+        "source": "QICNLean/QICNH5Convex.lean",
+        "sha256": "bd399b7532f22fb5f67e46ff914d54ec9f78f3283744118cd4fcfd30adfb1e3d",
+        "olean_sha256": "2f8fca80b76de6417e12c67602c5b067813d20ed8106cb7ae11ecaafec2d3ff1"
+      },
+      {
+        "source": "QICNLean/QICNH5ConvexExclusion.lean",
+        "sha256": "73897ed07d2793708136fb3f1fb410e359c8b7772aebc7a32b170b281276033e",
+        "olean_sha256": "fad28f37343983d52cdca1825d7c523daf3f459550ad9fe45404983330665a6e"
+      },
+      {
+        "source": "QICNLean/QICNH5Derivation.lean",
+        "sha256": "b60d6b6d75d6a0959cd0d2a314b18e75d36071df6a0400a68806a0046ae6c847",
+        "olean_sha256": "572c11021463ca75d8cc86a94343a64511c29a7643b74b1a1c8f05b67098331f"
+      },
+      {
+        "source": "QICNLean/QICNH5QuotientDisplacement.lean",
+        "sha256": "0dc27605b05d69e9f9cce773e5b020643881917587388bdf0ed2f56859f6452f",
+        "olean_sha256": "d0f563656811f5563cde81403f3c3549d47d6ed223b13abbdeb5352c4615b056"
+      },
+      {
+        "source": "QICNLean/QICNH5QuotientDynamics.lean",
+        "sha256": "50e82e66b27e11a7152a7499bc2a6632f844b1bf5d507710d4e695b74e14897f",
+        "olean_sha256": "92963770dd09f7333822134db45157a409f2866c03942a4772fd204e95224cc1"
+      },
+      {
+        "source": "QICNLean/QICNH5UnilateralBridge.lean",
+        "sha256": "6e9518702d025ff6f528b530222139bc554aaaef04aa63b8513a8e23b46272db",
+        "olean_sha256": "4207a02bfb959199f80712aa3e310897985b98c043352a0be0b7c1c248b7255e"
+      },
+      {
+        "source": "QICNLean/QICNHilbertCompactSpectrum.lean",
+        "sha256": "eb238e0649ff868895b15b12ae1a5787baaebd7705f14b6717d8da95b898ea53",
+        "olean_sha256": "88f3ead44e8bb9ce53d28a61bc81e5553d14d8517759c2a62e28e7e2e016347b"
+      },
+      {
+        "source": "QICNLean/QICNHilbertInstance.lean",
+        "sha256": "e3f6d71d9e5b2b3a392a2e3d8d2313854475b69f40733015b48239726a8c6164",
+        "olean_sha256": "61522c3981bffd2bf50a5d16bd1ff09576bb9eb022f0deb87aa57fb4a956e36d"
+      },
+      {
+        "source": "QICNLean/QICNHybridBoundary.lean",
+        "sha256": "00ef087f5ad0f8d00c61bd919cb6f2d572a8ac31dc0d1a606b04342f46069ce0",
+        "olean_sha256": "c70f37b3cf5eaa8359e23014b41617a4e4fe7fb8d7e1c537cb70007841fdea46"
+      },
+      {
+        "source": "QICNLean/QICNInverseLimitTopology.lean",
+        "sha256": "e88058c6b165c55928a4ded1134f791c42c28359cc59d7e80bd92ea2c819f493",
+        "olean_sha256": "57fa8a4973807696ba19c8b9ee47d74f544ab78053512924a25709ba567fd551"
+      },
+      {
+        "source": "QICNLean/QICNIrreducibleObservation.lean",
+        "sha256": "2e21d061f308931412ed7e68150a47146219d64ca5411dbfd2e343b99897e74b",
+        "olean_sha256": "3fee103b1ffbaa76d0667ddd453eb211308de7289bcda0c4243ee1a03f09d958"
+      },
+      {
+        "source": "QICNLean/QICNJointEnergyPhaseBridge.lean",
+        "sha256": "208f3a450dda9c6b5dd16af110ca85a4793a950876b7dfef2ef2cfb17f8e2bbc",
+        "olean_sha256": "5c719fcadbf3a21739f95d8a8af1fb9a4160dfa2bc3a4d968ffa34a208ac5f11"
+      },
+      {
+        "source": "QICNLean/QICNL2PositiveWitness.lean",
+        "sha256": "72df0df8c8e40101115e0e20080aff4b08a7d997b6e1bd8fc4c8c2e96310067c",
+        "olean_sha256": "d0ad54749d058bb9bcaed4ad7ff7de11192543ef68c47c92b4184293955060e0"
+      },
+      {
+        "source": "QICNLean/QICNL2SineBall.lean",
+        "sha256": "3b86141fba91c5a34fe76baad6d1ce1143d95eb8b4c301cd50b86dbdee7940dd",
+        "olean_sha256": "1cbbe875b0a9e56d8c73b501beec4f4965beaa5b2a3536e71bf05c963d62771a"
+      },
+      {
+        "source": "QICNLean/QICNMetricFronts.lean",
+        "sha256": "15fc7b6dc0a4ef42e5bff004ad48b612161c9927bd3523f0bd558b8ff32ebf37",
+        "olean_sha256": "7291603999726d1aa147975ba96f0e8052bdaefdc35dce18a7d0b144fdd31455"
+      },
+      {
+        "source": "QICNLean/QICNMooreFactorization.lean",
+        "sha256": "bf0be498dc7083f1e269977ac2156eaed648e5b442ccda1d5dfa262fbb94786c",
+        "olean_sha256": "94d325508943bbf387634fa2a244065c61aede1da23c36fdfe31a4e6515c618d"
+      },
+      {
+        "source": "QICNLean/QICNNonCollapse.lean",
+        "sha256": "05dd49375f72fa7c3df8fc9ce850ed64126c8c0549bd412e3541e40f21cfd781",
+        "olean_sha256": "02d4716201c3964fc84c5f776babda801b4a1b7ce2a5efaf6f494c3bebf4b985"
+      },
+      {
+        "source": "QICNLean/QICNObservationBudget.lean",
+        "sha256": "f547fc9e350cf8d73aaa76eb383c5660b4d73a36cba5b3eabf491a71d2ccea5b",
+        "olean_sha256": "6ccc3e3a3f487518e986a7ab1c65aeafbd4f050c282c1282ea5573f21a967bc8"
+      },
+      {
+        "source": "QICNLean/QICNPaperVTaylorSpiral.lean",
+        "sha256": "ab3da8b81d245af5e6ac5bd2abcd17361b7a8b5cdb5fb5a87b4562572092b32c",
+        "olean_sha256": "fc2a62839eba75fe57bf19e0185515d58f64a015f2002123d5c5c3d2d67d2eaa"
+      },
+      {
+        "source": "QICNLean/QICNParametricContraction.lean",
+        "sha256": "99e819302e949d8e24da3275c1019801ef61deffe6dd6b77af1f5ed711651050",
+        "olean_sha256": "be65a9cc54e5f86d7babb573dfc0360b006b17df21b1022282586c65948652a1"
+      },
+      {
+        "source": "QICNLean/QICNProjectionSpectrum.lean",
+        "sha256": "cfa217650051a83b6ef802fdab1ee6eb9d1743cf0407afb3786d3e12e58a3332",
+        "olean_sha256": "0c00d6215297502b626bd56b7ea2cb6b706f0957e49f01ca9f9f692a2eaa1475"
+      },
+      {
+        "source": "QICNLean/QICNProjectiveTransport.lean",
+        "sha256": "db8ba27b670059da01759d445ed1453ce510c8cba2b9d574a9df9147b2fdf70e",
+        "olean_sha256": "ce478fbb0f5b2a8d8693fc119337843ef46fc6447efce486868aaa748a417ea5"
+      },
+      {
+        "source": "QICNLean/QICNRealDerivativeNorms.lean",
+        "sha256": "7b1935043a8a0d8e25466d04a983ab89e94ef61040bd992629f39bfda004fd5f",
+        "olean_sha256": "4f470e33ae6ec600edfdc43b3f72ea2a9ee9e98c161edd7c1a80c0d74cf7dcd7"
+      },
+      {
+        "source": "QICNLean/QICNRegularEquilibriumDerivatives.lean",
+        "sha256": "e53e9b499abf64be5bd8de4c9aa34e7560b05da029e185d6518527021507d0b8",
+        "olean_sha256": "eed820f4907fc82fe958cc22b1f16ad10d465a4d488d19cadf5d2858c293f4c4"
+      },
+      {
+        "source": "QICNLean/QICNRotationSpectral.lean",
+        "sha256": "5300efa09f00952ea33106108a4c3d01fe7f3ac1362ad6ab35a9d2466189eaec",
+        "olean_sha256": "9ea9cd81e53877892b271726f57aca566036d155437deeaa0158caefdf86cf38"
+      },
+      {
+        "source": "QICNLean/QICNSCoupledInstance.lean",
+        "sha256": "19cc301d09241987d3bcd08907727f9d8d3ffdfdd3ab7eb799bb385acc69b9e4",
+        "olean_sha256": "60f94c4710bceb473aaac9f0d3da65ea0e3e439e465d66c210e55f969f74d545"
+      },
+      {
+        "source": "QICNLean/QICNSInstance.lean",
+        "sha256": "9bb45dcfbe4f5a71bb3e8112d5b5ad958951aabd28e3c7bf2f80927c78ae67f0",
+        "olean_sha256": "67aad2e1d8203c19c9618d6c87c799b27391c180ded2f00bb57c2c9518f1ed45"
+      },
+      {
+        "source": "QICNLean/QICNStateSpectralBounds.lean",
+        "sha256": "58087f0eb8e2f7856794fc702ed608b6c27aaa14ea3d998d6c04f939671491c0",
+        "olean_sha256": "daebf0f7357fb3e94044d371ddadbb221880b4e20755b86fb1f82b6d99663975"
+      },
+      {
+        "source": "QICNLean/QICNTypedBanachWitness.lean",
+        "sha256": "39d3b16e30ba5a1c7063960ba959bfd72930600b4243095a49c287929dfee247",
+        "olean_sha256": "773a77db63df04e9034d95ba7c1e2b360070cc4d4d33f21469132c2c4bb72072"
+      },
+      {
+        "source": "QICNLean/QICNTypedRelaxation.lean",
+        "sha256": "2dd8bfc33aafb428c9629e35e2e596cb84f4759c7b37be6ad3ba4cd61440324b",
+        "olean_sha256": "0d8e10a5cd7a9b6ea531159a8feb341f3f1641540717fcdb12c0f3ce6dacebbd"
+      },
+      {
+        "source": "QICNLean/QICNTypedSpectrum.lean",
+        "sha256": "047edb623abde050e52304d34dbf56439d92f73c72a9bc5041996e3eae4d530d",
+        "olean_sha256": "2508da1c23989f052f4b116332d43bd591ce76f69ead73c43d813455f8852ecc"
+      },
+      {
+        "source": "QICNLean/QICNVariationalH5.lean",
+        "sha256": "a4bd11d378cfaecb4012d06e12aeaf6423682c9a47a9e450be4d5055bfb5a004",
+        "olean_sha256": "d266c36fe24e3d1699d4c222a9f518095e126681f22b7a080ffd3a01516b9a29"
+      },
+      {
+        "source": "QICNLean/QICNWeightedChannels.lean",
+        "sha256": "3e6e06acdd9ab7f8136b9c51cefefdb384b6d4bc21a0eb5af45b8bb0016740ce",
+        "olean_sha256": "ffe50b6bc1d51909b2c95a4d3b8cfd6b8763307ca93fef5982838b5c10391cfc"
+      },
+      {
+        "source": "QICNLean/QICNWeightedSupCompleteness.lean",
+        "sha256": "dcbbcfd24244098c4631df9eb06dc3eca10048ed787d6fd13f86743da0fdde20",
+        "olean_sha256": "d57c21093887999688b233532c47a98584f00e558e2a71430dabe349ffa667af"
+      },
+      {
+        "source": "QICNLean/QICNWeightedSupMetric.lean",
+        "sha256": "aca07402786990c615561906cbac860c21662844bc2282c6c31c1b81319f5ecb",
+        "olean_sha256": "8400398a0b272e15dacdb30d2d4c564e1971ad7ab8689f881bcff0e347a52569"
+      },
+      {
+        "source": "QICNLean.lean",
+        "sha256": "2eee19b1cdd8ba9ed800c7c09c495fc6adaa76d2cd2efde45016cf05a5033268",
+        "olean_sha256": "8276298b9e3b3bf4dfbaa8696c8a8d92da294f8de08aa79bf8bd710701115604"
+      }
+    ],
+    "source_modules": 72,
+    "public_theorems_audited": 799,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "scope": "Kernel build of the declared project and public theorem dependency audit. Private lemmas are compiled and checked through their sources/dependents. This does not formalize every manuscript claim, certify novelty, or supply external empirical validation."
+  },
+  "audit_lean_public": {
+    "script": "rigid-identity-framework/scripts/audit-lean-public.lean",
+    "object_root": "/mnt/qicn_lean_ext4/work/.cache/qicn-lean/kernel-objects-rf4ah1iv",
+    "public_declarations_enumerated": 1770,
+    "public_declarations_reports": 1770,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "disallowed_axioms": [],
+    "exit": 0
+  },
+  "source_sha256_parity": "72/72",
+  "external_support_certified": false
+}

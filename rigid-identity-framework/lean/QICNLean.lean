@@ -67,3 +67,6 @@ import QICNLean.QICNVariationalH5
 import QICNLean.QICNC1Nonfactorization
 import QICNLean.QICNBridgeEquivariant
 import QICNLean.QICNBridgeBidirectional
+import QICNLean.QICNHilbertCompactSpectrum
+import QICNLean.QICNJointEnergyPhaseBridge
+import QICNLean.QICNPaperVTaylorSpiral

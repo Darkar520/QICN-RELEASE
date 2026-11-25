@@ -1,0 +1,148 @@
+{
+  "status": "PASS_LOCAL_TECHNICAL_CLOSURE_B1",
+  "generated_at": "2026-11-25T01:28:30Z",
+  "branch": "codex/frente-b1-mecanizacion-frente-a",
+  "base_commit": "2dd0e9f",
+  "base_branch": "codex/frente-b0-integracion-lean",
+  "commit_b1a": "035c4a2",
+  "lean_reproduction_receipt": "LEAN_REPRODUCTION.json",
+  "coverage_diff_receipt": "COVERAGE_DIFF.json",
+  "conservation_receipt": "CONSERVACION.json",
+  "lean_verified": {
+    "passed": true,
+    "toolchain": "Lean (version 4.31.0, x86_64-unknown-linux-gnu, commit 68218e876d2a38b1985b8590fff244a83c321783, Release)",
+    "source_modules": 72,
+    "new_b1_modules": 7,
+    "public_theorems_audited": 799,
+    "new_b1_public_theorems": 229,
+    "public_declarations_enumerated": 1770,
+    "public_declarations_reports": 1770,
+    "new_b1_public_declarations": 711,
+    "forbidden_keywords_found": 0,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "disallowed_axioms": [],
+    "fresh_object_root": "/mnt/qicn_lean_ext4/work/.cache/qicn-lean/kernel-objects-rf4ah1iv",
+    "source_sha256_parity": "72/72"
+  },
+  "coverage_verified": {
+    "registry_entries": 952,
+    "macros": 383,
+    "targets": 462,
+    "b1_targets_mechanized": 18,
+    "b1_promoted_exact_match": 16,
+    "b1_promoted_partial_kernel": 2,
+    "counts": {
+      "EXACT_MATCH": 39,
+      "FINITE_OR_PARTIAL_KERNEL": 64,
+      "PENDING_MATHLIB": 343,
+      "EMPIRICAL_OR_PROTOCOL_BOUNDED": 16
+    }
+  },
+  "conservation_sha256": {
+    "frozen_checked": 82,
+    "frozen_matched": 82,
+    "frente_a_checked": 15,
+    "frente_a_matched": 15,
+    "total_checked": 97,
+    "total_matched": 97,
+    "mismatches": []
+  },
+  "gates_passed": {
+    "root:verify-canonical-integrity": {
+      "exit": 0,
+      "seconds": 0.2
+    },
+    "root:verify-claim-registry": {
+      "exit": 0,
+      "seconds": 0.12
+    },
+    "root:verify-canonical-release": {
+      "exit": 0,
+      "seconds": 1.19
+    },
+    "inner:validate-corpus": {
+      "exit": 0,
+      "seconds": 0.75
+    },
+    "inner:validate-macros": {
+      "exit": 0,
+      "seconds": 0.17
+    },
+    "inner:verify-prose-sync": {
+      "exit": 0,
+      "seconds": 1.64
+    },
+    "inner:verify-lean-coverage": {
+      "exit": 0,
+      "seconds": 0.51
+    },
+    "inner:lint-nonclaims": {
+      "exit": 0,
+      "seconds": 12.44
+    },
+    "inner:audit-semantic-inflation": {
+      "exit": 0,
+      "seconds": 1.94
+    },
+    "isolated:verify-release": {
+      "exit": 0,
+      "seconds": 30.44,
+      "result": "PASS",
+      "steps": "6/6"
+    },
+    "inner:verify-math-regressions": {
+      "exit": 0,
+      "seconds": 219.25,
+      "checks": "38/38"
+    }
+  },
+  "v35_release_steps": {
+    "verify:v25": {
+      "pass": true,
+      "status": 0,
+      "verdict_line": "External Session Zero adjudicator v26: PASS; verdict=INTERNAL_DIAGNOSTIC_PASS_SYNTHETIC_ONLY; external_support_certified=false"
+    },
+    "verify:v26": {
+      "pass": true,
+      "status": 0,
+      "summary": "V26 superior gap audit: PASS; checks=11; failures=0"
+    },
+    "verify:v27": {
+      "pass": true,
+      "status": 0,
+      "verdict_line": "External Session Zero adjudicator v27: PASS; verdict=BLOCKED_MULTIPLE_GATES; blockers=3; external_support_certified=false"
+    },
+    "adjudicate:v28": {
+      "pass": true,
+      "status": 0,
+      "verdict_line": "External Session Zero adjudicator v28: PASS; verdict=BLOCKED_MULTIPLE_GATES; strict=true; blockers=4; external_support_certified=false"
+    },
+    "verify:v30": {
+      "pass": true,
+      "status": 0,
+      "verdict_line": "External Session Zero adjudicator v30: PASS; verdict=BLOCKED_MULTIPLE_GATES; strict=true; legacy_v27=false; blockers=4; external_support_certified=false"
+    },
+    "verify:v31": {
+      "pass": true,
+      "status": 0,
+      "verdict_line": "External Session Zero adjudicator v31: PASS; verdict=BLOCKED_FOUNDATION_FIRST_GATES; blockers=9; external_support_certified=false"
+    }
+  },
+  "raw_adjudicator_verdicts": {
+    "v26": "INTERNAL_DIAGNOSTIC_PASS_SYNTHETIC_ONLY",
+    "v27": "BLOCKED_MULTIPLE_GATES",
+    "v28": "BLOCKED_MULTIPLE_GATES",
+    "v30": "BLOCKED_MULTIPLE_GATES",
+    "v31": "BLOCKED_FOUNDATION_FIRST_GATES"
+  },
+  "scientific_boundaries": {
+    "cn3_erased_history": false,
+    "external_support_certified": false,
+    "b2_b3_authorized": false,
+    "push_or_merge_to_main": false
+  }
+}

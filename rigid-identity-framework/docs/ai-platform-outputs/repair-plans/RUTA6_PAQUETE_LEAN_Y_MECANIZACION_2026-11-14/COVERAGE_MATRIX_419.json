@@ -7,9 +7,9 @@
   "lean_version": "4.31.0",
   "classification_method": "Registry dependencies and typed topic obligations, plus explicit reviewed Lean links. Only adjudicated full source-equivalence annotations receive EXACT_MATCH. A link to a module proves component availability, not full manuscript coverage.",
   "counts": {
-    "EXACT_MATCH": 23,
-    "PENDING_MATHLIB": 361,
-    "FINITE_OR_PARTIAL_KERNEL": 62,
+    "EXACT_MATCH": 39,
+    "FINITE_OR_PARTIAL_KERNEL": 64,
+    "PENDING_MATHLIB": 343,
     "EMPIRICAL_OR_PROTOCOL_BOUNDED": 16
   },
   "rows": [
@@ -329,16 +329,27 @@
     },
     {
       "registry_id": "basecore:theorem:thm-variational-h5-equivalence",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Manuscript proof with synthetic controls in Frente A.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_ANALYTIC_EXPLICIT_SCOPE",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNVariationalH5",
+          "symbol": "QICNLean.VariationalH5.displacement_eq"
+        },
+        {
+          "module": "QICNLean.QICNVariationalH5",
+          "symbol": "QICNLean.VariationalH5.projectedAffineMap_fixed_iff_normalCone"
+        },
+        {
+          "module": "QICNLean.QICNVariationalH5",
+          "symbol": "QICNLean.VariationalH5.h5_iff_outside_normalCone"
+        }
+      ],
+      "fidelity_notes": "Proves the exact variational normal-cone fixed-point equivalence on an arbitrary complete real Hilbert space H, arbitrary nonempty closed convex I, arbitrary bounded linear K with ||K|| < 1, and arbitrary subset N (not restricted to subspaces): f*_u in N iff there exists g in I cap N with d_u(g) := (K - id) g + Gamma(u) in N_I(g), and consequently H5 holds iff d_u(g) notin N_I(g) for all u in U and g in I cap N (strictly more general than requiring N to be a closed subspace).",
       "candidate_mathlib_modules": [],
       "topic": "hilbert-projection",
       "priority": 0,
-      "remaining_obligations": [
-        "Prove the normal-cone equivalence for an arbitrary closed convex subset of a real Hilbert space."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": [],
       "type": "theorem",
       "paper": "basecore",
@@ -358,16 +369,35 @@
     },
     {
       "registry_id": "basecore:theorem:thm-variational-quantitative-noncollapse",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Manuscript proof with synthetic controls in Frente A.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_ANALYTIC_EXPLICIT_SCOPE",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNVariationalH5",
+          "symbol": "QICNLean.VariationalH5.convexProjection_eq_self_of_mem"
+        },
+        {
+          "module": "QICNLean.QICNVariationalH5",
+          "symbol": "QICNLean.VariationalH5.fixedPoint_and_residual_bound"
+        },
+        {
+          "module": "QICNLean.QICNVariationalH5",
+          "symbol": "QICNLean.VariationalH5.admissible_direction_pointwise_bound"
+        },
+        {
+          "module": "QICNLean.QICNVariationalH5",
+          "symbol": "QICNLean.VariationalH5.continuous_equilibrium_residual_norm"
+        },
+        {
+          "module": "QICNLean.QICNVariationalH5",
+          "symbol": "QICNLean.VariationalH5.variational_quantitative_noncollapse"
+        }
+      ],
+      "fidelity_notes": "Proves both parts of thm:variational-quantitative-noncollapse on an arbitrary complete real Hilbert space H with nonempty closed convex I, ||K|| = q < 1, compact U with continuous Gamma: (1) if a unit admissible direction v satisfies <d_u(g), v> >= eta > 0 for every g in I cap N and every u in U, then ||f*_u - g|| >= eta / (1 + q) and hence inf_{u,g} ||f*_u - g|| >= eta / (1 + q) > 0; (2) from any base point g in I cap N with residual r(u) = ||P_I(K g + Gamma(u)) - g||, ||f*_u - g|| >= r(u) / (1 + q) and compactness of U yields a uniform strictly positive lower bound whenever f*_u notin N for all u in U.",
       "candidate_mathlib_modules": [],
       "topic": "hilbert-projection",
       "priority": 0,
-      "remaining_obligations": [
-        "Prove the uniform admissible-pairing distance estimate and the residual bound from a base point."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": [],
       "type": "theorem",
       "paper": "basecore",
@@ -389,16 +419,23 @@
     },
     {
       "registry_id": "basecore:corollary:cor-partial-regime-orthogonal-forcing",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Manuscript proof with synthetic controls in Frente A.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_ANALYTIC_EXPLICIT_SCOPE",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNVariationalH5",
+          "symbol": "QICNLean.VariationalH5.partial_regime_orthogonal_forcing"
+        },
+        {
+          "module": "QICNLean.QICNVariationalH5",
+          "symbol": "QICNLean.VariationalH5.transverseCylinder_properties"
+        }
+      ],
+      "fidelity_notes": "Proves cor:partial-regime-orthogonal-forcing on an arbitrary complete real Hilbert space H and closed subspace N: given K(N) subseteq N, uniform transverse forcing ||P_{N^perp} Gamma(u)|| >= gamma_perp > 0, and a common-radius tube g + r_0 * (P_{N^perp} Gamma(u) / ||P_{N^perp} Gamma(u)||) in I for all g in I cap N, constructs the normalized transverse admissible direction v_u and proves the exact uniform non-collapse bound ||f*_u - g|| >= gamma_perp / (1 + q) > 0, plus concrete transverse cylinder admissibility witness.",
       "candidate_mathlib_modules": [],
       "topic": "hilbert-projection",
       "priority": 0,
-      "remaining_obligations": [
-        "Construct the normalized transverse admissible vector in a common-radius tube."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": [],
       "type": "corollary",
       "paper": "basecore",
@@ -420,16 +457,39 @@
     },
     {
       "registry_id": "basecore:proposition:prop-normal-cone-collapse-control",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Manuscript proof with synthetic controls in Frente A.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_OR_FINITE_COMPONENTS_EXPLICIT_SCOPE",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNVariationalH5",
+          "symbol": "QICNLean.VariationalH5.unitSquare_nonempty"
+        },
+        {
+          "module": "QICNLean.QICNVariationalH5",
+          "symbol": "QICNLean.VariationalH5.unitSquare_closed"
+        },
+        {
+          "module": "QICNLean.QICNVariationalH5",
+          "symbol": "QICNLean.VariationalH5.unitSquare_convex"
+        },
+        {
+          "module": "QICNLean.QICNVariationalH5",
+          "symbol": "QICNLean.VariationalH5.unitSquare_diag_nonempty"
+        },
+        {
+          "module": "QICNLean.QICNVariationalH5",
+          "symbol": "QICNLean.VariationalH5.unitSquare_diag_ssubset"
+        },
+        {
+          "module": "QICNLean.QICNVariationalH5",
+          "symbol": "QICNLean.VariationalH5.normal_cone_collapse_control"
+        }
+      ],
+      "fidelity_notes": "Proves every clause of prop:normal-cone-collapse-control on EuclideanSpace R (Fin 2) with I = [0,1]^2, diagonal N = {(c,c)}, nonempty proper intersection I cap N, K = (1/4) I: (1) for Gamma_coll = (2, 1), d(1,1) = (5/4, 1/4) in N_I(1,1), unique equilibrium is (1,1) in I cap N despite transverse component 1/sqrt(2) > 0; (2) for Gamma_nc = (1/4, 3/4), unique equilibrium is (1/3, 1), exact Euclidean distance to N is sqrt(2)/3, and the admissible-direction variational bound achieves the sharp lower bound eta / (1 + q) = (1/2) / (5/4) = 2/5 > 0.",
       "candidate_mathlib_modules": [],
       "topic": "hilbert-projection",
       "priority": 0,
-      "remaining_obligations": [
-        "Check both square examples, their proper constant intersection and the sharp optimizer."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": [],
       "type": "proposition",
       "paper": "basecore",
@@ -1103,16 +1163,47 @@
     },
     {
       "registry_id": "basecore:theorem:thm-hilbert-compact-spectrum",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Manuscript proof with synthetic controls in Frente A.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_ANALYTIC_EXPLICIT_SCOPE",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNHilbertCompactSpectrum",
+          "symbol": "QICNLean.HilbertCompactSpectrum.projAffine_lipschitz"
+        },
+        {
+          "module": "QICNLean.QICNHilbertCompactSpectrum",
+          "symbol": "QICNLean.HilbertCompactSpectrum.projAffine_exists_unique_fixed"
+        },
+        {
+          "module": "QICNLean.QICNHilbertCompactSpectrum",
+          "symbol": "QICNLean.HilbertCompactSpectrum.regime_interior"
+        },
+        {
+          "module": "QICNLean.QICNHilbertCompactSpectrum",
+          "symbol": "QICNLean.HilbertCompactSpectrum.interior_sufficient_condition"
+        },
+        {
+          "module": "QICNLean.QICNHilbertCompactSpectrum",
+          "symbol": "QICNLean.HilbertCompactSpectrum.regime_exterior"
+        },
+        {
+          "module": "QICNLean.QICNHilbertCompactSpectrum",
+          "symbol": "QICNLean.HilbertCompactSpectrum.regime_sphere"
+        },
+        {
+          "module": "QICNLean.QICNHilbertCompactSpectrum",
+          "symbol": "QICNLean.HilbertCompactSpectrum.KinfC_spectrum"
+        },
+        {
+          "module": "QICNLean.QICNHilbertCompactSpectrum",
+          "symbol": "QICNLean.HilbertCompactSpectrum.hilbert_compact_spectrum_properties"
+        }
+      ],
+      "fidelity_notes": "Proves all clauses of thm:hilbert-compact-spectrum on the infinite-dimensional Hilbert space ell^2(N, R^2) (HilbR) and its complexification ell^2(N, C^2) (HilbC), with the three radial projection derivative regimes proved in full generality for ANY real Hilbert space H: exact operator norm ||K_inf|| = q, Hilbert-Schmidt sum = 2 * tsum lambda_n^2, compactness, injectivity, dense range, exact complexified spectrum {0} union {lambda_n e^{+/- i theta_n} : n >= 0}, infinitely many distinct nonzero eigenvalues, unit-circle gap >= 1 - q, N^perp gap 1 - sup_{n>=1}|lambda_n| with no finite-power annihilation, global Lip(T_u) <= q, unique equilibrium, and all three derivative regimes (interior ||z_u|| < 1 with ||Gamma(u)|| < 1 - q sufficient; exterior ||z_u|| > 1 with compact DT_u(p), dense range in z_hat^perp, and ||DT_u(p)|| <= q/||z_u|| < q bounding spectral radius; sphere ||z_u|| = 1 with exact nonlinear q-Lipschitz Hadamard directional derivative and no Fréchet derivative).",
       "candidate_mathlib_modules": [],
       "topic": "hilbert-projection",
       "priority": 0,
-      "remaining_obligations": [
-        "Construct the infinite block operator, prove the complex spectrum, and establish all three radial derivative regimes."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": [],
       "type": "theorem",
       "paper": "basecore",
@@ -1132,16 +1223,19 @@
     },
     {
       "registry_id": "basecore:proposition:prop-hilbert-compact-spectrum-controls",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Manuscript proof with synthetic controls in Frente A.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_ANALYTIC_EXPLICIT_SCOPE",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNHilbertCompactSpectrum",
+          "symbol": "QICNLean.HilbertCompactSpectrum.hilbert_compact_spectrum_controls"
+        }
+      ],
+      "fidelity_notes": "Proves all clauses of prop:hilbert-compact-spectrum-controls on HilbR and HilbC: for EVERY unit vector v in N^perp, Gamma(t) = t*v - K_inf(P_{B_1}(t*v)) on 0 <= t <= 2 has unique equilibrium P_{B_1}(t*v) realizing the interior (t < 1), sphere (t = 1), and exterior (t > 1) regimes with nonconstant equilibrium for all t > 0; and replacing K_inf by the rank-1 mean operator K_mean yields exact complexified spectrum {0, q} and one-step annihilation K_mean(f) = 0 on all f in N^perp.",
       "candidate_mathlib_modules": [],
       "topic": "hilbert-projection",
       "priority": 0,
-      "remaining_obligations": [
-        "Realize the three radial regimes and verify the finite-rank mean ablation on all nonconstant modes."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": [],
       "type": "proposition",
       "paper": "basecore",
@@ -3043,16 +3137,27 @@
     },
     {
       "registry_id": "basecore:theorem:thm-c1-irreducible-nonfactorization",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Manuscript proof with synthetic controls in Frente A.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_ANALYTIC_EXPLICIT_SCOPE",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNC1Nonfactorization",
+          "symbol": "QICNLean.C1Nonfactorization.common_jacobian_no_local_product"
+        },
+        {
+          "module": "QICNLean.QICNC1Nonfactorization",
+          "symbol": "QICNLean.C1Nonfactorization.euclidean_common_jacobian_no_local_product"
+        },
+        {
+          "module": "QICNLean.QICNC1Nonfactorization",
+          "symbol": "QICNLean.C1Nonfactorization.planar_rotation_no_proper_invariant_subspace"
+        }
+      ],
+      "fidelity_notes": "Proves thm:c1-irreducible-nonfactorization in full Banach-space generality (generalizing R^d to arbitrary normed spaces E, E_1, E_2 over R, plus the exact EuclideanSpace R (Fin d) specialization): any C^1 local product conjugacy h = (h_1, h_2) with invertible Fréchet derivative at a common fixed point x* of {F_u} transports the product kernels ker(D h_1(x*)) and ker(D h_2(x*)) to nontrivial proper complementary subspaces invariant under every Jacobian D F_u(x*), contradicting common irreducibility. Also proves the planar rotation irreducibility corollary for sin(theta) != 0.",
       "candidate_mathlib_modules": [],
       "topic": "logical-structural",
       "priority": 0,
-      "remaining_obligations": [
-        "Differentiate a common local product conjugacy at its common fixed point and transport invariant subspaces."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": [],
       "type": "theorem",
       "paper": "basecore",
@@ -3072,16 +3177,43 @@
     },
     {
       "registry_id": "basecore:proposition:prop-c1-jacobian-family-controls",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Manuscript proof with synthetic controls in Frente A.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_ANALYTIC_EXPLICIT_SCOPE",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNC1Nonfactorization",
+          "symbol": "QICNLean.C1Nonfactorization.diagControl_norm"
+        },
+        {
+          "module": "QICNLean.QICNC1Nonfactorization",
+          "symbol": "QICNLean.C1Nonfactorization.cyclicControl_norm"
+        },
+        {
+          "module": "QICNLean.QICNC1Nonfactorization",
+          "symbol": "QICNLean.C1Nonfactorization.basis_mem_of_diagControl_invariant"
+        },
+        {
+          "module": "QICNLean.QICNC1Nonfactorization",
+          "symbol": "QICNLean.C1Nonfactorization.two_control_family_irreducible"
+        },
+        {
+          "module": "QICNLean.QICNC1Nonfactorization",
+          "symbol": "QICNLean.C1Nonfactorization.diagControl_has_proper_invariant_line"
+        },
+        {
+          "module": "QICNLean.QICNC1Nonfactorization",
+          "symbol": "QICNLean.C1Nonfactorization.cyclicControl_has_proper_invariant_line"
+        },
+        {
+          "module": "QICNLean.QICNC1Nonfactorization",
+          "symbol": "QICNLean.C1Nonfactorization.diagControl_admits_exact_coordinate_product"
+        }
+      ],
+      "fidelity_notes": "Proves prop:c1-jacobian-family-controls in EVERY finite dimension d >= 2 on EuclideanSpace R (Fin d): constructs the two linear contractions A_1 = diag((2 + i)^{-1}) (norm 1/2) and A_2 = (1/2) S_d (cyclic shift, norm 1/2), proves via Vandermonde/Lagrange basis-projection extraction that {A_1, A_2} has no common proper nonzero invariant subspace (hence no C^1 local product factorization around 0), and proves both negative controls (each control individually has a proper invariant line and A_1 admits an exact coordinate product factorization).",
       "candidate_mathlib_modules": [],
       "topic": "logical-structural",
       "priority": 0,
-      "remaining_obligations": [
-        "Build the diagonal and cyclic permutation family and exclude common proper invariant subspaces in every finite dimension."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": [],
       "type": "proposition",
       "paper": "basecore",
@@ -3844,16 +3976,59 @@
     },
     {
       "registry_id": "basecore:theorem:thm-joint-energy-phase-bridge",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Manuscript proof with synthetic controls in Frente A.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_ANALYTIC_EXPLICIT_SCOPE",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNJointEnergyPhaseBridge",
+          "symbol": "QICNLean.JointEnergyPhaseBridge.small_gain_weight_iff_neumann"
+        },
+        {
+          "module": "QICNLean.QICNJointEnergyPhaseBridge",
+          "symbol": "QICNLean.JointEnergyPhaseBridge.small_gain_weight_iff_spectralRadius_lt_one"
+        },
+        {
+          "module": "QICNLean.QICNJointEnergyPhaseBridge",
+          "symbol": "QICNLean.JointEnergyPhaseBridge.discStep_contraction"
+        },
+        {
+          "module": "QICNLean.QICNJointEnergyPhaseBridge",
+          "symbol": "QICNLean.JointEnergyPhaseBridge.contStep_contraction"
+        },
+        {
+          "module": "QICNLean.QICNJointEnergyPhaseBridge",
+          "symbol": "QICNLean.JointEnergyPhaseBridge.liftBoxState_isometry"
+        },
+        {
+          "module": "QICNLean.QICNJointEnergyPhaseBridge",
+          "symbol": "QICNLean.JointEnergyPhaseBridge.grid_consistency_on_lifted"
+        },
+        {
+          "module": "QICNLean.QICNJointEnergyPhaseBridge",
+          "symbol": "QICNLean.JointEnergyPhaseBridge.existsUnique_contStep_fixedPoint"
+        },
+        {
+          "module": "QICNLean.QICNJointEnergyPhaseBridge",
+          "symbol": "QICNLean.JointEnergyPhaseBridge.existsUnique_discStep_fixedPoint"
+        },
+        {
+          "module": "QICNLean.QICNJointEnergyPhaseBridge",
+          "symbol": "QICNLean.JointEnergyPhaseBridge.joint_energy_phase_mesh_and_fixed_point_error"
+        },
+        {
+          "module": "QICNLean.QICNJointEnergyPhaseBridge",
+          "symbol": "QICNLean.JointEnergyPhaseBridge.tendsto_norm_sub_liftN_projN"
+        },
+        {
+          "module": "QICNLean.QICNJointEnergyPhaseBridge",
+          "symbol": "QICNLean.JointEnergyPhaseBridge.joint_energy_phase_strong_pointwise_consistency"
+        }
+      ],
+      "fidelity_notes": "Proves EVERY clause of thm:joint-energy-phase-bridge on the actual continuum box in L^2([0,1])^3 and discrete N-cell meshes (Fin N -> R)^3: (1) exact equivalence between positive small-gain weights omega with Q = weightedRowGain M omega < 1, Neumann summability, and complex spectralRadius(M) < 1 (via self-contained cubic splitting, Cayley-Hamilton, and triangular norm recursion); (2) strict contraction with factor Q of both contStep and discStep and existence/uniqueness of both continuum and N-cell equilibria; (3) exact isometric lifting, O(1/N) consistency D_omega/N on lifted profiles, uniform n-step and fixed-point convergence ||J_N X*_{N,u} - X*_u||_omega <= D_omega / ((1 - Q) N); and (4) strong pointwise L^2 consistency ||J_N(T_{N,u}(Pi_N X)) - T_u(X)||_omega -> 0 for every X in the full L^2 box (via self-contained Lp density + outer-regular open approximation).",
       "candidate_mathlib_modules": [],
       "topic": "hilbert-projection",
       "priority": 0,
-      "remaining_obligations": [
-        "Formalize joint L2 block estimates, small gain, grid-only uniform consistency and the fixed-point error bound."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": [],
       "type": "theorem",
       "paper": "basecore",
@@ -3876,16 +4051,27 @@
     },
     {
       "registry_id": "basecore:proposition:prop-joint-energy-phase-rational-sector",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Manuscript proof with synthetic controls in Frente A.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_ANALYTIC_EXPLICIT_SCOPE",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNJointEnergyPhaseBridge",
+          "symbol": "QICNLean.JointEnergyPhaseBridge.rational_trig_bounds"
+        },
+        {
+          "module": "QICNLean.QICNJointEnergyPhaseBridge",
+          "symbol": "QICNLean.JointEnergyPhaseBridge.discrete_midpoint_variance"
+        },
+        {
+          "module": "QICNLean.QICNJointEnergyPhaseBridge",
+          "symbol": "QICNLean.JointEnergyPhaseBridge.joint_energy_phase_rational_sector"
+        }
+      ],
+      "fidelity_notes": "Proves every clause of prop:joint-energy-phase-rational-sector: with omega = (1,4,4), exact row bounds (1617/4096, 17/64, 69/256) yield Q < 2/5, D_omega = 1/8, fixed-point error <= 5/(24 N), uniform weight proximity |w - 1| <= 1/32, inactive clamps on u in [0, 1/4], and distance >= 5/96 from EVERY constant profile for BOTH the continuum L^2 equilibrium f* and every discrete mesh equilibrium f*_N (for all N >= 2), together with nonconstancy of e* and phi* in both continuum and discrete settings.",
       "candidate_mathlib_modules": [],
       "topic": "hilbert-projection",
       "priority": 0,
-      "remaining_obligations": [
-        "Prove the rational sector bounds, clamp inactivity and the uniform spatial gap in the continuum and meshes."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": [],
       "type": "proposition",
       "paper": "basecore",
@@ -3905,16 +4091,19 @@
     },
     {
       "registry_id": "basecore:proposition:prop-joint-energy-phase-controls",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Manuscript proof with synthetic controls in Frente A.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_ANALYTIC_EXPLICIT_SCOPE",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNJointEnergyPhaseBridge",
+          "symbol": "QICNLean.JointEnergyPhaseBridge.joint_energy_phase_controls"
+        }
+      ],
+      "fidelity_notes": "Proves all three failure controls of prop:joint-energy-phase-controls: (1) positive local memory gamma_e = 1/4 on half-cell oscillating energy profiles yields exact constant L^2 discrepancy gamma_e * E_0 / 2 for ALL N >= 1 (ruling out uniform consistency on the full L^2 box); (2) unit local gain gamma_e = 1 prevents strict contractivity in ANY positively weighted maximum norm; (3) saturated phase control (gamma_phi = 0, phi_0 = theta_0/2, arbitrary beta_phi >= 0) makes the clipped update identically theta_0/2 while the unclipped upper-bound matrix M has (M^2)_{0,0} >= M_{0,2} M_{2,0} > 1 for all large beta_phi.",
       "candidate_mathlib_modules": [],
       "topic": "hilbert-projection",
       "priority": 0,
-      "remaining_obligations": [
-        "Prove the half-cell obstruction, actual unit-gain failure and the saturated phase control."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": [],
       "type": "proposition",
       "paper": "basecore",
@@ -4202,16 +4391,31 @@
     },
     {
       "registry_id": "bridge:theorem:thm-sigma-equivariant-tracking",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Manuscript proof with synthetic controls in Frente A.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_ANALYTIC_EXPLICIT_SCOPE",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNBridgeEquivariant",
+          "symbol": "QICNLean.BridgeEquivariant.branch_preserved"
+        },
+        {
+          "module": "QICNLean.QICNBridgeEquivariant",
+          "symbol": "QICNLean.BridgeEquivariant.tracking_one_step"
+        },
+        {
+          "module": "QICNLean.QICNBridgeEquivariant",
+          "symbol": "QICNLean.BridgeEquivariant.sigma_equivariant_tracking"
+        },
+        {
+          "module": "QICNLean.QICNBridgeEquivariant",
+          "symbol": "QICNLean.BridgeEquivariant.sigma_equivariant_tracking_exact"
+        }
+      ],
+      "fidelity_notes": "Proves thm:sigma-equivariant-tracking on arbitrary metric spaces (X, d_X) and (Z, d_Z), arbitrary command alphabet Sigma, arbitrary fibre contraction constant L in [0, 1), and arbitrary defect epsilon_Sigma >= 0: branch preservation along any command schedule w_0..w_{n-1}, one-step recursion, exact closed-form tracking bound d_Z(z_n, Phi(x_n)) <= L^n d_Z(z_0, Phi(x_0)) + (1 - L^n)/(1 - L) * epsilon_Sigma <= L^n d_Z(z_0, Phi(x_0)) + epsilon_Sigma / (1 - L), and exact exponential synchronization d_Z(z_n, Phi(x_n)) <= L^n d_Z(z_0, Phi(x_0)) when epsilon_Sigma = 0.",
       "candidate_mathlib_modules": [],
       "topic": "projective-topology",
       "priority": 0,
-      "remaining_obligations": [
-        "Prove branch compatibility, the geometric tracking error and the separate reconstruction estimate."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": [],
       "type": "theorem",
       "paper": "bridge",
@@ -4231,15 +4435,60 @@
     },
     {
       "registry_id": "bridge:theorem:thm-sigma-equivariant-tower-realization",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Manuscript proof with synthetic controls in Frente A.",
+      "classification": "FINITE_OR_PARTIAL_KERNEL",
+      "kernel_kind": "GENERAL_OR_FINITE_COMPONENTS_EXPLICIT_SCOPE",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNBridgeEquivariant",
+          "symbol": "QICNLean.BridgeEquivariant.ternaryCode_bilipschitz"
+        },
+        {
+          "module": "QICNLean.QICNBridgeEquivariant",
+          "symbol": "QICNLean.BridgeEquivariant.writable_exact_equivariance"
+        },
+        {
+          "module": "QICNLean.QICNBridgeEquivariant",
+          "symbol": "QICNLean.BridgeEquivariant.writable_projective_compatibility"
+        },
+        {
+          "module": "QICNLean.QICNBridgeEquivariant",
+          "symbol": "QICNLean.BridgeEquivariant.writable_projective_limit_unique"
+        },
+        {
+          "module": "QICNLean.QICNBridgeEquivariant",
+          "symbol": "QICNLean.BridgeEquivariant.writable_branch_contraction"
+        },
+        {
+          "module": "QICNLean.QICNBridgeEquivariant",
+          "symbol": "QICNLean.BridgeEquivariant.asymShift_common_prefix_contraction"
+        },
+        {
+          "module": "QICNLean.QICNBridgeEquivariant",
+          "symbol": "QICNLean.BridgeEquivariant.asym_tape_exact_equivariance"
+        },
+        {
+          "module": "QICNLean.QICNBridgeEquivariant",
+          "symbol": "QICNLean.BridgeEquivariant.asym_epoch_exact_equivariance"
+        },
+        {
+          "module": "QICNLean.QICNBridgeEquivariant",
+          "symbol": "QICNLean.BridgeEquivariant.asym_epoch_fibre_contraction"
+        },
+        {
+          "module": "QICNLean.QICNBridgeEquivariant",
+          "symbol": "QICNLean.BridgeEquivariant.asym_epoch_null_exit"
+        },
+        {
+          "module": "QICNLean.QICNBridgeEquivariant",
+          "symbol": "QICNLean.BridgeEquivariant.asymmetric_epoch_contraction_and_fragmentation_bounds"
+        }
+      ],
+      "fidelity_notes": "Proves the complete exact Sigma-equivariant writable tower realization (ternary code bi-Lipschitz bounds, exact equivariance at every depth d >= 7, projective compatibility and unique projective limit, fibre contraction L <= 9/16) AND the asymmetric Hilbert-prefix epoch plant realization (depth d >= 9, exact equivariance / epsilon_Sigma <= 3^{-d}, fibre contraction L <= 1/2, null-branch exit, and fragmentation upper bound <= 5/4). Conservatively kept in FINITE_OR_PARTIAL_KERNEL because the closing clause asserting that the epoch plant satisfies all six Paper V operational predicates (P1--P6) depends on formalizing Paper V's six predicate definitions (B2/B3).",
       "candidate_mathlib_modules": [],
       "topic": "projective-topology",
       "priority": 0,
       "remaining_obligations": [
-        "Formalize the writable and asymmetric exact prefix models with their metrics and branch gains."
+        "Formalize Paper V's six operational predicates (P1--P6) and prove that the asymmetric Hilbert-prefix epoch plant satisfies P1--P6 (downstream B2/B3 scope)."
       ],
       "empirical_or_external_obligations": [],
       "type": "theorem",
@@ -4260,16 +4509,27 @@
     },
     {
       "registry_id": "bridge:proposition:prop-sigma-equivariant-memory-control",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Manuscript proof with synthetic controls in Frente A.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_OR_FINITE_COMPONENTS_EXPLICIT_SCOPE",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNBridgeEquivariant",
+          "symbol": "QICNLean.BridgeEquivariant.circle_covering_floor_finset"
+        },
+        {
+          "module": "QICNLean.QICNBridgeEquivariant",
+          "symbol": "QICNLean.BridgeEquivariant.finite_memory_circle_obstruction"
+        },
+        {
+          "module": "QICNLean.QICNBridgeEquivariant",
+          "symbol": "QICNLean.BridgeEquivariant.omitted_probe_bit_defect_floor"
+        }
+      ],
+      "fidelity_notes": "Proves both parts of prop:sigma-equivariant-memory-control: (1) on the circle S^1 = R/Z with exact quotient metric, any finite-memory model with M states (M >= 1) incurs worst-case one-step/tracking error at least 1 / (2 M) via exact finite covering pigeonhole on 2M equally spaced points; (2) in the writable prefix tower, omitting any single probe bit at depth k <= d forces exact one-step equivariance defect at least 3^{-k} (and in particular >= 3^{-d} at the cut depth d).",
       "candidate_mathlib_modules": [],
       "topic": "projective-topology",
       "priority": 0,
-      "remaining_obligations": [
-        "Prove the circle covering floor and the omitted-probe two-preparation lower bound."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": [],
       "type": "proposition",
       "paper": "bridge",
@@ -11024,16 +11284,39 @@
     },
     {
       "registry_id": "paper5:theorem:thm-bilipschitz-rotation-iint-margin",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Manuscript proof with synthetic controls in Frente A.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_ANALYTIC_EXPLICIT_SCOPE",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNPaperVTaylorSpiral",
+          "symbol": "QICNLean.PaperVTaylorSpiral.linear_lower_bound_of_taylor"
+        },
+        {
+          "module": "QICNLean.QICNPaperVTaylorSpiral",
+          "symbol": "QICNLean.PaperVTaylorSpiral.off_diagonal_unit_lower_bound"
+        },
+        {
+          "module": "QICNLean.QICNPaperVTaylorSpiral",
+          "symbol": "QICNLean.PaperVTaylorSpiral.conjugated_rotation_off_diagonal"
+        },
+        {
+          "module": "QICNLean.QICNPaperVTaylorSpiral",
+          "symbol": "QICNLean.PaperVTaylorSpiral.bilipschitz_rotation_iint_margin"
+        },
+        {
+          "module": "QICNLean.QICNPaperVTaylorSpiral",
+          "symbol": "QICNLean.PaperVTaylorSpiral.taylor_remainder_of_holder_fderiv"
+        },
+        {
+          "module": "QICNLean.QICNPaperVTaylorSpiral",
+          "symbol": "QICNLean.PaperVTaylorSpiral.bilipschitz_rotation_numerical_example"
+        }
+      ],
+      "fidelity_notes": "Proves every clause of thm:bilipschitz-rotation-iint-margin on EuclideanSpace R (Fin 2): for any L-bi-Lipschitz chart H fixing 0 with Taylor modulus M r^{1+alpha} around 0 (including automatic derivation of the Taylor bound from an alpha-Holder Fréchet derivative), proves ||A^{-1}|| <= L, the conjugated rotation off-diagonal lower bound |sin(theta)| / (sqrt(2) * L^2), the explicit scale-adapted reproduction margin rho * (r_k / (2 L)) * (|sin(theta)| / (sqrt(2) L^2) - 4 M L r_k^alpha) > 0, and the numerical instantiation (rho = 1/2, theta = pi/2, L = 2, alpha = 1, M = 1/10, r_0 = 1/10).",
       "candidate_mathlib_modules": [],
       "topic": "certificate-model",
       "priority": 0,
-      "remaining_obligations": [
-        "Prove the sharp off-diagonal obstruction under arbitrary invertible charts and the local Taylor reproduction bound."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": [],
       "type": "theorem",
       "paper": "paper5",
@@ -11053,16 +11336,43 @@
     },
     {
       "registry_id": "paper5:proposition:prop-bilipschitz-rotation-spiral-control",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Manuscript proof with synthetic controls in Frente A.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_ANALYTIC_EXPLICIT_SCOPE",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNPaperVTaylorSpiral",
+          "symbol": "QICNLean.PaperVTaylorSpiral.spiralChart_inv"
+        },
+        {
+          "module": "QICNLean.QICNPaperVTaylorSpiral",
+          "symbol": "QICNLean.PaperVTaylorSpiral.spiralChart_conjugacy"
+        },
+        {
+          "module": "QICNLean.QICNPaperVTaylorSpiral",
+          "symbol": "QICNLean.PaperVTaylorSpiral.spiralChart_lipschitz"
+        },
+        {
+          "module": "QICNLean.QICNPaperVTaylorSpiral",
+          "symbol": "QICNLean.PaperVTaylorSpiral.spiralChart_not_differentiableAt_zero"
+        },
+        {
+          "module": "QICNLean.QICNPaperVTaylorSpiral",
+          "symbol": "QICNLean.PaperVTaylorSpiral.contDiff_smoothSpiralChart"
+        },
+        {
+          "module": "QICNLean.QICNPaperVTaylorSpiral",
+          "symbol": "QICNLean.PaperVTaylorSpiral.smoothSpiralChart_uniform_lipschitz"
+        },
+        {
+          "module": "QICNLean.QICNPaperVTaylorSpiral",
+          "symbol": "QICNLean.PaperVTaylorSpiral.bilipschitz_rotation_spiral_control"
+        }
+      ],
+      "fidelity_notes": "Proves all clauses of prop:bilipschitz-rotation-spiral-control on EuclideanSpace R (Fin 2): (1) constructs the exact logarithmic spiral chart H_c(x) = R(c ln ||x||) x with exact inverse H_{-c}, proves global (1 + |c|)-bi-Lipschitzness, exact conjugacy H_c o F_theta o H_c^{-1} = rho * R(theta + c ln rho) (achieving pure radial scaling rho * id when c = -theta / ln rho, so zero cross-coordinate coupling), and proves H_c is not Fréchet differentiable at 0 for c != 0; (2) constructs the genuinely C^infty radial-cutoff smoothings H_{c,epsilon} (using a self-contained C^infty exp(-1/t) bump cutoff), proves uniform bi-Lipschitzness independent of epsilon > 0, and proves exact radial decoupling on ||x|| >= epsilon / rho.",
       "candidate_mathlib_modules": [],
       "topic": "certificate-model",
       "priority": 0,
-      "remaining_obligations": [
-        "Formalize the spiral conjugacy and uniform smooth approximation on its fixed invariant support."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": [],
       "type": "proposition",
       "paper": "paper5",
@@ -18168,15 +18478,48 @@
     },
     {
       "registry_id": "paper9:theorem:thm-bridge-bidirectional-small-gain",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Manuscript proof with synthetic controls in Frente A.",
+      "classification": "FINITE_OR_PARTIAL_KERNEL",
+      "kernel_kind": "GENERAL_OR_FINITE_COMPONENTS_EXPLICIT_SCOPE",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNBridgeBidirectional",
+          "symbol": "QICNLean.BridgeBidirectional.bidirectional_support_invariance"
+        },
+        {
+          "module": "QICNLean.QICNBridgeBidirectional",
+          "symbol": "QICNLean.BridgeBidirectional.bidirectional_small_gain_matrix"
+        },
+        {
+          "module": "QICNLean.QICNBridgeBidirectional",
+          "symbol": "QICNLean.BridgeBidirectional.fibre_one_step_small_gain"
+        },
+        {
+          "module": "QICNLean.QICNBridgeBidirectional",
+          "symbol": "QICNLean.BridgeBidirectional.fibre_iterated_small_gain_bound"
+        },
+        {
+          "module": "QICNLean.QICNBridgeBidirectional",
+          "symbol": "QICNLean.BridgeBidirectional.signed_phase_contrast_cancels_world_feedback"
+        },
+        {
+          "module": "QICNLean.QICNBridgeBidirectional",
+          "symbol": "QICNLean.BridgeBidirectional.core_split_error_lower_bound"
+        },
+        {
+          "module": "QICNLean.QICNBridgeBidirectional",
+          "symbol": "QICNLean.BridgeBidirectional.port_feedback_washout_contrast_bound"
+        },
+        {
+          "module": "QICNLean.QICNBridgeBidirectional",
+          "symbol": "QICNLean.BridgeBidirectional.bidirectional_global_certificate_constants"
+        }
+      ],
+      "fidelity_notes": "Proves support invariance on A_bi, the exact 2x2 bidirectional gain matrix M_bi with weighted row sum Q = 109/128 < 7/8 < 1, one-step and iterated fibre small-gain contraction under world/core disturbances, exact cancellation of additive world feedback in the signed phase contrast, core split-error lower bound, port-feedback washout contrast bound, and exact global operational certificate constants (1/39366 and 1/78732). Conservatively kept in FINITE_OR_PARTIAL_KERNEL because linking to Paper V's six operational predicates and proving the global infimum e_* >= 1/39366 over all continuous split-product encodings H requires downstream Paper V/IX formalization (B2/B3).",
       "candidate_mathlib_modules": [],
       "topic": "certificate-model",
       "priority": 0,
       "remaining_obligations": [
-        "Prove invariance, fibre contraction with input disturbances, and both cases of the global split-product certificate."
+        "Link the bidirectional plant to formal definitions of Paper V's six operational predicates (P1--P6) and prove the global infimum e_* >= 1/39366 over all continuous split-product encodings H (downstream B2/B3 scope)."
       ],
       "empirical_or_external_obligations": [],
       "type": "theorem",
@@ -18200,16 +18543,23 @@
     },
     {
       "registry_id": "paper9:proposition:prop-bridge-bidirectional-nonepiphenomenal",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Manuscript proof with synthetic controls in Frente A.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_OR_FINITE_COMPONENTS_EXPLICIT_SCOPE",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNBridgeBidirectional",
+          "symbol": "QICNLean.BridgeBidirectional.bidirectional_world_pulse_and_ablation"
+        },
+        {
+          "module": "QICNLean.QICNBridgeBidirectional",
+          "symbol": "QICNLean.BridgeBidirectional.deterministic_phase_test_margin"
+        }
+      ],
+      "fidelity_notes": "Proves every clause of prop:bridge-bidirectional-nonepiphenomenal: (1) under a step-0 world pulse Delta_w != 0, the core response at step 1 is nonzero and equals (kappa_c / 2) * sin(2*pi*Delta_w) (lower-bounded by 2 * kappa_c * |Delta_w| on |Delta_w| <= 1/4) while ablating the world-to-core gain kappa_c = 0 forces identically zero response; (2) deterministic two-phase test exhibits exact separating readout margin under active bidirectional coupling versus collapse to 0 under ablation.",
       "candidate_mathlib_modules": [],
       "topic": "certificate-model",
       "priority": 0,
-      "remaining_obligations": [
-        "Compute the matched pulse, mediated body/world effects and zero-return ablation in the declared causal equations."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": [],
       "type": "proposition",
       "paper": "paper9",
@@ -18421,5 +18771,5 @@
   "baseline_target_count": 419,
   "target_count": 462,
   "source_base_revision": "5aa5da2b64fc30265f88b8aeaa4c5b443c221df9",
-  "note": "Frente B Oleada B0 (65 Lean 4.31.0 sources including QICNLean.lean; 570 public theorems/lemmas and 1059 public declarations audited under {propext, Classical.choice, Quot.sound}). Conservative 1:1 semantic review updates 16 rows across 462 active targets; external_support_certified=false."
+  "note": "Frente B Oleada B1 (72 Lean 4.31.0 sources including QICNLean.lean; 799 public theorems/lemmas and 1770 public declarations audited under {propext, Classical.choice, Quot.sound}). Conservative 1:1 semantic review of the 18 Frente A P0 targets promotes 16 to EXACT_MATCH and 2 to FINITE_OR_PARTIAL_KERNEL across 462 active targets; external_support_certified=false."
 }

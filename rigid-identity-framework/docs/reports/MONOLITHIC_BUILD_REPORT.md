@@ -48,34 +48,12 @@ INFO - Writing 'QICN_MONOLITHIC.bbl' with encoding 'UTF-8'
 INFO - Output to QICN_MONOLITHIC.bbl
 
 [pdflatex pass 2]
-lic/lm/lmri8.pfb><C:/Users/irisp/MiKTeX/fonts/type1/public/lm/lmss10.pfb><C:/Us
-ers/irisp/MiKTeX/fonts/type1/public/lm/lmss12.pfb><C:/Users/irisp/MiKTeX/fonts/
-type1/public/lm/lmss8.pfb><C:/Users/irisp/MiKTeX/fonts/type1/public/lm/lmsy10.p
-fb><C:/Users/irisp/MiKTeX/fonts/type1/public/lm/lmsy6.pfb><C:/Users/irisp/MiKTe
-X/fonts/type1/public/lm/lmsy7.pfb><C:/Users/irisp/MiKTeX/fonts/type1/public/lm/
-lmsy8.pfb><C:/Users/irisp/MiKTeX/fonts/type1/public/lm/lmtk10.pfb><C:/Users/iri
-sp/MiKTeX/fonts/type1/public/lm/lmtt10.pfb><C:/Users/irisp/MiKTeX/fonts/type1/p
-ublic/lm/lmtt8.pfb><C:/Users/irisp/MiKTeX/fonts/type1/public/lm/lmtt9.pfb><C:/U
-sers/irisp/MiKTeX/fonts/type1/public/lm/lmtti10.pfb><C:/Users/irisp/MiKTeX/font
-s/type1/public/amsfonts/symbols/msam10.pfb><C:/Users/irisp/MiKTeX/fonts/type1/p
-ublic/amsfonts/symbols/msbm10.pfb><C:/Users/irisp/MiKTeX/fonts/type1/public/rsf
-s/rsfs10.pfb>
+lic/lm/lmri8.pfb><TEXMF>/fonts/type1/public/lm/lmss10.pfb<TEXMF>/fonts/type1/public/lm/lmss12.pfb<TEXMF>/fonts/type1/public/lm/lmss8.pfb<TEXMF>/fonts/type1/public/lm/lmsy10.pfb<TEXMF>/fonts/type1/public/lm/lmsy6.pfb<TEXMF>/fonts/type1/public/lm/lmsy7.pfb<TEXMF>/fonts/type1/public/lm/lmsy8.pfb<TEXMF>/fonts/type1/public/lm/lmtk10.pfb<TEXMF>/fonts/type1/public/lm/lmtt10.pfb<TEXMF>/fonts/type1/public/lm/lmtt8.pfb<TEXMF>/fonts/type1/public/lm/lmtt9.pfb<TEXMF>/fonts/type1/public/lm/lmtti10.pfb<TEXMF>/fonts/type1/public/amsfonts/symbols/msam10.pfb<TEXMF>/fonts/type1/public/amsfonts/symbols/msbm10.pfb<TEXMF>/fonts/type1/public/rsfs/rsfs10.pfb
 Output written on QICN_MONOLITHIC.pdf (454 pages, 3547825 bytes).
 Transcript written on QICN_MONOLITHIC.log.
 
 [pdflatex pass 3]
-lic/lm/lmri8.pfb><C:/Users/irisp/MiKTeX/fonts/type1/public/lm/lmss10.pfb><C:/Us
-ers/irisp/MiKTeX/fonts/type1/public/lm/lmss12.pfb><C:/Users/irisp/MiKTeX/fonts/
-type1/public/lm/lmss8.pfb><C:/Users/irisp/MiKTeX/fonts/type1/public/lm/lmsy10.p
-fb><C:/Users/irisp/MiKTeX/fonts/type1/public/lm/lmsy6.pfb><C:/Users/irisp/MiKTe
-X/fonts/type1/public/lm/lmsy7.pfb><C:/Users/irisp/MiKTeX/fonts/type1/public/lm/
-lmsy8.pfb><C:/Users/irisp/MiKTeX/fonts/type1/public/lm/lmtk10.pfb><C:/Users/iri
-sp/MiKTeX/fonts/type1/public/lm/lmtt10.pfb><C:/Users/irisp/MiKTeX/fonts/type1/p
-ublic/lm/lmtt8.pfb><C:/Users/irisp/MiKTeX/fonts/type1/public/lm/lmtt9.pfb><C:/U
-sers/irisp/MiKTeX/fonts/type1/public/lm/lmtti10.pfb><C:/Users/irisp/MiKTeX/font
-s/type1/public/amsfonts/symbols/msam10.pfb><C:/Users/irisp/MiKTeX/fonts/type1/p
-ublic/amsfonts/symbols/msbm10.pfb><C:/Users/irisp/MiKTeX/fonts/type1/public/rsf
-s/rsfs10.pfb>
+lic/lm/lmri8.pfb><TEXMF>/fonts/type1/public/lm/lmss10.pfb<TEXMF>/fonts/type1/public/lm/lmss12.pfb<TEXMF>/fonts/type1/public/lm/lmss8.pfb<TEXMF>/fonts/type1/public/lm/lmsy10.pfb<TEXMF>/fonts/type1/public/lm/lmsy6.pfb<TEXMF>/fonts/type1/public/lm/lmsy7.pfb<TEXMF>/fonts/type1/public/lm/lmsy8.pfb<TEXMF>/fonts/type1/public/lm/lmtk10.pfb<TEXMF>/fonts/type1/public/lm/lmtt10.pfb<TEXMF>/fonts/type1/public/lm/lmtt8.pfb<TEXMF>/fonts/type1/public/lm/lmtt9.pfb<TEXMF>/fonts/type1/public/lm/lmtti10.pfb<TEXMF>/fonts/type1/public/amsfonts/symbols/msam10.pfb<TEXMF>/fonts/type1/public/amsfonts/symbols/msbm10.pfb<TEXMF>/fonts/type1/public/rsfs/rsfs10.pfb
 Output written on QICN_MONOLITHIC.pdf (454 pages, 3547825 bytes).
 Transcript written on QICN_MONOLITHIC.log.
 

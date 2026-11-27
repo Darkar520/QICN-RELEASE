@@ -99,7 +99,7 @@ checkpoint conservan su ruta histórica.
 Desde este directorio:
 
 ```powershell
-python scripts/verify-lean.py --kernel-only --packages-dir E:/QICN-LEAN/v4.31.0-desktop/packages
+python scripts/verify-lean.py --kernel-only --packages-dir "<LEAN_PACKAGES_DIR>"
 python scripts/verify-lean-coverage.py
 ```
 
@@ -174,3 +174,23 @@ agregado, 925 teoremas/lemas públicos y 2,406 declaraciones públicas auditadas
 (`41` exactos, `62` parciales, `343` pendientes y `16` de protocolo sobre `462`
 objetivos). B2 y B3 quedan fuera de esta oleada. `cn3_erased_history=false` es
 el resultado histórico. `external_support_certified=false`.
+
+## Alcance v1.x y trabajo abierto
+
+v1.x reúne el marco contractivo con $q<1$, la proyección en Hilbert y las torres proyectivas. El FCR tiene **952 entradas**, **383 macros** y un monolito de **454 páginas**. B1c registra **75 fuentes Lean 4.31.0**, **925 teoremas y lemas** y **2.406 declaraciones públicas** auditadas. La matriz documenta **18/18 P0** del Frente A y **41/462** objetivos en `EXACT_MATCH`.
+
+El Refuerzo D R1–R6 verificó la reserva sintética v3 de **2.048 bloques**, incluido el rival ARX, y rechazó **36/36 controles adversarios**. Las superficies ejecutables son `test:front-d` y `verify:campaign-schema`. [Refuerzo D](docs/ai-platform-outputs/repair-plans/FRENTE_D_FRONTERA_CIENTIFICA_2026-11-24/REFUERZO/EJECUCION.md)
+
+El Paso 4 requiere una campaña externa en un sistema de terceros congelado e independiente del autor y después replicación independiente. El horizonte v2.0 comprende multiestabilidad, ciclos límite y medidas invariantes en Wasserstein fuera del régimen de contracción global única, unificación de BaseCore y oleadas Lean B2/B3.
+
+Los veredictos crudos son `INTERNAL_DIAGNOSTIC_PASS_SYNTHETIC_ONLY` (v26), `BLOCKED_MULTIPLE_GATES` (v27/v28/v30) y `BLOCKED_FOUNDATION_FIRST_GATES` (v31). `external_support_certified=false`. [Consolidación v1.x](docs/ai-platform-outputs/repair-plans/FRENTE_C_CONSOLIDACION_V1_2026-11-27/EJECUCION.md)
+
+| Comando npm | Comprobación |
+| --- | --- |
+| `npm run verify:v1` | Release histórico, Node y Python |
+| `npm run verify:hygiene` | Portabilidad, enlaces y concordancia |
+| `npm run test:front-d` | Pruebas focalizadas del Frente D |
+| `npm run verify:campaign-schema` | Esquemas de campaña |
+| `npm run verify:math` | Regresiones matemáticas |
+| `npm run verify:prose` | Concordancia estructural de prosa |
+| `npm run verify:lean:coverage` | Cobertura y hashes del FCR |

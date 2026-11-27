@@ -7,6 +7,7 @@ const LEDGER_PATH = path.join(ROOT, "docs", "THEORY_CLAIM_LEDGER.md");
 const OUTPUT_PATH = path.join(ROOT, "docs", "reports", "CLAIM_LEDGER_SNAPSHOT.json");
 const ALLOWED_STATUS = new Set([
   "formal-only",
+  "boundary-theorem",
   "implementation-support",
   "internal-support",
   "preregistered-test",

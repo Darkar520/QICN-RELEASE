@@ -1,8 +1,8 @@
 # QICN Framework Version
 
-**Current operational version:** v35 centralization layer  
-**Current strict verification baseline:** v31 foundation-first gates over v30 strict statistics  
-**Last updated:** 2026-05-31
+- **Current operational scope:** v1.x consolidation with v35 legacy runner
+- **Current strict verification baseline:** v31 foundation-first gates over v30 strict statistics
+- **Last updated:** 2026-11-27
 
 ## Governance Boundary
 
@@ -10,7 +10,15 @@ This version file documents internal tooling organization only. It does not cert
 
 ## Unified Commands
 
+`verify:v1` combina release histórico, la cadena Node y la cadena Python de v1.x.
+
 ```powershell
+npm run verify:v1               # Full v1.x chain
+npm run verify:hygiene          # Portability, links, FCR and Lean catalogue
+npm run verify:v1:node          # Dependency-free Node checks
+npm run verify:v1:python        # Math, prose and Lean coverage bookkeeping
+npm run test:front-d
+npm run verify:campaign-schema
 npm run verify                  # Current strict internal verification alias
 npm run manifest:versioned      # Record SHA256 inventory of versioned artifacts
 npm run compare:v30-v31         # Phase 0.5 v30 direct vs v31 wrapper comparison

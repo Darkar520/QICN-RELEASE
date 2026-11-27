@@ -1,0 +1,271 @@
+{
+  "base_commit": "a74ee80022f666e99651a0e173113a15dcfa2bdb",
+  "branch": "codex/frente-c-consolidacion-v1",
+  "result": "PASS",
+  "external_support_certified": false,
+  "gates": [
+    {
+      "command": [
+        "node",
+        "scripts/verify-canonical-integrity.cjs"
+      ],
+      "sha256": "9f81993d480e35bed0678c92ee808d7686a65af6010617a1a37f1afb0cab4a08",
+      "log": "logs/verify-canonical-integrity-final.log",
+      "id": "verify-canonical-integrity",
+      "exit": 0
+    },
+    {
+      "command": [
+        "node",
+        "scripts/verify-claim-registry.cjs"
+      ],
+      "sha256": "1719824b0168a9b65603a38b1c028b80707eb8d2663685996ff064532cc4b8f2",
+      "log": "logs/verify-claim-registry-final.log",
+      "id": "verify-claim-registry",
+      "exit": 0
+    },
+    {
+      "command": [
+        "node",
+        "scripts/verify-canonical-release.cjs"
+      ],
+      "sha256": "c34235998d4a861e751d65f05aaf0384f18b6e750b55170265d3e0fa8c7a107a",
+      "log": "logs/verify-canonical-release-final.log",
+      "id": "verify-canonical-release",
+      "exit": 0
+    },
+    {
+      "command": [
+        "node",
+        "scripts/audit-public-release-reproducibility.cjs"
+      ],
+      "sha256": "e038453ef93bce68b9e3943ad3f1ec804b6c87a1436a7760fe2654e0dd131cf2",
+      "log": "logs/audit-public-release-reproducibility-final.log",
+      "id": "audit-public-release-reproducibility",
+      "exit": 0
+    },
+    {
+      "command": [
+        "npm.cmd",
+        "run",
+        "report:corpus-health"
+      ],
+      "sha256": "7e2a4b8335f67985eb59be803ff8df225634f04846591638e177d98c5d1a14b6",
+      "log": "logs/report-corpus-health-final.log",
+      "id": "report-corpus-health",
+      "exit": 0
+    },
+    {
+      "command": [
+        "npm.cmd",
+        "run",
+        "build:theory-dependency-graph"
+      ],
+      "sha256": "9756e305b6106c9f0d5d6b92f6db453f687a1ecbd1900589ebe279c0b117fd82",
+      "log": "logs/build-theory-dependency-graph-final.log",
+      "id": "build-theory-dependency-graph",
+      "exit": 0
+    },
+    {
+      "command": [
+        "npm.cmd",
+        "run",
+        "extract:claim-ledger"
+      ],
+      "sha256": "9e2d6553bdf2b71d8a322acf80a59c58fb90c9cca8362f4c9fd7d6ee8404d701",
+      "log": "logs/extract-claim-ledger-final.log",
+      "id": "extract-claim-ledger",
+      "exit": 0
+    },
+    {
+      "command": [
+        "npm.cmd",
+        "run",
+        "audit:extractor-reproducibility"
+      ],
+      "sha256": "20a81f9d769677bbc5c0a1636c411e954fc148fa4eec7e084d7b5206d5bcca9e",
+      "log": "logs/audit-extractor-reproducibility-final.log",
+      "id": "audit-extractor-reproducibility",
+      "exit": 0
+    },
+    {
+      "command": [
+        "npm.cmd",
+        "run",
+        "audit:semantic-inflation"
+      ],
+      "sha256": "8ced4ba521ab184cfa0b9307ff70a29d044dcde49c7523b4397a40d33f5dc4f2",
+      "log": "logs/audit-semantic-inflation-final.log",
+      "id": "audit-semantic-inflation",
+      "exit": 0
+    },
+    {
+      "command": [
+        "node",
+        "scripts/report-preregistration-coverage.js"
+      ],
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "log": "logs/report-preregistration-coverage-final.log",
+      "id": "report-preregistration-coverage",
+      "exit": 0
+    },
+    {
+      "command": [
+        "npm.cmd",
+        "run",
+        "verify:v1"
+      ],
+      "sha256": "77e69450ce26f75daf6aad94a61da05fec494de4c2797b68703abad1d558b9f6",
+      "log": "logs/verify-v1-final.log",
+      "id": "verify-v1",
+      "exit": 0
+    },
+    {
+      "id": "negative-lean-digest",
+      "sha256": "72ba1686cf03e3a0246fcf8867d1f3550b0912a9bb3ee0cb3654546925cca619",
+      "command": [
+        "npm.cmd",
+        "run",
+        "verify:lean:coverage"
+      ],
+      "expected_rejection": true,
+      "log": "logs/negative-lean-digest.log",
+      "exit": 1
+    }
+  ],
+  "root_exit_zero": 4,
+  "legacy_release_steps": 6,
+  "negative_controls": {
+    "hygiene": [
+      "machine_path",
+      "broken_link",
+      "stale_count_or_orphan_module"
+    ],
+    "altered_registry_sha256_rejected": true
+  },
+  "mathematical_regressions": 38,
+  "front_d_tests": 10,
+  "fcr": {
+    "count": 952,
+    "theorems": 169,
+    "proved": 386,
+    "macro_signatures": 383,
+    "source_location_statement_proof_disagreements": 0,
+    "curated_ids_retained": 952,
+    "proof_metadata_changes": [
+      "basecore:proposition:thm-noprogressive",
+      "paper1:theorem:thm-completeness"
+    ],
+    "sha256": "8ead5da921b52b1d9e0017f128ae54b8784bd460e7cffdc76293638a712e1982"
+  },
+  "conservation": {
+    "frozen": 82,
+    "active_tex_pdf": 51,
+    "all_tracked_tex_pdf_lean": 168,
+    "lean_sources": 75,
+    "lean_pins": 2,
+    "front_d": 82,
+    "unmodified_macros": 1,
+    "untouched_report_files": 93,
+    "monolithic_pages": 454,
+    "monolithic_size_bytes": 3547825
+  },
+  "documentary_graph": {
+    "unresolved": 0,
+    "resolved_non_fcr": [
+      {
+        "source": "paper3:theorem:closure-by-non-alternatives-l989",
+        "ref": "app:hereditary-rigidity",
+        "file": "paper3/main.tex",
+        "line": 1135
+      },
+      {
+        "source": "paper3:theorem:closure-by-non-alternatives-l989",
+        "ref": "app:prefix-bounds",
+        "file": "paper3/main.tex",
+        "line": 1163
+      }
+    ]
+  },
+  "archived_generation_failures": [
+    {
+      "command": "npm run extract:claim-ledger",
+      "exit": 1,
+      "reason": "Row 11 has invalid status boundary-theorem",
+      "log": "logs/extract-claim-ledger.log",
+      "sha256": "84dbef582d9ecd6192dd4fee2d4b50bb9a90cec18bc7c3c031d042733f0e9cdf"
+    }
+  ],
+  "source_release_audit": {
+    "retained_findings": [
+      "canon_manifest_has_pdf_only_sources",
+      "pdf_release_manifest_has_pdf_only_entries",
+      "pdf_release_manifest_has_dropped_entries",
+      "pdf_release_manifest_contains_local_build_paths",
+      "freeze_manifest_records_dirty_worktree_at_hardening_start"
+    ],
+    "raw_report": "candidate/_build/canonical_hardening/public_release_reproducibility_audit.json"
+  },
+  "historic": {
+    "cn3_erased_history": false,
+    "h4_margin_excess": -0.44999999999999996,
+    "empirical_or_protocol_bounded": 16,
+    "v25_receipt_preserved": true,
+    "raw_adjudications": {
+      "v26": {
+        "verdict": "INTERNAL_DIAGNOSTIC_PASS_SYNTHETIC_ONLY",
+        "technical_result": "PASS",
+        "external_support_certified": false,
+        "report": "candidate/rigid-identity-framework/docs/reports/SESSION_ZERO_SYNTHETIC_FIXTURE_ADJUDICATION_v26.json",
+        "sha256": "0214f4686b4fb2fb6bb36af0270125f6626b2e83c60ee11b18392e0d88d518b7"
+      },
+      "v27": {
+        "verdict": "BLOCKED_MULTIPLE_GATES",
+        "technical_result": "PASS",
+        "external_support_certified": false,
+        "report": "candidate/rigid-identity-framework/docs/reports/SESSION_ZERO_SYNTHETIC_FIXTURE_ADJUDICATION_v27.json",
+        "sha256": "a399310559da01db3797b5f3fa872a104cea08cc548423633597f9390908de4e"
+      },
+      "v28": {
+        "verdict": "BLOCKED_MULTIPLE_GATES",
+        "technical_result": "PASS",
+        "external_support_certified": false,
+        "report": "candidate/rigid-identity-framework/docs/reports/SESSION_ZERO_SYNTHETIC_FIXTURE_ADJUDICATION_v28.json",
+        "sha256": "fc7094d066d2b9b6e5dc18e9cf233ab4bd8c621a5e3d7804937aeb813ace3120"
+      },
+      "v30": {
+        "verdict": "BLOCKED_MULTIPLE_GATES",
+        "technical_result": "PASS",
+        "external_support_certified": false,
+        "report": "candidate/rigid-identity-framework/docs/reports/SESSION_ZERO_SYNTHETIC_FIXTURE_ADJUDICATION_v30.json",
+        "sha256": "62986937e1258a277acb28e69e71bc89b783f964004dd0af6ff2d5cc52d39f12"
+      },
+      "v31": {
+        "verdict": "BLOCKED_FOUNDATION_FIRST_GATES",
+        "technical_result": "PASS",
+        "external_support_certified": false,
+        "report": "candidate/rigid-identity-framework/docs/reports/SESSION_ZERO_SYNTHETIC_FIXTURE_ADJUDICATION_v31.json",
+        "sha256": "aa2ad65e838662b1779bdb1428175654849c9a37f9cdae6681f5ba1953035e68"
+      }
+    }
+  },
+  "report_outputs": {
+    "rigid-identity-framework/docs/reports/THEOREM_ATLAS.md": "885c03d0c90fbf89541f4e6b60151d661fc45ff93538bdfcbe8fe0f821a5e2c4",
+    "rigid-identity-framework/docs/reports/CORPUS_HEALTH_REPORT.md": "17af303811c238ab7b33afe4eb46477b80adcb1dee36dee723af7ac6ceab3efd",
+    "rigid-identity-framework/docs/reports/DEPENDENCY_GRAPH.dot": "1df0d011510cbf4693357067265049a7d56a22779868d72be5a55a06c7ea9d15",
+    "rigid-identity-framework/docs/reports/EPISTEMIC_RISK_HEATMAP.md": "3a60eee0e20583a2f128fc40a1b6426b8cab0cd00a2cb707da4edef6eb472ff3",
+    "rigid-identity-framework/docs/reports/MACRO_COLLISION_REPORT.md": "3c12b59996c1cea65c2597e676839e860283993a27453b57530d93b263abbc4b",
+    "rigid-identity-framework/docs/reports/THEORY_DEPENDENCY_GRAPH_v1_REPORT.md": "d4d4d8a2931a08bd9323a0680bc82e93a4ab957b2fefb1b9a40c0d1c8ae0f110",
+    "rigid-identity-framework/docs/reports/CLAIM_LEDGER_SNAPSHOT.json": "a1b40daaf8052dccaf5574b8bed2c61e62ad07126d9c286e36f6ea5f6becac11",
+    "rigid-identity-framework/docs/reports/EXTRACTOR_REPRODUCIBILITY_AUDIT.md": "65294e038e1d7362e0c1e1647a05f4af2ed0d7fb761e5dd439fadd03e762e184",
+    "rigid-identity-framework/docs/reports/PREREGISTRATION_COVERAGE_MATRIX.md": "60af45a1c27b23e998da97b729eb4ccb209baafd0aec1881843e7604dcf87284",
+    "rigid-identity-framework/docs/reports/V35_ALL_LEGACY_VERIFICATION.json": "b57031eb0cf46fe1089a4459d25e8aee35ba45371e782b80c5376ad8f15e58cd",
+    "rigid-identity-framework/docs/theory_dependency_graph.v1.json": "0611adb1c53559e8450db4d8c5d7d956ab11838e3340e13312cb9afb26607f5b",
+    "rigid-identity-framework/docs/SEMANTIC_INFLATION_AUDIT_v40.md": "caa912e82f47287030621286e99482e5cfc887c0cdcf79b73fe8edcd3a10d2a0"
+  },
+  "configuration_validation": {
+    "gitlab_yaml_parsed": true,
+    "docker_image_built": false,
+    "lean_kernel_rerun": false
+  }
+}

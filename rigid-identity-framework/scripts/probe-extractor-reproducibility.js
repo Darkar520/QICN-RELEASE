@@ -47,8 +47,22 @@ function main() {
     .filter((relative) => !fs.existsSync(path.join(root, relative)))
     .sort();
 
+  // Curated IDs can preserve old line suffixes. Match actual source locations
+  // and exact source content before evaluating reproducibility.
+  const key = row => JSON.stringify([row.type, row.location]);
+  const bySource = new Map(extractedFormal.map(row => [key(row), row]));
+  const sourceErrors = theoremRegistry.filter(row => {
+    const extracted = bySource.get(key(row));
+    return !extracted || ["label", "statement_tex", "proof"].some(field => row[field] !== extracted[field])
+      || (row.history?.some(event => event.action === "frente_c_proof_status_concordance") && row.proof_status !== extracted.proof_status);
+  });
+  const macroSignature = row => JSON.stringify([row.owner, row.latex_name, row.arity, row.definition, row.command]);
+  const registeredMacros = macroRegistry.map(macroSignature).sort();
+  const sourceMacros = extractedMacros.map(macroSignature).sort();
+  const macroMismatches = registeredMacros.filter((signature, index) => signature !== sourceMacros[index]).length;
   const status =
     theoremRegistry.length === extractedFormal.length && macroRegistry.length === extractedMacros.length
+      && bySource.size === extractedFormal.length && sourceErrors.length === 0 && macroMismatches === 0 && filesystemMissingPaths.length === 0
       ? "REPRODUCIBLE"
       : "NOT_REPRODUCIBLE_FROM_CURRENT_PRIMARY_TEX_SET";
 
@@ -76,6 +90,8 @@ function main() {
     "# Extractor Reproducibility Audit v1",
     "",
     `Status: ${status}`,
+    `Source location and statement/proof mismatches: ${sourceErrors.length}`,
+    `Macro signature mismatches: ${macroMismatches}`,
     "",
     "## Boundary",
     "",
@@ -110,7 +126,7 @@ function main() {
     "## Interpretation",
     "",
     status === "REPRODUCIBLE"
-      ? "The current extractor reproduces the committed registry counts from present primary sources."
+      ? "The current extractor reproduces the registry counts and formal source locations, statements and proof markers. Curated IDs and epistemic statuses have independent provenance."
       : "The current extractor is not a safe whole-registry regeneration gate in this checkout. Source-scoped derived-artifact resync is allowed only when the changed primary files are present, the intended diff is explicit, and corpus/macro gates remain clean afterward.",
     "",
   );
@@ -123,6 +139,9 @@ function main() {
   console.log(`formal_extracted=${extractedFormal.length}`);
   console.log(`macro_registry=${macroRegistry.length}`);
   console.log(`macro_extracted=${extractedMacros.length}`);
+  console.log(`source_mismatches=${sourceErrors.length}`);
+  console.log(`macro_signature_mismatches=${macroMismatches}`);
+  if (status !== "REPRODUCIBLE") process.exitCode = 1;
 }
 
 if (require.main === module) {

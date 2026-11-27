@@ -651,7 +651,9 @@ function extractFormalEnvironments(frameworkRoot, options = {}) {
         label,
         statement: stripTex(texBlock).slice(0, 800),
         statement_tex: texBlock.trim(),
-        proof_status: proofStatus,
+        // An adjacent complete proof owns its structural metadata. Keep the
+        // established conservative epistemic default independent of this scan.
+        proof_status: proofBlock ? inferProofStatus(env, proofBlock) : proofStatus,
         proof: proofBlock ? "proof_block_present_in_source" : null,
         depends_on: [],
         refs,

@@ -2,6 +2,9 @@ stages:
   - verify
   - audit
 
+variables:
+  QICN_GOVERNANCE_BLINDED: "true"
+
 default:
   image: node:20-bookworm-slim
   before_script:
@@ -24,11 +27,23 @@ framework_release_gate:
   script:
     - cd rigid-identity-framework
     - npm run verify:release
+    - npm run verify:v1:node
   artifacts:
     when: always
     expire_in: 30 days
     paths:
       - rigid-identity-framework/docs/reports/
+
+framework_python_gate:
+  stage: verify
+  image: python:3.12-slim
+  before_script:
+    - python --version
+  script:
+    - cd rigid-identity-framework
+    - python scripts/verify-math-regressions.py
+    - python scripts/verify-prose-sync.py
+    - python scripts/verify-lean-coverage.py
 
 release_reproducibility_audit:
   stage: audit

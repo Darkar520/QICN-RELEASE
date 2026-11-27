@@ -1,7 +1,7 @@
 # Semantic Inflation Audit v40
 
-Generated at: 2026-11-14T01:55:19.078Z
-Workspace root: `E:\QICN-PRESERVACION\2026-11-13-ruta5b\workspace\rigid-identity-framework`
+Generated at: 2026-11-27T17:38:41.259Z
+Workspace root: `rigid-identity-framework`
 
 ## Governance boundary
 
@@ -13,69 +13,69 @@ A context is one source line containing a risk term in a `.tex` or `.md` file un
 
 Metric: `I(T) = operational_declared(T) / total(T)`. A lower value means the term is more often used outside operational declarations, including non-claim boundaries, undefined/open-burden contexts, or ordinary natural language.
 
-Files scanned: 284
+Files scanned: 334
 
 ## I(T) by risk term
 
 | Term | Total | Operational | Natural language | Non-claim boundary | Undefined/open | I(T) | Mitigation required |
 |---|---:|---:|---:|---:|---:|---:|---|
-| moral_status | 73 | 12 | 50 | 11 | 0 | 0.164 | YES |
-| phenomenal | 466 | 160 | 169 | 137 | 0 | 0.343 | YES |
+| moral_status | 72 | 12 | 49 | 11 | 0 | 0.167 | YES |
 | subjective | 23 | 8 | 11 | 4 | 0 | 0.348 | YES |
-| consciousness | 410 | 145 | 123 | 138 | 4 | 0.354 | YES |
-| self | 587 | 346 | 204 | 34 | 3 | 0.589 | NO |
-| subjectivity | 449 | 268 | 128 | 52 | 1 | 0.597 | NO |
-| life | 173 | 130 | 22 | 21 | 0 | 0.751 | NO |
-| identity | 2223 | 1698 | 368 | 156 | 1 | 0.764 | NO |
+| consciousness | 409 | 144 | 122 | 139 | 4 | 0.352 | YES |
+| phenomenal | 487 | 173 | 171 | 143 | 0 | 0.355 | YES |
+| self | 601 | 354 | 209 | 35 | 3 | 0.589 | NO |
+| subjectivity | 456 | 273 | 127 | 55 | 1 | 0.599 | NO |
+| life | 179 | 133 | 23 | 23 | 0 | 0.743 | NO |
+| identity | 2341 | 1781 | 393 | 165 | 2 | 0.761 | NO |
 
 ## Natural-language contexts requiring downgrade or disclaimer
 
 | Term | Location | Context | Required action |
 |---|---|---|---|
-| moral_status | `CHANGELOG_QICN_PATCH.md:79` | - No consciousness, phenomenality, agency, moral status, or identity-transfer claim was upgraded. | Add/cite operational class or non-claim disclaimer |
-| moral_status | `PATCH_AUDIT_SUMMARY.md:19` | consciousness, phenomenality, subjectivity, agency, moral status, or identity | Add/cite operational class or non-claim disclaimer |
-| moral_status | `basecore/core/sections/09_canonical_ledgers.tex:22` | \item Moral status. | Add/cite operational class or non-claim disclaimer |
+| moral_status | `docs/ai-platform-outputs/IMPLEMENTATION_TRACE_LEDGER.md:2223` | - semantic promotion to phenomenality, human equivalence, metaphysical subjecthood, moral parity, external validation, or BPF-1 bridge support; | Add/cite operational class or non-claim disclaimer |
 | moral_status | `docs/CLAIM_STATUS_POLICY.md:10` | identity transfer, agency, moral status, or bridge confirmation. | Add/cite operational class or non-claim disclaimer |
 | moral_status | `docs/EXTERNAL_REPLICATION_PROTOCOL_v2.md:11` | agency, moral status, or bridge confirmation. | Add/cite operational class or non-claim disclaimer |
 | moral_status | `docs/FALSIFIER_MATRIX.md:6` | moral status. | Add/cite operational class or non-claim disclaimer |
 | moral_status | `docs/FCR_SPEC.md:67` | phenomenality, identity, agency, moral status, or external validation. | Add/cite operational class or non-claim disclaimer |
 | moral_status | `docs/NON_CLAIM_LEDGER_CANONICAL.md:16` | - proof of moral status; | Add/cite operational class or non-claim disclaimer |
-| phenomenal | `CHANGELOG_QICN_PATCH.md:79` | - No consciousness, phenomenality, agency, moral status, or identity-transfer claim was upgraded. | Add/cite operational class or non-claim disclaimer |
-| phenomenal | `PATCH_AUDIT_SUMMARY.md:19` | consciousness, phenomenality, subjectivity, agency, moral status, or identity | Add/cite operational class or non-claim disclaimer |
-| phenomenal | `ROADMAP.md:549` | phenomenal; | Add/cite operational class or non-claim disclaimer |
-| phenomenal | `ROADMAP.md:550` | phenomenology; | Add/cite operational class or non-claim disclaimer |
-| phenomenal | `ROADMAP.md:597` | phenomenology structural regime assignment experiencia | Add/cite operational class or non-claim disclaimer |
-| phenomenal | `ROADMAP.md:601` | phenomenal bridge bridge-organization predicate family fenomenalidad | Add/cite operational class or non-claim disclaimer |
-| phenomenal | `ROADMAP.md:648` | phenomenal bridge bridge-organization predicate family no afirmar fenomenalidad | Add/cite operational class or non-claim disclaimer |
-| phenomenal | `ROADMAP.md:871` | phenomenality blocked; | Add/cite operational class or non-claim disclaimer |
+| moral_status | `docs/RIVAL_MODEL_REGISTRY.md:6` | transfer, agency, moral status, or bridge confirmation. | Add/cite operational class or non-claim disclaimer |
+| moral_status | `docs/preregistrations/PRED-01_prereg_v0.md:10` | validate identity transfer, agency, moral status, or validate the full QICN | Add/cite operational class or non-claim disclaimer |
 | subjective | `docs/FCR_SPEC.md:303` | No FCR report licenses claims of consciousness, agency, identity, subjective | Add/cite operational class or non-claim disclaimer |
 | subjective | `docs/reports/PAPER8_COORDINATE_CONSTRUCTIVE_SPEC.md:110` | ordinary subjective ownership. | Add/cite operational class or non-claim disclaimer |
 | subjective | `paper2/main.tex:141` | qualia, or subjective reports. | Add/cite operational class or non-claim disclaimer |
-| subjective | `paper2/main.tex:872` | \item Relation between phenomenological continuity and subjective continuity. | Add/cite operational class or non-claim disclaimer |
-| subjective | `paper3/main.tex:249` | \item A space of qualia or subjective states | Add/cite operational class or non-claim disclaimer |
-| subjective | `paper7_operational_life_subjecthood/main.tex:985` | 1 & 1 & 0 & life and consciousness without subjecthood; natural outcome for a non-subjective but structured conscious candidate \\ | Add/cite operational class or non-claim disclaimer |
-| subjective | `paper8_first_person_subjectivity/main.tex:762` | \paragraph{Intervention collapse.} The designated subjectivity perturbations fail to produce the predicted selective degradation pattern, or the same pattern appears in matched controls that obviously lack the stronger o | Add/cite operational class or non-claim disclaimer |
-| subjective | `paper8_first_person_subjectivity/main.tex:1621` | the seventh compares the whole declared weak closure. No subjective experience | Add/cite operational class or non-claim disclaimer |
-| consciousness | `CHANGELOG_QICN_PATCH.md:79` | - No consciousness, phenomenality, agency, moral status, or identity-transfer claim was upgraded. | Add/cite operational class or non-claim disclaimer |
-| consciousness | `PATCH_AUDIT_SUMMARY.md:19` | consciousness, phenomenality, subjectivity, agency, moral status, or identity | Add/cite operational class or non-claim disclaimer |
-| consciousness | `ROADMAP.md:548` | consciousness; | Add/cite operational class or non-claim disclaimer |
-| consciousness | `ROADMAP.md:938` | consciousness; | Add/cite operational class or non-claim disclaimer |
-| consciousness | `ROADMAP.md:1674` | \| consciousness \| clase/criterio operacional bajo definicion \| conciencia humana validada \| | Add/cite operational class or non-claim disclaimer |
-| consciousness | `basecore/core/sections/09_canonical_ledgers.tex:15` | \item Human phenomenal consciousness. | Add/cite operational class or non-claim disclaimer |
-| consciousness | `docs/CLAIM_STATUS_POLICY.md:9` | empirical support, external adjudication, consciousness, phenomenality, | Add/cite operational class or non-claim disclaimer |
-| consciousness | `docs/CLAIM_STATUS_POLICY.md:15` | claims about real consciousness or real subjectivity. | Add/cite operational class or non-claim disclaimer |
-| self | `PATCH_AUDIT_SUMMARY.md:68` | - tamper preregistration self-test; | Add/cite operational class or non-claim disclaimer |
-| self | `ROADMAP.md:1326` | \| Anti-Yo \| No tecnico \| adversarial self-model control \| Renombrar si se conserva \| | Add/cite operational class or non-claim disclaimer |
-| self | `ROADMAP.md:1700` | \| self \| indice o estado \| yo metafisico \| | Add/cite operational class or non-claim disclaimer |
-| self | `ROADMAP.md:1704` | \| anti-self \| adversarial model \| anti-yo metafisico \| | Add/cite operational class or non-claim disclaimer |
-| self | `docs/NON_CLAIM_LEDGER_CANONICAL.md:25` | - subjectivity from self-like labels, reports, memory, or bookkeeping alone; | Add/cite operational class or non-claim disclaimer |
+| subjective | `paper2/main.tex:976` | \item Relation between phenomenological continuity and subjective continuity. | Add/cite operational class or non-claim disclaimer |
+| subjective | `paper3/main.tex:328` | \item A space of qualia or subjective states | Add/cite operational class or non-claim disclaimer |
+| subjective | `paper7_operational_life_subjecthood/main.tex:999` | 1 & 1 & 0 & life and consciousness without subjecthood; natural outcome for a non-subjective but structured conscious candidate \\ | Add/cite operational class or non-claim disclaimer |
+| subjective | `paper8_first_person_subjectivity/main.tex:903` | \paragraph{Intervention collapse.} The designated subjectivity perturbations fail to produce the predicted selective degradation pattern, or the same pattern appears in matched controls that obviously lack the stronger o | Add/cite operational class or non-claim disclaimer |
+| subjective | `paper8_first_person_subjectivity/main.tex:1762` | the seventh compares the whole declared weak closure. No subjective experience | Add/cite operational class or non-claim disclaimer |
+| consciousness | `docs/ai-platform-outputs/repair-plans/RUTA5B_CONSOLIDACION_MONOGRAFIA_2026-11-13/EJECUCION.md:37` | artículo primario Two Concepts of Consciousness (1986), DOI | Add/cite operational class or non-claim disclaimer |
+| consciousness | `docs/ai-platform-outputs/IMPLEMENTATION_TRACE_LEDGER.md:2668` | - Added prohibited claim: the LLM acquired consciousness, identity, intrinsic deep understanding, external validation, or ontological capabilities. | Add/cite operational class or non-claim disclaimer |
+| consciousness | `docs/ai-platform-outputs/IMPLEMENTATION_TRACE_LEDGER.md:3430` | - Preserve the boundary that toy simulation is not consciousness evidence, phenomenality evidence, external validation, or proof of QICN truth. | Add/cite operational class or non-claim disclaimer |
+| consciousness | `docs/ai-platform-outputs/IMPLEMENTATION_TRACE_LEDGER.md:3505` | - accidental attribution of consciousness, phenomenality, agency, or human equivalence; | Add/cite operational class or non-claim disclaimer |
+| consciousness | `docs/ai-platform-outputs/IMPLEMENTATION_TRACE_LEDGER.md:3637` | - hidden consciousness, phenomenality, human-equivalence, agency, or HOT-defeat claims; | Add/cite operational class or non-claim disclaimer |
+| consciousness | `docs/ai-platform-outputs/IMPLEMENTATION_TRACE_LEDGER.md:3788` | - hidden consciousness, phenomenality, human-equivalence, agency, or HOT-defeat claims; | Add/cite operational class or non-claim disclaimer |
+| consciousness | `docs/ai-platform-outputs/IMPLEMENTATION_TRACE_LEDGER.md:3958` | - hidden consciousness, phenomenality, human-equivalence, agency, or HOT-defeat claims; | Add/cite operational class or non-claim disclaimer |
+| consciousness | `docs/ai-platform-outputs/IMPLEMENTATION_TRACE_LEDGER.md:4155` | - hidden consciousness, phenomenality, human-equivalence, agency, or HOT-defeat claims; | Add/cite operational class or non-claim disclaimer |
+| phenomenal | `docs/ai-platform-outputs/IMPLEMENTATION_TRACE_LEDGER.md:1024` | - No Papers 7, 8, or 9 runtime/subjectivity/phenomenal bridge language was touched. | Add/cite operational class or non-claim disclaimer |
+| phenomenal | `docs/ai-platform-outputs/IMPLEMENTATION_TRACE_LEDGER.md:2223` | - semantic promotion to phenomenality, human equivalence, metaphysical subjecthood, moral parity, external validation, or BPF-1 bridge support; | Add/cite operational class or non-claim disclaimer |
+| phenomenal | `docs/ai-platform-outputs/IMPLEMENTATION_TRACE_LEDGER.md:2552` | - semantic promotion from aliases to ontology, phenomenality, human equivalence, or external validation; | Add/cite operational class or non-claim disclaimer |
+| phenomenal | `docs/ai-platform-outputs/IMPLEMENTATION_TRACE_LEDGER.md:2632` | - promotion of bridge or subjectivity language into runtime, empirical, metaphysical, or phenomenality closure; | Add/cite operational class or non-claim disclaimer |
+| phenomenal | `docs/ai-platform-outputs/IMPLEMENTATION_TRACE_LEDGER.md:2806` | - semantic promotion from alias terminology to ontology, biological life, human subjectivity, phenomenality, agency, or external validation; | Add/cite operational class or non-claim disclaimer |
+| phenomenal | `docs/ai-platform-outputs/IMPLEMENTATION_TRACE_LEDGER.md:3219` | - Explicitly listed claims that cannot yet be compared: runtime instantiation, phenomenality/human-equivalence, external validation, general non-simulability, and HOT local bibliography coverage. | Add/cite operational class or non-claim disclaimer |
+| phenomenal | `docs/ai-platform-outputs/IMPLEMENTATION_TRACE_LEDGER.md:3430` | - Preserve the boundary that toy simulation is not consciousness evidence, phenomenality evidence, external validation, or proof of QICN truth. | Add/cite operational class or non-claim disclaimer |
+| phenomenal | `docs/ai-platform-outputs/IMPLEMENTATION_TRACE_LEDGER.md:3505` | - accidental attribution of consciousness, phenomenality, agency, or human equivalence; | Add/cite operational class or non-claim disclaimer |
+| self | `docs/ai-platform-outputs/repair-plans/CORRECCION_FUNDAMENTOS_2026-11-08/CONTINUIDAD_DEL_PROGRAMA.md:13` | \| Papers VII/VIII \| Viabilidad, métricas con rangos válidos, self-index y clases de observadores \| Abierto: definiciones/estimadores, intervenciones, límites y controles del informe 03 \| | Add/cite operational class or non-claim disclaimer |
+| self | `docs/ai-platform-outputs/repair-plans/ETAPA1_BASECORE_PAPERS_I_III_2026-11-14/AUDITORIA_PREVIA.md:118` | New self-contained thm:readout-loss-stability in BC04/P2 (2newtargets): | Add/cite operational class or non-claim disclaimer |
 | self | `docs/ai-platform-outputs/IMPLEMENTATION_TRACE_LEDGER.md:850` | - Added ledger hash boundary note: pre-entry hash is not a final self-anchored digest. | Add/cite operational class or non-claim disclaimer |
 | self | `docs/ai-platform-outputs/IMPLEMENTATION_TRACE_LEDGER.md:3098` | - self-referential hash embedding inside the file being hashed; | Add/cite operational class or non-claim disclaimer |
 | self | `docs/ai-platform-outputs/IMPLEMENTATION_TRACE_LEDGER.md:3230` | - Ledger SHA256 is not self-embedded as a final value because writing that value into the ledger would change the ledger hash again; capture it externally in the final response or a later non-self-referential manifest. | Add/cite operational class or non-claim disclaimer |
+| self | `docs/ai-platform-outputs/IMPLEMENTATION_TRACE_LEDGER.md:3296` | - Ledger hash is not self-embedded as final because writing it here would change the ledger hash. | Add/cite operational class or non-claim disclaimer |
+| self | `docs/ai-platform-outputs/IMPLEMENTATION_TRACE_LEDGER.md:3393` | - Ledger hash is not self-embedded as final because writing it here would change the ledger hash. | Add/cite operational class or non-claim disclaimer |
+| self | `docs/ai-platform-outputs/IMPLEMENTATION_TRACE_LEDGER.md:3472` | - First self-test failed; causes were recorded in the discrimination report. | Add/cite operational class or non-claim disclaimer |
 
 ## Mitigation summary
 
-Terms below threshold: `moral_status`, `phenomenal`, `subjective`, `consciousness`.
+Terms below threshold: `moral_status`, `subjective`, `consciousness`, `phenomenal`.
 
 Required mitigations for this phase:
 
@@ -88,9 +88,9 @@ Required mitigations for this phase:
 | Check | Result |
 |---|---|
 | Glossary note for `moral_status` | PASS |
-| Glossary note for `phenomenal` | PASS |
 | Glossary note for `subjective` | PASS |
 | Glossary note for `consciousness` | PASS |
+| Glossary note for `phenomenal` | PASS |
 | Canonical ledger semantic-inflation non-claim | PASS |
 | Overall mitigation gate | PASS |
 
@@ -100,7 +100,7 @@ This report is a lexical and documentation-quality audit. It is not evidence tha
 
 ## Script hash
 
-- `scripts/audit-semantic-inflation.js`: `DB235F36493707C56548B01688C8AE61FAD2196D53B3662D03D0CE7DC0F47A68`
+- `scripts/audit-semantic-inflation.js`: `A013C19207ACF29533A5D540A4C424760C686E849F7BFC556BAEA67735FA0A95`
 
 ## Verdict
 

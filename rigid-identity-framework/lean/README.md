@@ -31,17 +31,25 @@ modules and axiom dependencies outside `propext`, `Classical.choice`, `Quot.soun
 It compiles all sources and runs `#print axioms` for every public theorem/lemma.
 Successful dependency-cache acquisition alone is not a project proof check.
 
-### Windows reproduction using existing pinned dependencies
+### Serial reproduction using pinned dependencies
 
-The local `.lake` is an ignored NTFS junction to
-`E:/QICN-LEAN/v4.31.0-desktop`. It is storage, not a second source package.
+On Windows, an ignored `.lake` directory or junction can point to the pinned local cache.
 Never recursively copy/delete it. A fresh installation may use an ordinary
 `.lake` directory instead; dependency storage is not part of the Git source.
 
 From the inner framework, with Lean 4.31.0 on PATH:
 
 ```powershell
-python scripts/verify-lean.py --kernel-only --packages-dir E:/QICN-LEAN/v4.31.0-desktop/packages
+python scripts/verify-lean.py --kernel-only --packages-dir "<LEAN_PACKAGES_DIR>"
+```
+
+
+For Linux or WSL2, keep the package cache and temporary object directory on native ext4.
+Select the pinned Lean executable and run the second audit against the same object root.
+
+```sh
+QICN_LEAN_EXE="<LEAN_EXE>" python3 scripts/verify-lean.py --kernel-only --packages-dir "<LEAN_PACKAGES_DIR>"
+LEAN_PATH="<OBJECT_ROOT>:<PINNED_LEAN_LAKE_PATHS>" "<LEAN_EXE>" --run scripts/audit-lean-public.lean
 ```
 
 This performs fresh serial elaboration, including imported project modules and
@@ -148,8 +156,7 @@ Etapa 3A adds these five modules, with one namespace per source:
 | [QICNHybridBoundary](QICNLean/QICNHybridBoundary.lean) | Late parity queries and finite transcript capacity boundary (`card M < 2^m`), five-root contrast on `Bool^5` and `4*eta*xi4` attainment, signed margin readout stability, faithful quotient injectivity | Randomized mean lower bound `G(1 - sqrt(2^(B-m)))`, prefix mean attainment `G(1 - 2^(B-m))`, and full rival-class infimum remain partial |
 | [QICNIrreducibleObservation](QICNLean/QICNIrreducibleObservation.lean) | Cyclic orbit linear independence and observation injectivity over an arbitrary field when `deg(minpoly K A) = finrank K V`; product forecast lower bound `sigma/2 <= epsilon` | Converse characteristic-polynomial irreducibility and multi-port Moore control-word packaging remain partial |
 
-For weighted histories, SUP finiteness iff criteria, sector completeness,
-metric axioms and product-topology equivalence are still mechanization debt.
+B0 formalizes the weighted SUP metric, sector completeness and a compact inverse-limit restriction in `QICNWeightedSupMetric`, `QICNWeightedSupCompleteness` and `QICNCompactInverseLimit`. These are finite or partial coverage witnesses in the matrix. Full manuscript hypotheses, unrestricted SUP finiteness and global product-topology equivalence still carry separate obligations.
 The capped SUM is explicitly auxiliary. The channel theorem assumes the source
 metric/topology contract; it does not prove that contract by invoking it.
 The law-limit theorem's metrizability, clopen point basis, convexity and path
@@ -160,8 +167,7 @@ spaces, not arbitrary categories.
 Full per-target semantic review, unchanged source hashes and Etapa 3B obligations
 are in [COVERAGE_DIFF.json](../docs/ai-platform-outputs/repair-plans/ETAPA3_MECANIZACION_QICNLEAN_2026-11-15/COVERAGE_DIFF.json).
 A source target is EXACT_MATCH only if all its conclusions are covered on its
-actual domains. Every manuscript source, 921 registry entries and 383 macros
-remain unchanged in this phase. Internal proof is not scientific certification.
+actual domains. The v1 register contains 952 entries and 383 macros. The B1c receipt covers the kernel elaboration of the Lean sources.
 
 ## Source history and boundaries
 
@@ -190,3 +196,116 @@ checkpoint closing all 18/18 Frente A P0 results to `EXACT_MATCH`
 earlier 42-source receipt in
 `DESEMPATE_HIBRIDO_2026-11-18/RESUMPTION/LEAN_REPRODUCTION.json`.
 B2 and B3 remain outside B1c scope. `external_support_certified=false`.
+
+## Catálogo de 75 fuentes
+
+[QICNLean](QICNLean.lean) reúne el paquete. Cada grupo indica incorporación histórica y dominio del resultado. La matriz fija la relación por teorema.
+
+### Núcleo base
+
+Proyección, contractividad y testigos básicos geométricos, espectrales y operacionales en los dominios declarados.
+
+- [Basic](QICNLean/Basic.lean)
+- [QICNAttractorCompact](QICNLean/QICNAttractorCompact.lean)
+- [QICNAttractorConcrete](QICNLean/QICNAttractorConcrete.lean)
+- [QICNBodyWorldDynamics](QICNLean/QICNBodyWorldDynamics.lean)
+- [QICNBodyWorldEvaluation](QICNLean/QICNBodyWorldEvaluation.lean)
+- [QICNBodyWorldFinite](QICNLean/QICNBodyWorldFinite.lean)
+- [QICNContraction](QICNLean/QICNContraction.lean)
+- [QICNConvexProjection](QICNLean/QICNConvexProjection.lean)
+- [QICNCoupledSplitMargin](QICNLean/QICNCoupledSplitMargin.lean)
+- [QICNCoupledSplitMarginUniversal](QICNLean/QICNCoupledSplitMarginUniversal.lean)
+- [QICNEpistemicAtomicity](QICNLean/QICNEpistemicAtomicity.lean)
+- [QICNEpistemicInterface](QICNLean/QICNEpistemicInterface.lean)
+- [QICNEpistemicSubfp](QICNLean/QICNEpistemicSubfp.lean)
+- [QICNEpistemicWedgeStability](QICNLean/QICNEpistemicWedgeStability.lean)
+- [QICNEpistemicWitness](QICNLean/QICNEpistemicWitness.lean)
+- [QICNFiniteFronts](QICNLean/QICNFiniteFronts.lean)
+- [QICNFiniteP4](QICNLean/QICNFiniteP4.lean)
+- [QICNH5Convex](QICNLean/QICNH5Convex.lean)
+- [QICNH5ConvexExclusion](QICNLean/QICNH5ConvexExclusion.lean)
+- [QICNH5Derivation](QICNLean/QICNH5Derivation.lean)
+- [QICNH5QuotientDisplacement](QICNLean/QICNH5QuotientDisplacement.lean)
+- [QICNH5QuotientDynamics](QICNLean/QICNH5QuotientDynamics.lean)
+- [QICNH5UnilateralBridge](QICNLean/QICNH5UnilateralBridge.lean)
+- [QICNHilbertInstance](QICNLean/QICNHilbertInstance.lean)
+- [QICNMetricFronts](QICNLean/QICNMetricFronts.lean)
+- [QICNNonCollapse](QICNLean/QICNNonCollapse.lean)
+- [QICNObservationBudget](QICNLean/QICNObservationBudget.lean)
+- [QICNProjectiveTransport](QICNLean/QICNProjectiveTransport.lean)
+- [QICNRotationSpectral](QICNLean/QICNRotationSpectral.lean)
+- [QICNSCoupledInstance](QICNLean/QICNSCoupledInstance.lean)
+- [QICNSInstance](QICNLean/QICNSInstance.lean)
+
+### Ruta 6
+
+Pruebas analíticas de Hilbert, contracción paramétrica y topología de torres con hipótesis explícitas.
+
+- [QICNAnalyticProjection](QICNLean/QICNAnalyticProjection.lean)
+- [QICNInverseLimitTopology](QICNLean/QICNInverseLimitTopology.lean)
+- [QICNParametricContraction](QICNLean/QICNParametricContraction.lean)
+
+### Etapa 3A
+
+Lemas auxiliares de suficiencia, canales, Moore, contrastes finitos y adjudicación.
+
+- [QICNBaseSufficiency](QICNLean/QICNBaseSufficiency.lean)
+- [QICNFiniteAdjudication](QICNLean/QICNFiniteAdjudication.lean)
+- [QICNFourRootContrast](QICNLean/QICNFourRootContrast.lean)
+- [QICNMooreFactorization](QICNLean/QICNMooreFactorization.lean)
+- [QICNWeightedChannels](QICNLean/QICNWeightedChannels.lean)
+
+### Desempate híbrido
+
+Cotas de consulta tardía y observación irreducible bajo las hipótesis de los modelos.
+
+- [QICNHybridBoundary](QICNLean/QICNHybridBoundary.lean)
+- [QICNIrreducibleObservation](QICNLean/QICNIrreducibleObservation.lean)
+
+### B0
+
+SUP ponderado, sectores, dinámica, umbrales y puentes en dominios parciales y testigos acotados.
+
+- [QICNBoundaryObstruction](QICNLean/QICNBoundaryObstruction.lean)
+- [QICNBoundaryRadialDerivative](QICNLean/QICNBoundaryRadialDerivative.lean)
+- [QICNCompactInverseLimit](QICNLean/QICNCompactInverseLimit.lean)
+- [QICNComplexBanachWitness](QICNLean/QICNComplexBanachWitness.lean)
+- [QICNComplexProjectionSpectrum](QICNLean/QICNComplexProjectionSpectrum.lean)
+- [QICNComplexificationMaps](QICNLean/QICNComplexificationMaps.lean)
+- [QICNComplexifiedDerivatives](QICNLean/QICNComplexifiedDerivatives.lean)
+- [QICNFrechetRadialDisk](QICNLean/QICNFrechetRadialDisk.lean)
+- [QICNGoldenMeanBoundary](QICNLean/QICNGoldenMeanBoundary.lean)
+- [QICNGoldenMeanDomain](QICNLean/QICNGoldenMeanDomain.lean)
+- [QICNGoldenMeanParameter](QICNLean/QICNGoldenMeanParameter.lean)
+- [QICNGoldenMeanRestriction](QICNLean/QICNGoldenMeanRestriction.lean)
+- [QICNL2PositiveWitness](QICNLean/QICNL2PositiveWitness.lean)
+- [QICNL2SineBall](QICNLean/QICNL2SineBall.lean)
+- [QICNProjectionSpectrum](QICNLean/QICNProjectionSpectrum.lean)
+- [QICNRealDerivativeNorms](QICNLean/QICNRealDerivativeNorms.lean)
+- [QICNRegularEquilibriumDerivatives](QICNLean/QICNRegularEquilibriumDerivatives.lean)
+- [QICNStateSpectralBounds](QICNLean/QICNStateSpectralBounds.lean)
+- [QICNTypedBanachWitness](QICNLean/QICNTypedBanachWitness.lean)
+- [QICNTypedRelaxation](QICNLean/QICNTypedRelaxation.lean)
+- [QICNTypedSpectrum](QICNLean/QICNTypedSpectrum.lean)
+- [QICNWeightedSupCompleteness](QICNLean/QICNWeightedSupCompleteness.lean)
+- [QICNWeightedSupMetric](QICNLean/QICNWeightedSupMetric.lean)
+
+### B1
+
+Mecanización P0 de Frente A con certificados variacionales, dinámicos y de puente.
+
+- [QICNBridgeBidirectional](QICNLean/QICNBridgeBidirectional.lean)
+- [QICNBridgeEquivariant](QICNLean/QICNBridgeEquivariant.lean)
+- [QICNC1Nonfactorization](QICNLean/QICNC1Nonfactorization.lean)
+- [QICNHilbertCompactSpectrum](QICNLean/QICNHilbertCompactSpectrum.lean)
+- [QICNJointEnergyPhaseBridge](QICNLean/QICNJointEnergyPhaseBridge.lean)
+- [QICNPaperVTaylorSpiral](QICNLean/QICNPaperVTaylorSpiral.lean)
+- [QICNVariationalH5](QICNLean/QICNVariationalH5.lean)
+
+### B1c
+
+Cierre exacto de los dos P0 restantes y predicados operacionales de Paper V dentro del modelo.
+
+- [QICNBridgeBidirectionalComplete](QICNLean/QICNBridgeBidirectionalComplete.lean)
+- [QICNBridgeTowerSixPredicates](QICNLean/QICNBridgeTowerSixPredicates.lean)
+- [QICNPaperVPredicates](QICNLean/QICNPaperVPredicates.lean)

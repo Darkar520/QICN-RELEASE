@@ -139,7 +139,7 @@ function renderReport(audit) {
   lines.push("# Semantic Inflation Audit v40");
   lines.push("");
   lines.push(`Generated at: ${now}`);
-  lines.push(`Workspace root: \`${ROOT}\``);
+  lines.push("Workspace root: `rigid-identity-framework`");
   lines.push("");
   lines.push("## Governance boundary");
   lines.push("");

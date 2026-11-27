@@ -176,3 +176,13 @@ Private repository for read-only review unless explicit permission is granted.
 Every mathematical change must identify its definition/theorem owner, altered hypotheses and conclusions, and affected mentions in abstracts, introductions, tables, predictions, conclusions, appendices and cross-paper contracts. Update sources, preserved-ID registries and compiled volumes together; justify every unaffected surface. Record A01–A37/B01–B15 dispositions in the existing roadmap and ledger, not a parallel claim registry.
 
 Technical names describe demonstrated objects. Historical aliases remain traceable; interpretation is placed at the end of each paper with formal anchors, additional hypotheses, differential tests and evidence obligations. A finite certificate, an open conjecture and a proved global result remain distinct. Automated prose checks assist review and do not certify mathematical coherence.
+
+## Alcance v1.x y trabajo abierto
+
+v1.x reúne el marco contractivo con $q<1$, la proyección en Hilbert y las torres proyectivas. El FCR tiene **952 entradas**, **383 macros** y un monolito de **454 páginas**. B1c registra **75 fuentes Lean 4.31.0**, **925 teoremas y lemas** y **2.406 declaraciones públicas** auditadas. La matriz documenta **18/18 P0** del Frente A y **41/462** objetivos en `EXACT_MATCH`.
+
+El Refuerzo D R1–R6 verificó la reserva sintética v3 de **2.048 bloques**, incluido el rival ARX, y rechazó **36/36 controles adversarios**. Las superficies ejecutables son `test:front-d` y `verify:campaign-schema`. [Refuerzo D](rigid-identity-framework/docs/ai-platform-outputs/repair-plans/FRENTE_D_FRONTERA_CIENTIFICA_2026-11-24/REFUERZO/EJECUCION.md)
+
+El Paso 4 requiere una campaña externa en un sistema de terceros congelado e independiente del autor y después replicación independiente. El horizonte v2.0 comprende multiestabilidad, ciclos límite y medidas invariantes en Wasserstein fuera del régimen de contracción global única, unificación de BaseCore y oleadas Lean B2/B3.
+
+Los veredictos crudos son `INTERNAL_DIAGNOSTIC_PASS_SYNTHETIC_ONLY` (v26), `BLOCKED_MULTIPLE_GATES` (v27/v28/v30) y `BLOCKED_FOUNDATION_FIRST_GATES` (v31). `external_support_certified=false`. [Consolidación v1.x](rigid-identity-framework/docs/ai-platform-outputs/repair-plans/FRENTE_C_CONSOLIDACION_V1_2026-11-27/EJECUCION.md)

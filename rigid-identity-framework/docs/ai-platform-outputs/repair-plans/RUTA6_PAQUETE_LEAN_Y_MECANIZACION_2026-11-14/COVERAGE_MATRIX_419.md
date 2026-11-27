@@ -4,6 +4,8 @@ La mini-oleada B1c del Frente B cierra los 2 últimos objetivos P0 del Frente A 
 
 **Estados:** EXACT_MATCH: 41, FINITE_OR_PARTIAL_KERNEL: 62, PENDING_MATHLIB: 343, EMPIRICAL_OR_PROTOCOL_BOUNDED: 16. external_support_certified=false.
 
+FCR SHA-256 `8ead5da921b52b1d9e0017f128ae54b8784bd460e7cffdc76293638a712e1982`. Frente A source FCR; Lean B1c a74ee80; Frente C proof-status metadata concordance.
+
 ## basecore
 
 | ID | Resultado | Estado | Prioridad | Testigo y obligación |

@@ -756,6 +756,8 @@ function compile() {
   };
 }
 
+const { sanitizeBuildLogTail } = require("./lib/sanitize-build-log");
+
 function writeReport(buildResult, compileResult) {
   const reportDate = new Date().toISOString().slice(0, 10);
   const reportStatus = compileResult.status === "compiled"
@@ -805,7 +807,7 @@ function writeReport(buildResult, compileResult) {
     "```",
     ""
   ];
-  fs.writeFileSync(REPORT_PATH, `${lines.join("\n").trim()}\n`, "utf8");
+  fs.writeFileSync(REPORT_PATH, `${sanitizeBuildLogTail(lines.join("\n").trim())}\n`, "utf8");
 }
 
 function main() {

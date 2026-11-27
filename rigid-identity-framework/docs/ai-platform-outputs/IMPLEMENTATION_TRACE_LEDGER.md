@@ -11867,3 +11867,11 @@ Verificación aprobada:
 - Suite completa en copia aislada `E:\QICN-PRESERVACION\2026-11-27-frente-b1c\candidate` (`QICN_GOVERNANCE_BLINDED=true`): raíz `3/3`, `verify:lean:coverage`, `verify:corpus-registry` (`952`/`383`), `verify:macro-registry`, `verify:prediction-registry`, `verify:preregistration-coverage`, `lint:nonclaims`, `audit:semantic-inflation`, `verify:math` (`38/38`), `verify:prose`, `test:front-d` (`10/10`), `verify:campaign-schema` y `verify:release` (`6/6`), todos `exit=0`.
 - Conservación SHA-256: `82/82` congelados, `78/78` TeX/PDF/registry, `82/82` Frente D y `71/71` módulos Lean previos intactos.
 - Veredictos crudos del adjudicador: v26 `INTERNAL_DIAGNOSTIC_PASS_SYNTHETIC_ONLY`, v27/v28/v30 `BLOCKED_MULTIPLE_GATES`, v31 `BLOCKED_FOUNDATION_FIRST_GATES`. `cn3_erased_history=false`, `H4=-0.45`, `16 EMPIRICAL_OR_PROTOCOL_BOUNDED` intactos, `external_support_certified=false`. Dossier en [B1c](repair-plans/FRENTE_B_MECANIZACION_LEAN_2026-11-23/B1c/EJECUCION.md).
+
+## Frente C · Concordancia y portabilidad v1.x
+
+| Base | Alcance | Verificación y frontera |
+| --- | --- | --- |
+| `a74ee80` | Canon, manuscritos fuente, FCR y B1c como referencias de lectura. Generadores, registro, encabezados de cobertura, reportes activos, catálogos, CI y Docker como cambios. | Raíz, extractor, cadena v1, detección de ruta local, enlace roto, conteo/módulo desfasado y digest alterado. El recibo registra códigos, salidas y hashes. Paso 4, v2.0 y revisión independiente permanecen abiertos. |
+
+`cn3_erased_history=false`, `H4=-0.45`, 16 objetivos `EMPIRICAL_OR_PROTOCOL_BOUNDED` y `external_support_certified=false`. La consolidación a `main` y la sincronización del Archivo Vivo requieren autorización posterior. [Dossier](repair-plans/FRENTE_C_CONSOLIDACION_V1_2026-11-27/EJECUCION.md)

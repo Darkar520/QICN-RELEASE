@@ -51,13 +51,34 @@ function buildGraph(rows) {
 
   const edges = [];
   const unresolved = [];
+  const documentReferences = [];
+  const labelsByFile = new Map();
+  function findDocumentLabel(file, label) {
+    if (!file) return null;
+    if (!labelsByFile.has(file)) {
+      const labels = new Map();
+      const text = fs.readFileSync(path.join(ROOT, file), "utf8");
+      for (const [index, line] of text.split(/\r?\n/).entries()) {
+        for (const match of line.replace(/(?<!\\)%.*/, "").matchAll(/\\label\{([^}]+)\}/g)) {
+          labels.set(match[1], labels.has(match[1]) ? null : index + 1);
+        }
+      }
+      labelsByFile.set(file, labels);
+    }
+    const line = labelsByFile.get(file).get(label);
+    return line ? { file, line } : null;
+  }
   for (const row of theoremRows) {
     const dependencyIds = new Set();
     for (const dep of row.depends_on || []) dependencyIds.add(dep);
     for (const ref of row.refs || []) {
       const target = labelToId.get(normalizeLabel(ref));
       if (target) dependencyIds.add(target);
-      else unresolved.push({ source: row.id, ref });
+      else {
+        const anchor = findDocumentLabel(row.location?.file, normalizeLabel(ref));
+        if (anchor) documentReferences.push({ source: row.id, ref, ...anchor });
+        else unresolved.push({ source: row.id, ref });
+      }
     }
     for (const target of dependencyIds) {
       edges.push({ source: row.id, target, target_is_theorem: theoremIds.has(target) });
@@ -105,7 +126,7 @@ function buildGraph(rows) {
     schema_version: "1.0.0",
     generated_at: "2026-05-26",
     boundary: "This graph maps machine-extracted theorem dependencies. It does not prove consistency, completeness, theorem truth, external support, consciousness, phenomenality, identity transfer, or bridge-burden closure.",
-    registry_source: path.relative(ROOT, REGISTRY_PATH),
+    registry_source: path.relative(ROOT, REGISTRY_PATH).split(path.sep).join("/"),
     node_filter: { type_included: Array.from(THEOREM_TYPES) },
     summary: {
       registry_entries_total: rows.length,
@@ -113,6 +134,7 @@ function buildGraph(rows) {
       theorem_to_any_formal_edges: edges.length,
       theorem_to_theorem_edges: theoremEdges.length,
       unresolved_references: unresolved.length,
+      resolved_document_references: documentReferences.length,
       cycles: cycles.length,
       leaves_not_used_by_other_theorems: leaves.length,
       roots_with_no_theorem_dependencies: roots.length,
@@ -127,7 +149,8 @@ function buildGraph(rows) {
     roots_with_no_theorem_dependencies: roots,
     conditional_or_open_theorems: conditional,
     proved_but_not_human_reviewed_theorems: provedNotHumanReviewed,
-    unresolved_references: unresolved
+    unresolved_references: unresolved,
+    resolved_document_references: documentReferences
   };
 }
 
@@ -146,6 +169,7 @@ function writeReport(graph) {
     `- Theorem-to-any-formal edges: ${graph.summary.theorem_to_any_formal_edges}`,
     `- Theorem-to-theorem edges: ${graph.summary.theorem_to_theorem_edges}`,
     `- Unresolved references: ${graph.summary.unresolved_references}`,
+    `- Resolved document references outside the FCR: ${graph.summary.resolved_document_references}`,
     `- Cycles: ${graph.summary.cycles}`,
     `- Leaves not used by other theorem nodes: ${graph.summary.leaves_not_used_by_other_theorems}`,
     `- Roots with no theorem dependencies: ${graph.summary.roots_with_no_theorem_dependencies}`,
@@ -153,6 +177,8 @@ function writeReport(graph) {
     `- Proved but not human-reviewed theorem nodes: ${graph.summary.proved_but_not_human_reviewed_theorems}`,
     "",
     "## Interpretation",
+    "",
+    ...graph.resolved_document_references.map(row => `- ${row.source} links to ${row.ref} at ${row.file}:${row.line}.`),
     "",
     "A zero-cycle result is a graph-structural observation only. It is not a proof of mathematical consistency. Leaves are not obsolete by default; they are simply not referenced by other theorem nodes in the machine-extracted registry.",
     ""

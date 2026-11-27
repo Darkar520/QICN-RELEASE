@@ -1,6 +1,8 @@
 # Extractor Reproducibility Audit v1
 
 Status: REPRODUCIBLE
+Source location and statement/proof mismatches: 0
+Macro signature mismatches: 0
 
 ## Boundary
 
@@ -16,7 +18,7 @@ npm run audit:extractor-reproducibility
 
 | Surface | Committed registry | Fresh global extraction | Registry minus extraction |
 | --- | --- | --- | --- |
-| Formal registry entries | 906 | 906 | 0 |
+| Formal registry entries | 952 | 952 | 0 |
 | Macro registry entries | 383 | 383 | 0 |
 
 ## Macro Owner Comparison
@@ -42,4 +44,4 @@ None.
 
 ## Interpretation
 
-The current extractor reproduces the committed registry counts from present primary sources.
+The current extractor reproduces the registry counts and formal source locations, statements and proof markers. Curated IDs and epistemic statuses have independent provenance.

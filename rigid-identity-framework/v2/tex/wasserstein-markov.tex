@@ -1,0 +1,41 @@
+\section{Finite-state Wasserstein contraction}
+\begin{theorem}
+Let $(S,d)$ be a nonempty finite metric space and $P$ a Markov
+kernel with $W_1(P(x,\cdot),P(y,\cdot))\le q_W d(x,y)$,
+where $0\le q_W<1$. There is a unique invariant probability
+$\mu_*$. For any initial law, $W_1(\mu P^n,\mu_*)\le
+q_W^nW_1(\mu,\mu_*)$. If $\widetilde P$ has an invariant law
+$\tilde\mu_*$ and $\sup_x W_1(P(x,\cdot),\widetilde P(x,\cdot))
+\le\delta$, then
+\[
+ W_1(\mu_*,\tilde\mu_*)\le \frac{\delta}{1-q_W}.
+\]
+\end{theorem}
+\begin{proof}
+Take an optimal coupling of $\mu,\nu$. For each pair $(x,y)$ in
+its support attach an optimal coupling of the two rows. The
+resulting marginal coupling of $\mu P,\nu P$ costs at most
+$q_W W_1(\mu,\nu)$. Using a common index $x$ in the same
+construction gives $W_1(\nu P,\nu\widetilde P)\le\delta$.
+The simplex is complete in $W_1$: if $S$ has at least two points,
+the minimum off-diagonal distance and the diameter bound $W_1$
+below and above by those constants times total variation. Indeed
+the off-diagonal coupled mass is at least the total variation and
+a coupling achieves exactly that mass by matching common mass first.
+For a singleton the assertion is immediate. Banach gives the
+invariant law and iteration gives the rate. Insert $\tilde\mu_*P$
+between the two invariant laws and rearrange the resulting
+inequality $(1-q_W)W_1(\mu_*,\tilde\mu_*)\le\delta$.
+This is the uniform finite specialization of the perturbation
+setting in \cite{rudolfschweizer}.
+\end{proof}
+For a finite oscillator, use a cyclic deterministic phase update
+with probability $1-\eta$ and a fresh uniform phase otherwise.
+Independently retain the normal coordinate with probability $\rho$
+and redraw from a fixed bounded law $\nu$ otherwise. With the sum
+metric, couple by common refresh draws to bound $q_W$ by
+$\max(1-\eta,\rho)$. The product of uniform phase and $\nu$ is
+invariant. When $\eta=0$ the phase rotation alone attains ratio
+one and the one-step mixing certificate fails. These are specified
+noise models. The bounds do not identify noise mechanisms from archived
+measurements.

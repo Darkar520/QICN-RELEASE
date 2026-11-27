@@ -10,6 +10,7 @@
     "verify:v1:node": "npm run verify:corpus-registry && npm run verify:macro-registry && npm run verify:prediction-registry && npm run verify:preregistration-coverage && npm run lint:nonclaims && npm run verify:campaign-schema && npm run test:front-d && npm run test:hygiene && npm run verify:hygiene",
     "verify:v1:python": "npm run verify:math && npm run verify:prose && npm run verify:lean:coverage",
     "verify:v1": "npm run verify:release && npm run verify:v1:node && npm run verify:v1:python",
+    "verify:v2": "node scripts/v2/verify-v2.cjs",
     "extract:registry": "node scripts/extract-registry.js",
     "verify:corpus-registry": "node scripts/validate-corpus.js",
     "test:front-d": "node --test scripts/test-operational-measurements.js scripts/test-independent-block-inference.js scripts/test-prospective-preregistration.js scripts/test-campaign-refuerzo.js",

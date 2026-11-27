@@ -1,0 +1,97 @@
+\section{Closed incremental small gain with an explicit stop memory}
+Consider the strictly causal feedback path
+\[
+ x_{t+1}=Ax_t+B(u_t+w_t),\quad y_t=Cx_t+Du_t,\quad
+ w_t=H y_t+\sum_i J_i s_{i,t}.
+\]
+Each component of $s_i$ has range $[-r_i,r_i]$ and is updated by
+\[
+ s_{i,t+1}=\clamp_{[-r_i,r_i]}(s_{i,t}+y_{t+1}-y_t).
+\]
+The term $Du_t$ concerns the external input. A direct nonlinear
+feedback feedthrough would need a separate algebraic well-posedness check.
+
+\begin{theorem}
+Use coordinate maximum norms and the corresponding induced matrix
+norms. If $\|A^m\|=q_m<1$ for some $m\ge1$, then the return gain
+is at most
+\[
+ \gamma_G=\sum_{j=0}^{N-1}\|CA^jB\|
+ +\frac{\|CA^N\|\|B\|}{1-q_m}\sum_{j=0}^{m-1}\|A^j\|.
+\]
+Put $L_\phi=\|\,|H|+2\sum_i|J_i|\,\|_\infty$ and
+$M=\max_i\|\Delta(y_0-s_{i,0})\|$. If $\gamma_G L_\phi<1$,
+the closed trajectory exists uniquely for each initial condition
+and input, and on every finite horizon
+\[
+ \|\Delta y\|_\infty\le
+ \frac{\sup_{t\ge0}\|CA^t\|\|\Delta x_0\|
+       +(\|D\|+\gamma_G)\|\Delta u\|_\infty
+       +\gamma_G\big\|\sum_i|J_i|\big\|_\infty M}
+      {1-\gamma_G L_\phi}.
+\]
+The same bound passes to the infinite horizon. Under constant
+external input every trajectory with admissible initial memory
+converges to an equilibrium. Different initial memories can give
+different equilibria. With bounded disturbances the bound also
+covers a response to periodic external drive.
+\end{theorem}
+\begin{proof}
+In the trajectory recursion $w_t$ is determined before $x_{t+1}$
+and the memory update, giving existence and uniqueness by induction.
+Projection $\min(h,\max(l,x))$ is monotone separately in $l,h,x$
+and equivariant under their common translation. This implies a joint
+maximum-norm Lipschitz bound and, with fixed $l,h$, ordinary
+nonexpansiveness. On writing $p_{i,t}=y_t-s_{i,t}$, the update becomes
+$p_{i,t+1}=\clamp_{[y_{t+1}-r_i,y_{t+1}+r_i]}(p_{i,t})$.
+Induction bounds each $\|\Delta p_{i,t}\|$ by
+$\max(M,\|\Delta y\|_\infty)$. Thus each stop discrepancy is at most
+$2\|\Delta y\|_\infty+M$. Taking the absolute row sums gives the
+asserted port bound.
+
+The plant response is the sum of its initial-state term, $Du_t$ and
+the causal convolution of $\Delta u+\Delta w$ with $CA^jB$. Splitting
+the omitted terms into $A^{N+km+j}$ for $0\le j<m$ and $k\ge0$
+bounds the full sum by $\gamma_G$. Substitution yields the displayed
+bound. The same argument with $A^jB$ instead of $CA^jB$ bounds the
+state response, since $\sum_j\|A^j\|$ converges. The stop estimate
+bounds the remaining augmented state.
+
+For the constant-input claim, the plant expansion and the box
+constraint on the stops give $Y_N\le c+\gamma_G\|H\|Y_N$ for the
+output supremum on any finite horizon, with $c$ independent of $N$.
+Since $\gamma_G\|H\|<1$, all outputs are bounded.
+For a bounded scalar sequence write $\osc$ for its limsup minus
+its liminf. Consider one play coordinate. If $\osc(p)>0$, it crosses
+arbitrarily close to its limsup from below and to its liminf from
+above infinitely often. An increasing step ends at $y-r$ and a
+decreasing step ends at $y+r$. Taking limits along the corresponding
+crossing steps gives
+$\limsup p\le\limsup y-r$ and $\liminf p\ge\liminf y+r$.
+Thus $\osc(p)\le\osc(y)$, which also holds when $\osc(p)=0$.
+Each stop has oscillation at most twice the corresponding output
+oscillation.
+
+For the convolution, truncate the absolutely summable impulse
+sequence after finitely many terms. The discarded tail is uniformly
+small because the port is bounded. Finite sums and time shifts obey
+the oscillation bound term by term, and the initial-state term
+decays. Letting the truncation grow gives
+$\max_j\osc(y_j)\le\gamma_G L_\phi\max_j\osc(y_j)$.
+All output and stop coordinates converge. The summable state
+convolution likewise converges for inputs that have a limit.
+The clamp recursion is continuous, so the limiting state and
+memory form an equilibrium.
+\end{proof}
+For $A=0$, $B=C=1$, $D=0$ and $w=-y$, the product is one and
+the response has period two. Taking $w=g y$ with $g>1$ gives
+exponential growth. Conversely $B=0$ with constant $y$ shows that
+an arbitrarily small gain cannot synchronize two distinct initialized
+stops. Synchronization in the full memory state requires additional
+forgetting, for example under a certified common memory-reset event.
+The sup norm accommodates this memory in a way that an unweighted
+$\ell_2$ trajectory gain cannot. For a unit-radius stop starting at
+zero, take an output pulse of height two at time one and let it be
+zero at all other times. Its input difference against the zero signal
+has finite $\ell_2$ norm. The stop becomes $-1$ at time two and stays
+there, so its trajectory difference has infinite $\ell_2$ norm.

@@ -1,0 +1,40 @@
+\section{Incremental input-to-state bounds on an invariant sector}
+\begin{theorem}
+Let $(K,d)$ and $(U,d_U)$ be metric spaces and $F_t:K\times U\to K$.
+Suppose fixed constants $q\in[0,1)$ and $L\ge0$ bound, respectively, the
+Lipschitz constants in state and input, uniformly in time and in the
+other argument. For $x_{t+1}=F_t(x_t,u_t)$ and
+$x'_{t+1}=F_t(x'_t,v_t)$, write $e_t=d_U(u_t,v_t)$. Then
+\[
+ d(x_n,x'_n)\le q^n d(x_0,x'_0)+L\sum_{t<n}q^{n-1-t}e_t
+ \le q^n d(x_0,x'_0)+\frac{L(1-q^n)}{1-q}\sup_{t<n}e_t
+\]
+where the input term is zero at $n=0$. For $q<\bar q<1$ and
+$\bar L>L$ the functions
+$\beta(r,t)=r\bar q^t$ and $\gamma(r)=\bar L r/(1-\bar q)$
+belong to $\mathcal{KL}$ and $\mathcal K_\infty$ respectively.
+\end{theorem}
+\begin{proof}
+Invariance keeps the comparisons in $K$. Insert $F_t(x'_t,u_t)$
+and apply the two Lipschitz bounds. Induction gives the convolution
+and summing a geometric series gives the uniform input bound.
+Both comparison functions have the claimed monotonicity and $\beta$
+decays in time.
+\end{proof}
+\begin{example}[Stabilized double integrator]
+In the open map $(p,v)\mapsto(p+v,v+a)$, the linear state matrix
+has a double eigenvalue at $1$. Put $a=-p-2v+u$, and use
+coordinates $(p,p+v)=(z_1,z_2)$. Then
+$(z_1,z_2)\mapsto(z_2,u)$, for which the norm $|z_1|+2|z_2|$
+gives $q=1/2$ and $L=2$. The open system preserves a nonzero
+position difference at common velocity and input. The closed map
+forgets initial state after two steps for identical inputs.
+\end{example}
+\begin{example}[Phase and transverse contraction]
+On $\mathbb Z/m\mathbb Z\times[-R,R]$, set
+$(j,z)\mapsto(j+1,\lambda z+u)$ with $|\lambda|<1$ and
+$|u|\le(1-|\lambda|)R$. At a common phase the bound holds
+with $q=|\lambda|$, $L=1$. The zero-input cycle has period $m$;
+distinct phases stay distinct at fixed circular distance. The
+same-phase or return-map statement is therefore essential.
+\end{example}

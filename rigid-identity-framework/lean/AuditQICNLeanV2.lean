@@ -1,0 +1,64 @@
+import QICNLeanV2
+
+#print axioms QICNLeanV2.DeltaISS.recurrence_bound
+#print axioms QICNLeanV2.DeltaISS.trajectory
+#print axioms QICNLeanV2.DeltaISS.invariant_sector_bound
+#print axioms QICNLeanV2.DeltaISS.integratorStep
+#print axioms QICNLeanV2.DeltaISS.integratorDistance
+#print axioms QICNLeanV2.DeltaISS.integrator_feedback_coordinates
+#print axioms QICNLeanV2.DeltaISS.integrator_weighted_step
+#print axioms QICNLeanV2.DeltaISS.integrator_bound
+
+#print axioms QICNLeanV2.EmpiricalBernstein.radius
+#print axioms QICNLeanV2.EmpiricalBernstein.radius_monotone
+#print axioms QICNLeanV2.EmpiricalBernstein.radius_strictly_below_hoeffding
+#print axioms QICNLeanV2.EmpiricalBernstein.sample_variance_cap
+#print axioms QICNLeanV2.EmpiricalBernstein.bounded_observation_moment
+#print axioms QICNLeanV2.EmpiricalBernstein.bounded_empirical_second_moment
+#print axioms QICNLeanV2.EmpiricalBernstein.radius_at_sample_variance_cap
+#print axioms QICNLeanV2.EmpiricalBernstein.family_budget
+#print axioms QICNLeanV2.EmpiricalBernstein.instrument_penalty
+
+#print axioms QICNLeanV2.LureSmallGain.clamp
+#print axioms QICNLeanV2.LureSmallGain.clamp_monotone
+#print axioms QICNLeanV2.LureSmallGain.clamp_translate
+#print axioms QICNLeanV2.LureSmallGain.clamp_joint
+#print axioms QICNLeanV2.LureSmallGain.stop_projection_nonexpansive
+#print axioms QICNLeanV2.LureSmallGain.stop_play_update
+#print axioms QICNLeanV2.LureSmallGain.play
+#print axioms QICNLeanV2.LureSmallGain.play_bound
+#print axioms QICNLeanV2.LureSmallGain.stop_trajectory_bound
+#print axioms QICNLeanV2.LureSmallGain.port
+#print axioms QICNLeanV2.LureSmallGain.port_incremental_gain
+#print axioms QICNLeanV2.LureSmallGain.closedTrajectory
+#print axioms QICNLeanV2.LureSmallGain.causal_trajectory_unique
+#print axioms QICNLeanV2.LureSmallGain.closed_loop_bound
+#print axioms QICNLeanV2.LureSmallGain.closed_loop_unique
+#print axioms QICNLeanV2.LureSmallGain.violated_margin_counterexample
+#print axioms QICNLeanV2.LureSmallGain.unit_margin_oscillation
+
+#print axioms QICNLeanV2.WassersteinMarkov.Law
+#print axioms QICNLeanV2.WassersteinMarkov.Ground
+#print axioms QICNLeanV2.WassersteinMarkov.test
+#print axioms QICNLeanV2.WassersteinMarkov.expectation
+#print axioms QICNLeanV2.WassersteinMarkov.w1
+#print axioms QICNLeanV2.WassersteinMarkov.expectation_difference
+#print axioms QICNLeanV2.WassersteinMarkov.anchored_term
+#print axioms QICNLeanV2.WassersteinMarkov.zero_test
+#print axioms QICNLeanV2.WassersteinMarkov.dual_bounded
+#print axioms QICNLeanV2.WassersteinMarkov.centered_expectation
+#print axioms QICNLeanV2.WassersteinMarkov.test_le_w1
+#print axioms QICNLeanV2.WassersteinMarkov.w1_nonneg
+#print axioms QICNLeanV2.WassersteinMarkov.w1_self
+#print axioms QICNLeanV2.WassersteinMarkov.w1_symm
+#print axioms QICNLeanV2.WassersteinMarkov.w1_triangle
+#print axioms QICNLeanV2.WassersteinMarkov.w1_upper
+#print axioms QICNLeanV2.WassersteinMarkov.w1_lower
+#print axioms QICNLeanV2.WassersteinMarkov.lawMetric
+#print axioms QICNLeanV2.WassersteinMarkov.Kernel
+#print axioms QICNLeanV2.WassersteinMarkov.evolve
+#print axioms QICNLeanV2.WassersteinMarkov.expectation_evolve
+#print axioms QICNLeanV2.WassersteinMarkov.dobrushin
+#print axioms QICNLeanV2.WassersteinMarkov.invariant_exists_unique
+#print axioms QICNLeanV2.WassersteinMarkov.row_defect_bound
+#print axioms QICNLeanV2.WassersteinMarkov.stationary_perturbation

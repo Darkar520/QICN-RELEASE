@@ -11875,3 +11875,11 @@ Verificación aprobada:
 | `a74ee80` | Canon, manuscritos fuente, FCR y B1c como referencias de lectura. Generadores, registro, encabezados de cobertura, reportes activos, catálogos, CI y Docker como cambios. | Raíz, extractor, cadena v1, detección de ruta local, enlace roto, conteo/módulo desfasado y digest alterado. El recibo registra códigos, salidas y hashes. Paso 4, v2.0 y revisión independiente permanecen abiertos. |
 
 `cn3_erased_history=false`, `H4=-0.45`, 16 objetivos `EMPIRICAL_OR_PROTOCOL_BOUNDED` y `external_support_certified=false`. La consolidación a `main` y la sincronización del Archivo Vivo requieren autorización posterior. [Dossier](repair-plans/FRENTE_C_CONSOLIDACION_V1_2026-11-27/EJECUCION.md)
+
+## 2026-11-27 · Codex · Paso 5, ruta A
+
+| Base | Alcance | Resultado trazable |
+| --- | --- | --- |
+| `ad1e793`, archivo 4A `0b8bb37` | Canon y gobernanza, BaseCore, custodia y protocolo de Frente D, resultados 4A por bloque. Se agregan prerregistro y expediente, especificación TeX modular, biblioteca Lean hermana y banco Python/Node. | Raíz 3/3, `verify:v1` en copia aislada, conservación 82/51/75, `verify:v2` y Lake Lean 4.31.0 con 59 declaraciones auditadas y cero axiomas adicionales. Quedan registrados el contraste retrospectivo y los controles de estabilidad e inferencia. Faltan los coeficientes ajustados para certificar directamente el rival SISO archivado. |
+
+`external_support_certified=false`. La calibración, seguridad instrumental, independencia y custodia del ensayo civil corresponden al Paso 4B. [Ejecución y evidencia](v2-foundations/PASO_5_V2_FOUNDATIONS_2026-11-27/EJECUCION.md)

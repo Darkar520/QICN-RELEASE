@@ -1,0 +1,31 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{example}{Example}
+\DeclareMathOperator{\clamp}{clamp}
+\DeclareMathOperator{\osc}{osc}
+\title{Incremental Stability, Stochastic Mixing and Finite Inference for QICN v2.0}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+The statements apply to the specified models, probability laws and
+observational designs. External support remains uncertified.
+\input{delta-iss}
+\input{wasserstein-markov}
+\input{lure-small-gain}
+\input{empirical-bernstein}
+\begin{thebibliography}{9}
+\bibitem{maurerpontil}
+A.~Maurer and M.~Pontil.
+\emph{Empirical Bernstein Bounds and Sample Variance Penalization}.
+COLT, 2009. \url{https://arxiv.org/abs/0907.3740}.
+\bibitem{rudolfschweizer}
+D.~Rudolf and N.~Schweizer.
+\emph{Perturbation theory for Markov chains via Wasserstein distance}.
+Bernoulli 24(4A), 2018.
+\url{https://doi.org/10.3150/17-BEJ938}.
+\end{thebibliography}
+\end{document}

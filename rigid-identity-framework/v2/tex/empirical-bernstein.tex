@@ -1,0 +1,47 @@
+\section{Finite empirical Bernstein inference}
+\begin{theorem}
+For each predeclared contrast $k$, let $X_1,\ldots,X_n$ be
+independent and in the declared observed support $[a,b]$, $n\ge2$.
+Put $R=b-a>0$, $V_n=\frac1{n-1}\sum_i(X_i-\bar X)^2$ and
+$\alpha_k\in(0,1)$. Define
+\[
+ r_B=\sqrt{2V_n\log(4/\alpha_k)/n}
+       +\frac{7R\log(4/\alpha_k)}{3(n-1)},\qquad
+ r_H=R\sqrt{\log(2/\alpha_k)/(2n)}.
+\]
+If the two arms each have a deterministic error bound
+$\hat\varepsilon$ in contrast units, then the intervals
+$\bar X\pm(r_B+2\hat\varepsilon)$ cover all corresponding latent
+means with probability at least $1-\alpha_{\rm fam}$ whenever
+$\sum_k\alpha_k\le\alpha_{\rm fam}$. The Hoeffding intervals
+are valid separately at the same declared budget.
+\end{theorem}
+\begin{proof}
+Rescale to $[0,1]$. With $W$ the average of individual variances,
+the identity for pairwise differences gives
+$\mathbb EV_n\ge W$. Bennett's bound at tail expenditure
+$e^{-t}$ controls the upper difference of means by
+$\sqrt{2Wt/n}+t/(3n)$. The lower confidence bound on standard
+deviation in Maurer--Pontil Theorem 10 at the same expenditure gives
+$\sqrt{\mathbb EV_n}\le\sqrt{V_n}+\sqrt{2t/(n-1)}$.
+Inserting this estimate and using
+$2t/\sqrt{n(n-1)}+t/(3n)\le 7t/(3(n-1))$ gives the
+one-sided result at expenditure $2e^{-t}$.
+Apply it to both $X_i$ and the reflected variables with
+$t=\log(4/\alpha_k)$ and rescale. The deterministic nuisance difference
+adds at most $2\hat\varepsilon$ by the triangle inequality. The union
+bound uses the exact allocations across the two tails and all claims.
+This is the fixed-sample construction of \cite{maurerpontil}.
+\end{proof}
+The population variance cap $R^2/4$ follows from
+$(X-a)(b-X)\ge0$ and completing the square around $(a+b)/2$.
+Applying the same argument to the empirical law and multiplying by
+$n/(n-1)$ gives $V_n\le nR^2/(4(n-1))$. Writing $r_B=\sqrt{cV_n}+b_n$,
+when $r_H>b_n$ one has $r_B<r_H$ exactly for
+$V_n<(r_H-b_n)^2/c$. At or beyond that threshold $r_B\ge r_H$.
+If $r_H\le b_n$ the empirical Bernstein radius cannot be smaller.
+This comparison does not allocate a second inference budget.
+For a prospective two-point law, $K\sim{\rm Bin}(n,1/2)$ indexes
+the observed mean and variance, so the power at each fixed $n$ is a
+finite binomial sum over outcomes whose lower confidence limit
+exceeds the predeclared effect threshold.

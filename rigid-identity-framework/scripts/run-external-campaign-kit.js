@@ -4,7 +4,7 @@
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
-const { DRY_RUN, FILES, evaluatorFingerprint, writeJson, writePhaseRecord } = require("./lib/campaign-provenance");
+const { DRY_RUN, FILES_V2, evaluatorFingerprint, writeJson, writePhaseRecord } = require("./lib/campaign-provenance");
 const { prepareFixture } = require("./lib/campaign-fixture");
 const { blindCampaign, evaluateCampaign } = require("./lib/external-campaign-kit");
 
@@ -124,7 +124,28 @@ function controls() {
       const filename = path.join(directory, "review.record.json");
       const record = JSON.parse(fs.readFileSync(filename, "utf8"));
       fs.writeFileSync(filename, JSON.stringify({ ...record, rationale: "tampered review receipt" }));
-    }]
+    }],
+    ["nonzero_fiber_over_budget", "BLOCKED_ESTIMATOR_UNVERIFIED", { mutate({ design }) {
+      design.bridge_model.epsilon.I_id = 1 / 8192;
+    } }],
+    ["operational_panel_incompatible_regime", "BLOCKED_OPERATIONAL_PANEL", { mutate({ operational_panel: panel }) {
+      panel[0].continuity.return.incompatible = true;
+    } }],
+    ["pulse_outside_noise_support", "BLOCKED_BIDIRECTIONAL_ABLATION", { mutate(artifacts) {
+      shamRows(artifacts)[0].observed.f[5] += 0.01;
+    } }],
+    ["mechanistic_forecast_not_replayed", "BLOCKED_FROZEN_RIVAL_PREDICTION_MISMATCH", { mutate({ predictions, calibration }) {
+      const { forecastCommitment } = require("./lib/campaign-v2-design");
+      predictions[0].rival_predictions.scalar_arx += 0.01;
+      calibration.rivals.scalar_arx.forecast_sha256 = forecastCommitment(predictions, "scalar_arx");
+    } }],
+    ["external_without_attestation", "BLOCKED_EXTERNAL_HOLDOUT_ATTESTATION", { control: "external_without_attestation" }],
+    ["leak_audit_missing", "BLOCKED_LEAK_AUDIT_INVALID_OR_MISSING", { mutate(artifacts) { artifacts.leak_audit = null; } }],
+    ["leak_audit_invalid", "BLOCKED_LEAK_AUDIT_INVALID_OR_MISSING", { mutate({ leak_audit: audit }) { audit.rows[1].id = audit.rows[0].id; } }],
+    ["leak_audit_inconsistent_cap", "BLOCKED_LEAK_AUDIT_CAP_INCONSISTENT", { mutate({ leak_audit: audit }) {
+      for (const row of audit.rows) row.flagged = true;
+    } }],
+    ["family_alpha_overflow", "BLOCKED_CAMPAIGN_SCHEMA", { mutate({ design }) { design.alpha_allocation.pulse = 0.02; } }]
   ];
 }
 
@@ -138,11 +159,19 @@ function selfTest(directory) {
   writeJson(directory, "positive-report.json", positive);
   const sealedDirectory = path.join(directory, "positive-blind");
   fs.mkdirSync(sealedDirectory);
-  const blindFiles = ["freeze.record", "acquisition.record", ...FILES.freeze, ...FILES.acquisition];
+  const blindFiles = ["freeze.record", "acquisition.record", ...FILES_V2.freeze, ...FILES_V2.acquisition];
   for (const file of blindFiles) fs.copyFileSync(path.join(positiveDirectory, file + ".json"), path.join(sealedDirectory, file + ".json"));
   const blind = blindCampaign(sealedDirectory, trust);
   assert.deepEqual(blind.blockers, [], "Unopened reserve must be independently scorable");
   assert.deepEqual(blind.scores, JSON.parse(fs.readFileSync(path.join(positiveDirectory, "blind_scores.json"), "utf8")));
+  assert.deepEqual(blind.receipt, JSON.parse(fs.readFileSync(path.join(positiveDirectory, "blind_receipt.json"), "utf8")));
+  const zeroDir = path.join(directory, "zero-leak-positive");
+  fs.mkdirSync(zeroDir);
+  const zero = prepareFixture(zeroDir, { control: "zero_leak" });
+  writeJson(zeroDir, "test-role-keys.json", zero.trust);
+  const zeroReport = evaluateCampaign(zeroDir, zero.trust);
+  assert.equal(zeroReport.technical_pass, true, JSON.stringify(zeroReport.blocking_reasons));
+  assert.equal(zeroReport.assignment_risk.inference.leakUpper, 0);
   const negatives = [];
   for (const [name, expected, fixtureOptions, rawMutation] of controls()) {
     const target = path.join(directory, name);
@@ -155,6 +184,8 @@ function selfTest(directory) {
       && report.technical_pass !== true && report.external_support_certified === false,
     blocking_reasons: report.blocking_reasons, raw_v31_verdict: report.legacy_v31_diagnostic?.raw_v31_verdict,
     raw_v31_blockers: report.legacy_v31_diagnostic?.technical_blockers,
+    external_holdout_used: report.external_holdout_used,
+    legacy_external_holdout_used: report.legacy_v31_diagnostic?.threshold_calibration_lineage?.external_holdout_used,
     signed_best_rival_margin: report.rival?.by_rival[report.rival.strongest_rival]?.margin?.estimate,
     error: report.error });
   }
@@ -175,11 +206,18 @@ function selfTest(directory) {
   assert.equal(positive.technical_pass, true, "Positive dry-run did not clear scoped technical gates");
   assert.deepEqual(positive.legacy_v31_diagnostic.technical_blockers, []);
   assert.equal(positive.external_support_certified, false);
+  assert(Object.values(positive.finite_bridge_certificate.h2.constants).every(value => value.omega_i > 0 && value.K_i > 0));
+  assert(positive.assignment_risk.inference.leakUpper > 0);
+  assert.equal(positive.operational_measurements.independentBlocks, 2048);
   assert(negatives.every(control => control.blocked), "A negative control missed its designated blocker");
-  for (const name of ["affine_leakage", "miller_madow_leakage", "serial_between_blocks", "straw_man", "low_variance_rival", "missing_witness_type"]) {
+  for (const name of ["affine_leakage", "miller_madow_leakage", "serial_between_blocks", "straw_man", "low_variance_rival", "missing_witness_type", "unmodeled_ar1", "type_confusion", "circular_fitting"]) {
     const control = negatives.find(item => item.name === name);
     assert(control.raw_v31_blockers?.includes(control.expected), `Legacy gate did not reject ${name}`);
+    assert.equal(control.raw_v31_verdict, "BLOCKED_FOUNDATION_FIRST_GATES");
   }
+  const candidate = negatives.find(item => item.name === "external_without_attestation");
+  assert.equal(candidate.external_holdout_used, false);
+  assert.equal(candidate.legacy_external_holdout_used, false);
   assert(negatives.find(control => control.name === "total_replica").signed_best_rival_margin <= 0);
 }
 
@@ -208,6 +246,7 @@ function main(args) {
       process.exitCode = 1;
     } else {
       saveJson(args[5], blind.scores);
+      if (blind.receipt) saveJson(path.join(path.dirname(args[5]), "blind_receipt.json"), blind.receipt);
       console.log(JSON.stringify({ verdict: "BLIND_SCORES_WRITTEN", rows: blind.scores.length, external_support_certified: false }));
     }
   } else if (args.length === 6 && args[0] === "--evaluate" && args[2] === "--trust" && args[4] === "--out") {

@@ -43,6 +43,24 @@ function admissiblePoints(manifest) {
   return (manifest.measurement_points || []).filter((point) => !excluded.has(point.id));
 }
 
+function checkCalibrationLineage(manifest, options = {}) {
+  const lineage = manifest.decision_thresholds?.threshold_calibration_lineage;
+  const simulated = options.internalDryRunHoldoutVerified === true
+    && manifest.status === "synthetic_fixture"
+    && manifest.evidence_label === "internal_dry_run_not_external_evidence"
+    && lineage?.external_holdout_used === false
+    && lineage?.internal_reserved_role_verified === true;
+  return {
+    ok: lineage?.fixture_blind === true && lineage?.generated_before_fixture_scoring === true
+      && (lineage.external_holdout_used === true || simulated),
+    ...(simulated ? { scope: "simulated reserved role only; no external holdout" } : {}),
+    rule: simulated
+      ? "internal dry-run checks role separation using a distinct synthetic reserve"
+      : "threshold calibration must be fixture-blind, generated before scoring, and tied to an external holdout before it can support inference",
+    status_if_failed: "BLOCKED_CIRCULAR_CALIBRATION"
+  };
+}
+
 function foundationChecks(manifest, v30Report, options = {}) {
   const points = admissiblePoints(manifest);
   const observed = points.map((point) => point.observed_delta);
@@ -51,26 +69,18 @@ function foundationChecks(manifest, v30Report, options = {}) {
   const rivalVariance = variance(rival);
 
   const perturbationTyping = manifest.perturbation_type_registry || null;
+  const campaign = manifest.campaign_v2_contract;
+  const disjointTypedIds = () => {
+    const ids = [...perturbationTyping.internal_perturbations, ...perturbationTyping.external_witnesses].map(item => item?.id);
+    return ids.every(id => typeof id === "string" && id.trim()) && new Set(ids).size === ids.length;
+  };
   const typedSeparationOk = Boolean(
     perturbationTyping
     && Array.isArray(perturbationTyping.internal_perturbations)
     && Array.isArray(perturbationTyping.external_witnesses)
     && perturbationTyping.internal_perturbations.length > 0
     && perturbationTyping.external_witnesses.length > 0
-  );
-
-  const calibration = manifest.decision_thresholds || {};
-  const calibrationLineage = calibration.threshold_calibration_lineage || null;
-  const simulatedHoldout = options.internalDryRunHoldoutVerified === true
-    && manifest.status === "synthetic_fixture"
-    && manifest.evidence_label === "internal_dry_run_not_external_evidence"
-    && calibrationLineage?.external_holdout_used === false
-    && calibrationLineage?.internal_reserved_role_verified === true;
-  const circularCalibrationOk = Boolean(
-    calibrationLineage
-    && calibrationLineage.fixture_blind === true
-    && calibrationLineage.generated_before_fixture_scoring === true
-    && (calibrationLineage.external_holdout_used === true || simulatedHoldout)
+    && (!campaign || disjointTypedIds())
   );
 
   const bridge = v30Report.validation_summary?.bridge_certificate_admissibility || {};
@@ -85,19 +95,17 @@ function foundationChecks(manifest, v30Report, options = {}) {
   const rivalVarianceAdequate = rivalVarianceRatio >= 0.1;
 
   return {
+    ...(campaign ? { campaign_temporal_model: {
+      ok: campaign.model_declared === true && campaign.innovation_diagnostic_passed === true,
+      rule: "v2 matched blocks require a declared AR(1) model and a scoped innovation diagnostic",
+      status_if_failed: "BLOCKED_TEMPORAL_DEPENDENCE_STRICT"
+    } } : {}),
     typed_perturbation_separation: {
       ok: typedSeparationOk,
       rule: "manifest must separately declare internal perturbations and external extension witnesses",
       status_if_failed: "BLOCKED_TYPE_CONFUSION"
     },
-    calibration_lineage: {
-      ok: circularCalibrationOk,
-      ...(simulatedHoldout ? { scope: "simulated reserved role only; no external holdout" } : {}),
-      rule: simulatedHoldout
-        ? "internal dry-run checks role separation using a distinct synthetic reserve"
-        : "threshold calibration must be fixture-blind, generated before scoring, and tied to an external holdout before it can support inference",
-      status_if_failed: "BLOCKED_CIRCULAR_CALIBRATION"
-    },
+    calibration_lineage: checkCalibrationLineage(manifest, options),
     bridge_hypotheses: {
       ok: bridgeVerified,
       v30_bridge_status: bridge.status || "missing",
@@ -207,6 +215,7 @@ if (require.main === module) {
 }
 
 module.exports = {
+  checkCalibrationLineage,
   adjudicateFile,
   foundationChecks
 };

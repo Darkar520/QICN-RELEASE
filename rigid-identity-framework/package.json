@@ -7,6 +7,8 @@
   "scripts": {
     "extract:registry": "node scripts/extract-registry.js",
     "verify:corpus-registry": "node scripts/validate-corpus.js",
+    "test:front-d": "node --test scripts/test-operational-measurements.js scripts/test-independent-block-inference.js scripts/test-prospective-preregistration.js scripts/test-campaign-refuerzo.js",
+    "verify:campaign-schema": "node scripts/validate-campaign-schema.js",
     "verify:macro-registry": "node scripts/validate-macros.js",
     "verify:prediction-registry": "node scripts/validate-prediction-registry.js",
     "generate:prereg-scaffolds": "node scripts/generate-preregistration-scaffolds.js",

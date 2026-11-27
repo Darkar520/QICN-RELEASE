@@ -63,7 +63,7 @@ function evaluateCn3(blocks, design) {
           || erasure.history_sha256 === sham.history_sha256
           || block.donor_history_sha256 === erasure.history_sha256 || block.donor_history_sha256 === sham.history_sha256
           || arm.plasticity !== (arm.name.endsWith("_off") ? "off" : "on")
-          || !Array.isArray(arm.f) || arm.f.length !== 7 || !arm.f.every(finiteUnit)
+          || !Array.isArray(arm.f) || arm.f.length !== (design.channels?.feature_length ?? 7) || !arm.f.every(finiteUnit)
           || !finiteUnit(arm.z_op) || !finiteUnit(arm.fitted_prediction)
           || !rivalIds.every(id => finiteUnit(arm.rival_predictions?.[id]))
           || !Number.isFinite(arm.qicn_cost) || arm.qicn_cost < 0
@@ -143,7 +143,8 @@ function evaluateCn3(blocks, design) {
   };
 }
 
-function computeBlindScores(observations, predictions, { time_points: timePoints, score_step: scoreStep, h_coordinate: h }) {
+function computeBlindScores(observations, predictions, { time_points: timePoints, score_step: scoreStep, h_coordinate: h,
+  feature_length: featureLength = 7, independent_sensor: independentSensor = false }) {
   if (!Array.isArray(observations) || !Array.isArray(predictions)) throw new Error("Expected blind arrays");
   const predicted = new Map(predictions.map(record => [record.id, record]));
   if (predicted.size !== predictions.length || observations.length !== predictions.length
@@ -154,9 +155,9 @@ function computeBlindScores(observations, predictions, { time_points: timePoints
     const model = predicted.get(record.id);
     if (!exactKeys(model, ["id", "fitted_prediction", "rival_predictions", "rival_inputs", "qicn_cost", "rival_costs", "serial_predictions"])
         || !exactKeys(record, ["id", "f", "z_op", "serial_observations"])
-        || typeof record.id !== "string" || !record.id || !Array.isArray(record.f) || record.f.length !== 7
+        || typeof record.id !== "string" || !record.id || !Array.isArray(record.f) || record.f.length !== featureLength
         || !record.f.every(finiteUnit) || !finiteUnit(model.fitted_prediction)
-        || !finiteUnit(record.z_op) || record.f[h] !== model.fitted_prediction
+        || !finiteUnit(record.z_op) || (!independentSensor && record.f[h] !== model.fitted_prediction)
         || !Array.isArray(record.serial_observations) || record.serial_observations.length !== timePoints
         || !record.serial_observations.every(finiteUnit) || record.serial_observations[scoreStep] !== record.z_op
         || !Array.isArray(model.serial_predictions) || model.serial_predictions.length !== timePoints

@@ -1,0 +1,1032 @@
+{
+  "base_commit": "72ee8fe85a15815fcd59264b0a8c4d3bbb51f4de",
+  "external_support_certified": false,
+  "result": "PASS",
+  "snapshot_files": 1060,
+  "snapshot_manifest_sha256": "3b856bc606dd46f881c0c8d6f6681ecdd3fe8c87fe1fda0c9bb71b13486eefa1",
+  "conserved_files": 237,
+  "active_lean_sources": 72,
+  "gates": [
+    {
+      "id": "root-canonical-integrity",
+      "cwd": ".",
+      "command": [
+        "node",
+        "scripts/verify-canonical-integrity.cjs"
+      ],
+      "exit_code": 0,
+      "raw_log": "logs/root-canonical-integrity.log",
+      "sha256": "490fe39b754ac02310f3c6d51d97b4bf107b894ac3408fdbebbd4200d7ab4de1",
+      "output_tail": [
+        "    \"claim_registry_entries\": 17,",
+        "    \"layer_count\": 6,",
+        "    \"interface_count\": 8,",
+        "    \"non_canonical_material_physically_separated\": true,",
+        "    \"upstream_pin_status\": \"resolved\"",
+        "  },",
+        "  \"failures\": [],",
+        "  \"warnings\": [],",
+        "  \"provenance_notes\": [",
+        "    \"working_tree_not_clean_at_hardening_start\"",
+        "  ]",
+        "}"
+      ]
+    },
+    {
+      "id": "root-claim-registry",
+      "cwd": ".",
+      "command": [
+        "node",
+        "scripts/verify-claim-registry.cjs"
+      ],
+      "exit_code": 0,
+      "raw_log": "logs/root-claim-registry.log",
+      "sha256": "fbcac79fe19c73b445d3c764ba45cf581504bb7146e5614917ae632f0ec2d1ca",
+      "output_tail": [
+        "  \"output\": \"_build\\\\canonical_hardening\\\\claim_registry_check.json\",",
+        "  \"artifact_role\": \"claim_registry_check\",",
+        "  \"checked_at\": \"2026-11-27T07:33:49.259Z\",",
+        "  \"status\": \"PASS\",",
+        "  \"counts\": {",
+        "    \"entries\": 17,",
+        "    \"unique_ids\": 17,",
+        "    \"allowed_classes\": 6",
+        "  },",
+        "  \"failures\": [],",
+        "  \"warnings\": []",
+        "}"
+      ]
+    },
+    {
+      "id": "root-canonical-release",
+      "cwd": ".",
+      "command": [
+        "node",
+        "scripts/verify-canonical-release.cjs"
+      ],
+      "exit_code": 0,
+      "raw_log": "logs/root-canonical-release.log",
+      "sha256": "55a71c396eca7be40e655a56c2bcf57525b533801d35912eccc4a724f03f0335",
+      "output_tail": [
+        "{",
+        "  \"output\": \"_build\\\\canonical_hardening\\\\canonical_release_check.json\",",
+        "  \"artifact_role\": \"canonical_release_check\",",
+        "  \"checked_at\": \"2026-11-27T07:33:50.419Z\",",
+        "  \"status\": \"PASS\",",
+        "  \"bundle\": {",
+        "    \"bundleDir\": \"_build/canonical_release_bundle_2026-11-27T07-33-49-417Z\",",
+        "    \"manifestPath\": \"_build/canonical_release_bundle_2026-11-27T07-33-49-417Z/canonical_release_manifest.json\"",
+        "  },",
+        "  \"failures\": [],",
+        "  \"warnings\": []",
+        "}"
+      ]
+    },
+    {
+      "id": "verify-release",
+      "cwd": "rigid-identity-framework",
+      "command": [
+        "npm",
+        "run",
+        "verify:release"
+      ],
+      "exit_code": 0,
+      "raw_log": "logs/verify-release.log",
+      "sha256": "938a379f0bce4c93e2489737e73918172a2ba3d4f9db0815195c59f2429ba19f",
+      "output_tail": [
+        "> npm run verify:all-legacy",
+        "",
+        "",
+        "> qicn-rigid-identity-framework@0.0.0-fcr verify:all-legacy",
+        "> node scripts/legacy/run-all-legacy-verifications.js",
+        "",
+        "V35 all legacy verification: PASS; passed=6/6",
+        "npm notice",
+        "npm notice New minor version of npm available! 11.5.1 -> 11.21.3",
+        "npm notice Changelog: http[absolute path in raw log]",
+        "npm notice To update run: npm install -g npm@11.21.3",
+        "npm notice"
+      ]
+    },
+    {
+      "id": "verify-corpus-registry",
+      "cwd": "rigid-identity-framework",
+      "command": [
+        "npm",
+        "run",
+        "verify:corpus-registry"
+      ],
+      "exit_code": 0,
+      "raw_log": "logs/verify-corpus-registry.log",
+      "sha256": "e37035d2fcc94c61109b7625df6966fc353b3026da40a76484a729a97eca0a42",
+      "output_tail": [
+        "- Conditional-status entries: 410",
+        "- Heuristic-status entries: 156",
+        "- Active macro-collision entries: 0",
+        "- Active macro-collision groups: 0",
+        "",
+        "## Blockers",
+        "",
+        "None.",
+        "",
+        "## Warnings",
+        "",
+        "None."
+      ]
+    },
+    {
+      "id": "verify-macro-registry",
+      "cwd": "rigid-identity-framework",
+      "command": [
+        "npm",
+        "run",
+        "verify:macro-registry"
+      ],
+      "exit_code": 0,
+      "raw_log": "logs/verify-macro-registry.log",
+      "sha256": "0e435599dc9b9ba32ff36923742756d783125fa5ee3cf619567e3de0c5b74cde",
+      "output_tail": [
+        "# FCR Macro Validation",
+        "",
+        "- Macro entries: 383",
+        "- Canonical macro entries: 40",
+        "- Blockers: 0",
+        "- Warnings: 0",
+        "",
+        "## Blockers",
+        "None.",
+        "",
+        "## Warnings",
+        "None."
+      ]
+    },
+    {
+      "id": "verify-prediction-registry",
+      "cwd": "rigid-identity-framework",
+      "command": [
+        "npm",
+        "run",
+        "verify:prediction-registry"
+      ],
+      "exit_code": 0,
+      "raw_log": "logs/verify-prediction-registry.log",
+      "sha256": "0dbf7d5e81970b9ef5096a1e969260b899d2b8b6a1c3fe226112d6af3c98147d",
+      "output_tail": [
+        "> qicn-rigid-identity-framework@0.0.0-fcr verify:prediction-registry",
+        "> node scripts/validate-prediction-registry.js",
+        "",
+        "Validated 14 predictions, 0 errors.",
+        "Prediction canon map: 11 LaTeX rows, 1 registry extension(s)."
+      ]
+    },
+    {
+      "id": "verify-preregistration-coverage",
+      "cwd": "rigid-identity-framework",
+      "command": [
+        "npm",
+        "run",
+        "verify:preregistration-coverage"
+      ],
+      "exit_code": 0,
+      "raw_log": "logs/verify-preregistration-coverage.log",
+      "sha256": "001008951c735b2d8fa592cbaa389637807b260dd6ac1a7e9bf4116fc43bf8c0",
+      "output_tail": [
+        "> qicn-rigid-identity-framework@0.0.0-fcr verify:preregistration-coverage",
+        "> node scripts/validate-preregistration-coverage.js",
+        "",
+        "[PASS] 14/14 predictions have preregistration coverage.",
+        "[PASS] 14 prospective protocols contain all 8 sections."
+      ]
+    },
+    {
+      "id": "lint-nonclaims",
+      "cwd": "rigid-identity-framework",
+      "command": [
+        "npm",
+        "run",
+        "lint:nonclaims"
+      ],
+      "exit_code": 0,
+      "raw_log": "logs/lint-nonclaims.log",
+      "sha256": "63b5094427915379c074617992eb4c0aa7399c9cc72697ff6674123f38657c9e",
+      "output_tail": [
+        "> qicn-rigid-identity-framework@0.0.0-fcr lint:nonclaims",
+        "> node scripts/lint-nonclaims.js",
+        "",
+        "Non-claim lint: 0 violations."
+      ]
+    },
+    {
+      "id": "audit-semantic-inflation",
+      "cwd": "rigid-identity-framework",
+      "command": [
+        "npm",
+        "run",
+        "audit:semantic-inflation"
+      ],
+      "exit_code": 0,
+      "raw_log": "logs/audit-semantic-inflation.log",
+      "sha256": "26fede0200176fcf0d963854b4f958dcf7389b0b0dbde51ff2e919b317dd4538",
+      "output_tail": [
+        "> qicn-rigid-identity-framework@0.0.0-fcr audit:semantic-inflation",
+        "> node scripts/audit-semantic-inflation.js",
+        "",
+        "Semantic inflation audit v40: PASS; files=328; below_threshold=consciousness,phenomenal,subjective,moral_status; report=docs/SEMANTIC_INFLATION_AUDIT_v40.md"
+      ]
+    },
+    {
+      "id": "verify-math",
+      "cwd": "rigid-identity-framework",
+      "command": [
+        "npm",
+        "run",
+        "verify:math"
+      ],
+      "exit_code": 0,
+      "raw_log": "logs/verify-math.log",
+      "sha256": "76e84683c74ababdfd47a7740ce59f854889615f743b9ade2fc1977cbf275c2f",
+      "output_tail": [
+        "check_foundational_sanitation.py: PASS",
+        "check_unification.py: PASS",
+        "../OBLIGACIONES_EPISTEMOLOGICAS_2026-11-12/check_atomicity.py: PASS",
+        "../OBLIGACIONES_EPISTEMOLOGICAS_2026-11-12/check_infinite_interface.py: PASS",
+        "../RUTA3_NO_VACUIDAD_ESTABILIDAD_2026-11-12/check_wedge_stability.py: PASS",
+        "../RUTA3_NO_VACUIDAD_ESTABILIDAD_2026-11-12/check_native_subfp.py: PASS",
+        "../ETAPA1_BASECORE_PAPERS_I_III_2026-11-14/check_etapa1_foundations.py: PASS",
+        "../ETAPA2_PAPERS_IV_X_BRIDGE_MONOLITH_2026-11-14/check_etapa2_downstream.py: PASS",
+        "../FASE_CIENTIFICA_ATOMICO_PUENTE_2026-11-17/check_atomic_coupled.py: PASS",
+        "../DESEMPATE_HIBRIDO_2026-11-18/check_late_transcript.py: PASS",
+        "../FRENTE_A1_NUCLEO_MATEMATICO_2026-11-23/check_frente_a_math.py: PASS",
+        "../FRENTE_A2_CONTRATOS_Y_PRUEBAS_2026-11-23/check_frente_a2_math.py: PASS"
+      ]
+    },
+    {
+      "id": "verify-prose",
+      "cwd": "rigid-identity-framework",
+      "command": [
+        "npm",
+        "run",
+        "verify:prose"
+      ],
+      "exit_code": 0,
+      "raw_log": "logs/verify-prose.log",
+      "sha256": "8f36cdfb80665afe9f958d727d0afaef16cb47bf26703c10f08c6ccf1de30a75",
+      "output_tail": [
+        "      \"labels\": 47",
+        "    },",
+        "    {",
+        "      \"source\": \"paper_bridge_operational_subjecthood/main.tex\",",
+        "      \"labels\": 61",
+        "    }",
+        "  ],",
+        "  \"errors\": [],",
+        "  \"manual_reference_review\": [],",
+        "  \"scope\": \"Encoding, stale assertion snippets, local refs and interpretation sections only; mathematical review remains required.\",",
+        "  \"external_support_certified\": false",
+        "}"
+      ]
+    },
+    {
+      "id": "verify-lean-coverage",
+      "cwd": "rigid-identity-framework",
+      "command": [
+        "npm",
+        "run",
+        "verify:lean:coverage"
+      ],
+      "exit_code": 0,
+      "raw_log": "logs/verify-lean-coverage.log",
+      "sha256": "1801c2b7cedf1a3b2a78de554e091d4ddf8788384871e58bc4d42e8783ec0805",
+      "output_tail": [
+        "  \"passed\": true,",
+        "  \"targets\": 462,",
+        "  \"counts\": {",
+        "    \"EXACT_MATCH\": 39,",
+        "    \"FINITE_OR_PARTIAL_KERNEL\": 64,",
+        "    \"PENDING_MATHLIB\": 343,",
+        "    \"EMPIRICAL_OR_PROTOCOL_BOUNDED\": 16",
+        "  },",
+        "  \"public_lean_declarations\": 799,",
+        "  \"scope\": \"ID/hash/symbol bookkeeping; semantic fidelity requires mathematical review\",",
+        "  \"external_support_certified\": false",
+        "}"
+      ]
+    },
+    {
+      "id": "test-front-d",
+      "cwd": "rigid-identity-framework",
+      "command": [
+        "npm",
+        "run",
+        "test:front-d"
+      ],
+      "exit_code": 0,
+      "raw_log": "logs/test-front-d.log",
+      "sha256": "d56a993504f4146bb141e915dc036674c46a9ff8942293db955f639523277a0e",
+      "output_tail": [
+        "D1 operational measurement and finite bridge controls PASS; external_support_certified=false",
+        "✔ scripts\\test-operational-measurements.js (243.8323ms)",
+        "✔ all active prediction IDs have one complete prospective protocol (3.3785ms)",
+        "✔ prospective integrity checks reject six ways to misrepresent coverage (3.4101ms)",
+        "ℹ tests 10",
+        "ℹ suites 0",
+        "ℹ pass 10",
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ todo 0",
+        "ℹ duration_ms 306.1881"
+      ]
+    },
+    {
+      "id": "verify-campaign-schema",
+      "cwd": "rigid-identity-framework",
+      "command": [
+        "npm",
+        "run",
+        "verify:campaign-schema"
+      ],
+      "exit_code": 0,
+      "raw_log": "logs/verify-campaign-schema.log",
+      "sha256": "0f67e6f4bc7f0ef8f96afdc0014232d9f40005bb6649697cb678bd1eef7815d3",
+      "output_tail": [
+        "> qicn-rigid-identity-framework@0.0.0-fcr verify:campaign-schema",
+        "> node scripts/validate-campaign-schema.js",
+        "",
+        "{\"schemas\":2,\"rejected_shape_mutations\":5}"
+      ]
+    },
+    {
+      "id": "campaign",
+      "cwd": "rigid-identity-framework",
+      "command": [
+        "node",
+        "scripts/run-external-campaign-kit.js",
+        "--self-test",
+        "--output",
+        "<isolated-output>/campaign"
+      ],
+      "exit_code": 0,
+      "raw_log": "logs/campaign.log",
+      "sha256": "5aae129045cb8f97733f394686ac58a2ec6682ef5643f027687b64817d6b931d",
+      "output_tail": [
+        "    },",
+        "    {",
+        "      \"name\": \"labels_present_during_blind_scoring\",",
+        "      \"expected\": \"BLOCKED_BLINDING_QUARANTINE\",",
+        "      \"blocked\": true,",
+        "      \"blocking_reasons\": [",
+        "        \"BLOCKED_BLINDING_QUARANTINE\"",
+        "      ]",
+        "    }",
+        "  ]",
+        "}",
+        "[v30 STRICT] Fixture DW=0.0010 < 0.5 — severe serial autocorrelation. BLOCKED."
+      ]
+    },
+    {
+      "id": "schema-positive-bundle",
+      "cwd": "rigid-identity-framework",
+      "command": [
+        "node",
+        "scripts/validate-campaign-schema.js",
+        "<isolated-output>/campaign/positive"
+      ],
+      "exit_code": 0,
+      "raw_log": "logs/schema-positive-bundle.log",
+      "sha256": "0073b54e121f15cabf6a956b16350b76eba4f63782eb3c4152997fa6575a01b7",
+      "output_tail": [
+        "{\"schemas\":2,\"rejected_shape_mutations\":5,\"schema\":\"external-campaign-v2.schema.json\",\"blocks\":2048,\"external_support_certified\":false}"
+      ]
+    }
+  ],
+  "legacy_verdicts": {
+    "v26": {
+      "verdict": "INTERNAL_DIAGNOSTIC_PASS_SYNTHETIC_ONLY",
+      "external_support_certified": false,
+      "raw_report": "candidate/rigid-identity-framework/docs/reports/SESSION_ZERO_SYNTHETIC_FIXTURE_ADJUDICATION_v26.json",
+      "sha256": "0214f4686b4fb2fb6bb36af0270125f6626b2e83c60ee11b18392e0d88d518b7"
+    },
+    "v27": {
+      "verdict": "BLOCKED_MULTIPLE_GATES",
+      "external_support_certified": false,
+      "raw_report": "candidate/rigid-identity-framework/docs/reports/SESSION_ZERO_SYNTHETIC_FIXTURE_ADJUDICATION_v27.json",
+      "sha256": "a399310559da01db3797b5f3fa872a104cea08cc548423633597f9390908de4e"
+    },
+    "v28": {
+      "verdict": "BLOCKED_MULTIPLE_GATES",
+      "external_support_certified": false,
+      "raw_report": "candidate/rigid-identity-framework/docs/reports/SESSION_ZERO_SYNTHETIC_FIXTURE_ADJUDICATION_v28.json",
+      "sha256": "fc7094d066d2b9b6e5dc18e9cf233ab4bd8c621a5e3d7804937aeb813ace3120"
+    },
+    "v30": {
+      "verdict": "BLOCKED_MULTIPLE_GATES",
+      "external_support_certified": false,
+      "raw_report": "candidate/rigid-identity-framework/docs/reports/SESSION_ZERO_SYNTHETIC_FIXTURE_ADJUDICATION_v30.json",
+      "sha256": "62986937e1258a277acb28e69e71bc89b783f964004dd0af6ff2d5cc52d39f12"
+    },
+    "v31": {
+      "verdict": "BLOCKED_FOUNDATION_FIRST_GATES",
+      "external_support_certified": false,
+      "raw_report": "candidate/rigid-identity-framework/docs/reports/SESSION_ZERO_SYNTHETIC_FIXTURE_ADJUDICATION_v31.json",
+      "sha256": "aa2ad65e838662b1779bdb1428175654849c9a37f9cdae6681f5ba1953035e68"
+    }
+  },
+  "mathematical_regressions": 38,
+  "campaign": {
+    "evidence_label": "internal_dry_run_not_external_evidence",
+    "verdict": "TECHNICAL_GATES_CLEAR_INTERNAL_DRY_RUN",
+    "raw_report": "campaign/positive-report.json",
+    "raw_report_sha256": "60894fff417976a44bd7b6fd0284346351e1fd301b7429b707650c6b08898d0d",
+    "raw_suite": "campaign/suite-summary.json",
+    "raw_suite_sha256": "b625f5ccc1fa9c2acf35c22c64204b05c6a75d8a72da4eb31ef7e91357a1a1aa",
+    "blocks": 2048,
+    "alpha_allocation": {
+      "rivals": 0.01,
+      "cn3": 0.01,
+      "pulse": 0.01,
+      "measurements": 0.006,
+      "assignment_risk": 0.008,
+      "permutation": 0.006
+    },
+    "leak_upper": 0.021075127052271495,
+    "v31_blockers": [],
+    "finite_bridge": {
+      "h2": true,
+      "rounded": true,
+      "h4": true,
+      "constants": {
+        "I_per": {
+          "omega": 0.00048828125,
+          "lipschitz": 0.12548828125,
+          "epsilon": 0.00048828125
+        },
+        "I_id": {
+          "omega": 0.00048828125,
+          "lipschitz": 0.12548828125,
+          "epsilon": 0.00048828125
+        },
+        "I_cont": {
+          "omega": 0.00048828125,
+          "lipschitz": 0.12548828125,
+          "epsilon": 0.00048828125
+        },
+        "I_diff": {
+          "omega": 0.00048828125,
+          "lipschitz": 0.12548828125,
+          "epsilon": 0.00048828125
+        },
+        "I_int": {
+          "omega": 0.00048828125,
+          "lipschitz": 0.12548828125,
+          "epsilon": 0.00048828125
+        },
+        "I_leg": {
+          "omega": 0.00048828125,
+          "lipschitz": 0.12548828125,
+          "epsilon": 0.00048828125
+        }
+      }
+    },
+    "operational_screens": {
+      "I_per": "meets_operational_screen",
+      "I_id": "meets_operational_screen",
+      "I_cont": "meets_operational_screen",
+      "I_diff": "meets_operational_screen",
+      "I_int": "meets_operational_screen",
+      "I_leg": "meets_operational_screen"
+    },
+    "negative_rejected": 36,
+    "negative_designated_v31": 13,
+    "negative_any_v31_blocker": 19,
+    "negative_controls": [
+      {
+        "name": "affine_leakage",
+        "expected": "BLOCKED_AFFINE_LEAKAGE",
+        "blocked": true,
+        "blocking_reasons": [
+          "BLOCKED_TEMPORAL_DEPENDENCE_STRICT",
+          "BLOCKED_AFFINE_LEAKAGE"
+        ],
+        "raw_v31_verdict": "BLOCKED_FOUNDATION_FIRST_GATES",
+        "raw_v31_blockers": [
+          "BLOCKED_AFFINE_LEAKAGE",
+          "BLOCKED_TEMPORAL_DEPENDENCE_STRICT"
+        ],
+        "external_holdout_used": false,
+        "legacy_external_holdout_used": false,
+        "signed_best_rival_margin": 0.02839527586378035
+      },
+      {
+        "name": "miller_madow_leakage",
+        "expected": "BLOCKED_MI_LEAKAGE_MILLER_MADOW",
+        "blocked": true,
+        "blocking_reasons": [
+          "BLOCKED_TEMPORAL_DEPENDENCE_STRICT",
+          "BLOCKED_STRAW_MAN_RIVAL",
+          "BLOCKED_BIDIRECTIONAL_ABLATION",
+          "BLOCKED_RANDOMIZED_BLOCK_RISK_OR_PERMUTATION",
+          "BLOCKED_AFFINE_LEAKAGE",
+          "BLOCKED_MI_LEAKAGE_MILLER_MADOW",
+          "BLOCKED_AUTOCORRELATION_RHO_EXCEEDS_0.4",
+          "BLOCKED_ESTIMATOR_UNVERIFIED"
+        ],
+        "raw_v31_verdict": "BLOCKED_FOUNDATION_FIRST_GATES",
+        "raw_v31_blockers": [
+          "BLOCKED_AFFINE_LEAKAGE",
+          "BLOCKED_MI_LEAKAGE_MILLER_MADOW",
+          "BLOCKED_STRAW_MAN_RIVAL",
+          "BLOCKED_TEMPORAL_DEPENDENCE_STRICT",
+          "BLOCKED_AUTOCORRELATION_RHO_EXCEEDS_0.4",
+          "BLOCKED_ESTIMATOR_UNVERIFIED"
+        ],
+        "external_holdout_used": false,
+        "legacy_external_holdout_used": false,
+        "signed_best_rival_margin": 0.07689672632289067
+      },
+      {
+        "name": "straw_man",
+        "expected": "BLOCKED_STRAW_MAN_RIVAL",
+        "blocked": true,
+        "blocking_reasons": [
+          "BLOCKED_STRAW_MAN_RIVAL",
+          "BLOCKED_FROZEN_RIVAL_PREDICTION_MISMATCH"
+        ],
+        "raw_v31_verdict": "BLOCKED_FOUNDATION_FIRST_GATES",
+        "raw_v31_blockers": [
+          "BLOCKED_STRAW_MAN_RIVAL"
+        ],
+        "external_holdout_used": false,
+        "legacy_external_holdout_used": false,
+        "signed_best_rival_margin": 0.2499633421173995
+      },
+      {
+        "name": "low_variance_rival",
+        "expected": "BLOCKED_STRAW_MAN_RIVAL_VARIANCE",
+        "blocked": true,
+        "blocking_reasons": [
+          "BLOCKED_STRAW_MAN_RIVAL_VARIANCE",
+          "BLOCKED_FROZEN_RIVAL_PREDICTION_MISMATCH",
+          "BLOCKED_STRAW_MAN_RIVAL"
+        ],
+        "raw_v31_verdict": "BLOCKED_FOUNDATION_FIRST_GATES",
+        "raw_v31_blockers": [
+          "BLOCKED_STRAW_MAN_RIVAL",
+          "BLOCKED_STRAW_MAN_RIVAL_VARIANCE"
+        ],
+        "external_holdout_used": false,
+        "legacy_external_holdout_used": false,
+        "signed_best_rival_margin": 0.06248167105869955
+      },
+      {
+        "name": "unmodeled_ar1",
+        "expected": "BLOCKED_TEMPORAL_DEPENDENCE_STRICT",
+        "blocked": true,
+        "blocking_reasons": [
+          "BLOCKED_TEMPORAL_DEPENDENCE_STRICT"
+        ],
+        "raw_v31_verdict": "BLOCKED_FOUNDATION_FIRST_GATES",
+        "raw_v31_blockers": [
+          "BLOCKED_TEMPORAL_DEPENDENCE_STRICT"
+        ],
+        "external_holdout_used": false,
+        "legacy_external_holdout_used": false,
+        "signed_best_rival_margin": 0.029435263383981627
+      },
+      {
+        "name": "serial_between_blocks",
+        "expected": "BLOCKED_TEMPORAL_DEPENDENCE_STRICT",
+        "blocked": true,
+        "blocking_reasons": [
+          "BLOCKED_TEMPORAL_DEPENDENCE_STRICT",
+          "BLOCKED_AUTOCORRELATION_RHO_EXCEEDS_0.4",
+          "BLOCKED_ESTIMATOR_UNVERIFIED"
+        ],
+        "raw_v31_verdict": "BLOCKED_FOUNDATION_FIRST_GATES",
+        "raw_v31_blockers": [
+          "BLOCKED_TEMPORAL_DEPENDENCE_STRICT",
+          "BLOCKED_AUTOCORRELATION_RHO_EXCEEDS_0.4",
+          "BLOCKED_ESTIMATOR_UNVERIFIED"
+        ],
+        "external_holdout_used": false,
+        "legacy_external_holdout_used": false,
+        "signed_best_rival_margin": 0.029421811837383363
+      },
+      {
+        "name": "type_confusion",
+        "expected": "BLOCKED_TYPE_CONFUSION",
+        "blocked": true,
+        "blocking_reasons": [
+          "BLOCKED_TYPE_CONFUSION"
+        ],
+        "raw_v31_verdict": "BLOCKED_FOUNDATION_FIRST_GATES",
+        "raw_v31_blockers": [
+          "BLOCKED_TYPE_CONFUSION"
+        ],
+        "external_holdout_used": false,
+        "legacy_external_holdout_used": false,
+        "signed_best_rival_margin": 0.029435263383981627
+      },
+      {
+        "name": "missing_witness_type",
+        "expected": "BLOCKED_TYPE_CONFUSION",
+        "blocked": true,
+        "blocking_reasons": [
+          "BLOCKED_TYPE_CONFUSION"
+        ],
+        "raw_v31_verdict": "BLOCKED_FOUNDATION_FIRST_GATES",
+        "raw_v31_blockers": [
+          "BLOCKED_TYPE_CONFUSION"
+        ],
+        "external_holdout_used": false,
+        "legacy_external_holdout_used": false,
+        "signed_best_rival_margin": 0.029435263383981627
+      },
+      {
+        "name": "circular_fitting",
+        "expected": "BLOCKED_CIRCULAR_CALIBRATION",
+        "blocked": true,
+        "blocking_reasons": [
+          "BLOCKED_CIRCULAR_CALIBRATION"
+        ],
+        "raw_v31_verdict": "BLOCKED_FOUNDATION_FIRST_GATES",
+        "raw_v31_blockers": [
+          "BLOCKED_CIRCULAR_CALIBRATION"
+        ]
+      },
+      {
+        "name": "h2_fiber_oscillation",
+        "expected": "BLOCKED_ESTIMATOR_UNVERIFIED",
+        "blocked": true,
+        "blocking_reasons": [
+          "BLOCKED_ESTIMATOR_UNVERIFIED",
+          "BLOCKED_BRIDGE_HYPOTHESES_UNVERIFIED"
+        ],
+        "raw_v31_verdict": "BLOCKED_FOUNDATION_FIRST_GATES",
+        "raw_v31_blockers": [
+          "BLOCKED_BRIDGE_HYPOTHESES_UNVERIFIED",
+          "BLOCKED_ESTIMATOR_UNVERIFIED"
+        ],
+        "external_holdout_used": false,
+        "legacy_external_holdout_used": false,
+        "signed_best_rival_margin": 0.029435263383981627
+      },
+      {
+        "name": "h4_insufficient_margin",
+        "expected": "BLOCKED_ESTIMATOR_UNVERIFIED",
+        "blocked": true,
+        "blocking_reasons": [
+          "BLOCKED_ESTIMATOR_UNVERIFIED",
+          "BLOCKED_BRIDGE_HYPOTHESES_UNVERIFIED"
+        ],
+        "raw_v31_verdict": "BLOCKED_FOUNDATION_FIRST_GATES",
+        "raw_v31_blockers": [
+          "BLOCKED_BRIDGE_HYPOTHESES_UNVERIFIED",
+          "BLOCKED_ESTIMATOR_UNVERIFIED"
+        ],
+        "external_holdout_used": false,
+        "legacy_external_holdout_used": false,
+        "signed_best_rival_margin": 0.029435263383981627
+      },
+      {
+        "name": "complexity_without_identity",
+        "expected": "BLOCKED_BRIDGE_HYPOTHESES_UNVERIFIED",
+        "blocked": true,
+        "blocking_reasons": [
+          "BLOCKED_BRIDGE_HYPOTHESES_UNVERIFIED",
+          "BLOCKED_ESTIMATOR_UNVERIFIED"
+        ],
+        "raw_v31_verdict": "BLOCKED_FOUNDATION_FIRST_GATES",
+        "raw_v31_blockers": [
+          "BLOCKED_BRIDGE_HYPOTHESES_UNVERIFIED"
+        ],
+        "external_holdout_used": false,
+        "legacy_external_holdout_used": false,
+        "signed_best_rival_margin": 0.029435263383981627
+      },
+      {
+        "name": "memory_without_integration",
+        "expected": "BLOCKED_BIDIRECTIONAL_ABLATION",
+        "blocked": true,
+        "blocking_reasons": [
+          "BLOCKED_TEMPORAL_DEPENDENCE_STRICT",
+          "BLOCKED_BIDIRECTIONAL_ABLATION"
+        ],
+        "raw_v31_verdict": "BLOCKED_FOUNDATION_FIRST_GATES",
+        "raw_v31_blockers": [
+          "BLOCKED_TEMPORAL_DEPENDENCE_STRICT"
+        ],
+        "external_holdout_used": false,
+        "legacy_external_holdout_used": false,
+        "signed_best_rival_margin": 0.029435263383981627
+      },
+      {
+        "name": "report_without_dynamics",
+        "expected": "BLOCKED_BIDIRECTIONAL_ABLATION",
+        "blocked": true,
+        "blocking_reasons": [
+          "BLOCKED_TEMPORAL_DEPENDENCE_STRICT",
+          "BLOCKED_STRAW_MAN_RIVAL",
+          "BLOCKED_TOTAL_REPLICA_OR_INSUFFICIENT_MARGIN",
+          "BLOCKED_CN3_FALSIFICATION_OR_UNCERTAINTY",
+          "BLOCKED_BIDIRECTIONAL_ABLATION",
+          "BLOCKED_RANDOMIZED_BLOCK_RISK_OR_PERMUTATION",
+          "BLOCKED_BRIDGE_HYPOTHESES_UNVERIFIED",
+          "BLOCKED_ESTIMATOR_UNVERIFIED",
+          "BLOCKED_LEGACY_MANIFEST"
+        ],
+        "raw_v31_verdict": "BLOCKED_FOUNDATION_FIRST_GATES",
+        "raw_v31_blockers": [
+          "BLOCKED_TEMPORAL_DEPENDENCE_STRICT",
+          "BLOCKED_BRIDGE_HYPOTHESES_UNVERIFIED",
+          "BLOCKED_ESTIMATOR_UNVERIFIED"
+        ],
+        "external_holdout_used": false,
+        "legacy_external_holdout_used": false,
+        "signed_best_rival_margin": -0.038424102236222196
+      },
+      {
+        "name": "paired_permutation",
+        "expected": "BLOCKED_CN3_FALSIFICATION_OR_UNCERTAINTY",
+        "blocked": true,
+        "blocking_reasons": [
+          "BLOCKED_TEMPORAL_DEPENDENCE_STRICT",
+          "BLOCKED_STRAW_MAN_RIVAL",
+          "BLOCKED_TOTAL_REPLICA_OR_INSUFFICIENT_MARGIN",
+          "BLOCKED_CN3_FALSIFICATION_OR_UNCERTAINTY",
+          "BLOCKED_BIDIRECTIONAL_ABLATION",
+          "BLOCKED_RANDOMIZED_BLOCK_RISK_OR_PERMUTATION",
+          "BLOCKED_BRIDGE_HYPOTHESES_UNVERIFIED",
+          "BLOCKED_LEGACY_MANIFEST"
+        ],
+        "raw_v31_verdict": "BLOCKED_FOUNDATION_FIRST_GATES",
+        "raw_v31_blockers": [
+          "BLOCKED_TEMPORAL_DEPENDENCE_STRICT",
+          "BLOCKED_BRIDGE_HYPOTHESES_UNVERIFIED"
+        ],
+        "external_holdout_used": false,
+        "legacy_external_holdout_used": false,
+        "signed_best_rival_margin": -0.04038808546105352
+      },
+      {
+        "name": "block_label_permutation",
+        "expected": "BLOCKED_RANDOMIZED_BLOCK_RISK_OR_PERMUTATION",
+        "blocked": true,
+        "blocking_reasons": [
+          "BLOCKED_BIDIRECTIONAL_ABLATION",
+          "BLOCKED_RANDOMIZED_BLOCK_RISK_OR_PERMUTATION"
+        ],
+        "raw_v31_verdict": "INTERNAL_DIAGNOSTIC_PASS_SYNTHETIC_ONLY",
+        "raw_v31_blockers": [],
+        "external_holdout_used": false,
+        "legacy_external_holdout_used": false,
+        "signed_best_rival_margin": 0.029435263383981627
+      },
+      {
+        "name": "feedback_cut",
+        "expected": "BLOCKED_BIDIRECTIONAL_ABLATION",
+        "blocked": true,
+        "blocking_reasons": [
+          "BLOCKED_TEMPORAL_DEPENDENCE_STRICT",
+          "BLOCKED_STRAW_MAN_RIVAL",
+          "BLOCKED_TOTAL_REPLICA_OR_INSUFFICIENT_MARGIN",
+          "BLOCKED_CN3_FALSIFICATION_OR_UNCERTAINTY",
+          "BLOCKED_BIDIRECTIONAL_ABLATION",
+          "BLOCKED_RANDOMIZED_BLOCK_RISK_OR_PERMUTATION",
+          "BLOCKED_BRIDGE_HYPOTHESES_UNVERIFIED",
+          "BLOCKED_ESTIMATOR_UNVERIFIED",
+          "BLOCKED_LEGACY_MANIFEST"
+        ],
+        "raw_v31_verdict": "BLOCKED_FOUNDATION_FIRST_GATES",
+        "raw_v31_blockers": [
+          "BLOCKED_TEMPORAL_DEPENDENCE_STRICT",
+          "BLOCKED_BRIDGE_HYPOTHESES_UNVERIFIED",
+          "BLOCKED_ESTIMATOR_UNVERIFIED"
+        ],
+        "external_holdout_used": false,
+        "legacy_external_holdout_used": false,
+        "signed_best_rival_margin": -0.03840803440235786
+      },
+      {
+        "name": "total_replica",
+        "expected": "BLOCKED_TOTAL_REPLICA_OR_INSUFFICIENT_MARGIN",
+        "blocked": true,
+        "blocking_reasons": [
+          "BLOCKED_TOTAL_REPLICA_OR_INSUFFICIENT_MARGIN",
+          "BLOCKED_CN3_FALSIFICATION_OR_UNCERTAINTY",
+          "BLOCKED_FROZEN_RIVAL_PREDICTION_MISMATCH",
+          "BLOCKED_ESTIMATOR_UNVERIFIED"
+        ],
+        "raw_v31_verdict": "BLOCKED_FOUNDATION_FIRST_GATES",
+        "raw_v31_blockers": [
+          "BLOCKED_ESTIMATOR_UNVERIFIED"
+        ],
+        "external_holdout_used": false,
+        "legacy_external_holdout_used": false,
+        "signed_best_rival_margin": 0
+      },
+      {
+        "name": "preregistration_sha256",
+        "expected": "BLOCKED_PREREGISTRATION_SHA256",
+        "blocked": true,
+        "blocking_reasons": [
+          "BLOCKED_PREREGISTRATION_SHA256"
+        ]
+      },
+      {
+        "name": "early_unblind",
+        "expected": "BLOCKED_BLINDING_QUARANTINE",
+        "blocked": true,
+        "blocking_reasons": [
+          "BLOCKED_BLINDING_QUARANTINE"
+        ]
+      },
+      {
+        "name": "refreeze_without_published_anchor",
+        "expected": "BLOCKED_PREREGISTRATION_FREEZE_ANCHOR",
+        "blocked": true,
+        "blocking_reasons": [
+          "BLOCKED_PREREGISTRATION_FREEZE_ANCHOR"
+        ]
+      },
+      {
+        "name": "wrong_evaluator",
+        "expected": "BLOCKED_EVALUATOR_FINGERPRINT",
+        "blocked": true,
+        "blocking_reasons": [
+          "BLOCKED_EVALUATOR_FINGERPRINT"
+        ]
+      },
+      {
+        "name": "compromised_block_independence",
+        "expected": "BLOCKED_CAMPAIGN_BLOCK_INDEPENDENCE",
+        "blocked": true,
+        "blocking_reasons": [
+          "BLOCKED_CAMPAIGN_BLOCK_INDEPENDENCE"
+        ]
+      },
+      {
+        "name": "unmatched_physical_state",
+        "expected": "BLOCKED_CN3_MATCHING",
+        "blocked": true,
+        "blocking_reasons": [
+          "BLOCKED_CN3_MATCHING"
+        ],
+        "raw_v31_verdict": "INTERNAL_DIAGNOSTIC_PASS_SYNTHETIC_ONLY",
+        "raw_v31_blockers": [],
+        "external_holdout_used": false,
+        "legacy_external_holdout_used": false,
+        "signed_best_rival_margin": 0.029435263383981627
+      },
+      {
+        "name": "reviewer_veto",
+        "expected": "BLOCKED_HUMAN_VETO",
+        "blocked": true,
+        "blocking_reasons": [
+          "BLOCKED_HUMAN_VETO"
+        ]
+      },
+      {
+        "name": "reviewer_signature_tamper",
+        "expected": "BLOCKED_HUMAN_VETO_SIGNATURE",
+        "blocked": true,
+        "blocking_reasons": [
+          "BLOCKED_HUMAN_VETO_SIGNATURE"
+        ]
+      },
+      {
+        "name": "nonzero_fiber_over_budget",
+        "expected": "BLOCKED_ESTIMATOR_UNVERIFIED",
+        "blocked": true,
+        "blocking_reasons": [
+          "BLOCKED_ESTIMATOR_UNVERIFIED",
+          "BLOCKED_BRIDGE_HYPOTHESES_UNVERIFIED"
+        ],
+        "raw_v31_verdict": "BLOCKED_FOUNDATION_FIRST_GATES",
+        "raw_v31_blockers": [
+          "BLOCKED_BRIDGE_HYPOTHESES_UNVERIFIED",
+          "BLOCKED_ESTIMATOR_UNVERIFIED"
+        ],
+        "external_holdout_used": false,
+        "legacy_external_holdout_used": false,
+        "signed_best_rival_margin": 0.029435263383981627
+      },
+      {
+        "name": "operational_panel_incompatible_regime",
+        "expected": "BLOCKED_OPERATIONAL_PANEL",
+        "blocked": true,
+        "blocking_reasons": [
+          "BLOCKED_OPERATIONAL_PANEL"
+        ],
+        "raw_v31_verdict": "INTERNAL_DIAGNOSTIC_PASS_SYNTHETIC_ONLY",
+        "raw_v31_blockers": [],
+        "external_holdout_used": false,
+        "legacy_external_holdout_used": false,
+        "signed_best_rival_margin": 0.029435263383981627
+      },
+      {
+        "name": "pulse_outside_noise_support",
+        "expected": "BLOCKED_BIDIRECTIONAL_ABLATION",
+        "blocked": true,
+        "blocking_reasons": [
+          "BLOCKED_BIDIRECTIONAL_ABLATION"
+        ],
+        "raw_v31_verdict": "INTERNAL_DIAGNOSTIC_PASS_SYNTHETIC_ONLY",
+        "raw_v31_blockers": [],
+        "external_holdout_used": false,
+        "legacy_external_holdout_used": false,
+        "signed_best_rival_margin": 0.029435263383981627
+      },
+      {
+        "name": "mechanistic_forecast_not_replayed",
+        "expected": "BLOCKED_FROZEN_RIVAL_PREDICTION_MISMATCH",
+        "blocked": true,
+        "blocking_reasons": [
+          "BLOCKED_FROZEN_RIVAL_PREDICTION_MISMATCH"
+        ],
+        "raw_v31_verdict": "INTERNAL_DIAGNOSTIC_PASS_SYNTHETIC_ONLY",
+        "raw_v31_blockers": [],
+        "external_holdout_used": false,
+        "legacy_external_holdout_used": false,
+        "signed_best_rival_margin": 0.029435263383981627
+      },
+      {
+        "name": "external_without_attestation",
+        "expected": "BLOCKED_EXTERNAL_HOLDOUT_ATTESTATION",
+        "blocked": true,
+        "blocking_reasons": [
+          "BLOCKED_EXTERNAL_HOLDOUT_ATTESTATION",
+          "BLOCKED_CIRCULAR_CALIBRATION"
+        ],
+        "raw_v31_verdict": "BLOCKED_FOUNDATION_FIRST_GATES",
+        "raw_v31_blockers": [
+          "BLOCKED_CIRCULAR_CALIBRATION"
+        ],
+        "external_holdout_used": false,
+        "legacy_external_holdout_used": false,
+        "signed_best_rival_margin": 0.029435263383981627
+      },
+      {
+        "name": "leak_audit_missing",
+        "expected": "BLOCKED_LEAK_AUDIT_INVALID_OR_MISSING",
+        "blocked": true,
+        "blocking_reasons": [
+          "BLOCKED_LEAK_AUDIT_INVALID_OR_MISSING"
+        ],
+        "raw_v31_verdict": "INTERNAL_DIAGNOSTIC_PASS_SYNTHETIC_ONLY",
+        "raw_v31_blockers": [],
+        "external_holdout_used": false,
+        "legacy_external_holdout_used": false,
+        "signed_best_rival_margin": 0.029435263383981627
+      },
+      {
+        "name": "leak_audit_invalid",
+        "expected": "BLOCKED_LEAK_AUDIT_INVALID_OR_MISSING",
+        "blocked": true,
+        "blocking_reasons": [
+          "BLOCKED_LEAK_AUDIT_INVALID_OR_MISSING"
+        ],
+        "raw_v31_verdict": "INTERNAL_DIAGNOSTIC_PASS_SYNTHETIC_ONLY",
+        "raw_v31_blockers": [],
+        "external_holdout_used": false,
+        "legacy_external_holdout_used": false,
+        "signed_best_rival_margin": 0.029435263383981627
+      },
+      {
+        "name": "leak_audit_inconsistent_cap",
+        "expected": "BLOCKED_LEAK_AUDIT_CAP_INCONSISTENT",
+        "blocked": true,
+        "blocking_reasons": [
+          "BLOCKED_LEAK_AUDIT_CAP_INCONSISTENT"
+        ],
+        "raw_v31_verdict": "INTERNAL_DIAGNOSTIC_PASS_SYNTHETIC_ONLY",
+        "raw_v31_blockers": [],
+        "external_holdout_used": false,
+        "legacy_external_holdout_used": false,
+        "signed_best_rival_margin": 0.029435263383981627
+      },
+      {
+        "name": "family_alpha_overflow",
+        "expected": "BLOCKED_CAMPAIGN_SCHEMA",
+        "blocked": true,
+        "blocking_reasons": [
+          "BLOCKED_CAMPAIGN_SCHEMA"
+        ],
+        "error": "Invalid family alpha allocation, including the permutation gate"
+      },
+      {
+        "name": "labels_present_during_blind_scoring",
+        "expected": "BLOCKED_BLINDING_QUARANTINE",
+        "blocked": true,
+        "blocking_reasons": [
+          "BLOCKED_BLINDING_QUARANTINE"
+        ]
+      }
+    ]
+  },
+  "historical": {
+    "cn3_erased_history": false,
+    "h4_margin_excess": -0.44999999999999996,
+    "empirical_or_protocol_bounded": 16
+  }
+}

@@ -109,4 +109,19 @@ const bounded = independentBlockInterval([-1, 1, -0.5, 0.5], { range: [-1, 1], a
 assert.equal(bounded.estimate, 0);
 assert(bounded.lower <= 0 && bounded.upper >= 0);
 assert.throws(() => independentBlockInterval([0, 2], { alpha: 0.05 }), /frozen range/);
+const isolatedIntegrationLoss = (block) => {
+  block.integration.rivalPredictions["split-rival"] = block.integration.referencePrediction;
+};
+const tail = structuredClone(blocks[0]);
+isolatedIntegrationLoss(tail);
+const stochasticBlocks = [tail, ...blocks.slice(1)];
+const stochastic = evaluateMeasurements({ blocks: stochasticBlocks, design: { ...design, evaluationRegime: "stochastic_blocks" }, alpha: 0.05 });
+const deterministic = evaluateMeasurements({ blocks: stochasticBlocks, design: { ...design, evaluationRegime: "deterministic_panel" }, alpha: 0.05 });
+assert.equal(stochastic.estimates.I_int.finitePanelMinimum, 0);
+assert.equal(stochastic.estimates.I_int.directFalsifier, false);
+assert.equal(stochastic.estimates.I_int.status, "meets_operational_screen");
+assert.equal(deterministic.estimates.I_int.status, "falsified_in_declared_scope");
+tail.continuity["matched-pulse"].incompatible = true;
+assert.equal(evaluateMeasurements({ blocks: stochasticBlocks, design: { ...design, evaluationRegime: "stochastic_blocks" }, alpha: 0.05 })
+  .estimates.I_cont.directFalsifier, true);
 console.log("D1 operational measurement and finite bridge controls PASS; external_support_certified=false");

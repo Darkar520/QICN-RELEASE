@@ -16,12 +16,20 @@ const FILES = {
   unblind: ["labels"],
   review: []
 };
+const DESIGN_V2 = "qicn.campaign-design.v2";
+const FILES_V2 = {
+  ...FILES,
+  acquisition: [...FILES.acquisition, "operational_panel", "leak_audit"],
+  score: [...FILES.score, "blind_receipt"]
+};
+const phaseFiles = design => design?.schema === DESIGN_V2 ? FILES_V2 : FILES;
 const RECORD_TYPES = Object.keys(FILES);
 const EVALUATOR_FILES = [
   "run-external-campaign-kit.js", "external-session-zero-adjudicator-v30.js",
   "external-session-zero-adjudicator-v31.js", "lib/external-campaign-kit.js", "lib/campaign-provenance.js",
   "lib/campaign-cn3.js", "lib/operational-measurements.js", "lib/independent-block-inference.js",
-  "lib/gls-statistics.js", "lib/advanced-statistics.js", "lib/bridge-estimator-verification.js"
+  "lib/gls-statistics.js", "lib/advanced-statistics.js", "lib/bridge-estimator-verification.js",
+  "lib/campaign-v2-design.js", "lib/campaign-arx.js"
 ];
 
 const isDigest = value => typeof value === "string" && /^[0-9a-f]{64}$/.test(value);
@@ -82,6 +90,7 @@ function verifyRecords(directory, trust, phases) {
       throw new Error("Require the out-of-band freeze anchor and five role keys");
     }
     const keys = trust.role_public_keys;
+    const chronology = {};
     const keyHashes = RECORD_TYPES.map(role => keyFingerprint(keys[role]));
     if (new Set(keyHashes).size !== RECORD_TYPES.length) throw new Error("Role keys must be distinct");
     for (const type of phases) {
@@ -109,8 +118,9 @@ function verifyRecords(directory, trust, phases) {
       } else if (record.campaign_id !== campaignId || record.origin !== origin) {
         blockers.push("BLOCKED_BLINDING_QUARANTINE");
       }
-      if (!exactKeys(record.artifacts, FILES[type])) throw new Error("Unexpected artifact slots: " + type);
-      for (const file of FILES[type]) {
+      const files = phaseFiles(artifacts.design)[type];
+      if (!exactKeys(record.artifacts, files)) throw new Error("Unexpected artifact slots: " + type);
+      for (const file of files) {
         const bytes = fs.readFileSync(path.join(directory, file + ".json"));
         if (sha256(bytes) !== record.artifacts[file]) blockers.push("BLOCKED_PREREGISTRATION_SHA256");
         artifacts[file] = JSON.parse(bytes);
@@ -126,6 +136,7 @@ function verifyRecords(directory, trust, phases) {
       }
       previousTime = time;
       previous = digestRecord(record);
+      chronology[type] = { signed_record_sha256: previous, time };
     }
     if (artifacts.design.evaluator_sha256 !== evaluatorFingerprint()) blockers.push("BLOCKED_EVALUATOR_FINGERPRINT");
     const sealed = artifacts.label_commitment;
@@ -134,7 +145,7 @@ function verifyRecords(directory, trust, phases) {
           || digestRecord(artifacts.labels) !== sealed.label_sha256))) {
       blockers.push("BLOCKED_BLINDING_QUARANTINE");
     }
-    return { blockers: [...new Set(blockers)], artifacts, artifactDigests, campaignId, origin, reviewDecision,
+    return { blockers: [...new Set(blockers)], artifacts, artifactDigests, campaignId, origin, reviewDecision, chronology,
       signed_chain_head_sha256: previous, role_key_fingerprints: keyHashes };
   } catch (error) {
     return { blockers: ["BLOCKED_CAMPAIGN_SCHEMA"], error: error.message };
@@ -153,6 +164,18 @@ function verifyBlindProvenance(directory, trust) {
   return verifyRecords(directory, trust, ["freeze", "acquisition"]);
 }
 
+function blindReceipt(provenance, scores) {
+  const { chronology, campaignId, artifactDigests } = provenance;
+  return {
+    schema: "qicn.blind-score-receipt.v2", campaign_id: campaignId,
+    freeze_record_sha256: chronology.freeze.signed_record_sha256,
+    acquisition_record_sha256: chronology.acquisition.signed_record_sha256,
+    input_manifest_sha256: digestRecord(Object.fromEntries([...FILES_V2.freeze, ...FILES_V2.acquisition]
+      .map(name => [name, artifactDigests[name]]))),
+    scores_sha256: digestRecord(scores)
+  };
+}
+
 function writePhaseRecord(directory, type, privateKey, fields, review, issuedAt = new Date().toISOString()) {
   const phaseIndex = RECORD_TYPES.indexOf(type);
   if (phaseIndex < 0) throw new Error("Unknown campaign phase");
@@ -167,7 +190,8 @@ function writePhaseRecord(directory, type, privateKey, fields, review, issuedAt 
   if (type === "review" && (!exactKeys(review, ["decision", "rationale"])
       || !["authorize_protocol_review", "veto", "request_revision"].includes(review.decision)
       || typeof review.rationale !== "string" || !review.rationale.trim())) throw new Error("Review decision and rationale required");
-  const artifacts = Object.fromEntries(FILES[type].map(file => [
+  const files = phaseFiles(readJson(directory, "design.json"));
+  const artifacts = Object.fromEntries(files[type].map(file => [
     file, sha256(fs.readFileSync(path.join(directory, file + ".json")))
   ]));
   const record = createRecord({ schema: SCHEMA, type, ...context, issued_at: issuedAt,
@@ -186,6 +210,6 @@ function signArtifactChain(directory, fields, keys, times, reviewDecision = "aut
   return freezeAnchor;
 }
 
-module.exports = { SCHEMA, TRUST_SCHEMA, DRY_RUN, EXTERNAL_CANDIDATE, FILES, RECORD_TYPES,
+module.exports = { SCHEMA, TRUST_SCHEMA, DRY_RUN, EXTERNAL_CANDIDATE, FILES, FILES_V2, DESIGN_V2, RECORD_TYPES,
   verifyProvenance, verifyBlindProvenance, writePhaseRecord, signArtifactChain,
-  evaluatorFingerprint, isDigest, readJson, writeJson, exactKeys, digestRecord };
+  evaluatorFingerprint, isDigest, readJson, writeJson, exactKeys, digestRecord, blindReceipt };

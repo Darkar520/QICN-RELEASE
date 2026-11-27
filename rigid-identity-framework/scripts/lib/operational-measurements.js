@@ -141,6 +141,8 @@ function frozenDesign(raw) {
   requireCondition(raw && Number.isSafeInteger(raw.horizon) && raw.horizon > 0, "positive fixed horizon required");
   requireCondition(Number.isSafeInteger(raw.dimension) && raw.dimension > 0, "positive chart dimension required");
   requireCondition(raw.independence === "independent_blocks", "independent outer block contract required");
+  const evaluationRegime = raw.evaluationRegime ?? "deterministic_panel";
+  requireCondition(["deterministic_panel", "stochastic_blocks"].includes(evaluationRegime), "unknown evaluation regime");
   const safe = box(raw.safe, raw, "safe box");
   const collapse = nonempty(raw.collapse, "collapse boxes").map((entry) => box(entry, raw, "collapse box"));
   const nullSet = nonempty(raw.nullSet, "null boxes").map((entry) => box(entry, raw, "null box"));
@@ -158,7 +160,7 @@ function frozenDesign(raw) {
   requireCondition(cut > 0 && cut < 1 && quantizerCut > 0 && quantizerCut < 1 && noiseRadius > 0,
     "nondegenerate decoder, quantizer and noise envelope required");
   return { ...raw, safe, collapse, nullSet, identityAlternatives, perturbations, rivals, continuityTrials, maximumStep,
-    thresholds, instrumentRadius, legibility: { cut, quantizerCut, noiseRadius } };
+    thresholds, instrumentRadius, evaluationRegime, legibility: { cut, quantizerCut, noiseRadius } };
 }
 
 function scoreBlock(block, design) {
@@ -213,6 +215,7 @@ function evaluateMeasurements({ blocks, design, alpha }) {
   uniqueIds(nonempty(blocks, "measurement blocks").map((block) => block.id), "measurement blocks");
   const records = blocks.map((block) => scoreBlock(block, frozen));
   const coefficients = [1, 4, 2, 2, 4, 2];
+  const panel = frozen.evaluationRegime === "deterministic_panel";
   const estimates = Object.fromEntries(INVARIANT_IDS.map((id, index) => {
     const scores = records.map((record) => record.scores[index]);
     const interval = independentBlockInterval(scores, { alpha, multiplicity: INVARIANT_IDS.length });
@@ -225,19 +228,25 @@ function evaluateMeasurements({ blocks, design, alpha }) {
     const finitePanelLower = Math.max(0, finitePanelMinimum - instrumentRadius);
     const finitePanelUpper = Math.min(1, finitePanelMinimum + instrumentRadius);
     const directFalsifier = id === "I_cont" && records.some((record) => record.diagnostics.incompatibility)
-      || id === "I_int" && records.some((record) =>
+      || panel && id === "I_int" && records.some((record) =>
         record.diagnostics.signedRivalGap + Math.min(2, coefficients[index] * frozen.instrumentRadius) <= 0);
-    const status = directFalsifier || finitePanelUpper <= threshold || upper <= threshold
+    const status = directFalsifier || (panel ? finitePanelUpper : upper) <= threshold
       ? "falsified_in_declared_scope"
-      : finitePanelLower > threshold && lower > threshold ? "meets_operational_screen" : "inconclusive";
+      : (panel ? finitePanelLower : lower) > threshold ? "meets_operational_screen" : "inconclusive";
     return [id, { unit: "dimensionless_normalized_margin", threshold, estimate: interval.estimate,
       lower, upper, samplingRadius: interval.samplingRadius, instrumentRadius,
       finitePanelMinimum, finitePanelLower, finitePanelUpper, directFalsifier, status }];
   }));
   return { evidence_kind: BOUNDARY, external_support_certified: false, alpha, independentBlocks: records.length,
+    evaluationRegime: frozen.evaluationRegime,
     assumptions: "independent outer blocks; frozen within-block trajectories, labels and design; deterministic sup-norm instrument bound",
-    estimand: "average expected normalized block score, not a uniform support infimum",
+    estimand: panel ? "minimum clean score on the fixed panel" : "average expected normalized block score",
     estimates, diagnostics: records.map((record, i) => ({ id: blocks[i].id, ...record.diagnostics })) };
+}
+
+function operationalCoordinates(block, design) {
+  const { scores } = scoreBlock(block, frozenDesign(design));
+  return Object.fromEntries(INVARIANT_IDS.map((id, i) => [id, scores[i]]));
 }
 
 // Convert binary64 to an integer in units of 2^-1074. Comparisons at the
@@ -363,4 +372,4 @@ function certifyFiniteBridge({ states, epsilon, decision }) {
   };
 }
 
-module.exports = { INVARIANT_IDS, independentBlockInterval, evaluateMeasurements, certifyFiniteBridge };
+module.exports = { INVARIANT_IDS, independentBlockInterval, evaluateMeasurements, operationalCoordinates, certifyFiniteBridge };

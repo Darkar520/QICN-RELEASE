@@ -1,5 +1,11 @@
 # Runtime Binding Gap Map v1
 
+## Refuerzo v2 del expediente
+
+`evaluateMeasurements` distingue `deterministic_panel` y `stochastic_blocks`. El primero aplica el presupuesto instrumental al mínimo finito. El segundo aplica los intervalos simultáneos a la media esperada por bloque y registra los extremos como diagnósticos. Una incompatibilidad estructural de continuidad puede falsar ambos regímenes. Una brecha individual de integración queda como diagnóstico en el régimen estocástico.
+
+`operational_panel.json` liga por ID los bloques del expediente con sus seis trayectorias e intervenciones de calibración internas. El kit contrasta los IDs con la asignación y evalúa el panel firmado. En el simulador, los mismos operadores sobre estímulos nominales definen el portador finito, con variación de cola dentro de cada fibra. El enlace entre canales y constructos externos requiere medición y revisión independientes. [Protocolo v2](../protocols/EXTERNAL_EMPIRICAL_CAMPAIGN_MINIMAL.md)
+
 ## Frente D · Measurement and admissibility contract
 
 `scripts/lib/operational-measurements.js` evaluates the six normalized

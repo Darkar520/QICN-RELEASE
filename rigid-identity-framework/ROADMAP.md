@@ -2423,3 +2423,7 @@ La revisión semántica conservadora 1:1 promueve **16** resultados a `EXACT_MAT
 En la rama local `codex/frente-d-frontera-cientifica` desde `ea50e33`, D1 especifica seis escalas de medición, incertidumbre por bloques y certificado H1–H4 sobre un portador finito exhaustivo. D2 implementa custodia firmada y adjudicación de campaña, dos rivales calibrados competitivos, contrastes de pulso y `bridge_cn3_extension_v1`. D3 añade contratos causales prospectivos para 14 IDs. La corrida constructiva es interna y el protocolo externo exige una nueva congelación con instrumentación, procedencia y revisión independientes.
 
 Se conservan `cn3_erased_history=false`, el déficit histórico `H4=-0.45`, los veredictos legacy y los 16 objetivos `EMPIRICAL_OR_PROTOCOL_BOUNDED`. El ensayo simulado registra `external_support_certified=false`. [Dossier, controles y recibo](docs/ai-platform-outputs/repair-plans/FRENTE_D_FRONTERA_CIENTIFICA_2026-11-24/EJECUCION.md).
+
+### Refuerzo de Frente D sobre `72ee8fe`
+
+El expediente v2 evalúa el panel operacional sellado y un portador finito con oscilación intrafibra. Inscribe pronósticos heterogéneos, incorpora un rival ARX y mide las rutas de pulso con sensores ruidosos. La verificación de custodia incluye replay y cronología, y el presupuesto familiar cubre permutación y fuga auditada. Se mantiene la frontera `external_support_certified=false`. [Refuerzo y recibo](docs/ai-platform-outputs/repair-plans/FRENTE_D_FRONTERA_CIENTIFICA_2026-11-24/REFUERZO/EJECUCION.md)

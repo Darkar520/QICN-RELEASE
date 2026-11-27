@@ -11842,3 +11842,11 @@ Veredictos crudos del adjudicador: v26 `INTERNAL_DIAGNOSTIC_PASS_SYNTHETIC_ONLY`
 | `ea50e33` · `codex/frente-d-frontera-cientifica` | Canon, BaseCore, Papers V, VI, IX y X, puente operacional, v30/v31 y contrato histórico CN3. Se añaden medición D1, expediente D2 firmado y 14 contratos D3. | Prerregistro y conservación por SHA-256. Puertas de raíz y release legacy aisladas en E:, validadores FCR, macros, predicciones, prosa y cobertura, pruebas matemáticas, adversarios y simulador. Los comandos, salidas y hashes se registran en el recibo. | Instrumento y validación de constructo, reserva externa, constatación humana de custodia, rival independiente y réplica. El portador finito y el simulador tienen alcance limitado a su diseño. |
 
 El dossier conserva el desarrollo inconcluso con 640 bloques y la corrida constructiva de 2 048 bloques. El código y el diseño de campaña llevan la frontera `internal_dry_run_not_external_evidence`. `cn3_erased_history=false`, `H4=-0.45`, `external_support_certified=false`. Fuentes y cobertura Lean de B1 preservadas por hash. [Trazabilidad y recibo](repair-plans/FRENTE_D_FRONTERA_CIENTIFICA_2026-11-24/EJECUCION.md).
+
+## Refuerzo v2 de Frente D
+
+| Base | Alcance | Comprobación y deuda |
+| --- | --- | --- |
+| `72ee8fe` | R1–R6. Panel firmado y puente, ruido y ARX, custodia y paridad con v31, episodios estocásticos y auditoría de fuga, validación de esquema y reproducción. Canon, roadmap y dossier D v1 como fuentes. | Verificación de raíz, release, validadores internos, pruebas y reserva v3 en copia aislada. Quedan procedencia efectiva, identificación de constructo, calibración independiente y adjudicación humana. |
+
+Las modificaciones, comandos, salidas y hashes figuran en el dossier. `cn3_erased_history=false`, `H4=-0.45`, `external_support_certified=false`. [Refuerzo](repair-plans/FRENTE_D_FRONTERA_CIENTIFICA_2026-11-24/REFUERZO/EJECUCION.md)

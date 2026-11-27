@@ -70,3 +70,6 @@ import QICNLean.QICNBridgeBidirectional
 import QICNLean.QICNHilbertCompactSpectrum
 import QICNLean.QICNJointEnergyPhaseBridge
 import QICNLean.QICNPaperVTaylorSpiral
+import QICNLean.QICNPaperVPredicates
+import QICNLean.QICNBridgeTowerSixPredicates
+import QICNLean.QICNBridgeBidirectionalComplete

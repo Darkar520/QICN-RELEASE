@@ -23,16 +23,22 @@ fuentes y 367 teoremas/lemas; la oleada **Frente B — B0** (`codex/frente-b0-in
 en serie las 23 fuentes de `5fd9d01` (65 fuentes, 570 teoremas/lemas, 1,059
 declaraciones públicas); y la oleada **Frente B — B1**
 (`codex/frente-b1-mecanizacion-frente-a`) mecaniza los 18 resultados P0 del
-Frente A en 7 módulos nuevos, elevando el paquete a **72 fuentes incluido el
-agregado, 799 teoremas/lemas públicos y 1,770 declaraciones públicas auditadas**
-bajo `{Classical.choice, Quot.sound, propext}`. La cobertura de los 462 objetivos
-activos comprende **39 `EXACT_MATCH`**, **64 `FINITE_OR_PARTIAL_KERNEL`**,
-**343 `PENDING_MATHLIB`** y **16 `EMPIRICAL_OR_PROTOCOL_BOUNDED`**. La
-comprobación del paquete está en
+Frente A en 7 módulos nuevos (72 fuentes, 799 teoremas/lemas y 1,770
+declaraciones públicas); y la mini-oleada **Frente B — B1c**
+(`codex/frente-b1c-cierre-exacto-p0`) cierra los 2 últimos objetivos P0 del
+Frente A (`18/18` P0 en `EXACT_MATCH`) mediante 3 módulos nuevos
+(`QICNPaperVPredicates`, `QICNBridgeTowerSixPredicates`,
+`QICNBridgeBidirectionalComplete`), elevando el paquete a **75 fuentes incluido
+el agregado, 925 teoremas/lemas públicos y 2,406 declaraciones públicas
+auditadas** bajo `{Classical.choice, Quot.sound, propext}`. La cobertura de los
+462 objetivos activos comprende **41 `EXACT_MATCH`**,
+**62 `FINITE_OR_PARTIAL_KERNEL`**, **343 `PENDING_MATHLIB`** y
+**16 `EMPIRICAL_OR_PROTOCOL_BOUNDED`**. La comprobación del paquete está en
 [la ejecución de Etapa 3A](rigid-identity-framework/docs/ai-platform-outputs/repair-plans/ETAPA3_MECANIZACION_QICNLEAN_2026-11-15/EJECUCION.md),
 [el dossier de desempate híbrido](rigid-identity-framework/docs/ai-platform-outputs/repair-plans/DESEMPATE_HIBRIDO_2026-11-18/EJECUCION.md),
-[el dossier de Frente B — B0](rigid-identity-framework/docs/ai-platform-outputs/repair-plans/FRENTE_B_MECANIZACION_LEAN_2026-11-23/B0/EJECUCION.md)
-y [el dossier de Frente B — B1](rigid-identity-framework/docs/ai-platform-outputs/repair-plans/FRENTE_B_MECANIZACION_LEAN_2026-11-23/B1/EJECUCION.md).
+[el dossier de Frente B — B0](rigid-identity-framework/docs/ai-platform-outputs/repair-plans/FRENTE_B_MECANIZACION_LEAN_2026-11-23/B0/EJECUCION.md),
+[el dossier de Frente B — B1](rigid-identity-framework/docs/ai-platform-outputs/repair-plans/FRENTE_B_MECANIZACION_LEAN_2026-11-23/B1/EJECUCION.md)
+y [el dossier de Frente B — B1c](rigid-identity-framework/docs/ai-platform-outputs/repair-plans/FRENTE_B_MECANIZACION_LEAN_2026-11-23/B1c/EJECUCION.md).
 
 El **Frente D** implementa medición operacional para seis invariantes,
 adjudicación reproducible en una campaña simulada y contratos causales

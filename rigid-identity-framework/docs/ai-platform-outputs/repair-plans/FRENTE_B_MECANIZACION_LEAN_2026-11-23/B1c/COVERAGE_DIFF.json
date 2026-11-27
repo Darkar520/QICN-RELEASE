@@ -1,0 +1,59 @@
+{
+  "wave": "Frente B - Mini-oleada B1c (Cierre 18/18 P0 Frente A en EXACT_MATCH)",
+  "generated_at": "2026-11-27T14:01:47.455697Z",
+  "branch": "codex/frente-b1c-cierre-exacto-p0",
+  "base_commit": "529b0c6",
+  "registry_sha256": "0f941adb51e8a2d8b5c8eb63a057ac902d5afa9a8b622b8d1f43999201a58600",
+  "target_count": 462,
+  "baseline_target_count": 419,
+  "counts_before_b1c": {
+    "EXACT_MATCH": 39,
+    "FINITE_OR_PARTIAL_KERNEL": 64,
+    "PENDING_MATHLIB": 343,
+    "EMPIRICAL_OR_PROTOCOL_BOUNDED": 16
+  },
+  "counts_after_b1c": {
+    "EXACT_MATCH": 41,
+    "FINITE_OR_PARTIAL_KERNEL": 62,
+    "PENDING_MATHLIB": 343,
+    "EMPIRICAL_OR_PROTOCOL_BOUNDED": 16
+  },
+  "delta": {
+    "EXACT_MATCH": 2,
+    "FINITE_OR_PARTIAL_KERNEL": -2,
+    "PENDING_MATHLIB": 0,
+    "EMPIRICAL_OR_PROTOCOL_BOUNDED": 0
+  },
+  "frente_a_p0_summary": {
+    "before": "16/18 EXACT_MATCH, 2/18 FINITE_OR_PARTIAL_KERNEL",
+    "after": "18/18 EXACT_MATCH, 0/18 FINITE_OR_PARTIAL_KERNEL"
+  },
+  "untouched_rows": 460,
+  "promoted_rows": [
+    {
+      "registry_id": "bridge:theorem:thm-sigma-equivariant-tower-realization",
+      "from": "FINITE_OR_PARTIAL_KERNEL",
+      "to": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_ANALYTIC_EXPLICIT_SCOPE",
+      "witness_count_total": 32,
+      "remaining_obligations_after": [],
+      "master_witness": {
+        "module": "QICNLean.QICNBridgeTowerSixPredicates",
+        "symbol": "QICNLean.BridgeTowerSixPredicates.sigma_equivariant_tower_realization_complete"
+      }
+    },
+    {
+      "registry_id": "paper9:theorem:thm-bridge-bidirectional-small-gain",
+      "from": "FINITE_OR_PARTIAL_KERNEL",
+      "to": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_ANALYTIC_EXPLICIT_SCOPE",
+      "witness_count_total": 27,
+      "remaining_obligations_after": [],
+      "master_witness": {
+        "module": "QICNLean.QICNBridgeBidirectionalComplete",
+        "symbol": "QICNLean.BridgeBidirectionalComplete.bridge_bidirectional_small_gain_complete"
+      }
+    }
+  ],
+  "external_support_certified": false
+}

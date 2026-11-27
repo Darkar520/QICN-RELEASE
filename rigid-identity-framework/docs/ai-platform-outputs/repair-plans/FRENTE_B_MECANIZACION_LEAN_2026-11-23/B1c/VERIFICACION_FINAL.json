@@ -1,0 +1,168 @@
+{
+  "wave": "Frente B - Mini-oleada B1c",
+  "generated_at": "2026-11-27T13:58:40.149510Z",
+  "branch": "codex/frente-b1c-cierre-exacto-p0",
+  "base_commit": "529b0c6",
+  "isolated_execution": {
+    "candidate_copy": "E:/QICN-PRESERVACION/2026-11-27-frente-b1c/candidate",
+    "temp_root": "E:/QICN-PRESERVACION/tmp-b1c",
+    "environment": "QICN_GOVERNANCE_BLINDED=true",
+    "excluded_directories": [
+      ".git",
+      ".lake",
+      ".cache",
+      "node_modules",
+      "__pycache__"
+    ]
+  },
+  "lean_kernel_summary": {
+    "lean_version": "Lean (version 4.31.0, x86_64-unknown-linux-gnu, commit 68218e876d2a38b1985b8590fff244a83c321783, Release)",
+    "fresh_object_root": "/mnt/qicn_lean_ext4/work_b1c/.cache/qicn-lean/kernel-objects-nu_nhhup",
+    "source_modules": 75,
+    "public_theorems_audited": 925,
+    "verify_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "public_declarations_enumerated": 2406,
+    "public_declarations_reports": 2406,
+    "public_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "disallowed_axioms": [],
+    "source_sha256_parity": "75/75"
+  },
+  "sha256_conservation": {
+    "frozen_files": "82/82 unchanged (0 changed, 0 missing)",
+    "tex_pdf_registry_files": "78/78 unchanged (0 changed, 0 missing)",
+    "front_d_files": "82/82 unchanged (0 changed, 0 missing)",
+    "lean_baseline_files": "71/72 unchanged (only rigid-identity-framework/lean/QICNLean.lean modified to append 3 B1c imports; 71/71 prior modules under QICNLean/ unchanged)"
+  },
+  "gates": [
+    {
+      "name": "root:verify-canonical-integrity",
+      "cwd": ".",
+      "command": "node scripts/verify-canonical-integrity.cjs",
+      "exit": 0,
+      "seconds": 0.17
+    },
+    {
+      "name": "root:verify-claim-registry",
+      "cwd": ".",
+      "command": "node scripts/verify-claim-registry.cjs",
+      "exit": 0,
+      "seconds": 0.12
+    },
+    {
+      "name": "root:verify-canonical-release",
+      "cwd": ".",
+      "command": "node scripts/verify-canonical-release.cjs",
+      "exit": 0,
+      "seconds": 1.03
+    },
+    {
+      "name": "inner:verify:lean:coverage",
+      "cwd": "rigid-identity-framework",
+      "command": "npm run verify:lean:coverage",
+      "exit": 0,
+      "seconds": 9.06
+    },
+    {
+      "name": "inner:verify:corpus-registry",
+      "cwd": "rigid-identity-framework",
+      "command": "npm run verify:corpus-registry",
+      "exit": 0,
+      "seconds": 1.16
+    },
+    {
+      "name": "inner:verify:macro-registry",
+      "cwd": "rigid-identity-framework",
+      "command": "npm run verify:macro-registry",
+      "exit": 0,
+      "seconds": 0.83
+    },
+    {
+      "name": "inner:verify:prediction-registry",
+      "cwd": "rigid-identity-framework",
+      "command": "npm run verify:prediction-registry",
+      "exit": 0,
+      "seconds": 0.8
+    },
+    {
+      "name": "inner:verify:preregistration-coverage",
+      "cwd": "rigid-identity-framework",
+      "command": "npm run verify:preregistration-coverage",
+      "exit": 0,
+      "seconds": 0.83
+    },
+    {
+      "name": "inner:lint:nonclaims",
+      "cwd": "rigid-identity-framework",
+      "command": "npm run lint:nonclaims",
+      "exit": 0,
+      "seconds": 2.25
+    },
+    {
+      "name": "inner:audit:semantic-inflation",
+      "cwd": "rigid-identity-framework",
+      "command": "npm run audit:semantic-inflation",
+      "exit": 0,
+      "seconds": 1.39
+    },
+    {
+      "name": "inner:verify:math",
+      "cwd": "rigid-identity-framework",
+      "command": "npm run verify:math",
+      "exit": 0,
+      "seconds": 165.88
+    },
+    {
+      "name": "inner:verify:prose",
+      "cwd": "rigid-identity-framework",
+      "command": "npm run verify:prose",
+      "exit": 0,
+      "seconds": 1.53
+    },
+    {
+      "name": "inner:test:front-d",
+      "cwd": "rigid-identity-framework",
+      "command": "npm run test:front-d",
+      "exit": 0,
+      "seconds": 1.12
+    },
+    {
+      "name": "inner:verify:campaign-schema",
+      "cwd": "rigid-identity-framework",
+      "command": "npm run verify:campaign-schema",
+      "exit": 0,
+      "seconds": 0.89
+    },
+    {
+      "name": "inner:verify:release",
+      "cwd": "rigid-identity-framework",
+      "command": "npm run verify:release",
+      "exit": 0,
+      "seconds": 27.19
+    }
+  ],
+  "all_gates_exit_zero": true,
+  "raw_adjudicator_verdicts": {
+    "v26": "INTERNAL_DIAGNOSTIC_PASS_SYNTHETIC_ONLY",
+    "v27": "BLOCKED_MULTIPLE_GATES",
+    "v28": "BLOCKED_MULTIPLE_GATES",
+    "v30": "BLOCKED_MULTIPLE_GATES",
+    "v31": "BLOCKED_FOUNDATION_FIRST_GATES"
+  },
+  "preserved_scientific_invariants": {
+    "cn3_erased_history": false,
+    "historical_H4_margin": -0.45,
+    "empirical_or_protocol_bounded_count": 16,
+    "verify_math_scripts_passed": "38/38",
+    "test_front_d_passed": "10/10",
+    "verify_release_passed": "6/6"
+  },
+  "external_support_certified": false
+}

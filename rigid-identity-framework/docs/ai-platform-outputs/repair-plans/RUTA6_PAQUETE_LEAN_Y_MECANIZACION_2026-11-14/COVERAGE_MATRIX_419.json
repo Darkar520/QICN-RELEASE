@@ -7,8 +7,8 @@
   "lean_version": "4.31.0",
   "classification_method": "Registry dependencies and typed topic obligations, plus explicit reviewed Lean links. Only adjudicated full source-equivalence annotations receive EXACT_MATCH. A link to a module proves component availability, not full manuscript coverage.",
   "counts": {
-    "EXACT_MATCH": 39,
-    "FINITE_OR_PARTIAL_KERNEL": 64,
+    "EXACT_MATCH": 41,
+    "FINITE_OR_PARTIAL_KERNEL": 62,
     "PENDING_MATHLIB": 343,
     "EMPIRICAL_OR_PROTOCOL_BOUNDED": 16
   },
@@ -4435,8 +4435,8 @@
     },
     {
       "registry_id": "bridge:theorem:thm-sigma-equivariant-tower-realization",
-      "classification": "FINITE_OR_PARTIAL_KERNEL",
-      "kernel_kind": "GENERAL_OR_FINITE_COMPONENTS_EXPLICIT_SCOPE",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_ANALYTIC_EXPLICIT_SCOPE",
       "lean_witnesses": [
         {
           "module": "QICNLean.QICNBridgeEquivariant",
@@ -4481,15 +4481,97 @@
         {
           "module": "QICNLean.QICNBridgeEquivariant",
           "symbol": "QICNLean.BridgeEquivariant.asymmetric_epoch_contraction_and_fragmentation_bounds"
+        },
+        {
+          "module": "QICNLean.QICNPaperVPredicates",
+          "symbol": "QICNLean.PaperVPredicates.hausdorffDist_eq_of_uniform_gap"
+        },
+        {
+          "module": "QICNLean.QICNPaperVPredicates",
+          "symbol": "QICNLean.PaperVPredicates.SatisfiesIint.deltaInt_lt_eStar"
+        },
+        {
+          "module": "QICNLean.QICNPaperVPredicates",
+          "symbol": "QICNLean.PaperVPredicates.SplitProductComparator.contradiction_of_both_factors_determine"
+        },
+        {
+          "module": "QICNLean.QICNPaperVPredicates",
+          "symbol": "QICNLean.PaperVPredicates.not_eventually_in_nullNbhd_of_one_step_exit"
+        },
+        {
+          "module": "QICNLean.QICNPaperVPredicates",
+          "symbol": "QICNLean.PaperVPredicates.cop_necessity_all_six"
+        },
+        {
+          "module": "QICNLean.QICNBridgeTowerSixPredicates",
+          "symbol": "QICNLean.BridgeTowerSixPredicates.isCompact_hilbBox"
+        },
+        {
+          "module": "QICNLean.QICNBridgeTowerSixPredicates",
+          "symbol": "QICNLean.BridgeTowerSixPredicates.ellFun_norm"
+        },
+        {
+          "module": "QICNLean.QICNBridgeTowerSixPredicates",
+          "symbol": "QICNLean.BridgeTowerSixPredicates.profile5_collapse_lower_bound"
+        },
+        {
+          "module": "QICNLean.QICNBridgeTowerSixPredicates",
+          "symbol": "QICNLean.BridgeTowerSixPredicates.asymCore_exact_equivariance"
+        },
+        {
+          "module": "QICNLean.QICNBridgeTowerSixPredicates",
+          "symbol": "QICNLean.BridgeTowerSixPredicates.asymCore_fibre_contraction"
+        },
+        {
+          "module": "QICNLean.QICNBridgeTowerSixPredicates",
+          "symbol": "QICNLean.BridgeTowerSixPredicates.asymCore_truncated_fibre_contraction"
+        },
+        {
+          "module": "QICNLean.QICNBridgeTowerSixPredicates",
+          "symbol": "QICNLean.BridgeTowerSixPredicates.asymSham_tendsto_fixed"
+        },
+        {
+          "module": "QICNLean.QICNBridgeTowerSixPredicates",
+          "symbol": "QICNLean.BridgeTowerSixPredicates.asymEpoch_split_lower_bound"
+        },
+        {
+          "module": "QICNLean.QICNBridgeTowerSixPredicates",
+          "symbol": "QICNLean.BridgeTowerSixPredicates.asymEpoch_satisfies_iper"
+        },
+        {
+          "module": "QICNLean.QICNBridgeTowerSixPredicates",
+          "symbol": "QICNLean.BridgeTowerSixPredicates.asymEpoch_satisfies_iri"
+        },
+        {
+          "module": "QICNLean.QICNBridgeTowerSixPredicates",
+          "symbol": "QICNLean.BridgeTowerSixPredicates.asymEpoch_satisfies_iint"
+        },
+        {
+          "module": "QICNLean.QICNBridgeTowerSixPredicates",
+          "symbol": "QICNLean.BridgeTowerSixPredicates.asymEpoch_satisfies_icont"
+        },
+        {
+          "module": "QICNLean.QICNBridgeTowerSixPredicates",
+          "symbol": "QICNLean.BridgeTowerSixPredicates.asymEpoch_satisfies_idiff"
+        },
+        {
+          "module": "QICNLean.QICNBridgeTowerSixPredicates",
+          "symbol": "QICNLean.BridgeTowerSixPredicates.asymEpoch_satisfies_ileg"
+        },
+        {
+          "module": "QICNLean.QICNBridgeTowerSixPredicates",
+          "symbol": "QICNLean.BridgeTowerSixPredicates.asymEpoch_satisfies_cop"
+        },
+        {
+          "module": "QICNLean.QICNBridgeTowerSixPredicates",
+          "symbol": "QICNLean.BridgeTowerSixPredicates.sigma_equivariant_tower_realization_complete"
         }
       ],
-      "fidelity_notes": "Proves the complete exact Sigma-equivariant writable tower realization (ternary code bi-Lipschitz bounds, exact equivariance at every depth d >= 7, projective compatibility and unique projective limit, fibre contraction L <= 9/16) AND the asymmetric Hilbert-prefix epoch plant realization (depth d >= 9, exact equivariance / epsilon_Sigma <= 3^{-d}, fibre contraction L <= 1/2, null-branch exit, and fragmentation upper bound <= 5/4). Conservatively kept in FINITE_OR_PARTIAL_KERNEL because the closing clause asserting that the epoch plant satisfies all six Paper V operational predicates (P1--P6) depends on formalizing Paper V's six predicate definitions (B2/B3).",
+      "fidelity_notes": "Complete 1:1 mechanization of every clause of thm:sigma-equivariant-tower-realization (paper_bridge_operational_subjecthood/main.tex, lines 345--428): (1) writable phase-code-memory tower (d >= 7): exact equivariance (epsilon_eq = 0), reconstruction bound epsilon_Sigma <= 3^{-d}, branch contraction L <= 9/16, projective compatibility across depths, and unique projective limit; (2) concrete asymmetric Hilbert-prefix epoch plant on the infinite-dimensional Hilbert space ell^2(N) (+) ell^2(N) with true operator norm ||ell|| = sqrt(3/2) < 2, compact Hilbert cube Q, index-dependent T_b (17/64 vs 15/64), and arbitrary exogenous v in Q (d >= 9): exact equivariance (epsilon_eq = 0), epsilon_Sigma <= 3^{-d}, and fibre contraction L <= 1/2 on every common 9-bit prefix; (3) complete verification of all six Paper V operational predicates (P1--P6, C_op) on the same asymmetric epoch plant via QICNPaperVPredicates + QICNBridgeTowerSixPredicates, including universal split-product infimum 1/384 <= e_* <= 3/128 (strict certificate delta_int = 1/512 < e_*), exact Hausdorff presentation gap 1/16, epoch fragmentation bound <= 5/4 in the original regime metric, dynamic null-neighborhood non-attraction, and L1--L6 legibility with threshold 1/2. No empirical or external validation is inferred (external_support_certified=false).",
       "candidate_mathlib_modules": [],
       "topic": "projective-topology",
       "priority": 0,
-      "remaining_obligations": [
-        "Formalize Paper V's six operational predicates (P1--P6) and prove that the asymmetric Hilbert-prefix epoch plant satisfies P1--P6 (downstream B2/B3 scope)."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": [],
       "type": "theorem",
       "paper": "bridge",
@@ -18478,8 +18560,8 @@
     },
     {
       "registry_id": "paper9:theorem:thm-bridge-bidirectional-small-gain",
-      "classification": "FINITE_OR_PARTIAL_KERNEL",
-      "kernel_kind": "GENERAL_OR_FINITE_COMPONENTS_EXPLICIT_SCOPE",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_ANALYTIC_EXPLICIT_SCOPE",
       "lean_witnesses": [
         {
           "module": "QICNLean.QICNBridgeBidirectional",
@@ -18512,15 +18594,89 @@
         {
           "module": "QICNLean.QICNBridgeBidirectional",
           "symbol": "QICNLean.BridgeBidirectional.bidirectional_global_certificate_constants"
+        },
+        {
+          "module": "QICNLean.QICNPaperVPredicates",
+          "symbol": "QICNLean.PaperVPredicates.SatisfiesIint.deltaInt_lt_eStar"
+        },
+        {
+          "module": "QICNLean.QICNPaperVPredicates",
+          "symbol": "QICNLean.PaperVPredicates.SplitProductComparator.contradiction_of_both_factors_determine"
+        },
+        {
+          "module": "QICNLean.QICNPaperVPredicates",
+          "symbol": "QICNLean.PaperVPredicates.cop_necessity_all_six"
+        },
+        {
+          "module": "QICNLean.QICNBridgeBidirectionalComplete",
+          "symbol": "QICNLean.BridgeBidirectionalComplete.isCompact_portCube"
+        },
+        {
+          "module": "QICNLean.QICNBridgeBidirectionalComplete",
+          "symbol": "QICNLean.BridgeBidirectionalComplete.isCompact_biSupport"
+        },
+        {
+          "module": "QICNLean.QICNBridgeBidirectionalComplete",
+          "symbol": "QICNLean.BridgeBidirectionalComplete.nominalPortStep_bounds"
+        },
+        {
+          "module": "QICNLean.QICNBridgeBidirectionalComplete",
+          "symbol": "QICNLean.BridgeBidirectionalComplete.biStep_support_invariance_and_totality"
+        },
+        {
+          "module": "QICNLean.QICNBridgeBidirectionalComplete",
+          "symbol": "QICNLean.BridgeBidirectionalComplete.nominalPortStep_lipschitz_perturbed"
+        },
+        {
+          "module": "QICNLean.QICNBridgeBidirectionalComplete",
+          "symbol": "QICNLean.BridgeBidirectionalComplete.biCoreStep_one_step_small_gain"
+        },
+        {
+          "module": "QICNLean.QICNBridgeBidirectionalComplete",
+          "symbol": "QICNLean.BridgeBidirectionalComplete.biCore_iterated_small_gain_concrete"
+        },
+        {
+          "module": "QICNLean.QICNBridgeBidirectionalComplete",
+          "symbol": "QICNLean.BridgeBidirectionalComplete.biSystem_split_lower_bound"
+        },
+        {
+          "module": "QICNLean.QICNBridgeBidirectionalComplete",
+          "symbol": "QICNLean.BridgeBidirectionalComplete.biSystem_satisfies_iper"
+        },
+        {
+          "module": "QICNLean.QICNBridgeBidirectionalComplete",
+          "symbol": "QICNLean.BridgeBidirectionalComplete.biSystem_satisfies_iri"
+        },
+        {
+          "module": "QICNLean.QICNBridgeBidirectionalComplete",
+          "symbol": "QICNLean.BridgeBidirectionalComplete.biSystem_satisfies_iint"
+        },
+        {
+          "module": "QICNLean.QICNBridgeBidirectionalComplete",
+          "symbol": "QICNLean.BridgeBidirectionalComplete.biSystem_satisfies_icont"
+        },
+        {
+          "module": "QICNLean.QICNBridgeBidirectionalComplete",
+          "symbol": "QICNLean.BridgeBidirectionalComplete.biSystem_satisfies_idiff"
+        },
+        {
+          "module": "QICNLean.QICNBridgeBidirectionalComplete",
+          "symbol": "QICNLean.BridgeBidirectionalComplete.biSystem_satisfies_ileg"
+        },
+        {
+          "module": "QICNLean.QICNBridgeBidirectionalComplete",
+          "symbol": "QICNLean.BridgeBidirectionalComplete.biSystem_satisfies_cop"
+        },
+        {
+          "module": "QICNLean.QICNBridgeBidirectionalComplete",
+          "symbol": "QICNLean.BridgeBidirectionalComplete.bridge_bidirectional_small_gain_complete"
         }
       ],
-      "fidelity_notes": "Proves support invariance on A_bi, the exact 2x2 bidirectional gain matrix M_bi with weighted row sum Q = 109/128 < 7/8 < 1, one-step and iterated fibre small-gain contraction under world/core disturbances, exact cancellation of additive world feedback in the signed phase contrast, core split-error lower bound, port-feedback washout contrast bound, and exact global operational certificate constants (1/39366 and 1/78732). Conservatively kept in FINITE_OR_PARTIAL_KERNEL because linking to Paper V's six operational predicates and proving the global infimum e_* >= 1/39366 over all continuous split-product encodings H requires downstream Paper V/IX formalization (B2/B3).",
+      "fidelity_notes": "Complete 1:1 mechanization of every clause of thm:bridge-bidirectional-small-gain (paper9_phenomenal_bridge_organization/main.tex, lines 2180--2335) for ALL gain pairs 0 <= epsilon_fb <= 1/128 and 0 <= eta_theta <= 1/64 (including strictly positive active gains): (1) direct derivation from the structural quartic port equations (L_0 = (I+J)/2, Q, R in {I, Q_+}, alpha=1/8, beta=h=1/4, chi=kappa=eta=1/8, zeta=1/128) of compact support invariance on A_bi = A x [-1,1]^4 (497/512 < 1, 3/4 < 1, |z_2^self| < 1/4) and ambient totality on X_bi = X x [-2,2]^4 (115/64 < 2); (2) full verification of all six Paper V operational predicates (P1--P6, C_op) on A_bi, including active-gain exponential sham convergence, exact Hausdorff gap 1/16, regime step bound <= 2/3 < 3/4, null-neighborhood non-attraction, and L1--L6 legibility; (3) genuine universal (forall) split-product infimum e_* >= 1/39366 over all 7 fixed channels WITH active feedback gains (Case 1 signed D_{0,+/-1,0} world-feedback cancellation; Case 2 six-step washout + active eta_theta drift <= 1/160), constructive sector non-emptiness (e_* <= 1/2), and strict certificate delta_int = 1/78732 < e_*; (4) exact coupled small-gain matrix M_bi = [[1/2, 4 epsilon_fb], [2 eta_theta, 105/128]] with row sums <= Q = 109/128 < 7/8 and concrete iterated perturbation inequality D_n <= Q^n D_0 + sum_{j=0}^{n-1} Q^{n-1-j} delta_j on common discrete D-command trajectories. No empirical or external validation is inferred (external_support_certified=false).",
       "candidate_mathlib_modules": [],
       "topic": "certificate-model",
       "priority": 0,
-      "remaining_obligations": [
-        "Link the bidirectional plant to formal definitions of Paper V's six operational predicates (P1--P6) and prove the global infimum e_* >= 1/39366 over all continuous split-product encodings H (downstream B2/B3 scope)."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": [],
       "type": "theorem",
       "paper": "paper9",
@@ -18771,5 +18927,5 @@
   "baseline_target_count": 419,
   "target_count": 462,
   "source_base_revision": "5aa5da2b64fc30265f88b8aeaa4c5b443c221df9",
-  "note": "Frente B Oleada B1 (72 Lean 4.31.0 sources including QICNLean.lean; 799 public theorems/lemmas and 1770 public declarations audited under {propext, Classical.choice, Quot.sound}). Conservative 1:1 semantic review of the 18 Frente A P0 targets promotes 16 to EXACT_MATCH and 2 to FINITE_OR_PARTIAL_KERNEL across 462 active targets; external_support_certified=false."
+  "note": "Frente B Mini-oleada B1c (75 Lean 4.31.0 sources including QICNLean.lean; 925 public theorems/lemmas and 2406 public declarations audited under {propext, Classical.choice, Quot.sound}). Conservative 1:1 semantic review closes the final 2 Frente A P0 targets (18/18 Frente A P0 EXACT_MATCH) across 462 active targets (41 EXACT_MATCH, 62 FINITE_OR_PARTIAL_KERNEL, 343 PENDING_MATHLIB, 16 EMPIRICAL_OR_PROTOCOL_BOUNDED); external_support_certified=false."
 }

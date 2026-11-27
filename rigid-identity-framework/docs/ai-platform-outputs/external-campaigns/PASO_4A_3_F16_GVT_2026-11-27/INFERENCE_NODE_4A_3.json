@@ -1,0 +1,96 @@
+{
+  "schema": "qicn.paso4a-node-inference.v1",
+  "campaign_id": "PASO_4A_3_F16_GVT_2026-11-27",
+  "evidence_scope": "external_benchmark_empirical_evaluation_uncertified",
+  "external_support_certified": false,
+  "alpha_family": 0.05,
+  "alpha_spent": 0.05,
+  "instrument_noise_nrmse": 0.028804384277993318,
+  "cn3_cable_cut_sham": "NOT_EXERCISED_IN_4A",
+  "contrasts": {
+    "H2a_nonlinear_vs_linear_pooled": {
+      "blocks": 6,
+      "alpha": 0.017,
+      "mean_delta": 0.12262478758033674,
+      "wins": 6,
+      "win_rate_clopper_pearson": {
+        "estimate": 1,
+        "lower": 0.4517551937674512,
+        "upper": 1
+      },
+      "hoeffding_independent_blocks": {
+        "estimate": 0.12262478758033674,
+        "lower": -1,
+        "upper": 1,
+        "samplingRadius": 1.260646542517749,
+        "blocks": 6,
+        "method": "hoeffding_bonferroni_independent_blocks_arbitrary_within_block_dependence",
+        "noise_penalty_2eps": 0.057608768555986636,
+        "lower_net_noise": -1,
+        "upper_net_noise": 1
+      },
+      "p_value_one_sided": 0.015625,
+      "meets_sign_test": true,
+      "meets_2eps_noise_floor": true,
+      "meets_win_majority": true,
+      "hoeffding_lower_net_noise_positive": false,
+      "verdict": "SUPPORTS_WITHIN_BENCHMARK_SCOPE_EXACT_SIGN_HOEFFDING_UNDERPOWERED"
+    },
+    "H2b_nonlinear_vs_linear_balanced": {
+      "blocks": 6,
+      "alpha": 0.017,
+      "mean_delta": 0.12055539353714835,
+      "wins": 6,
+      "win_rate_clopper_pearson": {
+        "estimate": 1,
+        "lower": 0.4517551937674512,
+        "upper": 1
+      },
+      "hoeffding_independent_blocks": {
+        "estimate": 0.12055539353714835,
+        "lower": -1,
+        "upper": 1,
+        "samplingRadius": 1.260646542517749,
+        "blocks": 6,
+        "method": "hoeffding_bonferroni_independent_blocks_arbitrary_within_block_dependence",
+        "noise_penalty_2eps": 0.057608768555986636,
+        "lower_net_noise": -1,
+        "upper_net_noise": 1
+      },
+      "p_value_one_sided": 0.015625,
+      "meets_sign_test": true,
+      "meets_2eps_noise_floor": true,
+      "meets_win_majority": true,
+      "hoeffding_lower_net_noise_positive": false,
+      "verdict": "SUPPORTS_WITHIN_BENCHMARK_SCOPE_EXACT_SIGN_HOEFFDING_UNDERPOWERED"
+    },
+    "H1_coupled_sensors_vs_independent_siso": {
+      "blocks": 6,
+      "alpha": 0.016,
+      "mean_delta": 3.580417147361512,
+      "wins": 6,
+      "win_rate_clopper_pearson": {
+        "estimate": 1,
+        "lower": 0.44721359549995787,
+        "upper": 1
+      },
+      "hoeffding_independent_blocks": {
+        "estimate": 0.9999999999999999,
+        "lower": -0.2686362411795199,
+        "upper": 1,
+        "samplingRadius": 1.2686362411795198,
+        "blocks": 6,
+        "method": "hoeffding_bonferroni_independent_blocks_arbitrary_within_block_dependence",
+        "noise_penalty_2eps": 0.057608768555986636,
+        "lower_net_noise": -0.3262450097355065,
+        "upper_net_noise": 1
+      },
+      "p_value_one_sided": 0.015625,
+      "meets_sign_test": true,
+      "meets_2eps_noise_floor": true,
+      "meets_win_majority": true,
+      "hoeffding_lower_net_noise_positive": false,
+      "verdict": "SUPPORTS_WITHIN_BENCHMARK_SCOPE_EXACT_SIGN_HOEFFDING_UNDERPOWERED"
+    }
+  }
+}

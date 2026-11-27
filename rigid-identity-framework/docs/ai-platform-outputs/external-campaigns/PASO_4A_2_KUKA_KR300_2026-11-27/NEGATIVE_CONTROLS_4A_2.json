@@ -1,0 +1,37 @@
+{
+  "schema": "qicn.paso4a-negative-controls.v1",
+  "campaign_id": "PASO_4A_2_KUKA_KR300_2026-11-27",
+  "blind_holdout_accessed": false,
+  "external_support_certified": false,
+  "all_controls_passed": true,
+  "controls_passed": 4,
+  "controls_total": 4,
+  "controls": [
+    {
+      "control_id": "NC-1_SYNTHETIC_DECOUPLED_CONTROL",
+      "pass": true,
+      "mean_delta_diag_minus_coupled": -0.0002650068354153312,
+      "p_value_one_sided": 1.0
+    },
+    {
+      "control_id": "NC-2_EQUAL_REPLICA_CONTROL",
+      "pass": true,
+      "max_abs_diff_nm": 0.0,
+      "scope": "kuka_design_pool_only_0..35"
+    },
+    {
+      "control_id": "NC-3_INPUT_PERMUTED_SHAM",
+      "pass": true,
+      "matched_input_variance_ratio": 0.8773668911952163,
+      "permuted_sham_variance_ratio": -0.6379683871664099,
+      "scope": "kuka_design_pool_only_0..35"
+    },
+    {
+      "control_id": "NC-4_TAMPER_DIGEST_CONTROL",
+      "pass": true,
+      "tamper_rejected": true,
+      "rejection_message": "SHA-256 tamper/mismatch on repo:rigid-identity-framework/docs/ai-platform-outputs/external-campaigns/PASO_4A_2_KUKA_KR300_2026-11-27/PRERREGISTRO_4A_2_KUKA_KR300.md: expected=0231528012130015955f0051395e3868389cba8512c4999f68e82fe568fd919e actual=e231528012130015955f0051395e3868389cba8512c4999f68e82fe568fd919e",
+      "clean_manifest_verified_files": 7
+    }
+  ]
+}

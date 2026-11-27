@@ -1,0 +1,3026 @@
+{
+  "schema": "qicn.paso4a-campaign-result.v1",
+  "campaign_id": "PASO_4A_1_CUBESPEC_FSM_2026-11-27",
+  "benchmark": {
+    "name": "CubeSpec Fine Steering Mirror (FSM)",
+    "source_repo": "https://github.com/merijnfloren/fsm-benchmark-data",
+    "source_commit": "9389f33c0ee83d549c8c3a82fcb330ca706ab9e0",
+    "archive_rel": "fsm-benchmark-data/data/combined_data.npz",
+    "archive_sha256": "bdf6004da1342a8746e51580a57b5ddb8ac400ac5caa48368719c33cbb0ef505",
+    "fs_hz": 6400.0,
+    "n_samples": 8192,
+    "n_init": 100,
+    "n_train_trajectories": 36,
+    "n_test_independent_blocks": 9,
+    "periods_per_block": 2
+  },
+  "governance": {
+    "evidence_scope": "external_benchmark_empirical_evaluation_uncertified",
+    "external_support_certified": false,
+    "cn3_cable_cut_sham": "NOT_EXERCISED_IN_4A",
+    "legacy_adjudicator_verdicts_unchanged": {
+      "v26": "INTERNAL_DIAGNOSTIC_PASS_SYNTHETIC_ONLY",
+      "v27": "BLOCKED_MULTIPLE_GATES",
+      "v28": "BLOCKED_MULTIPLE_GATES",
+      "v30": "BLOCKED_MULTIPLE_GATES",
+      "v31": "BLOCKED_FOUNDATION_FIRST_GATES",
+      "cn3_erased_history": false,
+      "H4": -0.45,
+      "empirical_or_protocol_bounded_targets": 16
+    },
+    "freeze_receipt": {
+      "campaign_id": "PASO_4A_1_CUBESPEC_FSM_2026-11-27",
+      "manifest_sha256": "7173f441f3c6cfbe30bfe0a398d65b71876172ee82f4e1e5ca9515d4ce520b82",
+      "verified_files": 6,
+      "checks": [
+        {
+          "scope": "repo",
+          "path": "rigid-identity-framework/docs/ai-platform-outputs/external-campaigns/PASO_4A_1_CUBESPEC_FSM_2026-11-27/PRERREGISTRO_4A_1_CUBESPEC_FSM.md",
+          "sha256": "40d85592be75301f328eb9d47bd5b31df548e952f3fc445c461507740db90a1a",
+          "match": true
+        },
+        {
+          "scope": "repo",
+          "path": "rigid-identity-framework/scripts/external/paso4a_core.py",
+          "sha256": "be18df6caf1473e31f952d93dbc291295b0369462cdab99d3486dd2a644366d9",
+          "match": true
+        },
+        {
+          "scope": "repo",
+          "path": "rigid-identity-framework/scripts/external/evaluate-paso4a-inference.cjs",
+          "sha256": "7b2f88f4190e1ea8c46ffa346bde75884fcbc730aedec5efe8e5951368720eba",
+          "match": true
+        },
+        {
+          "scope": "repo",
+          "path": "rigid-identity-framework/scripts/external/run_paso4a_cubespec_fsm.py",
+          "sha256": "b9994fdfd6a4c17dd3d40b3ba3d90808875da7b2a7e5054206cf60cf10e970cc",
+          "match": true
+        },
+        {
+          "scope": "repo",
+          "path": "rigid-identity-framework/scripts/external/test_paso4a_negative_controls.py",
+          "sha256": "2ce8338c4e11add8585e2697461fc2d6acae2d135f555ddcb7b8699e29d4d95c",
+          "match": true
+        },
+        {
+          "scope": "external_data",
+          "path": "fsm-benchmark-data/data/combined_data.npz",
+          "sha256": "bdf6004da1342a8746e51580a57b5ddb8ac400ac5caa48368719c33cbb0ef505",
+          "match": true
+        }
+      ],
+      "all_verified": true
+    }
+  },
+  "frozen_config": {
+    "q_subspace": 50,
+    "nx_total": 36,
+    "nx_per_channel_factorized": 12,
+    "lure_radii_y": [
+      0.15,
+      0.45,
+      1.0,
+      2.0
+    ],
+    "lure_gamma_env": 0.02,
+    "lure_env_clip": 9.0,
+    "lure_lam_rel": 0.003,
+    "arx_na": 24,
+    "arx_nb": 24,
+    "arx_lam_rel": 0.0001,
+    "alpha_family": 0.05,
+    "alpha_splits": {
+      "H1_I_int_vs_best_bipartition": 0.02,
+      "H2a_nonlinear_vs_linear_pooled": 0.015,
+      "H2b_nonlinear_vs_linear_balanced": 0.015
+    },
+    "bipartitions": {
+      "FACTORIZED_BIPARTITION_0": [
+        [
+          0
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "FACTORIZED_BIPARTITION_1": [
+        [
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "FACTORIZED_BIPARTITION_2": [
+        [
+          2
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "FACTORIZED_DIAGONAL": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ]
+      ]
+    }
+  },
+  "empirical_noise_floor": {
+    "source": "train_only_P2_period_repeatability",
+    "per_level": {
+      "100mV": {
+        "noise_rms_um_by_channel": [
+          0.03998809082193655,
+          0.05380457452460397,
+          0.03965522511720935
+        ],
+        "noise_rms_um_mean": 0.044482630154583286,
+        "signal_std_um_by_channel": [
+          1.2285690747052225,
+          1.3401964826052206,
+          1.4986225402600568
+        ],
+        "noise_nrmse_by_channel": [
+          0.032548508378766675,
+          0.04014678088097407,
+          0.026461116159595434
+        ],
+        "noise_nrmse_mean": 0.03305213513977873
+      },
+      "200mV": {
+        "noise_rms_um_by_channel": [
+          0.021724881146844656,
+          0.03823930175844104,
+          0.02369433712561413
+        ],
+        "noise_rms_um_mean": 0.027886173343633275,
+        "signal_std_um_by_channel": [
+          2.455418828648777,
+          2.6747392549710765,
+          2.9775747888794486
+        ],
+        "noise_nrmse_by_channel": [
+          0.008847729313373357,
+          0.01429645962213784,
+          0.007957595965047455
+        ],
+        "noise_nrmse_mean": 0.010367261633519552
+      },
+      "300mV": {
+        "noise_rms_um_by_channel": [
+          0.024751824379858227,
+          0.041159747002757346,
+          0.026838174150175358
+        ],
+        "noise_rms_um_mean": 0.030916581844263647,
+        "signal_std_um_by_channel": [
+          3.665473479333708,
+          3.969862901702136,
+          4.467491593469698
+        ],
+        "noise_nrmse_by_channel": [
+          0.006752694984539213,
+          0.010368052505064977,
+          0.006007436967403751
+        ],
+        "noise_nrmse_mean": 0.0077093948190026474
+      }
+    },
+    "mean_nrmse_floor": 0.017042930530766973,
+    "max_level_nrmse_floor": 0.03305213513977873
+  },
+  "contraction_certificates": {
+    "QICN_BIDIR_LURE_linear_backbone": {
+      "nx": 36,
+      "rho": 0.9933463778001932,
+      "strictly_contractive": true,
+      "q_lyapunov": 0.9981420251868525,
+      "lyapunov_cond": 269.3426899919814,
+      "lyapunov_residual_rel": 8.619060036498914e-16
+    },
+    "RIVAL_LINEAR_BALANCED_backbone": {
+      "nx": 36,
+      "rho": 0.9931088646510962,
+      "strictly_contractive": true,
+      "q_lyapunov": 0.9982215700395242,
+      "lyapunov_cond": 280.4956292761866,
+      "lyapunov_residual_rel": 1.0423612438159867e-15
+    },
+    "RIVAL_ARX_MIMO": {
+      "rho": 0.6034486572634187,
+      "strictly_stable": true,
+      "n_params": 444
+    },
+    "QICN_LURE_feedback_port": {
+      "y_scale": 2.918160849726192e-06,
+      "radii_y": [
+        0.15,
+        0.45,
+        1.0,
+        2.0
+      ],
+      "gamma_env": 0.02,
+      "env_clip": 9.0,
+      "lam_rel": 0.003,
+      "n_params_fb": 90,
+      "gram_diag_scale": 0.0004236037169886666,
+      "k_fb_frobenius_norm": 0.0616061291589106
+    },
+    "factorized_subsystems": {
+      "FACTORIZED_BIPARTITION_0": [
+        {
+          "channels": [
+            0
+          ],
+          "contraction": {
+            "nx": 12,
+            "rho": 0.9901636061509538,
+            "strictly_contractive": true,
+            "q_lyapunov": 0.992578587669927,
+            "lyapunov_cond": 5.801080218509308,
+            "lyapunov_residual_rel": 1.6961445225757046e-15
+          }
+        },
+        {
+          "channels": [
+            1,
+            2
+          ],
+          "contraction": {
+            "nx": 24,
+            "rho": 0.9926854942864751,
+            "strictly_contractive": true,
+            "q_lyapunov": 0.9975403508992632,
+            "lyapunov_cond": 33.02391849419343,
+            "lyapunov_residual_rel": 1.1095985872631546e-15
+          }
+        }
+      ],
+      "FACTORIZED_BIPARTITION_1": [
+        {
+          "channels": [
+            1
+          ],
+          "contraction": {
+            "nx": 12,
+            "rho": 0.9892794645085831,
+            "strictly_contractive": true,
+            "q_lyapunov": 0.9961697535718144,
+            "lyapunov_cond": 16.980308838978385,
+            "lyapunov_residual_rel": 6.637756742554484e-16
+          }
+        },
+        {
+          "channels": [
+            0,
+            2
+          ],
+          "contraction": {
+            "nx": 24,
+            "rho": 0.9926080311812019,
+            "strictly_contractive": true,
+            "q_lyapunov": 0.9976037697861503,
+            "lyapunov_cond": 60.13435108869379,
+            "lyapunov_residual_rel": 1.2510339596253666e-15
+          }
+        }
+      ],
+      "FACTORIZED_BIPARTITION_2": [
+        {
+          "channels": [
+            2
+          ],
+          "contraction": {
+            "nx": 12,
+            "rho": 0.9882697690140463,
+            "strictly_contractive": true,
+            "q_lyapunov": 0.9954736545986117,
+            "lyapunov_cond": 10.614426257278883,
+            "lyapunov_residual_rel": 5.84161823640886e-16
+          }
+        },
+        {
+          "channels": [
+            0,
+            1
+          ],
+          "contraction": {
+            "nx": 24,
+            "rho": 0.9921980551513163,
+            "strictly_contractive": true,
+            "q_lyapunov": 0.9968366539699711,
+            "lyapunov_cond": 50.76985814125671,
+            "lyapunov_residual_rel": 1.1930883371557533e-15
+          }
+        }
+      ],
+      "FACTORIZED_DIAGONAL": [
+        {
+          "channels": [
+            0
+          ],
+          "contraction": {
+            "nx": 12,
+            "rho": 0.9901636061509538,
+            "strictly_contractive": true,
+            "q_lyapunov": 0.992578587669927,
+            "lyapunov_cond": 5.801080218509308,
+            "lyapunov_residual_rel": 1.6961445225757046e-15
+          }
+        },
+        {
+          "channels": [
+            1
+          ],
+          "contraction": {
+            "nx": 12,
+            "rho": 0.9892794645085831,
+            "strictly_contractive": true,
+            "q_lyapunov": 0.9961697535718144,
+            "lyapunov_cond": 16.980308838978385,
+            "lyapunov_residual_rel": 6.637756742554484e-16
+          }
+        },
+        {
+          "channels": [
+            2
+          ],
+          "contraction": {
+            "nx": 12,
+            "rho": 0.9882697690140463,
+            "strictly_contractive": true,
+            "q_lyapunov": 0.9954736545986117,
+            "lyapunov_cond": 10.614426257278883,
+            "lyapunov_residual_rel": 5.84161823640886e-16
+          }
+        }
+      ]
+    }
+  },
+  "rollout_stability": {
+    "QICN_BIDIR_LURE": true,
+    "EQUAL_REPLICA": true,
+    "RIVAL_LINEAR_POOLED": true,
+    "RIVAL_LINEAR_BALANCED": true,
+    "RIVAL_ARX_MIMO": true,
+    "FACTORIZED_BIPARTITION_0": true,
+    "FACTORIZED_BIPARTITION_1": true,
+    "FACTORIZED_BIPARTITION_2": true,
+    "FACTORIZED_DIAGONAL": true,
+    "NULL_MEAN": true
+  },
+  "variance_ratios": {
+    "QICN_BIDIR_LURE": 0.9941411303689417,
+    "EQUAL_REPLICA": 0.9941411303689417,
+    "RIVAL_LINEAR_POOLED": 0.9877344306631801,
+    "RIVAL_LINEAR_BALANCED": 0.9788440757654305,
+    "RIVAL_ARX_MIMO": 0.49143723129085537,
+    "FACTORIZED_BIPARTITION_0": 0.5640190982145461,
+    "FACTORIZED_BIPARTITION_1": 0.5328420072145501,
+    "FACTORIZED_BIPARTITION_2": 0.41668525034995474,
+    "FACTORIZED_DIAGONAL": 0.3010736948847611,
+    "NULL_MEAN": 0.0
+  },
+  "model_scores": {
+    "QICN_BIDIR_LURE": {
+      "n_blocks": 9,
+      "overall_rmse_um_mean": 0.22038371697438253,
+      "overall_nrmse_mean": 0.09900812472275598,
+      "overall_r2_mean": 0.987857822049773,
+      "by_level": {
+        "100mV": {
+          "n_blocks": 3,
+          "rmse_um_mean": 0.22405522547158696,
+          "rmse_um_by_channel": [
+            0.1879487852120091,
+            0.239442520724837,
+            0.24477437047791473
+          ],
+          "nrmse_mean": 0.16523383155385485,
+          "nrmse_by_channel": [
+            0.15273153770616218,
+            0.17908736767717612,
+            0.16388258927822622
+          ],
+          "r2_mean": 0.9724097171029132
+        },
+        "200mV": {
+          "n_blocks": 3,
+          "rmse_um_mean": 0.1917530862980317,
+          "rmse_um_by_channel": [
+            0.1596239626235585,
+            0.2121044814944295,
+            0.20353081477610704
+          ],
+          "nrmse_mean": 0.07087361297236378,
+          "nrmse_by_channel": [
+            0.0648196253881602,
+            0.07944144852617045,
+            0.06835976500276066
+          ],
+          "r2_mean": 0.9949266142330547
+        },
+        "300mV": {
+          "n_blocks": 3,
+          "rmse_um_mean": 0.24534283915352897,
+          "rmse_um_by_channel": [
+            0.19960306069544165,
+            0.2855285746005735,
+            0.2508968821645718
+          ],
+          "nrmse_mean": 0.06091692964204933,
+          "nrmse_by_channel": [
+            0.054570223715078546,
+            0.07199631063679218,
+            0.05618425457427725
+          ],
+          "r2_mean": 0.9962371348133514
+        }
+      },
+      "per_block": [
+        {
+          "block_id": "100mV_R1",
+          "level": "100mV",
+          "realization": 1,
+          "rmse_um_mean": 0.2236286117377272,
+          "rmse_um_by_channel": [
+            0.18511951920320102,
+            0.24408835857518477,
+            0.24167795743479578
+          ],
+          "nrmse_mean": 0.16363509422466968,
+          "nrmse_by_channel": [
+            0.14887630891009915,
+            0.1809499538170931,
+            0.16107901994681678
+          ],
+          "r2_block": 0.9728875853964765
+        },
+        {
+          "block_id": "100mV_R2",
+          "level": "100mV",
+          "realization": 2,
+          "rmse_um_mean": 0.2213842422153914,
+          "rmse_um_by_channel": [
+            0.1849559387325157,
+            0.23506975131287738,
+            0.2441270366007811
+          ],
+          "nrmse_mean": 0.1634658215575116,
+          "nrmse_by_channel": [
+            0.15145837467381468,
+            0.17647913495532047,
+            0.16245995504339966
+          ],
+          "r2_block": 0.9730061055458309
+        },
+        {
+          "block_id": "100mV_R3",
+          "level": "100mV",
+          "realization": 3,
+          "rmse_um_mean": 0.22715282246164226,
+          "rmse_um_by_channel": [
+            0.1937708977003107,
+            0.23916945228644879,
+            0.24851811739816732
+          ],
+          "nrmse_mean": 0.16860057887938326,
+          "nrmse_by_channel": [
+            0.15785992953457278,
+            0.1798330142591148,
+            0.16810879284446223
+          ],
+          "r2_block": 0.9713354603664326
+        },
+        {
+          "block_id": "200mV_R1",
+          "level": "200mV",
+          "realization": 1,
+          "rmse_um_mean": 0.19352135693355157,
+          "rmse_um_by_channel": [
+            0.16061375308033654,
+            0.2151983258772056,
+            0.2047519918431126
+          ],
+          "nrmse_mean": 0.07069607488683634,
+          "nrmse_by_channel": [
+            0.06435034299350464,
+            0.08024496704492676,
+            0.06749291462207763
+          ],
+          "r2_block": 0.9949583366361762
+        },
+        {
+          "block_id": "200mV_R2",
+          "level": "200mV",
+          "realization": 2,
+          "rmse_um_mean": 0.18947594064788217,
+          "rmse_um_by_channel": [
+            0.15759632857580108,
+            0.20937046873283538,
+            0.20146102463500998
+          ],
+          "nrmse_mean": 0.0702890963642253,
+          "nrmse_by_channel": [
+            0.06424408494652177,
+            0.07770030790105256,
+            0.06892289624510156
+          ],
+          "r2_block": 0.9949913581219558
+        },
+        {
+          "block_id": "200mV_R3",
+          "level": "200mV",
+          "realization": 3,
+          "rmse_um_mean": 0.19226196131266135,
+          "rmse_um_by_channel": [
+            0.16066180621453785,
+            0.21174464987324754,
+            0.20437942785019858
+          ],
+          "nrmse_mean": 0.07163566766602968,
+          "nrmse_by_channel": [
+            0.0658644482244542,
+            0.08037907063253202,
+            0.0686634841411028
+          ],
+          "r2_block": 0.9948301479410323
+        },
+        {
+          "block_id": "300mV_R1",
+          "level": "300mV",
+          "realization": 1,
+          "rmse_um_mean": 0.2387314584586718,
+          "rmse_um_by_channel": [
+            0.1950054850512391,
+            0.2782278361123701,
+            0.2429610542124062
+          ],
+          "nrmse_mean": 0.05925768951703181,
+          "nrmse_by_channel": [
+            0.05325676923915988,
+            0.07040482192250508,
+            0.05411147738943045
+          ],
+          "r2_block": 0.9964496712122495
+        },
+        {
+          "block_id": "300mV_R2",
+          "level": "300mV",
+          "realization": 2,
+          "rmse_um_mean": 0.24526557026033904,
+          "rmse_um_by_channel": [
+            0.1986067883957192,
+            0.2885808275738979,
+            0.24860909481140003
+          ],
+          "nrmse_mean": 0.06067114140430724,
+          "nrmse_by_channel": [
+            0.05448904704949302,
+            0.07184489094156234,
+            0.05567948622186637
+          ],
+          "r2_block": 0.9962589191742744
+        },
+        {
+          "block_id": "300mV_R3",
+          "level": "300mV",
+          "realization": 3,
+          "rmse_um_mean": 0.25203148874157605,
+          "rmse_um_by_channel": [
+            0.20519690863936665,
+            0.28977706011545246,
+            0.2611204974699091
+          ],
+          "nrmse_mean": 0.06282195800480894,
+          "nrmse_by_channel": [
+            0.055964854856582744,
+            0.07373921904630915,
+            0.05876180011153491
+          ],
+          "r2_block": 0.9960028140535301
+        }
+      ]
+    },
+    "EQUAL_REPLICA": {
+      "n_blocks": 9,
+      "overall_rmse_um_mean": 0.22038371697438253,
+      "overall_nrmse_mean": 0.09900812472275598,
+      "overall_r2_mean": 0.987857822049773,
+      "by_level": {
+        "100mV": {
+          "n_blocks": 3,
+          "rmse_um_mean": 0.22405522547158696,
+          "rmse_um_by_channel": [
+            0.1879487852120091,
+            0.239442520724837,
+            0.24477437047791473
+          ],
+          "nrmse_mean": 0.16523383155385485,
+          "nrmse_by_channel": [
+            0.15273153770616218,
+            0.17908736767717612,
+            0.16388258927822622
+          ],
+          "r2_mean": 0.9724097171029132
+        },
+        "200mV": {
+          "n_blocks": 3,
+          "rmse_um_mean": 0.1917530862980317,
+          "rmse_um_by_channel": [
+            0.1596239626235585,
+            0.2121044814944295,
+            0.20353081477610704
+          ],
+          "nrmse_mean": 0.07087361297236378,
+          "nrmse_by_channel": [
+            0.0648196253881602,
+            0.07944144852617045,
+            0.06835976500276066
+          ],
+          "r2_mean": 0.9949266142330547
+        },
+        "300mV": {
+          "n_blocks": 3,
+          "rmse_um_mean": 0.24534283915352897,
+          "rmse_um_by_channel": [
+            0.19960306069544165,
+            0.2855285746005735,
+            0.2508968821645718
+          ],
+          "nrmse_mean": 0.06091692964204933,
+          "nrmse_by_channel": [
+            0.054570223715078546,
+            0.07199631063679218,
+            0.05618425457427725
+          ],
+          "r2_mean": 0.9962371348133514
+        }
+      },
+      "per_block": [
+        {
+          "block_id": "100mV_R1",
+          "level": "100mV",
+          "realization": 1,
+          "rmse_um_mean": 0.2236286117377272,
+          "rmse_um_by_channel": [
+            0.18511951920320102,
+            0.24408835857518477,
+            0.24167795743479578
+          ],
+          "nrmse_mean": 0.16363509422466968,
+          "nrmse_by_channel": [
+            0.14887630891009915,
+            0.1809499538170931,
+            0.16107901994681678
+          ],
+          "r2_block": 0.9728875853964765
+        },
+        {
+          "block_id": "100mV_R2",
+          "level": "100mV",
+          "realization": 2,
+          "rmse_um_mean": 0.2213842422153914,
+          "rmse_um_by_channel": [
+            0.1849559387325157,
+            0.23506975131287738,
+            0.2441270366007811
+          ],
+          "nrmse_mean": 0.1634658215575116,
+          "nrmse_by_channel": [
+            0.15145837467381468,
+            0.17647913495532047,
+            0.16245995504339966
+          ],
+          "r2_block": 0.9730061055458309
+        },
+        {
+          "block_id": "100mV_R3",
+          "level": "100mV",
+          "realization": 3,
+          "rmse_um_mean": 0.22715282246164226,
+          "rmse_um_by_channel": [
+            0.1937708977003107,
+            0.23916945228644879,
+            0.24851811739816732
+          ],
+          "nrmse_mean": 0.16860057887938326,
+          "nrmse_by_channel": [
+            0.15785992953457278,
+            0.1798330142591148,
+            0.16810879284446223
+          ],
+          "r2_block": 0.9713354603664326
+        },
+        {
+          "block_id": "200mV_R1",
+          "level": "200mV",
+          "realization": 1,
+          "rmse_um_mean": 0.19352135693355157,
+          "rmse_um_by_channel": [
+            0.16061375308033654,
+            0.2151983258772056,
+            0.2047519918431126
+          ],
+          "nrmse_mean": 0.07069607488683634,
+          "nrmse_by_channel": [
+            0.06435034299350464,
+            0.08024496704492676,
+            0.06749291462207763
+          ],
+          "r2_block": 0.9949583366361762
+        },
+        {
+          "block_id": "200mV_R2",
+          "level": "200mV",
+          "realization": 2,
+          "rmse_um_mean": 0.18947594064788217,
+          "rmse_um_by_channel": [
+            0.15759632857580108,
+            0.20937046873283538,
+            0.20146102463500998
+          ],
+          "nrmse_mean": 0.0702890963642253,
+          "nrmse_by_channel": [
+            0.06424408494652177,
+            0.07770030790105256,
+            0.06892289624510156
+          ],
+          "r2_block": 0.9949913581219558
+        },
+        {
+          "block_id": "200mV_R3",
+          "level": "200mV",
+          "realization": 3,
+          "rmse_um_mean": 0.19226196131266135,
+          "rmse_um_by_channel": [
+            0.16066180621453785,
+            0.21174464987324754,
+            0.20437942785019858
+          ],
+          "nrmse_mean": 0.07163566766602968,
+          "nrmse_by_channel": [
+            0.0658644482244542,
+            0.08037907063253202,
+            0.0686634841411028
+          ],
+          "r2_block": 0.9948301479410323
+        },
+        {
+          "block_id": "300mV_R1",
+          "level": "300mV",
+          "realization": 1,
+          "rmse_um_mean": 0.2387314584586718,
+          "rmse_um_by_channel": [
+            0.1950054850512391,
+            0.2782278361123701,
+            0.2429610542124062
+          ],
+          "nrmse_mean": 0.05925768951703181,
+          "nrmse_by_channel": [
+            0.05325676923915988,
+            0.07040482192250508,
+            0.05411147738943045
+          ],
+          "r2_block": 0.9964496712122495
+        },
+        {
+          "block_id": "300mV_R2",
+          "level": "300mV",
+          "realization": 2,
+          "rmse_um_mean": 0.24526557026033904,
+          "rmse_um_by_channel": [
+            0.1986067883957192,
+            0.2885808275738979,
+            0.24860909481140003
+          ],
+          "nrmse_mean": 0.06067114140430724,
+          "nrmse_by_channel": [
+            0.05448904704949302,
+            0.07184489094156234,
+            0.05567948622186637
+          ],
+          "r2_block": 0.9962589191742744
+        },
+        {
+          "block_id": "300mV_R3",
+          "level": "300mV",
+          "realization": 3,
+          "rmse_um_mean": 0.25203148874157605,
+          "rmse_um_by_channel": [
+            0.20519690863936665,
+            0.28977706011545246,
+            0.2611204974699091
+          ],
+          "nrmse_mean": 0.06282195800480894,
+          "nrmse_by_channel": [
+            0.055964854856582744,
+            0.07373921904630915,
+            0.05876180011153491
+          ],
+          "r2_block": 0.9960028140535301
+        }
+      ]
+    },
+    "RIVAL_LINEAR_POOLED": {
+      "n_blocks": 9,
+      "overall_rmse_um_mean": 0.31279358811862357,
+      "overall_nrmse_mean": 0.14768974486442155,
+      "overall_r2_mean": 0.969347443366256,
+      "by_level": {
+        "100mV": {
+          "n_blocks": 3,
+          "rmse_um_mean": 0.3677156528123165,
+          "rmse_um_by_channel": [
+            0.2714823217190185,
+            0.45854397540410413,
+            0.37312066131382676
+          ],
+          "nrmse_mean": 0.27115529774829217,
+          "nrmse_by_channel": [
+            0.22061899102479052,
+            0.34301421985196834,
+            0.24983268236811762
+          ],
+          "r2_mean": 0.9234458140774559
+        },
+        "200mV": {
+          "n_blocks": 3,
+          "rmse_um_mean": 0.2504615349903514,
+          "rmse_um_by_channel": [
+            0.18967319763527646,
+            0.30381861991111897,
+            0.25789278742465876
+          ],
+          "nrmse_mean": 0.0924811805062395,
+          "nrmse_by_channel": [
+            0.07702474814783161,
+            0.11379854385883259,
+            0.08662024951205433
+          ],
+          "r2_mean": 0.9911605929180599
+        },
+        "300mV": {
+          "n_blocks": 3,
+          "rmse_um_mean": 0.3202035765532029,
+          "rmse_um_by_channel": [
+            0.23845681003487895,
+            0.4035794282615461,
+            0.31857449136318367
+          ],
+          "nrmse_mean": 0.079432756338733,
+          "nrmse_by_channel": [
+            0.06519187168434973,
+            0.10176738128470982,
+            0.07133901604713944
+          ],
+          "r2_mean": 0.9934359231032518
+        }
+      },
+      "per_block": [
+        {
+          "block_id": "100mV_R1",
+          "level": "100mV",
+          "realization": 1,
+          "rmse_um_mean": 0.36076691606949834,
+          "rmse_um_by_channel": [
+            0.2663608845778786,
+            0.4521192091396177,
+            0.3638206544909988
+          ],
+          "nrmse_mean": 0.26395657901254027,
+          "nrmse_by_channel": [
+            0.21421217194980524,
+            0.3351699965130437,
+            0.24248756857477188
+          ],
+          "r2_block": 0.9274049219286472
+        },
+        {
+          "block_id": "100mV_R2",
+          "level": "100mV",
+          "realization": 2,
+          "rmse_um_mean": 0.3641891017184187,
+          "rmse_um_by_channel": [
+            0.26890266264841156,
+            0.45256700326576754,
+            0.3710976392410771
+          ],
+          "nrmse_mean": 0.268974423395364,
+          "nrmse_by_channel": [
+            0.22020155016884865,
+            0.3397661167751328,
+            0.2469556032421104
+          ],
+          "r2_block": 0.9248888720441342
+        },
+        {
+          "block_id": "100mV_R3",
+          "level": "100mV",
+          "realization": 3,
+          "rmse_um_mean": 0.3781909406490324,
+          "rmse_um_by_channel": [
+            0.2791834179307654,
+            0.4709457138069273,
+            0.38444369020940444
+          ],
+          "nrmse_mean": 0.28053489083697225,
+          "nrmse_by_channel": [
+            0.22744325095571757,
+            0.35410654626772864,
+            0.2600548752874705
+          ],
+          "r2_block": 0.9180436482595866
+        },
+        {
+          "block_id": "200mV_R1",
+          "level": "200mV",
+          "realization": 1,
+          "rmse_um_mean": 0.24847880814610515,
+          "rmse_um_by_channel": [
+            0.19030671886323358,
+            0.2977794804307028,
+            0.2573502251443791
+          ],
+          "nrmse_mean": 0.09070552924875896,
+          "nrmse_by_channel": [
+            0.07624692868856957,
+            0.1110386309966286,
+            0.08483102806107873
+          ],
+          "r2_block": 0.9915480217621017
+        },
+        {
+          "block_id": "200mV_R2",
+          "level": "200mV",
+          "realization": 2,
+          "rmse_um_mean": 0.24859859718764543,
+          "rmse_um_by_channel": [
+            0.18580734369927815,
+            0.3059195506315627,
+            0.2540688972320955
+          ],
+          "nrmse_mean": 0.092065440621057,
+          "nrmse_by_channel": [
+            0.07574430017231405,
+            0.11353114914905667,
+            0.08692087254180031
+          ],
+          "r2_block": 0.9911663645681543
+        },
+        {
+          "block_id": "200mV_R3",
+          "level": "200mV",
+          "realization": 3,
+          "rmse_um_mean": 0.2543071996373036,
+          "rmse_um_by_channel": [
+            0.19290553034331762,
+            0.3077568286710914,
+            0.2622592398975018
+          ],
+          "nrmse_mean": 0.09467257164890257,
+          "nrmse_by_channel": [
+            0.07908301558261122,
+            0.11682585143081253,
+            0.08810884793328394
+          ],
+          "r2_block": 0.9907673924239241
+        },
+        {
+          "block_id": "300mV_R1",
+          "level": "300mV",
+          "realization": 1,
+          "rmse_um_mean": 0.3097654939673409,
+          "rmse_um_by_channel": [
+            0.23103749585856254,
+            0.3896084299313775,
+            0.3086505561120826
+          ],
+          "nrmse_mean": 0.07680920772261667,
+          "nrmse_by_channel": [
+            0.0630971848662217,
+            0.0985889817129598,
+            0.06874145658866851
+          ],
+          "r2_block": 0.9938818606398867
+        },
+        {
+          "block_id": "300mV_R2",
+          "level": "300mV",
+          "realization": 2,
+          "rmse_um_mean": 0.3198048911929879,
+          "rmse_um_by_channel": [
+            0.23651600985037297,
+            0.4062963727312422,
+            0.3166022909973485
+          ],
+          "nrmse_mean": 0.07898270238150441,
+          "nrmse_by_channel": [
+            0.0648895631558877,
+            0.10115109039824524,
+            0.07090745359038032
+          ],
+          "r2_block": 0.9934815866124378
+        },
+        {
+          "block_id": "300mV_R3",
+          "level": "300mV",
+          "realization": 3,
+          "rmse_um_mean": 0.33104034449927994,
+          "rmse_um_by_channel": [
+            0.24781692439570133,
+            0.41483348212201865,
+            0.33047062698011986
+          ],
+          "nrmse_mean": 0.0825063589120779,
+          "nrmse_by_channel": [
+            0.06758886703093978,
+            0.10556207174292445,
+            0.07436813796236946
+          ],
+          "r2_block": 0.9929443220574308
+        }
+      ]
+    },
+    "RIVAL_LINEAR_BALANCED": {
+      "n_blocks": 9,
+      "overall_rmse_um_mean": 0.3551926380793645,
+      "overall_nrmse_mean": 0.13535613434573499,
+      "overall_r2_mean": 0.9778873368438331,
+      "by_level": {
+        "100mV": {
+          "n_blocks": 3,
+          "rmse_um_mean": 0.24960408549942192,
+          "rmse_um_by_channel": [
+            0.18497705678679224,
+            0.31066808800916695,
+            0.2531671117023065
+          ],
+          "nrmse_mean": 0.1840759742240464,
+          "nrmse_by_channel": [
+            0.1503228734382048,
+            0.23239156050410473,
+            0.1695134887298296
+          ],
+          "r2_mean": 0.9647578078700668
+        },
+        "200mV": {
+          "n_blocks": 3,
+          "rmse_um_mean": 0.16107188857409763,
+          "rmse_um_by_channel": [
+            0.12781015197566092,
+            0.19707039072139207,
+            0.15833512302523994
+          ],
+          "nrmse_mean": 0.05963440147324756,
+          "nrmse_by_channel": [
+            0.05190673922127146,
+            0.07379767224667948,
+            0.05319879295179173
+          ],
+          "r2_mean": 0.9963576759982341
+        },
+        "300mV": {
+          "n_blocks": 3,
+          "rmse_um_mean": 0.654901940164574,
+          "rmse_um_by_channel": [
+            0.4817974729349493,
+            0.8249610590616503,
+            0.6579472884971228
+          ],
+          "nrmse_mean": 0.16235802733991098,
+          "nrmse_by_channel": [
+            0.13172004352188746,
+            0.20802293384272455,
+            0.1473311046551209
+          ],
+          "r2_mean": 0.9725465266631983
+        }
+      },
+      "per_block": [
+        {
+          "block_id": "100mV_R1",
+          "level": "100mV",
+          "realization": 1,
+          "rmse_um_mean": 0.24526434811259057,
+          "rmse_um_by_channel": [
+            0.18117243670892802,
+            0.30733066434520867,
+            0.247289943283635
+          ],
+          "nrmse_mean": 0.17945164351079249,
+          "nrmse_by_channel": [
+            0.14570200010238038,
+            0.22783351950228178,
+            0.16481941092771535
+          ],
+          "r2_block": 0.9664475055237294
+        },
+        {
+          "block_id": "100mV_R2",
+          "level": "100mV",
+          "realization": 2,
+          "rmse_um_mean": 0.2477136009770989,
+          "rmse_um_by_channel": [
+            0.18393169343285726,
+            0.30750279250656193,
+            0.25170631699187757
+          ],
+          "nrmse_mean": 0.1829939673134753,
+          "nrmse_by_channel": [
+            0.15061964222599594,
+            0.23085851519531783,
+            0.16750374451911224
+          ],
+          "r2_block": 0.9652782733429913
+        },
+        {
+          "block_id": "100mV_R3",
+          "level": "100mV",
+          "realization": 3,
+          "rmse_um_mean": 0.2558343074085762,
+          "rmse_um_by_channel": [
+            0.18982704021859148,
+            0.3171708071757303,
+            0.26050507483140684
+          ],
+          "nrmse_mean": 0.1897823118478713,
+          "nrmse_by_channel": [
+            0.1546469779862381,
+            0.2384826468147146,
+            0.17621731074266123
+          ],
+          "r2_block": 0.9625476447434795
+        },
+        {
+          "block_id": "200mV_R1",
+          "level": "200mV",
+          "realization": 1,
+          "rmse_um_mean": 0.15861552853531305,
+          "rmse_um_by_channel": [
+            0.12594138485772755,
+            0.19597774450983224,
+            0.1539274562383794
+          ],
+          "nrmse_mean": 0.05809179576058682,
+          "nrmse_by_channel": [
+            0.050458576377987556,
+            0.07307746623211814,
+            0.05073934467165475
+          ],
+          "r2_block": 0.9965522781658521
+        },
+        {
+          "block_id": "200mV_R2",
+          "level": "200mV",
+          "realization": 2,
+          "rmse_um_mean": 0.16381329162219313,
+          "rmse_um_by_channel": [
+            0.12889643831546072,
+            0.20206690178349684,
+            0.16047653476762186
+          ],
+          "nrmse_mean": 0.06081163283405078,
+          "nrmse_by_channel": [
+            0.05254443118781159,
+            0.07498913557383666,
+            0.054901331740504086
+          ],
+          "r2_block": 0.9961853992671288
+        },
+        {
+          "block_id": "200mV_R3",
+          "level": "200mV",
+          "realization": 3,
+          "rmse_um_mean": 0.1607868455647867,
+          "rmse_um_by_channel": [
+            0.1285926327537945,
+            0.19316652587084704,
+            0.16060137806971858
+          ],
+          "nrmse_mean": 0.0599997758251051,
+          "nrmse_by_channel": [
+            0.05271721009801526,
+            0.07332641493408365,
+            0.053955702443216375
+          ],
+          "r2_block": 0.9963353505617215
+        },
+        {
+          "block_id": "300mV_R1",
+          "level": "300mV",
+          "realization": 1,
+          "rmse_um_mean": 0.6430734756511916,
+          "rmse_um_by_channel": [
+            0.4746541588714027,
+            0.8112240823548296,
+            0.6433421857273426
+          ],
+          "nrmse_mean": 0.15939735742269606,
+          "nrmse_by_channel": [
+            0.12963010560541027,
+            0.2052787152028034,
+            0.14328325145987447
+          ],
+          "r2_block": 0.9736116695925685
+        },
+        {
+          "block_id": "300mV_R2",
+          "level": "300mV",
+          "realization": 2,
+          "rmse_um_mean": 0.6530024611098227,
+          "rmse_um_by_channel": [
+            0.4774779825620593,
+            0.8275652782935102,
+            0.6539641224738988
+          ],
+          "nrmse_mean": 0.16116465261213175,
+          "nrmse_by_channel": [
+            0.13099932475761794,
+            0.20603019004662756,
+            0.14646444303214975
+          ],
+          "r2_block": 0.9728274679179758
+        },
+        {
+          "block_id": "300mV_R3",
+          "level": "300mV",
+          "realization": 3,
+          "rmse_um_mean": 0.668629883732708,
+          "rmse_um_by_channel": [
+            0.4932602773713859,
+            0.8360938165366112,
+            0.676535557290127
+          ],
+          "nrmse_mean": 0.16651207198490514,
+          "nrmse_by_channel": [
+            0.13453070020263416,
+            0.21275989627874273,
+            0.1522456194733385
+          ],
+          "r2_block": 0.9712004424790506
+        }
+      ]
+    },
+    "RIVAL_ARX_MIMO": {
+      "n_blocks": 9,
+      "overall_rmse_um_mean": 1.9263899317510638,
+      "overall_nrmse_mean": 0.7164636453877448,
+      "overall_r2_mean": 0.4876895391698352,
+      "by_level": {
+        "100mV": {
+          "n_blocks": 3,
+          "rmse_um_mean": 0.9747179757585531,
+          "rmse_um_by_channel": [
+            0.8915180902171725,
+            0.9723368977898903,
+            1.0602989392685964
+          ],
+          "nrmse_mean": 0.7205052391189694,
+          "nrmse_by_channel": [
+            0.7243655711578948,
+            0.7272682553820392,
+            0.7098818908169737
+          ],
+          "r2_mean": 0.4822729752738004
+        },
+        "200mV": {
+          "n_blocks": 3,
+          "rmse_um_mean": 1.9396465305965984,
+          "rmse_um_by_channel": [
+            1.768884376202622,
+            1.9338729985373522,
+            2.1161822170498215
+          ],
+          "nrmse_mean": 0.7177136936523355,
+          "nrmse_by_channel": [
+            0.7182760790133621,
+            0.7242074124742821,
+            0.7106575894693625
+          ],
+          "r2_mean": 0.48572328403237813
+        },
+        "300mV": {
+          "n_blocks": 3,
+          "rmse_um_mean": 2.86480528889804,
+          "rmse_um_by_channel": [
+            2.604933390460435,
+            2.8414553799758036,
+            3.148027096257882
+          ],
+          "nrmse_mean": 0.7111720033919294,
+          "nrmse_by_channel": [
+            0.7121865479003834,
+            0.7164721182949267,
+            0.7048573439804784
+          ],
+          "r2_mean": 0.49507235820332696
+        }
+      },
+      "per_block": [
+        {
+          "block_id": "100mV_R1",
+          "level": "100mV",
+          "realization": 1,
+          "rmse_um_mean": 0.9813183735748837,
+          "rmse_um_by_channel": [
+            0.9113738397642593,
+            0.9832328307112694,
+            1.0493484502491222
+          ],
+          "nrmse_mean": 0.7204137612656009,
+          "nrmse_by_channel": [
+            0.73294416507222,
+            0.7289024854326538,
+            0.6993946332919283
+          ],
+          "r2_block": 0.4839659661833612
+        },
+        {
+          "block_id": "100mV_R2",
+          "level": "100mV",
+          "realization": 2,
+          "rmse_um_mean": 0.9711300167948186,
+          "rmse_um_by_channel": [
+            0.8860101388956682,
+            0.9678847860969436,
+            1.059495125391844
+          ],
+          "nrmse_mean": 0.7190851882948635,
+          "nrmse_by_channel": [
+            0.7255451594679547,
+            0.7266436501248734,
+            0.7050667552917622
+          ],
+          "r2_block": 0.4850486106905262
+        },
+        {
+          "block_id": "100mV_R3",
+          "level": "100mV",
+          "realization": 3,
+          "rmse_um_mean": 0.9717055369059571,
+          "rmse_um_by_channel": [
+            0.8771702919915902,
+            0.965893076561458,
+            1.0720532421648228
+          ],
+          "nrmse_mean": 0.7220167677964436,
+          "nrmse_by_channel": [
+            0.7146073889335095,
+            0.7262586305885905,
+            0.7251842838672307
+          ],
+          "r2_block": 0.4778043489475139
+        },
+        {
+          "block_id": "200mV_R1",
+          "level": "200mV",
+          "realization": 1,
+          "rmse_um_mean": 1.9791720399513633,
+          "rmse_um_by_channel": [
+            1.7853444354452752,
+            1.973309672477284,
+            2.178862011931531
+          ],
+          "nrmse_mean": 0.7231158163554957,
+          "nrmse_by_channel": [
+            0.7153018534138759,
+            0.735822840339514,
+            0.7182227553130975
+          ],
+          "r2_block": 0.47717403247631984
+        },
+        {
+          "block_id": "200mV_R2",
+          "level": "200mV",
+          "realization": 2,
+          "rmse_um_mean": 1.9300765829931497,
+          "rmse_um_by_channel": [
+            1.7579342993049454,
+            1.936156932728716,
+            2.0961385169457873
+          ],
+          "nrmse_mean": 0.7174240354960704,
+          "nrmse_by_channel": [
+            0.7166201319220933,
+            0.7185318632897677,
+            0.7171201112763501
+          ],
+          "r2_block": 0.48526192361634457
+        },
+        {
+          "block_id": "200mV_R3",
+          "level": "200mV",
+          "realization": 3,
+          "rmse_um_mean": 1.9096909688452828,
+          "rmse_um_by_channel": [
+            1.7633743938576454,
+            1.8921523904060567,
+            2.0735461222721465
+          ],
+          "nrmse_mean": 0.7126012291054407,
+          "nrmse_by_channel": [
+            0.7229062517041174,
+            0.7182675337935647,
+            0.6966299018186399
+          ],
+          "r2_block": 0.49473389600446993
+        },
+        {
+          "block_id": "300mV_R1",
+          "level": "300mV",
+          "realization": 1,
+          "rmse_um_mean": 2.8788895251861732,
+          "rmse_um_by_channel": [
+            2.6191124375877286,
+            2.85938285304067,
+            3.158173284930122
+          ],
+          "nrmse_mean": 0.714080834059843,
+          "nrmse_by_channel": [
+            0.7152932305163746,
+            0.7235670833305559,
+            0.7033821883325985
+          ],
+          "r2_block": 0.4915016029353857
+        },
+        {
+          "block_id": "300mV_R2",
+          "level": "300mV",
+          "realization": 2,
+          "rmse_um_mean": 2.86374779100753,
+          "rmse_um_by_channel": [
+            2.5945257090852847,
+            2.8525490359620695,
+            3.1441686279752368
+          ],
+          "nrmse_mean": 0.7087271157486499,
+          "nrmse_by_channel": [
+            0.7118289326132073,
+            0.7101708543976829,
+            0.7041815602350594
+          ],
+          "r2_block": 0.4984442490337634
+        },
+        {
+          "block_id": "300mV_R3",
+          "level": "300mV",
+          "realization": 3,
+          "rmse_um_mean": 2.8517785505004163,
+          "rmse_um_by_channel": [
+            2.601162024708292,
+            2.812434250924671,
+            3.141739375868287
+          ],
+          "nrmse_mean": 0.7107080603672955,
+          "nrmse_by_channel": [
+            0.7094374805715682,
+            0.7156784171565413,
+            0.7070082833737772
+          ],
+          "r2_block": 0.4952712226408319
+        }
+      ]
+    },
+    "FACTORIZED_BIPARTITION_0": {
+      "n_blocks": 9,
+      "overall_rmse_um_mean": 1.7419024547374358,
+      "overall_nrmse_mean": 0.6648343335551226,
+      "overall_r2_mean": 0.5584866769295129,
+      "by_level": {
+        "100mV": {
+          "n_blocks": 3,
+          "rmse_um_mean": 0.9029485645889271,
+          "rmse_um_by_channel": [
+            1.138830394821919,
+            0.8235427042829423,
+            0.7464725946619203
+          ],
+          "nrmse_mean": 0.6803363040882915,
+          "nrmse_by_channel": [
+            0.925352353048892,
+            0.6159643012910015,
+            0.49969225792498095
+          ],
+          "r2_mean": 0.5423711139800683
+        },
+        "200mV": {
+          "n_blocks": 3,
+          "rmse_um_mean": 1.7327508621098937,
+          "rmse_um_by_channel": [
+            2.3068626189923993,
+            1.518577327892675,
+            1.372812639444606
+          ],
+          "nrmse_mean": 0.6555180937585726,
+          "nrmse_by_channel": [
+            0.9366745378856499,
+            0.5686854466389684,
+            0.46119429675109963
+          ],
+          "r2_mean": 0.5687778566220616
+        },
+        "300mV": {
+          "n_blocks": 3,
+          "rmse_um_mean": 2.590007937513486,
+          "rmse_um_by_channel": [
+            3.4913063369710517,
+            2.2488052714460736,
+            2.0299122041233324
+          ],
+          "nrmse_mean": 0.6586486028185036,
+          "nrmse_by_channel": [
+            0.9545314703742395,
+            0.56689174625861,
+            0.4545225918226614
+          ],
+          "r2_mean": 0.5643110601864091
+        }
+      },
+      "per_block": [
+        {
+          "block_id": "100mV_R1",
+          "level": "100mV",
+          "realization": 1,
+          "rmse_um_mean": 0.9158926277056122,
+          "rmse_um_by_channel": [
+            1.1547219325931422,
+            0.8361119500154464,
+            0.7568440005082481
+          ],
+          "nrmse_mean": 0.6843084012517581,
+          "nrmse_by_channel": [
+            0.9286492818535541,
+            0.6198366957779513,
+            0.5044392261237687
+          ],
+          "r2_block": 0.5361657253711681
+        },
+        {
+          "block_id": "100mV_R2",
+          "level": "100mV",
+          "realization": 2,
+          "rmse_um_mean": 0.9035859632454583,
+          "rmse_um_by_channel": [
+            1.1393264818422675,
+            0.8202071996391525,
+            0.751224208254955
+          ],
+          "nrmse_mean": 0.6828925270644022,
+          "nrmse_by_channel": [
+            0.9329834218239857,
+            0.6157739076566155,
+            0.4999202517126054
+          ],
+          "r2_block": 0.5410269920140547
+        },
+        {
+          "block_id": "100mV_R3",
+          "level": "100mV",
+          "realization": 3,
+          "rmse_um_mean": 0.889367102815711,
+          "rmse_um_by_channel": [
+            1.122442770030347,
+            0.8143089631942277,
+            0.731349575222558
+          ],
+          "nrmse_mean": 0.6738079839487142,
+          "nrmse_by_channel": [
+            0.914424355469136,
+            0.6122823004384379,
+            0.49471729593856884
+          ],
+          "r2_block": 0.5499206245549819
+        },
+        {
+          "block_id": "200mV_R1",
+          "level": "200mV",
+          "realization": 1,
+          "rmse_um_mean": 1.7410000747959564,
+          "rmse_um_by_channel": [
+            2.3383478090786216,
+            1.5278196549585008,
+            1.3568327603507466
+          ],
+          "nrmse_mean": 0.6512748731804856,
+          "nrmse_by_channel": [
+            0.9368638205833967,
+            0.5697051935300447,
+            0.44725560542801546
+          ],
+          "r2_block": 0.5737822796946273
+        },
+        {
+          "block_id": "200mV_R2",
+          "level": "200mV",
+          "realization": 2,
+          "rmse_um_mean": 1.7489707479255034,
+          "rmse_um_by_channel": [
+            2.3222885670946534,
+            1.5375121992014849,
+            1.3871114774803712
+          ],
+          "nrmse_mean": 0.6639400731744121,
+          "nrmse_by_channel": [
+            0.9466786204142574,
+            0.5705901205040406,
+            0.4745514786049384
+          ],
+          "r2_block": 0.5563713042060918
+        },
+        {
+          "block_id": "200mV_R3",
+          "level": "200mV",
+          "realization": 3,
+          "rmse_um_mean": 1.7082817636082208,
+          "rmse_um_by_channel": [
+            2.259951480803923,
+            1.4904001295180394,
+            1.3744936805027006
+          ],
+          "nrmse_mean": 0.6513393349208202,
+          "nrmse_by_channel": [
+            0.9264811726592956,
+            0.5657610258828198,
+            0.4617758062203451
+          ],
+          "r2_block": 0.5761799859654656
+        },
+        {
+          "block_id": "300mV_R1",
+          "level": "300mV",
+          "realization": 1,
+          "rmse_um_mean": 2.556147153128875,
+          "rmse_um_by_channel": [
+            3.5042729954253016,
+            2.16119396482869,
+            2.002974499132633
+          ],
+          "nrmse_mean": 0.650008093276131,
+          "nrmse_by_channel": [
+            0.9570352842821322,
+            0.5468903909472933,
+            0.44609860459896733
+          ],
+          "r2_block": 0.5737907146627643
+        },
+        {
+          "block_id": "300mV_R2",
+          "level": "300mV",
+          "realization": 2,
+          "rmse_um_mean": 2.6387599821591934,
+          "rmse_um_by_channel": [
+            3.4995041037791226,
+            2.362146202439459,
+            2.0546296402589985
+          ],
+          "nrmse_mean": 0.6694536690852116,
+          "nrmse_by_channel": [
+            0.9601171181779045,
+            0.5880801560271042,
+            0.4601637330506265
+          ],
+          "r2_block": 0.5532841321654689
+        },
+        {
+          "block_id": "300mV_R3",
+          "level": "300mV",
+          "realization": 3,
+          "rmse_um_mean": 2.5751166772523892,
+          "rmse_um_by_channel": [
+            3.470141911708732,
+            2.223075647070072,
+            2.0321324729783647
+          ],
+          "nrmse_mean": 0.6564840460941684,
+          "nrmse_by_channel": [
+            0.946442008662682,
+            0.5657046918014329,
+            0.4573054378183905
+          ],
+          "r2_block": 0.5658583337309938
+        }
+      ]
+    },
+    "FACTORIZED_BIPARTITION_1": {
+      "n_blocks": 9,
+      "overall_rmse_um_mean": 1.8241458559507306,
+      "overall_nrmse_mean": 0.6787347011152465,
+      "overall_r2_mean": 0.5248749303601371,
+      "by_level": {
+        "100mV": {
+          "n_blocks": 3,
+          "rmse_um_mean": 0.9417702677917345,
+          "rmse_um_by_channel": [
+            0.7267096053029244,
+            1.1082237717645251,
+            0.990377426307754
+          ],
+          "nrmse_mean": 0.6941862820237811,
+          "nrmse_by_channel": [
+            0.5906584924262164,
+            0.828890078758041,
+            0.663010274887086
+          ],
+          "r2_mean": 0.5051409448571803
+        },
+        "200mV": {
+          "n_blocks": 3,
+          "rmse_um_mean": 1.8190445268466469,
+          "rmse_um_by_channel": [
+            1.3701822886524155,
+            2.1684262294179937,
+            1.9185250624695316
+          ],
+          "nrmse_mean": 0.6710576102519882,
+          "nrmse_by_channel": [
+            0.5565356432895129,
+            0.8121616911070452,
+            0.6444754963594064
+          ],
+          "r2_mean": 0.5345047784909659
+        },
+        "300mV": {
+          "n_blocks": 3,
+          "rmse_um_mean": 2.711622773213811,
+          "rmse_um_by_channel": [
+            2.0310200987222413,
+            3.2175606651382123,
+            2.8862875557809793
+          ],
+          "nrmse_mean": 0.6709602110699703,
+          "nrmse_by_channel": [
+            0.5552733076432307,
+            0.8113380710403372,
+            0.646269254526343
+          ],
+          "r2_mean": 0.5349790677322652
+        }
+      },
+      "per_block": [
+        {
+          "block_id": "100mV_R1",
+          "level": "100mV",
+          "realization": 1,
+          "rmse_um_mean": 0.9340568834235854,
+          "rmse_um_by_channel": [
+            0.6977284966099131,
+            1.126269900727966,
+            0.9781722529328772
+          ],
+          "nrmse_mean": 0.6826740501363936,
+          "nrmse_by_channel": [
+            0.5611264026696777,
+            0.8349404039661459,
+            0.651955343773357
+          ],
+          "r2_block": 0.5171428269764506
+        },
+        {
+          "block_id": "100mV_R2",
+          "level": "100mV",
+          "realization": 2,
+          "rmse_um_mean": 0.951299976013134,
+          "rmse_um_by_channel": [
+            0.7533929035438729,
+            1.0931357259711345,
+            1.0073712985243946
+          ],
+          "nrmse_mean": 0.70266731763531,
+          "nrmse_by_channel": [
+            0.616946086649429,
+            0.820676287377921,
+            0.67037957887858
+          ],
+          "r2_block": 0.4971783836147229
+        },
+        {
+          "block_id": "100mV_R3",
+          "level": "100mV",
+          "realization": 3,
+          "rmse_um_mean": 0.939953943938484,
+          "rmse_um_by_channel": [
+            0.7290074157549872,
+            1.1052656885944745,
+            0.9855887274659905
+          ],
+          "nrmse_mean": 0.6972174782996398,
+          "nrmse_by_channel": [
+            0.5939029879595423,
+            0.8310535449300562,
+            0.6666959020093209
+          ],
+          "r2_block": 0.5011016239803674
+        },
+        {
+          "block_id": "200mV_R1",
+          "level": "200mV",
+          "realization": 1,
+          "rmse_um_mean": 1.785883422885485,
+          "rmse_um_by_channel": [
+            1.335240359688611,
+            2.1355382020797133,
+            1.8868717068881302
+          ],
+          "nrmse_mean": 0.651085372512405,
+          "nrmse_by_channel": [
+            0.534966790211356,
+            0.7963159069703555,
+            0.6219734203555034
+          ],
+          "r2_block": 0.562265118929089
+        },
+        {
+          "block_id": "200mV_R2",
+          "level": "200mV",
+          "realization": 2,
+          "rmse_um_mean": 1.8149114152097436,
+          "rmse_um_by_channel": [
+            1.3497174830748366,
+            2.1904823586106765,
+            1.9045344039437175
+          ],
+          "nrmse_mean": 0.671565274967406,
+          "nrmse_by_channel": [
+            0.5502110147291488,
+            0.8129152778692781,
+            0.6515695323037916
+          ],
+          "r2_block": 0.5304279501265503
+        },
+        {
+          "block_id": "200mV_R3",
+          "level": "200mV",
+          "realization": 3,
+          "rmse_um_mean": 1.8563387424447122,
+          "rmse_um_by_channel": [
+            1.4255890231937993,
+            2.1792581275635907,
+            1.9641690765767468
+          ],
+          "nrmse_mean": 0.6905221832761533,
+          "nrmse_by_channel": [
+            0.584429124928034,
+            0.8272538884815018,
+            0.6598835364189243
+          ],
+          "r2_block": 0.5108212664172584
+        },
+        {
+          "block_id": "300mV_R1",
+          "level": "300mV",
+          "realization": 1,
+          "rmse_um_mean": 2.7015040687523117,
+          "rmse_um_by_channel": [
+            2.03218518780921,
+            3.183438179598383,
+            2.8888888388493417
+          ],
+          "nrmse_mean": 0.6679925157746478,
+          "nrmse_by_channel": [
+            0.5550003835318609,
+            0.8055694615381988,
+            0.6434077022538838
+          ],
+          "r2_block": 0.5403012459161354
+        },
+        {
+          "block_id": "300mV_R2",
+          "level": "300mV",
+          "realization": 2,
+          "rmse_um_mean": 2.697472642061125,
+          "rmse_um_by_channel": [
+            2.0142493844065,
+            3.227231277405768,
+            2.850937264371107
+          ],
+          "nrmse_mean": 0.6648618399568408,
+          "nrmse_by_channel": [
+            0.5526255007127279,
+            0.8034518211124325,
+            0.638508198045362
+          ],
+          "r2_block": 0.5420938038392815
+        },
+        {
+          "block_id": "300mV_R3",
+          "level": "300mV",
+          "realization": 3,
+          "rmse_um_mean": 2.735891608827996,
+          "rmse_um_by_channel": [
+            2.0466257239510135,
+            3.2420125384104868,
+            2.9190365641224885
+          ],
+          "nrmse_mean": 0.6800262774784223,
+          "nrmse_by_channel": [
+            0.5581940386851032,
+            0.8249929304703802,
+            0.6568918632797833
+          ],
+          "r2_block": 0.5225421534413788
+        }
+      ]
+    },
+    "FACTORIZED_BIPARTITION_2": {
+      "n_blocks": 9,
+      "overall_rmse_um_mean": 2.057459844037749,
+      "overall_nrmse_mean": 0.7668530918537073,
+      "overall_r2_mean": 0.4129035282724135,
+      "by_level": {
+        "100mV": {
+          "n_blocks": 3,
+          "rmse_um_mean": 1.0379471625492214,
+          "rmse_um_by_channel": [
+            1.0603751301555155,
+            0.9110763412787332,
+            1.1423900162134162
+          ],
+          "nrmse_mean": 0.7694026746248438,
+          "nrmse_by_channel": [
+            0.8618395657108288,
+            0.6815893234024006,
+            0.7647791347613015
+          ],
+          "r2_mean": 0.41030215438610546
+        },
+        "200mV": {
+          "n_blocks": 3,
+          "rmse_um_mean": 2.076540697725419,
+          "rmse_um_by_channel": [
+            2.1377820123090796,
+            1.7931112516786796,
+            2.298728829188496
+          ],
+          "nrmse_mean": 0.7707515895356641,
+          "nrmse_by_channel": [
+            0.8682911102719203,
+            0.6716192720125794,
+            0.7723443863224929
+          ],
+          "r2_mean": 0.40693899253006166
+        },
+        "300mV": {
+          "n_blocks": 3,
+          "rmse_um_mean": 3.0578916718386058,
+          "rmse_um_by_channel": [
+            3.0781152467301176,
+            2.647234702213504,
+            3.448325066572195
+          ],
+          "nrmse_mean": 0.7604050114006141,
+          "nrmse_by_channel": [
+            0.8415682686791276,
+            0.6675408456246679,
+            0.7721059198980468
+          ],
+          "r2_mean": 0.42146943790107333
+        }
+      },
+      "per_block": [
+        {
+          "block_id": "100mV_R1",
+          "level": "100mV",
+          "realization": 1,
+          "rmse_um_mean": 1.0091589418599434,
+          "rmse_um_by_channel": [
+            1.0112092876013146,
+            0.8793664249434932,
+            1.1369011130350222
+          ],
+          "nrmse_mean": 0.7409617212842039,
+          "nrmse_by_channel": [
+            0.8132336794199975,
+            0.6519027076903694,
+            0.7577487767422448
+          ],
+          "r2_block": 0.45015789077166957
+        },
+        {
+          "block_id": "100mV_R2",
+          "level": "100mV",
+          "realization": 2,
+          "rmse_um_mean": 1.0487702265110448,
+          "rmse_um_by_channel": [
+            1.0699720941685626,
+            0.9231328846457508,
+            1.153205700718821
+          ],
+          "nrmse_mean": 0.7788881219445299,
+          "nrmse_by_channel": [
+            0.8761898054673712,
+            0.6930458601585715,
+            0.767428700207647
+          ],
+          "r2_block": 0.3976850437023377
+        },
+        {
+          "block_id": "100mV_R3",
+          "level": "100mV",
+          "realization": 3,
+          "rmse_um_mean": 1.0559123192766766,
+          "rmse_um_by_channel": [
+            1.0999440086966694,
+            0.930729714246955,
+            1.1370632348864054
+          ],
+          "nrmse_mean": 0.7883581806457974,
+          "nrmse_by_channel": [
+            0.896095212245118,
+            0.6998194023582611,
+            0.769159927334013
+          ],
+          "r2_block": 0.38306352868430915
+        },
+        {
+          "block_id": "200mV_R1",
+          "level": "200mV",
+          "realization": 1,
+          "rmse_um_mean": 2.025335698853316,
+          "rmse_um_by_channel": [
+            2.0780819355567655,
+            1.7630719211057402,
+            2.2348532398974426
+          ],
+          "nrmse_mean": 0.7422316163721862,
+          "nrmse_by_channel": [
+            0.8325877634142405,
+            0.6574278148025278,
+            0.7366792708997905
+          ],
+          "r2_block": 0.4509829129134971
+        },
+        {
+          "block_id": "200mV_R2",
+          "level": "200mV",
+          "realization": 2,
+          "rmse_um_mean": 2.0972642167704976,
+          "rmse_um_by_channel": [
+            2.159690096445648,
+            1.8037225338942138,
+            2.3283800199716316
+          ],
+          "nrmse_mean": 0.782117575412773,
+          "nrmse_by_channel": [
+            0.880395500237228,
+            0.6693838278759082,
+            0.796573398125183
+          ],
+          "r2_block": 0.3887467857350415
+        },
+        {
+          "block_id": "200mV_R3",
+          "level": "200mV",
+          "realization": 3,
+          "rmse_um_mean": 2.1070221775524423,
+          "rmse_um_by_channel": [
+            2.1755740049248264,
+            1.812539300036085,
+            2.3329532276964144
+          ],
+          "nrmse_mean": 0.7879055768220332,
+          "nrmse_by_channel": [
+            0.8918900671642924,
+            0.6880461733593025,
+            0.7837804899425049
+          ],
+          "r2_block": 0.3810872789416462
+        },
+        {
+          "block_id": "300mV_R1",
+          "level": "300mV",
+          "realization": 1,
+          "rmse_um_mean": 3.1046907867357825,
+          "rmse_um_by_channel": [
+            3.151606890825751,
+            2.6867467431678103,
+            3.475718726213786
+          ],
+          "nrmse_mean": 0.7715690436201843,
+          "nrmse_by_channel": [
+            0.8607202776820362,
+            0.6798815201321324,
+            0.7741053330463845
+          ],
+          "r2_block": 0.4056609397270373
+        },
+        {
+          "block_id": "300mV_R2",
+          "level": "300mV",
+          "realization": 2,
+          "rmse_um_mean": 3.0293085008339857,
+          "rmse_um_by_channel": [
+            3.079237612452384,
+            2.62913416194299,
+            3.3795537281065817
+          ],
+          "nrmse_mean": 0.7520874814129432,
+          "nrmse_by_channel": [
+            0.8448135585569878,
+            0.654549452979305,
+            0.7568994327025369
+          ],
+          "r2_block": 0.43642373001050916
+        },
+        {
+          "block_id": "300mV_R3",
+          "level": "300mV",
+          "realization": 3,
+          "rmse_um_mean": 3.039675727946049,
+          "rmse_um_by_channel": [
+            3.0035012369122183,
+            2.6258232015297116,
+            3.4897027453962166
+          ],
+          "nrmse_mean": 0.7575585091687147,
+          "nrmse_by_channel": [
+            0.8191709697983589,
+            0.6681915637625662,
+            0.7853129939452188
+          ],
+          "r2_block": 0.42232364396567357
+        }
+      ]
+    },
+    "FACTORIZED_DIAGONAL": {
+      "n_blocks": 9,
+      "overall_rmse_um_mean": 2.2578504365644676,
+      "overall_nrmse_mean": 0.8420197381328939,
+      "overall_r2_mean": 0.3038292311276317,
+      "by_level": {
+        "100mV": {
+          "n_blocks": 3,
+          "rmse_um_mean": 1.1298147275999535,
+          "rmse_um_by_channel": [
+            1.138830394821919,
+            1.1082237717645251,
+            1.1423900162134162
+          ],
+          "nrmse_mean": 0.8396738555227449,
+          "nrmse_by_channel": [
+            0.925352353048892,
+            0.828890078758041,
+            0.7647791347613015
+          ],
+          "r2_mean": 0.30779270920078766
+        },
+        "200mV": {
+          "n_blocks": 3,
+          "rmse_um_mean": 2.2580058925329634,
+          "rmse_um_by_channel": [
+            2.3068626189923993,
+            2.1684262294179937,
+            2.298728829188496
+          ],
+          "nrmse_mean": 0.8403935384383958,
+          "nrmse_by_channel": [
+            0.9366745378856499,
+            0.8121616911070452,
+            0.7723443863224929
+          ],
+          "r2_mean": 0.30571095058408926
+        },
+        "300mV": {
+          "n_blocks": 3,
+          "rmse_um_mean": 3.385730689560486,
+          "rmse_um_by_channel": [
+            3.4913063369710517,
+            3.2175606651382123,
+            3.448325066572195
+          ],
+          "nrmse_mean": 0.8459918204375412,
+          "nrmse_by_channel": [
+            0.9545314703742395,
+            0.8113380710403372,
+            0.7721059198980468
+          ],
+          "r2_mean": 0.2979840335980182
+        }
+      },
+      "per_block": [
+        {
+          "block_id": "100mV_R1",
+          "level": "100mV",
+          "realization": 1,
+          "rmse_um_mean": 1.1392976487853768,
+          "rmse_um_by_channel": [
+            1.1547219325931422,
+            1.126269900727966,
+            1.1369011130350222
+          ],
+          "nrmse_mean": 0.8404461541873149,
+          "nrmse_by_channel": [
+            0.9286492818535541,
+            0.8349404039661459,
+            0.7577487767422448
+          ],
+          "r2_block": 0.30665452279583727
+        },
+        {
+          "block_id": "100mV_R2",
+          "level": "100mV",
+          "realization": 2,
+          "rmse_um_mean": 1.128555969510741,
+          "rmse_um_by_channel": [
+            1.1393264818422675,
+            1.0931357259711345,
+            1.153205700718821
+          ],
+          "nrmse_mean": 0.840362803136518,
+          "nrmse_by_channel": [
+            0.9329834218239857,
+            0.820676287377921,
+            0.767428700207647
+          ],
+          "r2_block": 0.30788812944296706
+        },
+        {
+          "block_id": "100mV_R3",
+          "level": "100mV",
+          "realization": 3,
+          "rmse_um_mean": 1.1215905645037423,
+          "rmse_um_by_channel": [
+            1.122442770030347,
+            1.1052656885944745,
+            1.1370632348864054
+          ],
+          "nrmse_mean": 0.8382126092444017,
+          "nrmse_by_channel": [
+            0.914424355469136,
+            0.8310535449300562,
+            0.769159927334013
+          ],
+          "r2_block": 0.3088354753635586
+        },
+        {
+          "block_id": "200mV_R1",
+          "level": "200mV",
+          "realization": 1,
+          "rmse_um_mean": 2.2362464170185925,
+          "rmse_um_by_channel": [
+            2.3383478090786216,
+            2.1355382020797133,
+            2.2348532398974426
+          ],
+          "nrmse_mean": 0.8232863328178475,
+          "nrmse_by_channel": [
+            0.9368638205833967,
+            0.7963159069703555,
+            0.7366792708997905
+          ],
+          "r2_block": 0.3359965320643832
+        },
+        {
+          "block_id": "200mV_R2",
+          "level": "200mV",
+          "realization": 2,
+          "rmse_um_mean": 2.280383648558987,
+          "rmse_um_by_channel": [
+            2.3222885670946534,
+            2.1904823586106765,
+            2.3283800199716316
+          ],
+          "nrmse_mean": 0.8520557654695727,
+          "nrmse_by_channel": [
+            0.9466786204142574,
+            0.8129152778692781,
+            0.796573398125183
+          ],
+          "r2_block": 0.2845622157315385
+        },
+        {
+          "block_id": "200mV_R3",
+          "level": "200mV",
+          "realization": 3,
+          "rmse_um_mean": 2.257387612021309,
+          "rmse_um_by_channel": [
+            2.259951480803923,
+            2.1792581275635907,
+            2.3329532276964144
+          ],
+          "nrmse_mean": 0.8458385170277675,
+          "nrmse_by_channel": [
+            0.9264811726592956,
+            0.8272538884815018,
+            0.7837804899425049
+          ],
+          "r2_block": 0.2965741039563461
+        },
+        {
+          "block_id": "300mV_R1",
+          "level": "300mV",
+          "realization": 1,
+          "rmse_um_mean": 3.387809967079157,
+          "rmse_um_by_channel": [
+            3.5042729954253016,
+            3.183438179598383,
+            3.475718726213786
+          ],
+          "nrmse_mean": 0.8455700262889051,
+          "nrmse_by_channel": [
+            0.9570352842821322,
+            0.8055694615381988,
+            0.7741053330463845
+          ],
+          "r2_block": 0.2986547695016386
+        },
+        {
+          "block_id": "300mV_R2",
+          "level": "300mV",
+          "realization": 2,
+          "rmse_um_mean": 3.3687630364304906,
+          "rmse_um_by_channel": [
+            3.4995041037791226,
+            3.227231277405768,
+            3.3795537281065817
+          ],
+          "nrmse_mean": 0.8401561239976246,
+          "nrmse_by_channel": [
+            0.9601171181779045,
+            0.8034518211124325,
+            0.7568994327025369
+          ],
+          "r2_block": 0.30943628350445906
+        },
+        {
+          "block_id": "300mV_R3",
+          "level": "300mV",
+          "realization": 3,
+          "rmse_um_mean": 3.400619065171812,
+          "rmse_um_by_channel": [
+            3.470141911708732,
+            3.2420125384104868,
+            3.4897027453962166
+          ],
+          "nrmse_mean": 0.8522493110260937,
+          "nrmse_by_channel": [
+            0.946442008662682,
+            0.8249929304703802,
+            0.7853129939452188
+          ],
+          "r2_block": 0.28586104778795696
+        }
+      ]
+    },
+    "NULL_MEAN": {
+      "n_blocks": 9,
+      "overall_rmse_um_mean": 2.6958223204125535,
+      "overall_nrmse_mean": 1.0000121198333545,
+      "overall_r2_mean": -2.35508397967463e-05,
+      "by_level": {
+        "100mV": {
+          "n_blocks": 3,
+          "rmse_um_mean": 1.3538409310431563,
+          "rmse_um_by_channel": [
+            1.230701783404017,
+            1.3370257015874831,
+            1.4937953081379678
+          ],
+          "nrmse_mean": 1.000018976059433,
+          "nrmse_by_channel": [
+            1.0000034323095377,
+            1.0000505875102508,
+            1.0000029083585107
+          ],
+          "r2_mean": -3.69576459523883e-05
+        },
+        "200mV": {
+          "n_blocks": 3,
+          "rmse_um_mean": 2.7036090033803526,
+          "rmse_um_by_channel": [
+            2.4627808559012307,
+            2.670291691455976,
+            2.977754462783851
+          ],
+          "nrmse_mean": 1.0000104249593773,
+          "nrmse_by_channel": [
+            1.0000048037192197,
+            1.000021535816056,
+            1.0000049353428557
+          ],
+          "r2_mean": -2.032330786416736e-05
+        },
+        "300mV": {
+          "n_blocks": 3,
+          "rmse_um_mean": 4.030017026814153,
+          "rmse_um_by_channel": [
+            3.6576826171918597,
+            3.966123825418602,
+            4.466244637831995
+          ],
+          "nrmse_mean": 1.0000069584812532,
+          "nrmse_by_channel": [
+            1.0000063687600778,
+            1.0000110660387953,
+            1.0000034406448866
+          ],
+          "r2_mean": -1.3371565573683242e-05
+        }
+      },
+      "per_block": [
+        {
+          "block_id": "100mV_R1",
+          "level": "100mV",
+          "realization": 1,
+          "rmse_um_mean": 1.3642837734624915,
+          "rmse_um_by_channel": [
+            1.2434432125685495,
+            1.3490401583101619,
+            1.5003679495087625
+          ],
+          "nrmse_mean": 1.0000295779923931,
+          "nrmse_by_channel": [
+            1.000000656096908,
+            1.0000873007364692,
+            1.0000007771438022
+          ],
+          "r2_block": -5.755218918768179e-05
+        },
+        {
+          "block_id": "100mV_R2",
+          "level": "100mV",
+          "realization": 2,
+          "rmse_um_mean": 1.3519666821432008,
+          "rmse_um_by_channel": [
+            1.2211723966622963,
+            1.332030655695561,
+            1.502696994071745
+          ],
+          "nrmse_mean": 1.0000133911324627,
+          "nrmse_by_channel": [
+            1.0000062886223988,
+            1.000027714649899,
+            1.0000061701250904
+          ],
+          "r2_block": -2.6245725471385484e-05
+        },
+        {
+          "block_id": "100mV_R3",
+          "level": "100mV",
+          "realization": 3,
+          "rmse_um_mean": 1.3452723375237763,
+          "rmse_um_by_channel": [
+            1.2274897409812053,
+            1.3300062907567263,
+            1.4783209808333964
+          ],
+          "nrmse_mean": 1.0000139590534431,
+          "nrmse_by_channel": [
+            1.0000033522093064,
+            1.0000367471443838,
+            1.0000017778066397
+          ],
+          "r2_block": -2.7075023198097625e-05
+        },
+        {
+          "block_id": "200mV_R1",
+          "level": "200mV",
+          "realization": 1,
+          "rmse_um_mean": 2.737185514373134,
+          "rmse_um_by_channel": [
+            2.495936194642714,
+            2.681925305765569,
+            3.0336950427111185
+          ],
+          "nrmse_mean": 1.000020646229701,
+          "nrmse_by_channel": [
+            1.000001899783176,
+            1.000056894414301,
+            1.0000031444916262
+          ],
+          "r2_block": -3.977631400742254e-05
+        },
+        {
+          "block_id": "200mV_R2",
+          "level": "200mV",
+          "realization": 2,
+          "rmse_um_mean": 2.690245089517289,
+          "rmse_um_by_channel": [
+            2.453109310230321,
+            2.6946114668292784,
+            2.9230144914922693
+          ],
+          "nrmse_mean": 1.0000060150826613,
+          "nrmse_by_channel": [
+            1.000007543772811,
+            1.000003817900604,
+            1.0000066835745685
+          ],
+          "r2_block": -1.1934162538640436e-05
+        },
+        {
+          "block_id": "200mV_R3",
+          "level": "200mV",
+          "realization": 3,
+          "rmse_um_mean": 2.6833964062506346,
+          "rmse_um_by_channel": [
+            2.439297062830658,
+            2.6343383017730795,
+            2.9765538541481655
+          ],
+          "nrmse_mean": 1.0000046135657692,
+          "nrmse_by_channel": [
+            1.000004967601672,
+            1.000003895133263,
+            1.0000049779623725
+          ],
+          "r2_block": -9.259447046439107e-06
+        },
+        {
+          "block_id": "300mV_R1",
+          "level": "300mV",
+          "realization": 1,
+          "rmse_um_mean": 4.034478260469061,
+          "rmse_um_by_channel": [
+            3.6616095727875146,
+            3.9518318698419783,
+            4.489993338777692
+          ],
+          "nrmse_mean": 1.0000062864039545,
+          "nrmse_by_channel": [
+            1.0000046757505618,
+            1.0000115412688424,
+            1.0000026421924595
+          ],
+          "r2_block": -1.2045152400164127e-05
+        },
+        {
+          "block_id": "300mV_R2",
+          "level": "300mV",
+          "realization": 2,
+          "rmse_um_mean": 4.042216606946616,
+          "rmse_um_by_channel": [
+            3.644891337068901,
+            4.0167484114012275,
+            4.465010072369719
+          ],
+          "nrmse_mean": 1.0000060785337481,
+          "nrmse_by_channel": [
+            1.0000052219781197,
+            1.000010083090062,
+            1.0000029305330622
+          ],
+          "r2_block": -1.1771182882203135e-05
+        },
+        {
+          "block_id": "300mV_R3",
+          "level": "300mV",
+          "realization": 3,
+          "rmse_um_mean": 4.013356213026778,
+          "rmse_um_by_channel": [
+            3.6665469417191625,
+            3.9297911950126,
+            4.443730502348573
+          ],
+          "nrmse_mean": 1.000008510506057,
+          "nrmse_by_channel": [
+            1.000009208551552,
+            1.0000115737574813,
+            1.000004749209138
+          ],
+          "r2_block": -1.6298361438682463e-05
+        }
+      ]
+    }
+  },
+  "primary_contrasts_nrmse": {
+    "H1_I_int_vs_best_bipartition": {
+      "alpha": 0.02,
+      "deltas_by_block": [
+        {
+          "block_id": "100mV_R1",
+          "delta_nrmse": 0.5190389559117239
+        },
+        {
+          "block_id": "100mV_R2",
+          "delta_nrmse": 0.5194267055068906
+        },
+        {
+          "block_id": "100mV_R3",
+          "delta_nrmse": 0.5052074050693309
+        },
+        {
+          "block_id": "200mV_R1",
+          "delta_nrmse": 0.5803892976255686
+        },
+        {
+          "block_id": "200mV_R2",
+          "delta_nrmse": 0.5936509768101867
+        },
+        {
+          "block_id": "200mV_R3",
+          "delta_nrmse": 0.5797036672547905
+        },
+        {
+          "block_id": "300mV_R1",
+          "delta_nrmse": 0.5907504037590992
+        },
+        {
+          "block_id": "300mV_R2",
+          "delta_nrmse": 0.6041906985525336
+        },
+        {
+          "block_id": "300mV_R3",
+          "delta_nrmse": 0.5936620880893595
+        }
+      ],
+      "sign_flip": {
+        "n_blocks": 9,
+        "mean_delta": 0.5651133553977203,
+        "median_delta": 0.5803892976255686,
+        "hodges_lehmann_delta": 0.5616148272321287,
+        "min_delta": 0.5052074050693309,
+        "max_delta": 0.6041906985525336,
+        "std_delta": 0.0388246019505153,
+        "cohen_d_paired": 14.555547951734246,
+        "positive_blocks": 9,
+        "negative_blocks": 0,
+        "tail_count": 1,
+        "total_flips": 512,
+        "p_value_one_sided": 0.001953125,
+        "method": "exact_paired_sign_flip_enumeration"
+      },
+      "node_inference": {
+        "blocks": 9,
+        "alpha": 0.02,
+        "mean_delta": 0.5651133553977203,
+        "wins": 9,
+        "win_rate_clopper_pearson": {
+          "estimate": 1,
+          "lower": 0.599484250318941,
+          "upper": 1
+        },
+        "hoeffding_independent_blocks": {
+          "estimate": 0.5651133553977205,
+          "lower": -0.44650473085904363,
+          "upper": 1,
+          "samplingRadius": 1.011618086256764,
+          "blocks": 9,
+          "method": "hoeffding_bonferroni_independent_blocks_arbitrary_within_block_dependence",
+          "noise_penalty_2eps": 0.03408586106153395,
+          "lower_net_noise": -0.48059059192057757,
+          "upper_net_noise": 1
+        },
+        "p_value_one_sided": 0.001953125,
+        "meets_sign_test": true,
+        "meets_2eps_noise_floor": true,
+        "meets_win_majority": true,
+        "hoeffding_lower_net_noise_positive": false,
+        "verdict": "SUPPORTS_WITHIN_BENCHMARK_SCOPE_EXACT_SIGN_HOEFFDING_UNDERPOWERED"
+      }
+    },
+    "H2a_nonlinear_vs_linear_pooled": {
+      "alpha": 0.015,
+      "deltas_by_block": [
+        {
+          "block_id": "100mV_R1",
+          "delta_nrmse": 0.10032148478787059
+        },
+        {
+          "block_id": "100mV_R2",
+          "delta_nrmse": 0.10550860183785238
+        },
+        {
+          "block_id": "100mV_R3",
+          "delta_nrmse": 0.11193431195758899
+        },
+        {
+          "block_id": "200mV_R1",
+          "delta_nrmse": 0.020009454361922627
+        },
+        {
+          "block_id": "200mV_R2",
+          "delta_nrmse": 0.021776344256831698
+        },
+        {
+          "block_id": "200mV_R3",
+          "delta_nrmse": 0.02303690398287289
+        },
+        {
+          "block_id": "300mV_R1",
+          "delta_nrmse": 0.017551518205584857
+        },
+        {
+          "block_id": "300mV_R2",
+          "delta_nrmse": 0.018311560977197175
+        },
+        {
+          "block_id": "300mV_R3",
+          "delta_nrmse": 0.01968440090726896
+        }
+      ],
+      "sign_flip": {
+        "n_blocks": 9,
+        "mean_delta": 0.04868162014166558,
+        "median_delta": 0.021776344256831698,
+        "hodges_lehmann_delta": 0.05931652288253388,
+        "min_delta": 0.017551518205584857,
+        "max_delta": 0.11193431195758899,
+        "std_delta": 0.043059240272376766,
+        "cohen_d_paired": 1.130573132125038,
+        "positive_blocks": 9,
+        "negative_blocks": 0,
+        "tail_count": 1,
+        "total_flips": 512,
+        "p_value_one_sided": 0.001953125,
+        "method": "exact_paired_sign_flip_enumeration"
+      },
+      "node_inference": {
+        "blocks": 9,
+        "alpha": 0.015,
+        "mean_delta": 0.04868162014166558,
+        "wins": 9,
+        "win_rate_clopper_pearson": {
+          "estimate": 1,
+          "lower": 0.5806249526652865,
+          "upper": 1
+        },
+        "hoeffding_independent_blocks": {
+          "estimate": 0.04868162014166557,
+          "lower": -0.9940554041724841,
+          "upper": 1,
+          "samplingRadius": 1.0427370243141496,
+          "blocks": 9,
+          "method": "hoeffding_bonferroni_independent_blocks_arbitrary_within_block_dependence",
+          "noise_penalty_2eps": 0.03408586106153395,
+          "lower_net_noise": -1,
+          "upper_net_noise": 1
+        },
+        "p_value_one_sided": 0.001953125,
+        "meets_sign_test": true,
+        "meets_2eps_noise_floor": true,
+        "meets_win_majority": true,
+        "hoeffding_lower_net_noise_positive": false,
+        "verdict": "SUPPORTS_WITHIN_BENCHMARK_SCOPE_EXACT_SIGN_HOEFFDING_UNDERPOWERED"
+      }
+    },
+    "H2b_nonlinear_vs_linear_balanced": {
+      "alpha": 0.015,
+      "deltas_by_block": [
+        {
+          "block_id": "100mV_R1",
+          "delta_nrmse": 0.015816549286122805
+        },
+        {
+          "block_id": "100mV_R2",
+          "delta_nrmse": 0.019528145755963705
+        },
+        {
+          "block_id": "100mV_R3",
+          "delta_nrmse": 0.02118173296848805
+        },
+        {
+          "block_id": "200mV_R1",
+          "delta_nrmse": -0.01260427912624952
+        },
+        {
+          "block_id": "200mV_R2",
+          "delta_nrmse": -0.00947746353017452
+        },
+        {
+          "block_id": "200mV_R3",
+          "delta_nrmse": -0.011635891840924575
+        },
+        {
+          "block_id": "300mV_R1",
+          "delta_nrmse": 0.10013966790566425
+        },
+        {
+          "block_id": "300mV_R2",
+          "delta_nrmse": 0.10049351120782452
+        },
+        {
+          "block_id": "300mV_R3",
+          "delta_nrmse": 0.1036901139800962
+        }
+      ],
+      "sign_flip": {
+        "n_blocks": 9,
+        "mean_delta": 0.03634800962297899,
+        "median_delta": 0.019528145755963705,
+        "hodges_lehmann_delta": 0.0439446160407875,
+        "min_delta": -0.01260427912624952,
+        "max_delta": 0.1036901139800962,
+        "std_delta": 0.0505620906090922,
+        "cohen_d_paired": 0.7188786932089948,
+        "positive_blocks": 6,
+        "negative_blocks": 3,
+        "tail_count": 19,
+        "total_flips": 512,
+        "p_value_one_sided": 0.037109375,
+        "method": "exact_paired_sign_flip_enumeration"
+      },
+      "node_inference": {
+        "blocks": 9,
+        "alpha": 0.015,
+        "mean_delta": 0.03634800962297899,
+        "wins": 6,
+        "win_rate_clopper_pearson": {
+          "estimate": 0.6666666666666666,
+          "lower": 0.23662192565420304,
+          "upper": 0.95192102229466
+        },
+        "hoeffding_independent_blocks": {
+          "estimate": 0.03634800962297899,
+          "lower": -1,
+          "upper": 1,
+          "samplingRadius": 1.0427370243141496,
+          "blocks": 9,
+          "method": "hoeffding_bonferroni_independent_blocks_arbitrary_within_block_dependence",
+          "noise_penalty_2eps": 0.03408586106153395,
+          "lower_net_noise": -1,
+          "upper_net_noise": 1
+        },
+        "p_value_one_sided": 0.037109375,
+        "meets_sign_test": false,
+        "meets_2eps_noise_floor": true,
+        "meets_win_majority": false,
+        "hoeffding_lower_net_noise_positive": false,
+        "verdict": "INCONCLUSIVE_UNDERPOWERED_OR_NOISE_BOUNDED"
+      }
+    }
+  },
+  "diagnostic_contrasts_nrmse": {
+    "DIAG_vs_ARX_MIMO": {
+      "deltas_by_block": [
+        {
+          "block_id": "100mV_R1",
+          "delta_nrmse": 0.5567786670409312
+        },
+        {
+          "block_id": "100mV_R2",
+          "delta_nrmse": 0.5556193667373519
+        },
+        {
+          "block_id": "100mV_R3",
+          "delta_nrmse": 0.5534161889170603
+        },
+        {
+          "block_id": "200mV_R1",
+          "delta_nrmse": 0.6524197414686593
+        },
+        {
+          "block_id": "200mV_R2",
+          "delta_nrmse": 0.647134939131845
+        },
+        {
+          "block_id": "200mV_R3",
+          "delta_nrmse": 0.640965561439411
+        },
+        {
+          "block_id": "300mV_R1",
+          "delta_nrmse": 0.6548231445428112
+        },
+        {
+          "block_id": "300mV_R2",
+          "delta_nrmse": 0.6480559743443426
+        },
+        {
+          "block_id": "300mV_R3",
+          "delta_nrmse": 0.6478861023624866
+        }
+      ],
+      "sign_flip": {
+        "n_blocks": 9,
+        "mean_delta": 0.6174555206649887,
+        "median_delta": 0.647134939131845,
+        "hodges_lehmann_delta": 0.6052212556400816,
+        "min_delta": 0.5534161889170603,
+        "max_delta": 0.6548231445428112,
+        "std_delta": 0.046799119282922026,
+        "cohen_d_paired": 13.193742320922501,
+        "positive_blocks": 9,
+        "negative_blocks": 0,
+        "tail_count": 1,
+        "total_flips": 512,
+        "p_value_one_sided": 0.001953125,
+        "method": "exact_paired_sign_flip_enumeration"
+      }
+    },
+    "DIAG_vs_DIAGONAL": {
+      "deltas_by_block": [
+        {
+          "block_id": "100mV_R1",
+          "delta_nrmse": 0.6768110599626452
+        },
+        {
+          "block_id": "100mV_R2",
+          "delta_nrmse": 0.6768969815790065
+        },
+        {
+          "block_id": "100mV_R3",
+          "delta_nrmse": 0.6696120303650184
+        },
+        {
+          "block_id": "200mV_R1",
+          "delta_nrmse": 0.7525902579310111
+        },
+        {
+          "block_id": "200mV_R2",
+          "delta_nrmse": 0.7817666691053474
+        },
+        {
+          "block_id": "200mV_R3",
+          "delta_nrmse": 0.7742028493617378
+        },
+        {
+          "block_id": "300mV_R1",
+          "delta_nrmse": 0.7863123367718733
+        },
+        {
+          "block_id": "300mV_R2",
+          "delta_nrmse": 0.7794849825933174
+        },
+        {
+          "block_id": "300mV_R3",
+          "delta_nrmse": 0.7894273530212848
+        }
+      ],
+      "sign_flip": {
+        "n_blocks": 9,
+        "mean_delta": 0.743011613410138,
+        "median_delta": 0.7742028493617378,
+        "hodges_lehmann_delta": 0.7331192064919649,
+        "min_delta": 0.6696120303650184,
+        "max_delta": 0.7894273530212848,
+        "std_delta": 0.052520751577321854,
+        "cohen_d_paired": 14.147010297753734,
+        "positive_blocks": 9,
+        "negative_blocks": 0,
+        "tail_count": 1,
+        "total_flips": 512,
+        "p_value_one_sided": 0.001953125,
+        "method": "exact_paired_sign_flip_enumeration"
+      }
+    },
+    "CONTROL_EQUAL_REPLICA": {
+      "deltas_by_block": [
+        {
+          "block_id": "100mV_R1",
+          "delta_nrmse": 0.0
+        },
+        {
+          "block_id": "100mV_R2",
+          "delta_nrmse": 0.0
+        },
+        {
+          "block_id": "100mV_R3",
+          "delta_nrmse": 0.0
+        },
+        {
+          "block_id": "200mV_R1",
+          "delta_nrmse": 0.0
+        },
+        {
+          "block_id": "200mV_R2",
+          "delta_nrmse": 0.0
+        },
+        {
+          "block_id": "200mV_R3",
+          "delta_nrmse": 0.0
+        },
+        {
+          "block_id": "300mV_R1",
+          "delta_nrmse": 0.0
+        },
+        {
+          "block_id": "300mV_R2",
+          "delta_nrmse": 0.0
+        },
+        {
+          "block_id": "300mV_R3",
+          "delta_nrmse": 0.0
+        }
+      ],
+      "sign_flip": {
+        "n_blocks": 9,
+        "mean_delta": 0.0,
+        "median_delta": 0.0,
+        "hodges_lehmann_delta": 0.0,
+        "min_delta": 0.0,
+        "max_delta": 0.0,
+        "std_delta": 0.0,
+        "cohen_d_paired": 0.0,
+        "positive_blocks": 0,
+        "negative_blocks": 0,
+        "tail_count": 512,
+        "total_flips": 512,
+        "p_value_one_sided": 1.0,
+        "method": "exact_paired_sign_flip_enumeration"
+      }
+    }
+  },
+  "runtime_seconds": 79.857,
+  "node_bridge_stderr": ""
+}

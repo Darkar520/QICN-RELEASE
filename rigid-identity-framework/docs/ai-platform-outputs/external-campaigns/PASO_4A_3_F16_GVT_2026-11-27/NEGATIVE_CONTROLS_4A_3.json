@@ -1,0 +1,37 @@
+{
+  "schema": "qicn.paso4a-negative-controls.v1",
+  "campaign_id": "PASO_4A_3_F16_GVT_2026-11-27",
+  "validation_split_accessed": false,
+  "external_support_certified": false,
+  "all_controls_passed": true,
+  "controls_passed": 4,
+  "controls_total": 4,
+  "controls": [
+    {
+      "control_id": "NC-1_SYNTHETIC_PURE_LINEAR_CONTROL",
+      "pass": true,
+      "mean_delta_linear_minus_qicn": 0.0006883864674808587,
+      "p_value_one_sided": 0.46875
+    },
+    {
+      "control_id": "NC-2_EQUAL_REPLICA_CONTROL",
+      "pass": true,
+      "max_abs_diff": 0.0,
+      "scope": "f16_train_only_L1_L3_L7_to_L5"
+    },
+    {
+      "control_id": "NC-3_INPUT_TIME_REVERSED_SHAM",
+      "pass": true,
+      "matched_input_variance_ratio": 0.862056442885369,
+      "sham_variance_ratio": -1.162631922691935,
+      "scope": "f16_train_only_L1_L3_L7_to_L5"
+    },
+    {
+      "control_id": "NC-4_TAMPER_DIGEST_CONTROL",
+      "pass": true,
+      "tamper_rejected": true,
+      "rejection_message": "SHA-256 tamper/mismatch on repo:rigid-identity-framework/docs/ai-platform-outputs/external-campaigns/PASO_4A_3_F16_GVT_2026-11-27/PRERREGISTRO_4A_3_F16_GVT.md: expected=01406d48daa5d1b8670b16b46b52fdba6a44ce056d3e998cfaae6620ba006eca actual=b1406d48daa5d1b8670b16b46b52fdba6a44ce056d3e998cfaae6620ba006eca",
+      "clean_manifest_verified_files": 5
+    }
+  ]
+}

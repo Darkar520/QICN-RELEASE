@@ -1,0 +1,1618 @@
+{
+  "schema": "qicn.paso4a-campaign-result.v1",
+  "campaign_id": "PASO_4A_3_F16_GVT_2026-11-27",
+  "benchmark": {
+    "name": "F-16 Aircraft Ground Vibration Test (GVT)",
+    "source_doi": "10.4121/12954911",
+    "archive_rel": "f16-gvt/F16GVT_Files.zip",
+    "archive_sha256": "2278429b1f15f15448e6f101d395a5587d58ac23d32052fd42f8b33a894c0afa",
+    "fs_hz": 400.0,
+    "n_init": 50,
+    "n_train_multisine_levels": 4,
+    "n_blind_validation_experiments": 6
+  },
+  "governance": {
+    "evidence_scope": "external_benchmark_empirical_evaluation_uncertified",
+    "external_support_certified": false,
+    "cn3_cable_cut_sham": "NOT_EXERCISED_IN_4A",
+    "legacy_adjudicator_verdicts_unchanged": {
+      "v26": "INTERNAL_DIAGNOSTIC_PASS_SYNTHETIC_ONLY",
+      "v27": "BLOCKED_MULTIPLE_GATES",
+      "v28": "BLOCKED_MULTIPLE_GATES",
+      "v30": "BLOCKED_MULTIPLE_GATES",
+      "v31": "BLOCKED_FOUNDATION_FIRST_GATES",
+      "cn3_erased_history": false,
+      "H4": -0.45,
+      "empirical_or_protocol_bounded_targets": 16
+    },
+    "freeze_receipt": {
+      "campaign_id": "PASO_4A_3_F16_GVT_2026-11-27",
+      "manifest_sha256": "b81fed5a7398e853655dfa2c197d57ed7873f816d0d7d91090a2365443576b41",
+      "verified_files": 5,
+      "checks": [
+        {
+          "scope": "repo",
+          "path": "rigid-identity-framework/docs/ai-platform-outputs/external-campaigns/PASO_4A_3_F16_GVT_2026-11-27/PRERREGISTRO_4A_3_F16_GVT.md",
+          "sha256": "b1406d48daa5d1b8670b16b46b52fdba6a44ce056d3e998cfaae6620ba006eca",
+          "match": true
+        },
+        {
+          "scope": "repo",
+          "path": "rigid-identity-framework/scripts/external/paso4a_core.py",
+          "sha256": "be18df6caf1473e31f952d93dbc291295b0369462cdab99d3486dd2a644366d9",
+          "match": true
+        },
+        {
+          "scope": "repo",
+          "path": "rigid-identity-framework/scripts/external/evaluate-paso4a-inference.cjs",
+          "sha256": "7b2f88f4190e1ea8c46ffa346bde75884fcbc730aedec5efe8e5951368720eba",
+          "match": true
+        },
+        {
+          "scope": "repo",
+          "path": "rigid-identity-framework/scripts/external/run_paso4a_f16_gvt.py",
+          "sha256": "4fdd26ad6b78a480cd9e786ae5dc30789fe9feeabe79b22fb677241adfb83731",
+          "match": true
+        },
+        {
+          "scope": "external_data",
+          "path": "f16-gvt/F16GVT_Files.zip",
+          "sha256": "2278429b1f15f15448e6f101d395a5587d58ac23d32052fd42f8b33a894c0afa",
+          "match": true
+        }
+      ],
+      "all_verified": true
+    }
+  },
+  "frozen_config": {
+    "q_subspace": 30,
+    "nx_total": 12,
+    "nx_per_sensor_factorized": 4,
+    "n_init": 50,
+    "lure_radii_y": [
+      0.15,
+      0.45,
+      1.0,
+      2.0
+    ],
+    "lure_gamma_env": 0.01,
+    "lure_env_clip": 9.0,
+    "lure_lam_rel": 0.01,
+    "arx_na": 16,
+    "arx_nb": 16,
+    "arx_lam_rel": 0.0001,
+    "alpha_family": 0.05,
+    "alpha_splits": {
+      "H2a_nonlinear_vs_linear_pooled": 0.017,
+      "H2b_nonlinear_vs_linear_balanced": 0.017,
+      "H1_coupled_sensors_vs_independent_siso": 0.016
+    }
+  },
+  "empirical_noise_floor": {
+    "source": "train_only_FullMSine_L1_L3_L5_L7_steady_state_periods_2..8",
+    "per_level": {
+      "F16Data_FullMSine_Level1.csv": {
+        "force_rms_N": 12.364787425156484,
+        "noise_nrmse_by_sensor": [
+          0.010972584568066312,
+          0.0037347599883954755,
+          0.007623054855957204
+        ],
+        "noise_nrmse_mean": 0.007443466470806331
+      },
+      "F16Data_FullMSine_Level3.csv": {
+        "force_rms_N": 36.84650953642855,
+        "noise_nrmse_by_sensor": [
+          0.005238580782204731,
+          0.0030786656360801763,
+          0.004694220721827775
+        ],
+        "noise_nrmse_mean": 0.004337155713370894
+      },
+      "F16Data_FullMSine_Level5.csv": {
+        "force_rms_N": 73.58019343260081,
+        "noise_nrmse_by_sensor": [
+          0.05035588766530829,
+          0.02896129524314832,
+          0.0869606438932024
+        ],
+        "noise_nrmse_mean": 0.05542594226721967
+      },
+      "F16Data_FullMSine_Level7.csv": {
+        "force_rms_N": 97.72826916270749,
+        "noise_nrmse_by_sensor": [
+          0.04294666820620055,
+          0.023326562272662443,
+          0.07775968750286617
+        ],
+        "noise_nrmse_mean": 0.04801097266057639
+      }
+    },
+    "mean_nrmse_floor": 0.028804384277993318,
+    "linear_regime_L1_L3_mean_nrmse": 0.005890311092088612,
+    "nonlinear_rattling_L5_L7_mean_nrmse": 0.05171845746389803
+  },
+  "contraction_certificates": {
+    "QICN_BIDIR_LURE_backbone_balanced": {
+      "nx": 12,
+      "rho": 0.9992000000000028,
+      "strictly_contractive": true,
+      "q_lyapunov": 0.999999809361773,
+      "lyapunov_cond": 61049.73538473307,
+      "lyapunov_residual_rel": 3.2303939811259767e-17
+    },
+    "RIVAL_LINEAR_POOLED_backbone": {
+      "nx": 12,
+      "rho": 0.999200000000001,
+      "strictly_contractive": true,
+      "q_lyapunov": 0.9999998353755535,
+      "lyapunov_cond": 64366.687597245786,
+      "lyapunov_residual_rel": 1.6926744771574027e-16
+    },
+    "RIVAL_LINEAR_LOW_FORCE_backbone": {
+      "nx": 12,
+      "rho": 0.9992000000000015,
+      "strictly_contractive": true,
+      "q_lyapunov": 0.9999999912304565,
+      "lyapunov_cond": 1496649.264418866,
+      "lyapunov_residual_rel": 1.6119553646445718e-17
+    },
+    "QICN_LURE_feedback_port": {
+      "y_scale": 1.1683729056896397,
+      "radii_y": [
+        0.15,
+        0.45,
+        1.0,
+        2.0
+      ],
+      "gamma_env": 0.01,
+      "env_clip": 9.0,
+      "lam_rel": 0.01,
+      "n_params_fb": 30,
+      "gram_diag_scale": 515.4139471973472,
+      "k_fb_frobenius_norm": 37.18323441678077
+    },
+    "FACTORIZED_SISO_backbones": [
+      {
+        "nx": 4,
+        "rho": 0.9991999999999986,
+        "strictly_contractive": true,
+        "q_lyapunov": 0.9999950249650587,
+        "lyapunov_cond": 554.9926548420921,
+        "lyapunov_residual_rel": 1.4484609738002541e-16
+      },
+      {
+        "nx": 4,
+        "rho": 0.9988918369653412,
+        "strictly_contractive": true,
+        "q_lyapunov": 0.999994315908105,
+        "lyapunov_cond": 457.88333803416384,
+        "lyapunov_residual_rel": 1.7269240359886972e-16
+      },
+      {
+        "nx": 4,
+        "rho": 0.99900663559058,
+        "strictly_contractive": true,
+        "q_lyapunov": 0.9999953650351747,
+        "lyapunov_cond": 514.6822396434779,
+        "lyapunov_residual_rel": 1.3826680115479875e-16
+      }
+    ],
+    "RIVAL_ARX_MIMO": {
+      "rho": 0.9924746283455005,
+      "strictly_stable": true,
+      "n_params": 198
+    }
+  },
+  "rollout_stability": {
+    "QICN_BIDIR_LURE": true,
+    "EQUAL_REPLICA": true,
+    "RIVAL_LINEAR_POOLED": true,
+    "RIVAL_LINEAR_BALANCED": true,
+    "RIVAL_LINEAR_LOW_FORCE": true,
+    "FACTORIZED_INDEPENDENT_SENSORS": true,
+    "RIVAL_ARX_MIMO": true,
+    "NULL_MEAN": true
+  },
+  "variance_ratios": {
+    "QICN_BIDIR_LURE": 0.8596069512669706,
+    "EQUAL_REPLICA": 0.8596069512669706,
+    "RIVAL_LINEAR_POOLED": 0.792210478631328,
+    "RIVAL_LINEAR_BALANCED": 0.7627118715205582,
+    "RIVAL_LINEAR_LOW_FORCE": 0.41697416514012176,
+    "FACTORIZED_INDEPENDENT_SENSORS": -12.754986229456115,
+    "RIVAL_ARX_MIMO": 0.44286673405586285,
+    "NULL_MEAN": 0.0
+  },
+  "model_scores": {
+    "QICN_BIDIR_LURE": {
+      "n_blocks": 6,
+      "overall_rmse_mean": 0.33512616413007246,
+      "overall_nrmse_mean": 0.3645987243186679,
+      "multisine_nrmse_mean": 0.3679801728799729,
+      "sinesweep_nrmse_mean": 0.36121727575736284,
+      "per_block": [
+        {
+          "rmse_mean": 0.22594807985464618,
+          "rmse_by_sensor": [
+            0.15398404821091158,
+            0.27244507878116747,
+            0.2514151125718596
+          ],
+          "nrmse_mean": 0.3743379426884678,
+          "nrmse_by_sensor": [
+            0.3398947443580613,
+            0.3916881977640697,
+            0.3914308859432725
+          ],
+          "r2_block": 0.8537152123243661,
+          "block_id": "FullMSine_L2_Val",
+          "file": "F16Data_FullMSine_Level2_Validation.csv",
+          "waveform": "multisine",
+          "force_regime": "low_mid",
+          "force_rms_N": 24.64538514838577
+        },
+        {
+          "rmse_mean": 0.4223986804829732,
+          "rmse_by_sensor": [
+            0.30600114983257776,
+            0.4565633897037206,
+            0.5046315019126213
+          ],
+          "nrmse_mean": 0.3614124624978941,
+          "nrmse_by_sensor": [
+            0.3097981678598763,
+            0.3508122575633928,
+            0.42362696207041334
+          ],
+          "r2_block": 0.8638609503891981,
+          "block_id": "FullMSine_L4_Val",
+          "file": "F16Data_FullMSine_Level4_Validation.csv",
+          "waveform": "multisine",
+          "force_regime": "mid",
+          "force_rms_N": 61.36069670855183
+        },
+        {
+          "rmse_mean": 0.5645325165002993,
+          "rmse_by_sensor": [
+            0.4240905115124571,
+            0.5622979348900655,
+            0.7072091030983755
+          ],
+          "nrmse_mean": 0.36819011345355684,
+          "nrmse_by_sensor": [
+            0.3160840480753964,
+            0.33254515667594486,
+            0.45594113560932936
+          ],
+          "r2_block": 0.8590229598717999,
+          "block_id": "FullMSine_L6_Val",
+          "file": "F16Data_FullMSine_Level6_Validation.csv",
+          "waveform": "multisine",
+          "force_regime": "high",
+          "force_rms_N": 85.70774444083946
+        },
+        {
+          "rmse_mean": 0.13765699749129437,
+          "rmse_by_sensor": [
+            0.09013395900985702,
+            0.16605543613112084,
+            0.1567815973329053
+          ],
+          "nrmse_mean": 0.3786003211454896,
+          "nrmse_by_sensor": [
+            0.34276050716216777,
+            0.39317872908901425,
+            0.3998617271852866
+          ],
+          "r2_block": 0.8497743738503499,
+          "block_id": "SineSw_L2_Val",
+          "file": "F16Data_SineSw_Level2_Validation.csv",
+          "waveform": "sinesweep",
+          "force_regime": "low_mid",
+          "force_rms_N": 13.393629215012254
+        },
+        {
+          "rmse_mean": 0.23170259431512538,
+          "rmse_by_sensor": [
+            0.18305666884214852,
+            0.23455808197999184,
+            0.27749303212323573
+          ],
+          "nrmse_mean": 0.31377055544528926,
+          "nrmse_by_sensor": [
+            0.2957919760039691,
+            0.28048442687674396,
+            0.3650352634551548
+          ],
+          "r2_block": 0.9002958098895776,
+          "block_id": "SineSw_L4_Val",
+          "file": "F16Data_SineSw_Level4_Validation.csv",
+          "waveform": "sinesweep",
+          "force_regime": "mid",
+          "force_rms_N": 38.67898991118662
+        },
+        {
+          "rmse_mean": 0.4285181161360962,
+          "rmse_by_sensor": [
+            0.3068964886996056,
+            0.4566208414431802,
+            0.5220370182655028
+          ],
+          "nrmse_mean": 0.3912809506813098,
+          "nrmse_by_sensor": [
+            0.3282712733273976,
+            0.3720569592767379,
+            0.47351461943979395
+          ],
+          "r2_block": 0.8400279203362323,
+          "block_id": "SineSw_L6_Val",
+          "file": "F16Data_SineSw_Level6_Validation.csv",
+          "waveform": "sinesweep",
+          "force_regime": "high",
+          "force_rms_N": 59.96580499864559
+        }
+      ]
+    },
+    "EQUAL_REPLICA": {
+      "n_blocks": 6,
+      "overall_rmse_mean": 0.33512616413007246,
+      "overall_nrmse_mean": 0.3645987243186679,
+      "multisine_nrmse_mean": 0.3679801728799729,
+      "sinesweep_nrmse_mean": 0.36121727575736284,
+      "per_block": [
+        {
+          "rmse_mean": 0.22594807985464618,
+          "rmse_by_sensor": [
+            0.15398404821091158,
+            0.27244507878116747,
+            0.2514151125718596
+          ],
+          "nrmse_mean": 0.3743379426884678,
+          "nrmse_by_sensor": [
+            0.3398947443580613,
+            0.3916881977640697,
+            0.3914308859432725
+          ],
+          "r2_block": 0.8537152123243661,
+          "block_id": "FullMSine_L2_Val",
+          "file": "F16Data_FullMSine_Level2_Validation.csv",
+          "waveform": "multisine",
+          "force_regime": "low_mid",
+          "force_rms_N": 24.64538514838577
+        },
+        {
+          "rmse_mean": 0.4223986804829732,
+          "rmse_by_sensor": [
+            0.30600114983257776,
+            0.4565633897037206,
+            0.5046315019126213
+          ],
+          "nrmse_mean": 0.3614124624978941,
+          "nrmse_by_sensor": [
+            0.3097981678598763,
+            0.3508122575633928,
+            0.42362696207041334
+          ],
+          "r2_block": 0.8638609503891981,
+          "block_id": "FullMSine_L4_Val",
+          "file": "F16Data_FullMSine_Level4_Validation.csv",
+          "waveform": "multisine",
+          "force_regime": "mid",
+          "force_rms_N": 61.36069670855183
+        },
+        {
+          "rmse_mean": 0.5645325165002993,
+          "rmse_by_sensor": [
+            0.4240905115124571,
+            0.5622979348900655,
+            0.7072091030983755
+          ],
+          "nrmse_mean": 0.36819011345355684,
+          "nrmse_by_sensor": [
+            0.3160840480753964,
+            0.33254515667594486,
+            0.45594113560932936
+          ],
+          "r2_block": 0.8590229598717999,
+          "block_id": "FullMSine_L6_Val",
+          "file": "F16Data_FullMSine_Level6_Validation.csv",
+          "waveform": "multisine",
+          "force_regime": "high",
+          "force_rms_N": 85.70774444083946
+        },
+        {
+          "rmse_mean": 0.13765699749129437,
+          "rmse_by_sensor": [
+            0.09013395900985702,
+            0.16605543613112084,
+            0.1567815973329053
+          ],
+          "nrmse_mean": 0.3786003211454896,
+          "nrmse_by_sensor": [
+            0.34276050716216777,
+            0.39317872908901425,
+            0.3998617271852866
+          ],
+          "r2_block": 0.8497743738503499,
+          "block_id": "SineSw_L2_Val",
+          "file": "F16Data_SineSw_Level2_Validation.csv",
+          "waveform": "sinesweep",
+          "force_regime": "low_mid",
+          "force_rms_N": 13.393629215012254
+        },
+        {
+          "rmse_mean": 0.23170259431512538,
+          "rmse_by_sensor": [
+            0.18305666884214852,
+            0.23455808197999184,
+            0.27749303212323573
+          ],
+          "nrmse_mean": 0.31377055544528926,
+          "nrmse_by_sensor": [
+            0.2957919760039691,
+            0.28048442687674396,
+            0.3650352634551548
+          ],
+          "r2_block": 0.9002958098895776,
+          "block_id": "SineSw_L4_Val",
+          "file": "F16Data_SineSw_Level4_Validation.csv",
+          "waveform": "sinesweep",
+          "force_regime": "mid",
+          "force_rms_N": 38.67898991118662
+        },
+        {
+          "rmse_mean": 0.4285181161360962,
+          "rmse_by_sensor": [
+            0.3068964886996056,
+            0.4566208414431802,
+            0.5220370182655028
+          ],
+          "nrmse_mean": 0.3912809506813098,
+          "nrmse_by_sensor": [
+            0.3282712733273976,
+            0.3720569592767379,
+            0.47351461943979395
+          ],
+          "r2_block": 0.8400279203362323,
+          "block_id": "SineSw_L6_Val",
+          "file": "F16Data_SineSw_Level6_Validation.csv",
+          "waveform": "sinesweep",
+          "force_regime": "high",
+          "force_rms_N": 59.96580499864559
+        }
+      ]
+    },
+    "RIVAL_LINEAR_POOLED": {
+      "n_blocks": 6,
+      "overall_rmse_mean": 0.42161314671009814,
+      "overall_nrmse_mean": 0.48722351189900465,
+      "multisine_nrmse_mean": 0.48951404827188155,
+      "sinesweep_nrmse_mean": 0.48493297552612774,
+      "per_block": [
+        {
+          "rmse_mean": 0.3838378387443555,
+          "rmse_by_sensor": [
+            0.2329769643861552,
+            0.4734793179301828,
+            0.4450572339167286
+          ],
+          "nrmse_mean": 0.6292945921876855,
+          "nrmse_by_sensor": [
+            0.5142587528910434,
+            0.6807106382686083,
+            0.6929143854034047
+          ],
+          "r2_block": 0.56741332221517,
+          "block_id": "FullMSine_L2_Val",
+          "file": "F16Data_FullMSine_Level2_Validation.csv",
+          "waveform": "multisine",
+          "force_regime": "low_mid",
+          "force_rms_N": 24.64538514838577
+        },
+        {
+          "rmse_mean": 0.5080305052088508,
+          "rmse_by_sensor": [
+            0.35159858430867347,
+            0.576179376530023,
+            0.596313554787856
+          ],
+          "nrmse_mean": 0.43295235502337687,
+          "nrmse_by_sensor": [
+            0.35592056338328615,
+            0.4425459333991565,
+            0.5003905682876878
+          ],
+          "r2_block": 0.801494400964181,
+          "block_id": "FullMSine_L4_Val",
+          "file": "F16Data_FullMSine_Level4_Validation.csv",
+          "waveform": "multisine",
+          "force_regime": "mid",
+          "force_rms_N": 61.36069670855183
+        },
+        {
+          "rmse_mean": 0.624165175145868,
+          "rmse_by_sensor": [
+            0.46164001577653296,
+            0.6490113955159561,
+            0.761844114145115
+          ],
+          "nrmse_mean": 0.40629519760458227,
+          "nrmse_by_sensor": [
+            0.34406036208688934,
+            0.3837394154433303,
+            0.491085815283527
+          ],
+          "r2_block": 0.8281254138675458,
+          "block_id": "FullMSine_L6_Val",
+          "file": "F16Data_FullMSine_Level6_Validation.csv",
+          "waveform": "multisine",
+          "force_regime": "high",
+          "force_rms_N": 85.70774444083946
+        },
+        {
+          "rmse_mean": 0.22536344556772003,
+          "rmse_by_sensor": [
+            0.13667986919138925,
+            0.27670662391966755,
+            0.26270384359210336
+          ],
+          "nrmse_mean": 0.6149827956190611,
+          "nrmse_by_sensor": [
+            0.5197648233533823,
+            0.6551737254620186,
+            0.6700098380417824
+          ],
+          "r2_block": 0.5906327866625926,
+          "block_id": "SineSw_L2_Val",
+          "file": "F16Data_SineSw_Level2_Validation.csv",
+          "waveform": "sinesweep",
+          "force_regime": "low_mid",
+          "force_rms_N": 13.393629215012254
+        },
+        {
+          "rmse_mean": 0.28635568216854823,
+          "rmse_by_sensor": [
+            0.19683770894618693,
+            0.31951355044872204,
+            0.34271578711073575
+          ],
+          "nrmse_mean": 0.38365612779657843,
+          "nrmse_by_sensor": [
+            0.31806005893996153,
+            0.3820741298720546,
+            0.45083419457771934
+          ],
+          "r2_block": 0.8444241819283786,
+          "block_id": "SineSw_L4_Val",
+          "file": "F16Data_SineSw_Level4_Validation.csv",
+          "waveform": "sinesweep",
+          "force_regime": "mid",
+          "force_rms_N": 38.67898991118662
+        },
+        {
+          "rmse_mean": 0.5019262334252464,
+          "rmse_by_sensor": [
+            0.33725108790267444,
+            0.5656033685330928,
+            0.6029242438399723
+          ],
+          "nrmse_mean": 0.4561600031627437,
+          "nrmse_by_sensor": [
+            0.360740015390744,
+            0.46085647073840025,
+            0.5468835233590866
+          ],
+          "r2_block": 0.7783006444283602,
+          "block_id": "SineSw_L6_Val",
+          "file": "F16Data_SineSw_Level6_Validation.csv",
+          "waveform": "sinesweep",
+          "force_regime": "high",
+          "force_rms_N": 59.96580499864559
+        }
+      ]
+    },
+    "RIVAL_LINEAR_BALANCED": {
+      "n_blocks": 6,
+      "overall_rmse_mean": 0.43826834457688696,
+      "overall_nrmse_mean": 0.48515411785581625,
+      "multisine_nrmse_mean": 0.46349621569938737,
+      "sinesweep_nrmse_mean": 0.5068120200122451,
+      "per_block": [
+        {
+          "rmse_mean": 0.32512385093425983,
+          "rmse_by_sensor": [
+            0.19996995811871512,
+            0.3991337765466554,
+            0.376267818137409
+          ],
+          "nrmse_mean": 0.5336807646786007,
+          "nrmse_by_sensor": [
+            0.4414011634171113,
+            0.573825718280613,
+            0.5858154123380778
+          ],
+          "r2_block": 0.6905649375937304,
+          "block_id": "FullMSine_L2_Val",
+          "file": "F16Data_FullMSine_Level2_Validation.csv",
+          "waveform": "multisine",
+          "force_regime": "low_mid",
+          "force_rms_N": 24.64538514838577
+        },
+        {
+          "rmse_mean": 0.4764067811584094,
+          "rmse_by_sensor": [
+            0.32796703420552703,
+            0.5356946883738747,
+            0.5655586208958264
+          ],
+          "nrmse_mean": 0.4060460503852758,
+          "nrmse_by_sensor": [
+            0.33201021252745055,
+            0.41149059544611505,
+            0.47463734318226175
+          ],
+          "r2_block": 0.8252575178761936,
+          "block_id": "FullMSine_L4_Val",
+          "file": "F16Data_FullMSine_Level4_Validation.csv",
+          "waveform": "multisine",
+          "force_regime": "mid",
+          "force_rms_N": 61.36069670855183
+        },
+        {
+          "rmse_mean": 0.6950877681379682,
+          "rmse_by_sensor": [
+            0.4816883461616813,
+            0.7580126142543421,
+            0.8455623439978811
+          ],
+          "nrmse_mean": 0.45076183203428566,
+          "nrmse_by_sensor": [
+            0.35900527720428416,
+            0.4482197873985966,
+            0.5450604314999763
+          ],
+          "r2_block": 0.7847150002902188,
+          "block_id": "FullMSine_L6_Val",
+          "file": "F16Data_FullMSine_Level6_Validation.csv",
+          "waveform": "multisine",
+          "force_regime": "high",
+          "force_rms_N": 85.70774444083946
+        },
+        {
+          "rmse_mean": 0.19647225511392089,
+          "rmse_by_sensor": [
+            0.1209692204800504,
+            0.24001585204286052,
+            0.22843169281885176
+          ],
+          "nrmse_mean": 0.5369734364505906,
+          "nrmse_by_sensor": [
+            0.46002052742651345,
+            0.568298935982517,
+            0.5826008459427414
+          ],
+          "r2_block": 0.6899185373368331,
+          "block_id": "SineSw_L2_Val",
+          "file": "F16Data_SineSw_Level2_Validation.csv",
+          "waveform": "sinesweep",
+          "force_regime": "low_mid",
+          "force_rms_N": 13.393629215012254
+        },
+        {
+          "rmse_mean": 0.31529544416214844,
+          "rmse_by_sensor": [
+            0.20945220752091095,
+            0.3642753142822951,
+            0.37215881068323914
+          ],
+          "nrmse_mean": 0.4212030592678622,
+          "nrmse_by_sensor": [
+            0.3384431866529124,
+            0.4356002227223656,
+            0.48956576842830885
+          ],
+          "r2_block": 0.8102231456474941,
+          "block_id": "SineSw_L4_Val",
+          "file": "F16Data_SineSw_Level4_Validation.csv",
+          "waveform": "sinesweep",
+          "force_regime": "mid",
+          "force_rms_N": 38.67898991118662
+        },
+        {
+          "rmse_mean": 0.6212239679546152,
+          "rmse_by_sensor": [
+            0.39463335260440413,
+            0.7353560980537122,
+            0.7336824532057294
+          ],
+          "nrmse_mean": 0.5622595643182825,
+          "nrmse_by_sensor": [
+            0.42211885090581713,
+            0.5991718489299742,
+            0.665487993119056
+          ],
+          "r2_block": 0.6565964982559922,
+          "block_id": "SineSw_L6_Val",
+          "file": "F16Data_SineSw_Level6_Validation.csv",
+          "waveform": "sinesweep",
+          "force_regime": "high",
+          "force_rms_N": 59.96580499864559
+        }
+      ]
+    },
+    "RIVAL_LINEAR_LOW_FORCE": {
+      "n_blocks": 6,
+      "overall_rmse_mean": 0.6657960343769179,
+      "overall_nrmse_mean": 0.7047150265267499,
+      "multisine_nrmse_mean": 0.7062919429340543,
+      "sinesweep_nrmse_mean": 0.7031381101194455,
+      "per_block": [
+        {
+          "rmse_mean": 0.4172321795547216,
+          "rmse_by_sensor": [
+            0.24882768098899863,
+            0.5163461344330897,
+            0.4865227232420763
+          ],
+          "nrmse_mean": 0.6830194963908371,
+          "nrmse_by_sensor": [
+            0.5492466712872991,
+            0.7423393156837076,
+            0.7574725022015049
+          ],
+          "r2_block": 0.4868969533861176,
+          "block_id": "FullMSine_L2_Val",
+          "file": "F16Data_FullMSine_Level2_Validation.csv",
+          "waveform": "multisine",
+          "force_regime": "low_mid",
+          "force_rms_N": 24.64538514838577
+        },
+        {
+          "rmse_mean": 0.8268365582556617,
+          "rmse_by_sensor": [
+            0.49508701397950505,
+            1.0117912878851667,
+            0.9736313729023133
+          ],
+          "nrmse_mean": 0.6987208446367004,
+          "nrmse_by_sensor": [
+            0.5012801212700501,
+            0.7774083606349139,
+            0.817474052005137
+          ],
+          "r2_block": 0.4578044244544154,
+          "block_id": "FullMSine_L4_Val",
+          "file": "F16Data_FullMSine_Level4_Validation.csv",
+          "waveform": "multisine",
+          "force_regime": "mid",
+          "force_rms_N": 61.36069670855183
+        },
+        {
+          "rmse_mean": 1.1459579841167162,
+          "rmse_by_sensor": [
+            0.6898815333015056,
+            1.3874097832170305,
+            1.3605826358316127
+          ],
+          "nrmse_mean": 0.7371354877746256,
+          "nrmse_by_sensor": [
+            0.5141480050244503,
+            0.8203313341657975,
+            0.876927124133629
+          ],
+          "r2_block": 0.398200859348007,
+          "block_id": "FullMSine_L6_Val",
+          "file": "F16Data_FullMSine_Level6_Validation.csv",
+          "waveform": "multisine",
+          "force_regime": "high",
+          "force_rms_N": 85.70774444083946
+        },
+        {
+          "rmse_mean": 0.24823216924719085,
+          "rmse_by_sensor": [
+            0.1471930713983253,
+            0.3075103616153079,
+            0.2899930747279393
+          ],
+          "nrmse_mean": 0.6758210349834687,
+          "nrmse_by_sensor": [
+            0.5597443223117464,
+            0.7281094553636873,
+            0.7396093272749723
+          ],
+          "r2_block": 0.5007572205047972,
+          "block_id": "SineSw_L2_Val",
+          "file": "F16Data_SineSw_Level2_Validation.csv",
+          "waveform": "sinesweep",
+          "force_regime": "low_mid",
+          "force_rms_N": 13.393629215012254
+        },
+        {
+          "rmse_mean": 0.5008554232107918,
+          "rmse_by_sensor": [
+            0.29191681008962816,
+            0.6230844124972192,
+            0.587565047045528
+          ],
+          "nrmse_mean": 0.6632349767536824,
+          "nrmse_by_sensor": [
+            0.47169355058921136,
+            0.7450840016249068,
+            0.7729273780469287
+          ],
+          "r2_block": 0.5068794654720622,
+          "block_id": "SineSw_L4_Val",
+          "file": "F16Data_SineSw_Level4_Validation.csv",
+          "waveform": "sinesweep",
+          "force_regime": "mid",
+          "force_rms_N": 38.67898991118662
+        },
+        {
+          "rmse_mean": 0.8556618918764253,
+          "rmse_by_sensor": [
+            0.49753640515173364,
+            1.06466222268065,
+            1.004787047796892
+          ],
+          "nrmse_mean": 0.7703583186211853,
+          "nrmse_by_sensor": [
+            0.5321889146987345,
+            0.8674921363103539,
+            0.9113939048544673
+          ],
+          "r2_block": 0.33513671339861073,
+          "block_id": "SineSw_L6_Val",
+          "file": "F16Data_SineSw_Level6_Validation.csv",
+          "waveform": "sinesweep",
+          "force_regime": "high",
+          "force_rms_N": 59.96580499864559
+        }
+      ]
+    },
+    "FACTORIZED_INDEPENDENT_SENSORS": {
+      "n_blocks": 6,
+      "overall_rmse_mean": 3.1096778674831262,
+      "overall_nrmse_mean": 3.94501587168018,
+      "multisine_nrmse_mean": 2.993380410414169,
+      "sinesweep_nrmse_mean": 4.896651332946191,
+      "per_block": [
+        {
+          "rmse_mean": 2.8855251493861833,
+          "rmse_by_sensor": [
+            0.3313210507465256,
+            3.343440379836914,
+            4.98181401757511
+          ],
+          "nrmse_mean": 4.431455725202293,
+          "nrmse_by_sensor": [
+            0.7313373525499763,
+            4.806789737219089,
+            7.756240085837812
+          ],
+          "r2_block": -31.776760802762993,
+          "block_id": "FullMSine_L2_Val",
+          "file": "F16Data_FullMSine_Level2_Validation.csv",
+          "waveform": "multisine",
+          "force_regime": "low_mid",
+          "force_rms_N": 24.64538514838577
+        },
+        {
+          "rmse_mean": 3.0805951732625694,
+          "rmse_by_sensor": [
+            0.589971662461074,
+            3.6215725466531934,
+            5.030241310673442
+          ],
+          "nrmse_mean": 2.534136923861936,
+          "nrmse_by_sensor": [
+            0.5972704316549822,
+            2.78230954338079,
+            4.222830796550037
+          ],
+          "r2_block": -8.478462377595894,
+          "block_id": "FullMSine_L4_Val",
+          "file": "F16Data_FullMSine_Level4_Validation.csv",
+          "waveform": "multisine",
+          "force_regime": "mid",
+          "force_rms_N": 61.36069670855183
+        },
+        {
+          "rmse_mean": 3.190262991187813,
+          "rmse_by_sensor": [
+            0.7381430286184693,
+            3.7547550333230215,
+            5.077890911621949
+          ],
+          "nrmse_mean": 2.014548582178278,
+          "nrmse_by_sensor": [
+            0.5501203473042032,
+            2.2204395645540034,
+            3.273085834676628
+          ],
+          "r2_block": -4.7195886675874545,
+          "block_id": "FullMSine_L6_Val",
+          "file": "F16Data_FullMSine_Level6_Validation.csv",
+          "waveform": "multisine",
+          "force_regime": "high",
+          "force_rms_N": 85.70774444083946
+        },
+        {
+          "rmse_mean": 3.1137302114181225,
+          "rmse_by_sensor": [
+            0.19276390987176847,
+            3.698126608336014,
+            5.450300116046584
+          ],
+          "nrmse_mean": 7.796651162659988,
+          "nrmse_by_sensor": [
+            0.733040645679218,
+            8.75626088342987,
+            13.900651958870876
+          ],
+          "r2_block": -107.20776884555956,
+          "block_id": "SineSw_L2_Val",
+          "file": "F16Data_SineSw_Level2_Validation.csv",
+          "waveform": "sinesweep",
+          "force_regime": "low_mid",
+          "force_rms_N": 13.393629215012254
+        },
+        {
+          "rmse_mean": 3.1782220005321626,
+          "rmse_by_sensor": [
+            0.34927097411221597,
+            3.7044751929102446,
+            5.480919834574027
+          ],
+          "nrmse_mean": 4.068064661283114,
+          "nrmse_by_sensor": [
+            0.5643692319265899,
+            4.429809421153,
+            7.210015330769754
+          ],
+          "r2_block": -25.433813321894927,
+          "block_id": "SineSw_L4_Val",
+          "file": "F16Data_SineSw_Level4_Validation.csv",
+          "waveform": "sinesweep",
+          "force_regime": "mid",
+          "force_rms_N": 38.67898991118662
+        },
+        {
+          "rmse_mean": 3.2097316791119064,
+          "rmse_by_sensor": [
+            0.4774000420439362,
+            3.6433548964013416,
+            5.508440098890443
+          ],
+          "nrmse_mean": 2.8252381748954707,
+          "nrmse_by_sensor": [
+            0.510650090368784,
+            2.9686239025727303,
+            4.996440531744897
+          ],
+          "r2_block": -11.193711224093377,
+          "block_id": "SineSw_L6_Val",
+          "file": "F16Data_SineSw_Level6_Validation.csv",
+          "waveform": "sinesweep",
+          "force_regime": "high",
+          "force_rms_N": 59.96580499864559
+        }
+      ]
+    },
+    "RIVAL_ARX_MIMO": {
+      "n_blocks": 6,
+      "overall_rmse_mean": 0.665636472444265,
+      "overall_nrmse_mean": 0.7332409483771003,
+      "multisine_nrmse_mean": 0.7280738695673926,
+      "sinesweep_nrmse_mean": 0.738408027186808,
+      "per_block": [
+        {
+          "rmse_mean": 0.48761268294421284,
+          "rmse_by_sensor": [
+            0.28082784110850006,
+            0.6090384748656568,
+            0.5729717328584815
+          ],
+          "nrmse_mean": 0.7958495628406386,
+          "nrmse_by_sensor": [
+            0.6198817972109796,
+            0.8756010259547701,
+            0.8920658653561657
+          ],
+          "r2_block": 0.29367316808723787,
+          "block_id": "FullMSine_L2_Val",
+          "file": "F16Data_FullMSine_Level2_Validation.csv",
+          "waveform": "multisine",
+          "force_regime": "low_mid",
+          "force_rms_N": 24.64538514838577
+        },
+        {
+          "rmse_mean": 0.8301629234855508,
+          "rmse_by_sensor": [
+            0.4772819754538181,
+            1.0336856482640033,
+            0.979521146738831
+          ],
+          "nrmse_mean": 0.6997743206187756,
+          "nrmse_by_sensor": [
+            0.48316572587167955,
+            0.7940365632426144,
+            0.8221206727420327
+          ],
+          "r2_block": 0.4483220218028102,
+          "block_id": "FullMSine_L4_Val",
+          "file": "F16Data_FullMSine_Level4_Validation.csv",
+          "waveform": "multisine",
+          "force_regime": "mid",
+          "force_rms_N": 61.36069670855183
+        },
+        {
+          "rmse_mean": 1.0723424617363024,
+          "rmse_by_sensor": [
+            0.6216930309980961,
+            1.3195852516382482,
+            1.275749102572563
+          ],
+          "nrmse_mean": 0.6885977252427637,
+          "nrmse_by_sensor": [
+            0.4633262947050771,
+            0.7802256096016816,
+            0.8222412714215326
+          ],
+          "r2_block": 0.4686135836523564,
+          "block_id": "FullMSine_L6_Val",
+          "file": "F16Data_FullMSine_Level6_Validation.csv",
+          "waveform": "multisine",
+          "force_regime": "high",
+          "force_rms_N": 85.70774444083946
+        },
+        {
+          "rmse_mean": 0.3021494046087064,
+          "rmse_by_sensor": [
+            0.1741392578776319,
+            0.37679571114581306,
+            0.35551324480267427
+          ],
+          "nrmse_mean": 0.8203632353476459,
+          "nrmse_by_sensor": [
+            0.6622150075583961,
+            0.8921602465186463,
+            0.9067144519658955
+          ],
+          "r2_block": 0.25561539176955717,
+          "block_id": "SineSw_L2_Val",
+          "file": "F16Data_SineSw_Level2_Validation.csv",
+          "waveform": "sinesweep",
+          "force_regime": "low_mid",
+          "force_rms_N": 13.393629215012254
+        },
+        {
+          "rmse_mean": 0.536392212904666,
+          "rmse_by_sensor": [
+            0.2965374878880937,
+            0.6770626989574527,
+            0.6355764518684516
+          ],
+          "nrmse_mean": 0.7082920924968151,
+          "nrmse_by_sensor": [
+            0.4791598692168291,
+            0.8096312072201453,
+            0.8360852010534707
+          ],
+          "r2_block": 0.4275980917425817,
+          "block_id": "SineSw_L4_Val",
+          "file": "F16Data_SineSw_Level4_Validation.csv",
+          "waveform": "sinesweep",
+          "force_regime": "mid",
+          "force_rms_N": 38.67898991118662
+        },
+        {
+          "rmse_mean": 0.765159148986152,
+          "rmse_by_sensor": [
+            0.41481966273672194,
+            0.9741140435846438,
+            0.9065437406370902
+          ],
+          "nrmse_mean": 0.6865687537159628,
+          "nrmse_by_sensor": [
+            0.4437111009800886,
+            0.7937130243538586,
+            0.8222821358139412
+          ],
+          "r2_block": 0.4596884744500258,
+          "block_id": "SineSw_L6_Val",
+          "file": "F16Data_SineSw_Level6_Validation.csv",
+          "waveform": "sinesweep",
+          "force_regime": "high",
+          "force_rms_N": 59.96580499864559
+        }
+      ]
+    },
+    "NULL_MEAN": {
+      "n_blocks": 6,
+      "overall_rmse_mean": 0.9118722287601249,
+      "overall_nrmse_mean": 1.0000092798382278,
+      "multisine_nrmse_mean": 1.0000020346583822,
+      "sinesweep_nrmse_mean": 1.0000165250180733,
+      "per_block": [
+        {
+          "rmse_mean": 0.5969690395236388,
+          "rmse_by_sensor": [
+            0.4530386530957277,
+            0.6955686192748969,
+            0.6422998462002918
+          ],
+          "nrmse_mean": 1.0000054030353571,
+          "nrmse_by_sensor": [
+            1.0000091672792788,
+            1.0000034864319383,
+            1.0000035553948547
+          ],
+          "r2_block": -9.141362736997394e-06,
+          "block_id": "FullMSine_L2_Val",
+          "file": "F16Data_FullMSine_Level2_Validation.csv",
+          "waveform": "multisine",
+          "force_regime": "low_mid",
+          "force_rms_N": 24.64538514838577
+        },
+        {
+          "rmse_mean": 1.1602915309177955,
+          "rmse_by_sensor": [
+            0.9877378883376002,
+            1.3017566166607828,
+            1.1913800877550034
+          ],
+          "nrmse_mean": 1.000000042267857,
+          "nrmse_by_sensor": [
+            1.0000000886380294,
+            1.0000000220148693,
+            1.0000000161506724
+          ],
+          "r2_block": -7.121567979773147e-08,
+          "block_id": "FullMSine_L4_Val",
+          "file": "F16Data_FullMSine_Level4_Validation.csv",
+          "waveform": "multisine",
+          "force_regime": "mid",
+          "force_rms_N": 61.36069670855183
+        },
+        {
+          "rmse_mean": 1.5281669107764007,
+          "rmse_by_sensor": [
+            1.341768521389755,
+            1.6912031608722733,
+            1.551529050067174
+          ],
+          "nrmse_mean": 1.0000006586719328,
+          "nrmse_by_sensor": [
+            1.000001225843205,
+            1.0000003610589814,
+            1.0000003891136116
+          ],
+          "r2_block": -1.1813280766936884e-06,
+          "block_id": "FullMSine_L6_Val",
+          "file": "F16Data_FullMSine_Level6_Validation.csv",
+          "waveform": "multisine",
+          "force_regime": "high",
+          "force_rms_N": 85.70774444083946
+        },
+        {
+          "rmse_mean": 0.35914370625327835,
+          "rmse_by_sensor": [
+            0.2629841332784843,
+            0.4223494745240843,
+            0.3920975109572664
+          ],
+          "nrmse_mean": 1.0000380624262994,
+          "nrmse_by_sensor": [
+            1.0000734006178367,
+            1.000020435908337,
+            1.0000203507527246
+          ],
+          "r2_block": -5.906317510340209e-05,
+          "block_id": "SineSw_L2_Val",
+          "file": "F16Data_SineSw_Level2_Validation.csv",
+          "waveform": "sinesweep",
+          "force_regime": "low_mid",
+          "force_rms_N": 13.393629215012254
+        },
+        {
+          "rmse_mean": 0.7384428270082299,
+          "rmse_by_sensor": [
+            0.6188778854413326,
+            0.8362650234103876,
+            0.7601855721729697
+          ],
+          "nrmse_mean": 1.0000080154375082,
+          "nrmse_by_sensor": [
+            1.0000133499517756,
+            1.0000052602252167,
+            1.0000054361355322
+          ],
+          "r2_block": -1.4375473619487877e-05,
+          "block_id": "SineSw_L4_Val",
+          "file": "F16Data_SineSw_Level4_Validation.csv",
+          "waveform": "sinesweep",
+          "force_regime": "mid",
+          "force_rms_N": 38.67898991118662
+        },
+        {
+          "rmse_mean": 1.0882193580814057,
+          "rmse_by_sensor": [
+            0.9348920718712576,
+            1.227290378695812,
+            1.1024756236771476
+          ],
+          "nrmse_mean": 1.0000034971904126,
+          "nrmse_by_sensor": [
+            1.0000056115248117,
+            1.0000023761595644,
+            1.0000025038868616
+          ],
+          "r2_block": -6.411536954464836e-06,
+          "block_id": "SineSw_L6_Val",
+          "file": "F16Data_SineSw_Level6_Validation.csv",
+          "waveform": "sinesweep",
+          "force_regime": "high",
+          "force_rms_N": 59.96580499864559
+        }
+      ]
+    }
+  },
+  "primary_contrasts_nrmse": {
+    "H2a_nonlinear_vs_linear_pooled": {
+      "alpha": 0.017,
+      "deltas_by_block": [
+        {
+          "block_id": "FullMSine_L2_Val",
+          "delta_nrmse": 0.25495664949921765
+        },
+        {
+          "block_id": "FullMSine_L4_Val",
+          "delta_nrmse": 0.07153989252548276
+        },
+        {
+          "block_id": "FullMSine_L6_Val",
+          "delta_nrmse": 0.038105084151025426
+        },
+        {
+          "block_id": "SineSw_L2_Val",
+          "delta_nrmse": 0.23638247447357152
+        },
+        {
+          "block_id": "SineSw_L4_Val",
+          "delta_nrmse": 0.06988557235128917
+        },
+        {
+          "block_id": "SineSw_L6_Val",
+          "delta_nrmse": 0.06487905248143389
+        }
+      ],
+      "sign_flip": {
+        "n_blocks": 6,
+        "mean_delta": 0.12262478758033674,
+        "median_delta": 0.07071273243838597,
+        "hodges_lehmann_delta": 0.13724377931229848,
+        "min_delta": 0.038105084151025426,
+        "max_delta": 0.25495664949921765,
+        "std_delta": 0.09625151897175405,
+        "cohen_d_paired": 1.274003661348162,
+        "positive_blocks": 6,
+        "negative_blocks": 0,
+        "tail_count": 1,
+        "total_flips": 64,
+        "p_value_one_sided": 0.015625,
+        "method": "exact_paired_sign_flip_enumeration"
+      },
+      "node_inference": {
+        "blocks": 6,
+        "alpha": 0.017,
+        "mean_delta": 0.12262478758033674,
+        "wins": 6,
+        "win_rate_clopper_pearson": {
+          "estimate": 1,
+          "lower": 0.4517551937674512,
+          "upper": 1
+        },
+        "hoeffding_independent_blocks": {
+          "estimate": 0.12262478758033674,
+          "lower": -1,
+          "upper": 1,
+          "samplingRadius": 1.260646542517749,
+          "blocks": 6,
+          "method": "hoeffding_bonferroni_independent_blocks_arbitrary_within_block_dependence",
+          "noise_penalty_2eps": 0.057608768555986636,
+          "lower_net_noise": -1,
+          "upper_net_noise": 1
+        },
+        "p_value_one_sided": 0.015625,
+        "meets_sign_test": true,
+        "meets_2eps_noise_floor": true,
+        "meets_win_majority": true,
+        "hoeffding_lower_net_noise_positive": false,
+        "verdict": "SUPPORTS_WITHIN_BENCHMARK_SCOPE_EXACT_SIGN_HOEFFDING_UNDERPOWERED"
+      }
+    },
+    "H2b_nonlinear_vs_linear_balanced": {
+      "alpha": 0.017,
+      "deltas_by_block": [
+        {
+          "block_id": "FullMSine_L2_Val",
+          "delta_nrmse": 0.1593428219901329
+        },
+        {
+          "block_id": "FullMSine_L4_Val",
+          "delta_nrmse": 0.0446335878873817
+        },
+        {
+          "block_id": "FullMSine_L6_Val",
+          "delta_nrmse": 0.08257171858072881
+        },
+        {
+          "block_id": "SineSw_L2_Val",
+          "delta_nrmse": 0.158373115305101
+        },
+        {
+          "block_id": "SineSw_L4_Val",
+          "delta_nrmse": 0.10743250382257297
+        },
+        {
+          "block_id": "SineSw_L6_Val",
+          "delta_nrmse": 0.1709786136369727
+        }
+      ],
+      "sign_flip": {
+        "n_blocks": 6,
+        "mean_delta": 0.12055539353714835,
+        "median_delta": 0.132902809563837,
+        "hodges_lehmann_delta": 0.12095727028543085,
+        "min_delta": 0.0446335878873817,
+        "max_delta": 0.1709786136369727,
+        "std_delta": 0.05070746726415309,
+        "cohen_d_paired": 2.377468251552237,
+        "positive_blocks": 6,
+        "negative_blocks": 0,
+        "tail_count": 1,
+        "total_flips": 64,
+        "p_value_one_sided": 0.015625,
+        "method": "exact_paired_sign_flip_enumeration"
+      },
+      "node_inference": {
+        "blocks": 6,
+        "alpha": 0.017,
+        "mean_delta": 0.12055539353714835,
+        "wins": 6,
+        "win_rate_clopper_pearson": {
+          "estimate": 1,
+          "lower": 0.4517551937674512,
+          "upper": 1
+        },
+        "hoeffding_independent_blocks": {
+          "estimate": 0.12055539353714835,
+          "lower": -1,
+          "upper": 1,
+          "samplingRadius": 1.260646542517749,
+          "blocks": 6,
+          "method": "hoeffding_bonferroni_independent_blocks_arbitrary_within_block_dependence",
+          "noise_penalty_2eps": 0.057608768555986636,
+          "lower_net_noise": -1,
+          "upper_net_noise": 1
+        },
+        "p_value_one_sided": 0.015625,
+        "meets_sign_test": true,
+        "meets_2eps_noise_floor": true,
+        "meets_win_majority": true,
+        "hoeffding_lower_net_noise_positive": false,
+        "verdict": "SUPPORTS_WITHIN_BENCHMARK_SCOPE_EXACT_SIGN_HOEFFDING_UNDERPOWERED"
+      }
+    },
+    "H1_coupled_sensors_vs_independent_siso": {
+      "alpha": 0.016,
+      "deltas_by_block": [
+        {
+          "block_id": "FullMSine_L2_Val",
+          "delta_nrmse": 4.057117782513825
+        },
+        {
+          "block_id": "FullMSine_L4_Val",
+          "delta_nrmse": 2.1727244613640417
+        },
+        {
+          "block_id": "FullMSine_L6_Val",
+          "delta_nrmse": 1.6463584687247212
+        },
+        {
+          "block_id": "SineSw_L2_Val",
+          "delta_nrmse": 7.418050841514499
+        },
+        {
+          "block_id": "SineSw_L4_Val",
+          "delta_nrmse": 3.754294105837825
+        },
+        {
+          "block_id": "SineSw_L6_Val",
+          "delta_nrmse": 2.433957224214161
+        }
+      ],
+      "sign_flip": {
+        "n_blocks": 6,
+        "mean_delta": 3.580417147361512,
+        "median_delta": 3.094125665025993,
+        "hodges_lehmann_delta": 3.1149211219389334,
+        "min_delta": 1.6463584687247212,
+        "max_delta": 7.418050841514499,
+        "std_delta": 2.0986405642103643,
+        "cohen_d_paired": 1.7060649681612734,
+        "positive_blocks": 6,
+        "negative_blocks": 0,
+        "tail_count": 1,
+        "total_flips": 64,
+        "p_value_one_sided": 0.015625,
+        "method": "exact_paired_sign_flip_enumeration"
+      },
+      "node_inference": {
+        "blocks": 6,
+        "alpha": 0.016,
+        "mean_delta": 3.580417147361512,
+        "wins": 6,
+        "win_rate_clopper_pearson": {
+          "estimate": 1,
+          "lower": 0.44721359549995787,
+          "upper": 1
+        },
+        "hoeffding_independent_blocks": {
+          "estimate": 0.9999999999999999,
+          "lower": -0.2686362411795199,
+          "upper": 1,
+          "samplingRadius": 1.2686362411795198,
+          "blocks": 6,
+          "method": "hoeffding_bonferroni_independent_blocks_arbitrary_within_block_dependence",
+          "noise_penalty_2eps": 0.057608768555986636,
+          "lower_net_noise": -0.3262450097355065,
+          "upper_net_noise": 1
+        },
+        "p_value_one_sided": 0.015625,
+        "meets_sign_test": true,
+        "meets_2eps_noise_floor": true,
+        "meets_win_majority": true,
+        "hoeffding_lower_net_noise_positive": false,
+        "verdict": "SUPPORTS_WITHIN_BENCHMARK_SCOPE_EXACT_SIGN_HOEFFDING_UNDERPOWERED"
+      }
+    }
+  },
+  "diagnostic_contrasts_nrmse": {
+    "DIAG_vs_LINEAR_LOW_FORCE": {
+      "deltas_by_block": [
+        {
+          "block_id": "FullMSine_L2_Val",
+          "delta_nrmse": 0.3086815537023693
+        },
+        {
+          "block_id": "FullMSine_L4_Val",
+          "delta_nrmse": 0.33730838213880626
+        },
+        {
+          "block_id": "FullMSine_L6_Val",
+          "delta_nrmse": 0.3689453743210687
+        },
+        {
+          "block_id": "SineSw_L2_Val",
+          "delta_nrmse": 0.2972207138379791
+        },
+        {
+          "block_id": "SineSw_L4_Val",
+          "delta_nrmse": 0.3494644213083931
+        },
+        {
+          "block_id": "SineSw_L6_Val",
+          "delta_nrmse": 0.3790773679398755
+        }
+      ],
+      "sign_flip": {
+        "n_blocks": 6,
+        "mean_delta": 0.340116302208082,
+        "median_delta": 0.3433864017235997,
+        "hodges_lehmann_delta": 0.338813464011719,
+        "min_delta": 0.2972207138379791,
+        "max_delta": 0.3790773679398755,
+        "std_delta": 0.032473147993124035,
+        "cohen_d_paired": 10.473770583624946,
+        "positive_blocks": 6,
+        "negative_blocks": 0,
+        "tail_count": 1,
+        "total_flips": 64,
+        "p_value_one_sided": 0.015625,
+        "method": "exact_paired_sign_flip_enumeration"
+      }
+    },
+    "DIAG_vs_ARX_MIMO": {
+      "deltas_by_block": [
+        {
+          "block_id": "FullMSine_L2_Val",
+          "delta_nrmse": 0.42151162015217075
+        },
+        {
+          "block_id": "FullMSine_L4_Val",
+          "delta_nrmse": 0.33836185812088154
+        },
+        {
+          "block_id": "FullMSine_L6_Val",
+          "delta_nrmse": 0.3204076117892069
+        },
+        {
+          "block_id": "SineSw_L2_Val",
+          "delta_nrmse": 0.4417629142021563
+        },
+        {
+          "block_id": "SineSw_L4_Val",
+          "delta_nrmse": 0.3945215370515259
+        },
+        {
+          "block_id": "SineSw_L6_Val",
+          "delta_nrmse": 0.295287803034653
+        }
+      ],
+      "sign_flip": {
+        "n_blocks": 6,
+        "mean_delta": 0.3686422240584324,
+        "median_delta": 0.3664416975862037,
+        "hodges_lehmann_delta": 0.36852535861840463,
+        "min_delta": 0.295287803034653,
+        "max_delta": 0.4417629142021563,
+        "std_delta": 0.05905234403004502,
+        "cohen_d_paired": 6.242634904905253,
+        "positive_blocks": 6,
+        "negative_blocks": 0,
+        "tail_count": 1,
+        "total_flips": 64,
+        "p_value_one_sided": 0.015625,
+        "method": "exact_paired_sign_flip_enumeration"
+      }
+    },
+    "CONTROL_EQUAL_REPLICA": {
+      "deltas_by_block": [
+        {
+          "block_id": "FullMSine_L2_Val",
+          "delta_nrmse": 0.0
+        },
+        {
+          "block_id": "FullMSine_L4_Val",
+          "delta_nrmse": 0.0
+        },
+        {
+          "block_id": "FullMSine_L6_Val",
+          "delta_nrmse": 0.0
+        },
+        {
+          "block_id": "SineSw_L2_Val",
+          "delta_nrmse": 0.0
+        },
+        {
+          "block_id": "SineSw_L4_Val",
+          "delta_nrmse": 0.0
+        },
+        {
+          "block_id": "SineSw_L6_Val",
+          "delta_nrmse": 0.0
+        }
+      ],
+      "sign_flip": {
+        "n_blocks": 6,
+        "mean_delta": 0.0,
+        "median_delta": 0.0,
+        "hodges_lehmann_delta": 0.0,
+        "min_delta": 0.0,
+        "max_delta": 0.0,
+        "std_delta": 0.0,
+        "cohen_d_paired": 0.0,
+        "positive_blocks": 0,
+        "negative_blocks": 0,
+        "tail_count": 64,
+        "total_flips": 64,
+        "p_value_one_sided": 1.0,
+        "method": "exact_paired_sign_flip_enumeration"
+      }
+    }
+  },
+  "runtime_seconds": 432.733,
+  "node_bridge_stderr": ""
+}

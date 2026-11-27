@@ -1,0 +1,96 @@
+{
+  "schema": "qicn.paso4a-node-inference.v1",
+  "campaign_id": "PASO_4A_1_CUBESPEC_FSM_2026-11-27",
+  "evidence_scope": "external_benchmark_empirical_evaluation_uncertified",
+  "external_support_certified": false,
+  "alpha_family": 0.05,
+  "alpha_spent": 0.05,
+  "instrument_noise_nrmse": 0.017042930530766973,
+  "cn3_cable_cut_sham": "NOT_EXERCISED_IN_4A",
+  "contrasts": {
+    "H1_I_int_vs_best_bipartition": {
+      "blocks": 9,
+      "alpha": 0.02,
+      "mean_delta": 0.5651133553977203,
+      "wins": 9,
+      "win_rate_clopper_pearson": {
+        "estimate": 1,
+        "lower": 0.599484250318941,
+        "upper": 1
+      },
+      "hoeffding_independent_blocks": {
+        "estimate": 0.5651133553977205,
+        "lower": -0.44650473085904363,
+        "upper": 1,
+        "samplingRadius": 1.011618086256764,
+        "blocks": 9,
+        "method": "hoeffding_bonferroni_independent_blocks_arbitrary_within_block_dependence",
+        "noise_penalty_2eps": 0.03408586106153395,
+        "lower_net_noise": -0.48059059192057757,
+        "upper_net_noise": 1
+      },
+      "p_value_one_sided": 0.001953125,
+      "meets_sign_test": true,
+      "meets_2eps_noise_floor": true,
+      "meets_win_majority": true,
+      "hoeffding_lower_net_noise_positive": false,
+      "verdict": "SUPPORTS_WITHIN_BENCHMARK_SCOPE_EXACT_SIGN_HOEFFDING_UNDERPOWERED"
+    },
+    "H2a_nonlinear_vs_linear_pooled": {
+      "blocks": 9,
+      "alpha": 0.015,
+      "mean_delta": 0.04868162014166558,
+      "wins": 9,
+      "win_rate_clopper_pearson": {
+        "estimate": 1,
+        "lower": 0.5806249526652865,
+        "upper": 1
+      },
+      "hoeffding_independent_blocks": {
+        "estimate": 0.04868162014166557,
+        "lower": -0.9940554041724841,
+        "upper": 1,
+        "samplingRadius": 1.0427370243141496,
+        "blocks": 9,
+        "method": "hoeffding_bonferroni_independent_blocks_arbitrary_within_block_dependence",
+        "noise_penalty_2eps": 0.03408586106153395,
+        "lower_net_noise": -1,
+        "upper_net_noise": 1
+      },
+      "p_value_one_sided": 0.001953125,
+      "meets_sign_test": true,
+      "meets_2eps_noise_floor": true,
+      "meets_win_majority": true,
+      "hoeffding_lower_net_noise_positive": false,
+      "verdict": "SUPPORTS_WITHIN_BENCHMARK_SCOPE_EXACT_SIGN_HOEFFDING_UNDERPOWERED"
+    },
+    "H2b_nonlinear_vs_linear_balanced": {
+      "blocks": 9,
+      "alpha": 0.015,
+      "mean_delta": 0.03634800962297899,
+      "wins": 6,
+      "win_rate_clopper_pearson": {
+        "estimate": 0.6666666666666666,
+        "lower": 0.23662192565420304,
+        "upper": 0.95192102229466
+      },
+      "hoeffding_independent_blocks": {
+        "estimate": 0.03634800962297899,
+        "lower": -1,
+        "upper": 1,
+        "samplingRadius": 1.0427370243141496,
+        "blocks": 9,
+        "method": "hoeffding_bonferroni_independent_blocks_arbitrary_within_block_dependence",
+        "noise_penalty_2eps": 0.03408586106153395,
+        "lower_net_noise": -1,
+        "upper_net_noise": 1
+      },
+      "p_value_one_sided": 0.037109375,
+      "meets_sign_test": false,
+      "meets_2eps_noise_floor": true,
+      "meets_win_majority": false,
+      "hoeffding_lower_net_noise_positive": false,
+      "verdict": "INCONCLUSIVE_UNDERPOWERED_OR_NOISE_BOUNDED"
+    }
+  }
+}

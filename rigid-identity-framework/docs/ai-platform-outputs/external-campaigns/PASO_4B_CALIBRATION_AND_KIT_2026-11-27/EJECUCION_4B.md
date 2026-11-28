@@ -127,6 +127,10 @@ El archivo histórico de Frente D y su repetición devolvieron la misma huella `
 
 La repetición final de `verify:paso4b` con esa comprobación portable devolvió código 0, los mismos veredictos y 19/19 rechazos. Los contrastes conservaron exactamente el SHA-256 de la tabla anterior. El nuevo log tiene SHA-256 `cfffc30fa204ad7d117530d59e0158f72b149c8c68abf78950a4fc7063008531`. Su resumen tiene `0888c2d2b716398aa2e74a14b4bdeecd01f377b15c7590ffd53b22fce13799b7` y su recibo firmado `ffff93342eb8d226a3c56dff1821bf35020a577debbbae8e4ff36afab497e33f`.
 
+### Conservación posterior al commit
+
+Tras el commit local de implementación `28d778db1c8be98dc3d7a46606d5178300c2fcb4`, `node rigid-identity-framework/scripts/paso4b/conservation.cjs` devolvió código 0 y `PRESERVATION_SHA256_EXACT`. Coincidieron las 371 rutas únicas del inventario, incluidos 13/13 archivos del evaluador, y las dos referencias de ramas congeladas. El log bruto tiene SHA-256 `9fd1aa7e53d71b6fbb1a50bce9d21ac69d2896b850fc89e79351c5c7bb49e4fe`. El árbol estaba limpio tras el commit. La entrega es exclusivamente local.
+
 ## Deuda residual
 
 Faltan identificación física de incertidumbre, verificación de las cotas poblacionales de soporte, calibración instrumental real, justificación y auditoría externa de independencia, rival fuerte de memoria a igualdad de presupuesto, adquisición, revisión independiente y replicación. La extensión preserva el límite del adjudicador histórico para candidaturas externas. Ninguna decisión local permite afirmar eficacia de una intervención sobre hardware, identidad personal ni fenomenalidad.

@@ -59,10 +59,10 @@ function boundFiles(directory, phase, digest, files) {
   }
 }
 
-function analyze(operation, payload) {
-  const result = spawnSync(process.env.QICN_4B_PYTHON || "python",
-    ["-B", path.join(__dirname, "analysis.py"), operation], {
-      input: JSON.stringify(payload), encoding: "utf8", maxBuffer: 32 * 1024 * 1024,
+function analyze(operation, payload, program = "analysis.py") {
+  const result = spawnSync(process.env.QICN_4B_PYTHON || (process.platform === "win32" ? "python" : "python3"),
+    ["-B", path.join(__dirname, program), operation], {
+      input: JSON.stringify(payload), encoding: "utf8", maxBuffer: 256 * 1024 * 1024,
       env: { ...process.env, PYTHONUTF8: "1" }
     });
   requireGate(!result.error && result.stdout, "BLOCKED_EXTENSION_ANALYZER",
@@ -72,7 +72,7 @@ function analyze(operation, payload) {
   return report;
 }
 
-function freshOutput(value) {
+function outsideRepository(value) {
   requireGate(typeof value === "string" && !!value.trim(), "BLOCKED_ISOLATED_OUTPUT_REQUIRED");
   const output = path.resolve(value);
   const root = fs.realpathSync(path.join(__dirname, "../../.."));
@@ -80,6 +80,11 @@ function freshOutput(value) {
   const relative = path.relative(root, actual);
   requireGate(relative === ".." || relative.startsWith(".." + path.sep) || path.isAbsolute(relative),
     "BLOCKED_ISOLATED_OUTPUT_REQUIRED");
+  return actual;
+}
+
+function freshOutput(value) {
+  const actual = outsideRepository(value);
   fs.mkdirSync(actual);
   return actual;
 }
@@ -99,4 +104,5 @@ function command(action) {
 }
 
 module.exports = { SCHEMA, PENDING, FREEZE, ACQUISITION, PREFIX, Blocked, requireGate,
-  sha256, readBytes, fileDigest, loadJson, saveJson, createManifest, boundFiles, analyze, freshOutput, command };
+  sha256, readBytes, fileDigest, loadJson, saveJson, createManifest, boundFiles, analyze,
+  outsideRepository, freshOutput, command };

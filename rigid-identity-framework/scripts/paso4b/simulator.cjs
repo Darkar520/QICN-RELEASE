@@ -42,7 +42,8 @@ function syntheticModel(label = DRY_RUN) {
     },
     domain: { state_radius: [0.35, 0.35], input_radius: [0.2, 0.2], output_radius: [0.25, 0.25],
       stop_radii: [0.125, 0.125] },
-    reset: { unit: "V", increments: [[0.5, 0.5], [-0.125, -0.125]],
+    reset: { unit: "V", increments: [[0.4, 0.4], [-0.125, -0.125]],
+      delta_increment: [[0.00001, 0.00001], [0.00001, 0.00001]], sensor_indices: [0, 1],
       target: [0, 0], tolerance: 0.001 },
     phase: { transverse_delta_iss: true, tolerance_rad: 0.02 }
   };

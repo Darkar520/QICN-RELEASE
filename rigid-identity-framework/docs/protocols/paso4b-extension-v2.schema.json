@@ -1,0 +1,1202 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "QICN Paso 4B extension v2",
+  "anyOf": [
+    {"$ref":"#/$defs/eb_extension_config"},
+    {"$ref":"#/$defs/calibration_4b_plan"},
+    {"$ref":"#/$defs/plant_uncertainty_cert"},
+    {"$ref":"#/$defs/execution_order"},
+    {"$ref":"#/$defs/label_commitment"},
+    {"$ref":"#/$defs/opaque_forecasts"},
+    {"$ref":"#/$defs/memory_rival_fit"},
+    {"$ref":"#/$defs/bench_physical_telemetry"},
+    {"$ref":"#/$defs/independence_record"},
+    {"$ref":"#/$defs/opaque_scores"},
+    {"$ref":"#/$defs/opened_assignment"},
+    {"$ref":"#/$defs/review_decision"},
+    {"$ref":"#/$defs/eb_contrasts_input"},
+    {"$ref":"#/$defs/eb_extension_receipt"}
+  ],
+  "$defs": {
+    "sha256": {"type":"string","pattern":"^[a-f0-9]{64}$"},
+    "opaque_id": {"type":"string","pattern":"^[a-f0-9]{32}$"},
+    "quantity": {"anyOf":[{"type":"number"},{"type":"string","pattern":"^-?[0-9]+(?:(?:\\.[0-9]+)?(?:[eE][+-]?[0-9]+)?|/[1-9][0-9]*)$"}]},
+    "evidence": {"enum":["internal_dry_run_not_external_evidence","PROSPECTIVE_PENDING_HARDWARE_ACQUISITION"]},
+    "mode": {"enum":["joint_with_legacy_kit","eb_standalone_physical_bench"]},
+    "contrast_names": {
+      "enum": [
+        "erasure_drop",
+        "transplant_gain",
+        "plasticity_off_erasure_drop",
+        "sham_equivalence",
+        "off_target_equivalence",
+        "qicn_vs_strong_memory_rival"
+      ]
+    },
+    "model_names": {"enum":["qicn","m1","m2"]},
+    "arm_names": {
+      "enum": [
+        "sham",
+        "erase",
+        "transplant",
+        "sham_off",
+        "erase_off",
+        "off_target_switch",
+        "intact_reference",
+        "no_pulse",
+        "feedback_off",
+        "sensing_off"
+      ]
+    },
+    "channel": {
+      "type": "object",
+      "properties": {"id":{"type":"string","minLength":1},"unit":{"type":"string","minLength":1}},
+      "required": ["id","unit"],
+      "additionalProperties": false
+    },
+    "mapped_channel": {
+      "type": "object",
+      "properties": {"unit":{"type":"string","minLength":1},"lower":{"type":"number"},"upper":{"type":"number"}},
+      "required": ["unit","lower","upper"],
+      "additionalProperties": false
+    },
+    "operating_trace": {
+      "type": "object",
+      "properties": {
+        "id": {"type":"string","minLength":1},
+        "unit": {"type":"string","minLength":1},
+        "values": {"type":"array","items":{"type":"number"},"minItems":2}
+      },
+      "required": ["id","unit","values"],
+      "additionalProperties": false
+    },
+    "physical_measurement": {
+      "type": "object",
+      "properties": {"unit":{"type":"string","minLength":1},"value":{"type":"number"}},
+      "required": ["unit","value"],
+      "additionalProperties": false
+    },
+    "telemetry": {
+      "type": "object",
+      "properties": {
+        "relay_load": {"$ref":"#/$defs/physical_measurement"},
+        "pickup": {"$ref":"#/$defs/physical_measurement"},
+        "drift": {"$ref":"#/$defs/physical_measurement"},
+        "noise": {"$ref":"#/$defs/physical_measurement"},
+        "recovery": {"$ref":"#/$defs/physical_measurement"},
+        "saturation": {"$ref":"#/$defs/physical_measurement"},
+        "phase": {"$ref":"#/$defs/physical_measurement"},
+        "phase_reference_rad": {"type":"number"},
+        "operating_traces": {
+          "type": "object",
+          "properties": {
+            "state": {"type":"array","items":{"$ref":"#/$defs/operating_trace"},"minItems":1},
+            "input": {"type":"array","items":{"$ref":"#/$defs/operating_trace"},"minItems":1},
+            "output": {"type":"array","items":{"$ref":"#/$defs/operating_trace"},"minItems":1}
+          },
+          "required": ["state","input","output"],
+          "additionalProperties": false
+        },
+        "reset_replicates": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "initial_endpoint": {"enum":["low","high"]},
+              "unit": {"type":"string","minLength":1},
+              "final": {"type":"array","items":{"type":"number"},"minItems":1}
+            },
+            "required": ["initial_endpoint","unit","final"],
+            "additionalProperties": false
+          },
+          "minItems": 2,
+          "maxItems": 2
+        }
+      },
+      "required": [
+        "relay_load",
+        "pickup",
+        "drift",
+        "noise",
+        "recovery",
+        "saturation",
+        "phase",
+        "phase_reference_rad",
+        "operating_traces",
+        "reset_replicates"
+      ],
+      "additionalProperties": false
+    },
+    "identity": {
+      "type": "object",
+      "properties": {
+        "id": {"type":"string","minLength":1},
+        "preparation_sha256": {"$ref":"#/$defs/sha256"},
+        "content_sha256": {"$ref":"#/$defs/sha256"},
+        "donor_id": {"type":"string","minLength":1}
+      },
+      "required": ["id","preparation_sha256","content_sha256","donor_id"],
+      "additionalProperties": false
+    },
+    "loss_pilot": {
+      "type": "object",
+      "properties": {
+        "id": {"type":"string","minLength":1},
+        "preparation_sha256": {"$ref":"#/$defs/sha256"},
+        "content_sha256": {"$ref":"#/$defs/sha256"},
+        "donor_id": {"type":"string","minLength":1},
+        "losses": {
+          "type": "object",
+          "properties": {
+            "sham": {"$ref":"#/$defs/quantity"},
+            "erase": {"$ref":"#/$defs/quantity"},
+            "transplant": {"$ref":"#/$defs/quantity"},
+            "sham_off": {"$ref":"#/$defs/quantity"},
+            "erase_off": {"$ref":"#/$defs/quantity"},
+            "off_target_switch": {"$ref":"#/$defs/quantity"},
+            "intact_reference": {"$ref":"#/$defs/quantity"},
+            "model_qicn": {"$ref":"#/$defs/quantity"},
+            "model_m1": {"$ref":"#/$defs/quantity"},
+            "model_m2": {"$ref":"#/$defs/quantity"}
+          },
+          "required": [
+            "sham",
+            "erase",
+            "transplant",
+            "sham_off",
+            "erase_off",
+            "off_target_switch",
+            "intact_reference",
+            "model_qicn",
+            "model_m1",
+            "model_m2"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": ["id","preparation_sha256","content_sha256","donor_id","losses"],
+      "additionalProperties": false
+    },
+    "budget": {
+      "type": "object",
+      "properties": {
+        "param_count": {"type":"integer","minimum":0},
+        "state_dim": {"type":"integer","minimum":0},
+        "channels": {
+          "type": "object",
+          "properties": {"input":{"type":"integer","minimum":0},"output":{"type":"integer","minimum":0}},
+          "required": ["input","output"],
+          "additionalProperties": false
+        },
+        "flops_per_step": {"type":"integer","minimum":0},
+        "comparisons_per_step": {"type":"integer","minimum":0},
+        "training_blocks_sha256": {"$ref":"#/$defs/sha256"},
+        "training_rows_sha256": {"$ref":"#/$defs/sha256"},
+        "window_steps": {"type":"integer","minimum":0}
+      },
+      "required": [
+        "param_count",
+        "state_dim",
+        "channels",
+        "flops_per_step",
+        "comparisons_per_step",
+        "training_blocks_sha256",
+        "training_rows_sha256",
+        "window_steps"
+      ],
+      "additionalProperties": false
+    },
+    "trial": {
+      "type": "object",
+      "properties": {
+        "id": {"type":"string","minLength":1},
+        "preparation_sha256": {"$ref":"#/$defs/sha256"},
+        "content_sha256": {"$ref":"#/$defs/sha256"},
+        "donor_id": {"type":"string","minLength":1},
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "initial_state": {"type":"array","items":{"type":"number"},"minItems":1},
+              "inputs": {"type":"array","items":{"type":"array","items":{"type":"number"},"minItems":1},"minItems":2},
+              "observed": {"type":"array","items":{"type":"number","minimum":0,"maximum":1},"minItems":2}
+            },
+            "required": ["initial_state","inputs","observed"],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        }
+      },
+      "required": ["id","preparation_sha256","content_sha256","donor_id","rows"],
+      "additionalProperties": false
+    },
+    "forecast_input": {
+      "type": "object",
+      "properties": {
+        "id": {"$ref":"#/$defs/opaque_id"},
+        "initial_state": {"type":"array","items":{"type":"number"},"minItems":1},
+        "inputs": {"type":"array","items":{"type":"array","items":{"type":"number"},"minItems":1},"minItems":2}
+      },
+      "required": ["id","initial_state","inputs"],
+      "additionalProperties": false
+    },
+    "fit_receipt": {
+      "type": "object",
+      "properties": {
+        "family": {"$ref":"#/$defs/model_names"},
+        "budget": {"$ref":"#/$defs/budget"},
+        "coefficients": {"type":"array","items":{"type":"number"},"minItems":1},
+        "recurrence_norm": {"type":"number"},
+        "radius_upper": {"type":"number"},
+        "forecast_sha256": {"$ref":"#/$defs/sha256"},
+        "validation": {
+          "type": "object",
+          "properties": {
+            "variance_ratio": {"type":"number"},
+            "mean_loss": {"type":"number"},
+            "calibration_mean_loss": {"type":"number"},
+            "arx_loss": {"type":"number"}
+          },
+          "required": ["variance_ratio","mean_loss","calibration_mean_loss","arx_loss"],
+          "additionalProperties": false
+        },
+        "fit_receipt_sha256": {"$ref":"#/$defs/sha256"}
+      },
+      "required": [
+        "family",
+        "budget",
+        "coefficients",
+        "recurrence_norm",
+        "radius_upper",
+        "forecast_sha256",
+        "validation",
+        "fit_receipt_sha256"
+      ],
+      "additionalProperties": false
+    },
+    "model": {
+      "type": "object",
+      "properties": {
+        "evidence_label": {"$ref":"#/$defs/evidence"},
+        "search_power": {"type":"integer","minimum":0},
+        "impulse_terms": {"type":"integer","minimum":0},
+        "boxes": {
+          "type": "object",
+          "properties": {
+            "A": {
+              "type": "object",
+              "properties": {
+                "nominal": {
+                  "type": "array",
+                  "items": {"type":"array","items":{"$ref":"#/$defs/quantity"},"minItems":1},
+                  "minItems": 1
+                },
+                "delta": {
+                  "type": "array",
+                  "items": {"type":"array","items":{"$ref":"#/$defs/quantity"},"minItems":1},
+                  "minItems": 1
+                }
+              },
+              "required": ["nominal","delta"],
+              "additionalProperties": false
+            },
+            "B": {
+              "type": "object",
+              "properties": {
+                "nominal": {
+                  "type": "array",
+                  "items": {"type":"array","items":{"$ref":"#/$defs/quantity"},"minItems":1},
+                  "minItems": 1
+                },
+                "delta": {
+                  "type": "array",
+                  "items": {"type":"array","items":{"$ref":"#/$defs/quantity"},"minItems":1},
+                  "minItems": 1
+                }
+              },
+              "required": ["nominal","delta"],
+              "additionalProperties": false
+            },
+            "C": {
+              "type": "object",
+              "properties": {
+                "nominal": {
+                  "type": "array",
+                  "items": {"type":"array","items":{"$ref":"#/$defs/quantity"},"minItems":1},
+                  "minItems": 1
+                },
+                "delta": {
+                  "type": "array",
+                  "items": {"type":"array","items":{"$ref":"#/$defs/quantity"},"minItems":1},
+                  "minItems": 1
+                }
+              },
+              "required": ["nominal","delta"],
+              "additionalProperties": false
+            },
+            "direct": {
+              "type": "object",
+              "properties": {
+                "nominal": {
+                  "type": "array",
+                  "items": {"type":"array","items":{"$ref":"#/$defs/quantity"},"minItems":1},
+                  "minItems": 1
+                },
+                "delta": {
+                  "type": "array",
+                  "items": {"type":"array","items":{"$ref":"#/$defs/quantity"},"minItems":1},
+                  "minItems": 1
+                }
+              },
+              "required": ["nominal","delta"],
+              "additionalProperties": false
+            },
+            "stop_weights": {
+              "type": "object",
+              "properties": {
+                "nominal": {
+                  "type": "array",
+                  "items": {"type":"array","items":{"$ref":"#/$defs/quantity"},"minItems":1},
+                  "minItems": 1
+                },
+                "delta": {
+                  "type": "array",
+                  "items": {"type":"array","items":{"$ref":"#/$defs/quantity"},"minItems":1},
+                  "minItems": 1
+                }
+              },
+              "required": ["nominal","delta"],
+              "additionalProperties": false
+            }
+          },
+          "required": ["A","B","C","direct","stop_weights"],
+          "additionalProperties": false
+        },
+        "domain": {
+          "type": "object",
+          "properties": {
+            "state_radius": {"type":"array","items":{"$ref":"#/$defs/quantity"},"minItems":1},
+            "input_radius": {"type":"array","items":{"$ref":"#/$defs/quantity"},"minItems":1},
+            "output_radius": {"type":"array","items":{"$ref":"#/$defs/quantity"},"minItems":1},
+            "stop_radii": {"type":"array","items":{"$ref":"#/$defs/quantity"},"minItems":1}
+          },
+          "required": ["state_radius","input_radius","output_radius","stop_radii"],
+          "additionalProperties": false
+        },
+        "reset": {
+          "type": "object",
+          "properties": {
+            "unit": {"type":"string","minLength":1},
+            "increments": {"type":"array","items":{"type":"array","items":{"$ref":"#/$defs/quantity"},"minItems":1},"minItems":1},
+            "delta_increment": {"type":"array","items":{"type":"array","items":{"$ref":"#/$defs/quantity"},"minItems":1},"minItems":1},
+            "sensor_indices": {"type":"array","items":{"type":"integer","minimum":0},"minItems":1},
+            "target": {"type":"array","items":{"$ref":"#/$defs/quantity"},"minItems":1},
+            "tolerance": {"$ref":"#/$defs/quantity"}
+          },
+          "required": ["unit","increments","delta_increment","sensor_indices","target","tolerance"],
+          "additionalProperties": false
+        },
+        "phase": {
+          "type": "object",
+          "properties": {"transverse_delta_iss":{"type":"boolean"},"tolerance_rad":{"$ref":"#/$defs/quantity"}},
+          "required": ["transverse_delta_iss","tolerance_rad"],
+          "additionalProperties": false
+        }
+      },
+      "required": ["evidence_label","search_power","impulse_terms","boxes","domain","reset","phase"],
+      "additionalProperties": false
+    },
+    "observation": {
+      "type": "object",
+      "properties": {
+        "id": {"$ref":"#/$defs/opaque_id"},
+        "f": {"type":"array","items":{"type":"number","minimum":0,"maximum":1},"minItems":1},
+        "serial_observations": {"type":"array","items":{"type":"number","minimum":0,"maximum":1},"minItems":2},
+        "z_op": {"type":"number","minimum":0,"maximum":1}
+      },
+      "required": ["id","f","serial_observations","z_op"],
+      "additionalProperties": false
+    },
+    "forecast_rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {"$ref":"#/$defs/opaque_id"},
+          "predictions": {
+            "type": "object",
+            "properties": {
+              "reference": {"type":"array","items":{"type":"number","minimum":0,"maximum":1},"minItems":2},
+              "qicn": {"type":"array","items":{"type":"number","minimum":0,"maximum":1},"minItems":2},
+              "m1": {"type":"array","items":{"type":"number","minimum":0,"maximum":1},"minItems":2},
+              "m2": {"type":"array","items":{"type":"number","minimum":0,"maximum":1},"minItems":2}
+            },
+            "required": ["reference","qicn","m1","m2"],
+            "additionalProperties": false
+          }
+        },
+        "required": ["id","predictions"],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "power_case": {
+      "type": "object",
+      "properties": {
+        "n": {"type":"integer","minimum":0},
+        "per_contrast": {
+          "type": "object",
+          "properties": {
+            "erasure_drop": {"type":"number","minimum":0,"maximum":1},
+            "transplant_gain": {"type":"number","minimum":0,"maximum":1},
+            "plasticity_off_erasure_drop": {"type":"number","minimum":0,"maximum":1},
+            "sham_equivalence": {"type":"number","minimum":0,"maximum":1},
+            "off_target_equivalence": {"type":"number","minimum":0,"maximum":1},
+            "qicn_vs_strong_memory_rival": {"type":"number","minimum":0,"maximum":1}
+          },
+          "required": [
+            "erasure_drop",
+            "transplant_gain",
+            "plasticity_off_erasure_drop",
+            "sham_equivalence",
+            "off_target_equivalence",
+            "qicn_vs_strong_memory_rival"
+          ],
+          "additionalProperties": false
+        },
+        "joint_power_lower": {"type":"number","minimum":0,"maximum":1}
+      },
+      "required": ["n","per_contrast","joint_power_lower"],
+      "additionalProperties": false
+    },
+    "eb_extension_config": {
+      "type": "object",
+      "properties": {
+        "schema": {"const":"qicn.paso4b.extension-config.v2"},
+        "evidence_label": {"$ref":"#/$defs/evidence"},
+        "external_holdout_used": {"type":"boolean","const":false},
+        "external_support_certified": {"type":"boolean","const":false},
+        "mode": {"$ref":"#/$defs/mode"},
+        "evaluator_sha256": {"$ref":"#/$defs/sha256"},
+        "input_channels": {"type":"array","items":{"$ref":"#/$defs/channel"},"minItems":1},
+        "state_channels": {"type":"array","items":{"$ref":"#/$defs/channel"},"minItems":1},
+        "output_channels": {"type":"array","items":{"$ref":"#/$defs/channel"},"minItems":1},
+        "sensor_actuator_map": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {"actuator":{"type":"string","minLength":1},"sensor":{"type":"string","minLength":1}},
+            "required": ["actuator","sensor"],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        },
+        "feature_channels": {"type":"array","items":{"$ref":"#/$defs/mapped_channel"},"minItems":1},
+        "signal_channel": {"$ref":"#/$defs/mapped_channel"},
+        "sample_times_s": {"type":"array","items":{"type":"number"},"minItems":2},
+        "score_step": {"type":"integer","minimum":0},
+        "score_window": {"type":"array","items":{"type":"integer","minimum":0},"minItems":1,"uniqueItems":true},
+        "training_window": {"type":"array","items":{"type":"integer","minimum":0},"minItems":2,"uniqueItems":true},
+        "rival_validation_window": {"type":"array","items":{"type":"integer","minimum":0},"minItems":1,"uniqueItems":true},
+        "nrmse_divisor": {"type":"number"},
+        "phase_reference_rad": {"type":"number"},
+        "telemetry_limits": {
+          "type": "object",
+          "properties": {
+            "relay_load_max": {"type":"number","minimum":0},
+            "relay_load_delta": {"type":"number","minimum":0},
+            "pickup": {"type":"number","minimum":0},
+            "drift": {"type":"number","minimum":0},
+            "noise": {"type":"number","minimum":0},
+            "recovery": {"type":"number","minimum":0},
+            "saturation": {"type":"number","minimum":0}
+          },
+          "required": ["relay_load_max","relay_load_delta","pickup","drift","noise","recovery","saturation"],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "schema",
+        "evidence_label",
+        "external_holdout_used",
+        "external_support_certified",
+        "mode",
+        "evaluator_sha256",
+        "input_channels",
+        "state_channels",
+        "output_channels",
+        "sensor_actuator_map",
+        "feature_channels",
+        "signal_channel",
+        "sample_times_s",
+        "score_step",
+        "score_window",
+        "training_window",
+        "rival_validation_window",
+        "nrmse_divisor",
+        "phase_reference_rad",
+        "telemetry_limits"
+      ],
+      "additionalProperties": false
+    },
+    "calibration_4b_plan": {
+      "type": "object",
+      "properties": {
+        "schema": {"const":"qicn.paso4b.calibration-plan.v2"},
+        "evidence_label": {"$ref":"#/$defs/evidence"},
+        "external_holdout_used": {"type":"boolean","const":false},
+        "external_support_certified": {"type":"boolean","const":false},
+        "specification": {
+          "type": "object",
+          "properties": {
+            "mode": {"$ref":"#/$defs/mode"},
+            "planning_regime": {"enum":["structural_projection","generic_memory_control"]},
+            "family_alpha": {"$ref":"#/$defs/quantity"},
+            "max_arm_loss": {"$ref":"#/$defs/quantity"},
+            "instrument_transfer_bound": {"$ref":"#/$defs/quantity"},
+            "control_resolution": {"$ref":"#/$defs/quantity"},
+            "allocations": {
+              "type": "object",
+              "properties": {
+                "erasure_drop": {"$ref":"#/$defs/quantity"},
+                "transplant_gain": {"$ref":"#/$defs/quantity"},
+                "plasticity_off_erasure_drop": {"$ref":"#/$defs/quantity"},
+                "sham_equivalence": {"$ref":"#/$defs/quantity"},
+                "off_target_equivalence": {"$ref":"#/$defs/quantity"},
+                "qicn_vs_strong_memory_rival": {"$ref":"#/$defs/quantity"}
+              },
+              "required": [
+                "erasure_drop",
+                "transplant_gain",
+                "plasticity_off_erasure_drop",
+                "sham_equivalence",
+                "off_target_equivalence",
+                "qicn_vs_strong_memory_rival"
+              ],
+              "additionalProperties": false
+            },
+            "decision_margins": {
+              "type": "object",
+              "properties": {
+                "erasure_drop": {"$ref":"#/$defs/quantity"},
+                "transplant_gain": {"$ref":"#/$defs/quantity"},
+                "plasticity_off_erasure_drop": {"$ref":"#/$defs/quantity"},
+                "sham_equivalence": {"$ref":"#/$defs/quantity"},
+                "off_target_equivalence": {"$ref":"#/$defs/quantity"},
+                "qicn_vs_strong_memory_rival": {"$ref":"#/$defs/quantity"}
+              },
+              "required": [
+                "erasure_drop",
+                "transplant_gain",
+                "plasticity_off_erasure_drop",
+                "sham_equivalence",
+                "off_target_equivalence",
+                "qicn_vs_strong_memory_rival"
+              ],
+              "additionalProperties": false
+            },
+            "legacy": {
+              "type": "object",
+              "properties": {
+                "alpha": {"$ref":"#/$defs/quantity"},
+                "pulse_alpha": {"$ref":"#/$defs/quantity"},
+                "pulse_equivalence": {"$ref":"#/$defs/quantity"},
+                "pulse_bias_bound": {"$ref":"#/$defs/quantity"},
+                "schedule_floor": {"type":"integer","minimum":0}
+              },
+              "required": ["alpha","pulse_alpha","pulse_equivalence","pulse_bias_bound","schedule_floor"],
+              "additionalProperties": false
+            },
+            "instrument_pilot": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {"type":"string","minLength":1},
+                  "preparation_sha256": {"$ref":"#/$defs/sha256"},
+                  "content_sha256": {"$ref":"#/$defs/sha256"},
+                  "donor_id": {"type":"string","minLength":1},
+                  "reference": {"$ref":"#/$defs/quantity"},
+                  "repeats": {"type":"array","items":{"$ref":"#/$defs/quantity"},"minItems":2,"maxItems":2}
+                },
+                "required": ["id","preparation_sha256","content_sha256","donor_id","reference","repeats"],
+                "additionalProperties": false
+              },
+              "minItems": 4
+            },
+            "effect_pilot": {"type":"array","items":{"$ref":"#/$defs/loss_pilot"},"minItems":4},
+            "support_audit": {"type":"array","items":{"$ref":"#/$defs/loss_pilot"},"minItems":4},
+            "training_manifest": {"type":"array","items":{"$ref":"#/$defs/identity"},"minItems":4},
+            "rival_validation_manifest": {"type":"array","items":{"$ref":"#/$defs/identity"},"minItems":4},
+            "reserve_manifest": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {"id":{"type":"string","minLength":1},"preparation_sha256":{"$ref":"#/$defs/sha256"}},
+                "required": ["id","preparation_sha256"],
+                "additionalProperties": false
+              },
+              "minItems": 4
+            },
+            "evidence_label": {"$ref":"#/$defs/evidence"}
+          },
+          "required": [
+            "mode",
+            "planning_regime",
+            "family_alpha",
+            "max_arm_loss",
+            "instrument_transfer_bound",
+            "control_resolution",
+            "allocations",
+            "decision_margins",
+            "instrument_pilot",
+            "effect_pilot",
+            "support_audit",
+            "training_manifest",
+            "rival_validation_manifest",
+            "reserve_manifest",
+            "evidence_label"
+          ],
+          "additionalProperties": false
+        },
+        "support": {"type":"array","items":{"$ref":"#/$defs/quantity"},"minItems":2,"maxItems":2},
+        "instrument_maximum": {"$ref":"#/$defs/quantity"},
+        "epsilon_inst": {"$ref":"#/$defs/quantity"},
+        "penalty_2eps": {"$ref":"#/$defs/quantity"},
+        "pilot_fit": {
+          "type": "object",
+          "properties": {
+            "erasure_drop": {"type":"array","items":{"$ref":"#/$defs/quantity"},"minItems":2,"maxItems":2},
+            "transplant_gain": {"type":"array","items":{"$ref":"#/$defs/quantity"},"minItems":2,"maxItems":2},
+            "plasticity_off_erasure_drop": {"type":"array","items":{"$ref":"#/$defs/quantity"},"minItems":2,"maxItems":2},
+            "sham_equivalence": {"type":"array","items":{"$ref":"#/$defs/quantity"},"minItems":2,"maxItems":2},
+            "off_target_equivalence": {"type":"array","items":{"$ref":"#/$defs/quantity"},"minItems":2,"maxItems":2},
+            "qicn_vs_strong_memory_rival": {"type":"array","items":{"$ref":"#/$defs/quantity"},"minItems":2,"maxItems":2}
+          },
+          "required": [
+            "erasure_drop",
+            "transplant_gain",
+            "plasticity_off_erasure_drop",
+            "sham_equivalence",
+            "off_target_equivalence",
+            "qicn_vs_strong_memory_rival"
+          ],
+          "additionalProperties": false
+        },
+        "legacy_pulse_minimum": {"type":"integer","minimum":0},
+        "joint_gate_floor": {"type":"integer","minimum":0},
+        "n_frozen": {"type":"integer","minimum":0},
+        "power_at_frozen_n": {"$ref":"#/$defs/power_case"},
+        "power_matrix": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "support": {"enum":["narrow","wide"]},
+              "deviation_multiplier": {"$ref":"#/$defs/quantity"},
+              "adverse_margin_shift": {"$ref":"#/$defs/quantity"},
+              "rows": {"type":"array","items":{"$ref":"#/$defs/power_case"},"minItems":1},
+              "n_first_power_80": {"type":["integer","null"]},
+              "n_first_power_90": {"type":["integer","null"]}
+            },
+            "required": ["support","deviation_multiplier","adverse_margin_shift","rows","n_first_power_80","n_first_power_90"],
+            "additionalProperties": false
+          },
+          "minItems": 8,
+          "maxItems": 8
+        }
+      },
+      "required": [
+        "schema",
+        "evidence_label",
+        "external_holdout_used",
+        "external_support_certified",
+        "specification",
+        "support",
+        "instrument_maximum",
+        "epsilon_inst",
+        "penalty_2eps",
+        "pilot_fit",
+        "legacy_pulse_minimum",
+        "joint_gate_floor",
+        "n_frozen",
+        "power_at_frozen_n",
+        "power_matrix"
+      ],
+      "additionalProperties": false
+    },
+    "plant_uncertainty_cert": {
+      "type": "object",
+      "properties": {
+        "schema": {"const":"qicn.paso4b.plant-cert.v2"},
+        "evidence_label": {"$ref":"#/$defs/evidence"},
+        "external_holdout_used": {"type":"boolean","const":false},
+        "external_support_certified": {"type":"boolean","const":false},
+        "model": {"$ref":"#/$defs/model"},
+        "certificate": {
+          "type": "object",
+          "properties": {
+            "approved": {"type":"boolean","const":true},
+            "reason": {"const":"STRICT_MARGIN"},
+            "power": {"type":"integer","minimum":0},
+            "q_power": {"$ref":"#/$defs/quantity"},
+            "finite_impulse_sum": {"$ref":"#/$defs/quantity"},
+            "omitted_tail_bound": {"$ref":"#/$defs/quantity"},
+            "gamma_G_upper": {"$ref":"#/$defs/quantity"},
+            "L_phi_upper": {"$ref":"#/$defs/quantity"},
+            "gain_product_upper": {"$ref":"#/$defs/quantity"},
+            "margin_lower": {"$ref":"#/$defs/quantity"},
+            "scope": {"type":"string","minLength":1},
+            "state_successor_bound": {"type":"array","items":{"$ref":"#/$defs/quantity"},"minItems":1},
+            "sensor_upper_bound": {"type":"array","items":{"$ref":"#/$defs/quantity"},"minItems":1},
+            "reset": {
+              "type": "object",
+              "properties": {
+                "intervals": {
+                  "type": "array",
+                  "items": {"type":"array","items":{"$ref":"#/$defs/quantity"},"minItems":2,"maxItems":2},
+                  "minItems": 1
+                },
+                "residual_upper": {"$ref":"#/$defs/quantity"},
+                "tolerance": {"$ref":"#/$defs/quantity"}
+              },
+              "required": ["intervals","residual_upper","tolerance"],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "approved",
+            "reason",
+            "power",
+            "q_power",
+            "finite_impulse_sum",
+            "omitted_tail_bound",
+            "gamma_G_upper",
+            "L_phi_upper",
+            "gain_product_upper",
+            "margin_lower",
+            "scope",
+            "state_successor_bound",
+            "sensor_upper_bound",
+            "reset"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": ["schema","evidence_label","external_holdout_used","external_support_certified","model","certificate"],
+      "additionalProperties": false
+    },
+    "execution_order": {
+      "type": "object",
+      "properties": {
+        "schema": {"const":"qicn.paso4b.execution-order.v2"},
+        "evidence_label": {"$ref":"#/$defs/evidence"},
+        "external_holdout_used": {"type":"boolean","const":false},
+        "external_support_certified": {"type":"boolean","const":false},
+        "blocks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {"type":"string","minLength":1},
+              "arm_ids": {"type":"array","items":{"$ref":"#/$defs/opaque_id"},"minItems":7,"maxItems":10,"uniqueItems":true}
+            },
+            "required": ["id","arm_ids"],
+            "additionalProperties": false
+          },
+          "minItems": 4
+        }
+      },
+      "required": ["schema","evidence_label","external_holdout_used","external_support_certified","blocks"],
+      "additionalProperties": false
+    },
+    "label_commitment": {
+      "type": "object",
+      "properties": {
+        "schema": {"const":"qicn.paso4b.label-commitment.v2"},
+        "evidence_label": {"$ref":"#/$defs/evidence"},
+        "external_holdout_used": {"type":"boolean","const":false},
+        "external_support_certified": {"type":"boolean","const":false},
+        "opened_assignment_sha256": {"$ref":"#/$defs/sha256"}
+      },
+      "required": ["schema","evidence_label","external_holdout_used","external_support_certified","opened_assignment_sha256"],
+      "additionalProperties": false
+    },
+    "opaque_forecasts": {
+      "type": "object",
+      "properties": {
+        "schema": {"const":"qicn.paso4b.opaque-forecasts.v2"},
+        "evidence_label": {"$ref":"#/$defs/evidence"},
+        "external_holdout_used": {"type":"boolean","const":false},
+        "external_support_certified": {"type":"boolean","const":false},
+        "rows": {"$ref":"#/$defs/forecast_rows"}
+      },
+      "required": ["schema","evidence_label","external_holdout_used","external_support_certified","rows"],
+      "additionalProperties": false
+    },
+    "memory_rival_fit": {
+      "type": "object",
+      "properties": {
+        "schema": {"const":"qicn.paso4b.memory-rival-fit.v2"},
+        "evidence_label": {"$ref":"#/$defs/evidence"},
+        "external_holdout_used": {"type":"boolean","const":false},
+        "external_support_certified": {"type":"boolean","const":false},
+        "training": {"type":"array","items":{"$ref":"#/$defs/trial"},"minItems":4},
+        "validation": {"type":"array","items":{"$ref":"#/$defs/trial"},"minItems":4},
+        "forecast_input": {"type":"array","items":{"$ref":"#/$defs/forecast_input"},"minItems":1},
+        "fits": {
+          "type": "object",
+          "properties": {
+            "qicn": {"$ref":"#/$defs/fit_receipt"},
+            "m1": {"$ref":"#/$defs/fit_receipt"},
+            "m2": {"$ref":"#/$defs/fit_receipt"}
+          },
+          "required": ["qicn","m1","m2"],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "schema",
+        "evidence_label",
+        "external_holdout_used",
+        "external_support_certified",
+        "training",
+        "validation",
+        "forecast_input",
+        "fits"
+      ],
+      "additionalProperties": false
+    },
+    "bench_physical_telemetry": {
+      "type": "object",
+      "properties": {
+        "schema": {"const":"qicn.paso4b.telemetry.v2"},
+        "evidence_label": {"$ref":"#/$defs/evidence"},
+        "external_holdout_used": {"type":"boolean","const":false},
+        "external_support_certified": {"type":"boolean","const":false},
+        "raw_sha256": {"$ref":"#/$defs/sha256"},
+        "blocks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {"type":"string","minLength":1},
+              "preparation_sha256": {"$ref":"#/$defs/sha256"},
+              "content_sha256": {"$ref":"#/$defs/sha256"},
+              "donor_id": {"type":"string","minLength":1},
+              "arms": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {"$ref":"#/$defs/opaque_id"},
+                    "started_at": {"type":"string","format":"date-time"},
+                    "ended_at": {"type":"string","format":"date-time"},
+                    "observation": {"$ref":"#/$defs/observation"},
+                    "telemetry": {"$ref":"#/$defs/telemetry"}
+                  },
+                  "required": ["id","started_at","ended_at","observation","telemetry"],
+                  "additionalProperties": false
+                },
+                "minItems": 7,
+                "maxItems": 10
+              }
+            },
+            "required": ["id","preparation_sha256","content_sha256","donor_id","arms"],
+            "additionalProperties": false
+          },
+          "minItems": 4
+        }
+      },
+      "required": ["schema","evidence_label","external_holdout_used","external_support_certified","raw_sha256","blocks"],
+      "additionalProperties": false
+    },
+    "independence_record": {
+      "type": "object",
+      "properties": {
+        "schema": {"const":"qicn.paso4b.independence.v2"},
+        "evidence_label": {"$ref":"#/$defs/evidence"},
+        "external_holdout_used": {"type":"boolean","const":false},
+        "external_support_certified": {"type":"boolean","const":false},
+        "basis": {"enum":["separate_simulator_units","external_review_required"]},
+        "blocks": {"type":"array","items":{"$ref":"#/$defs/identity"},"minItems":4}
+      },
+      "required": ["schema","evidence_label","external_holdout_used","external_support_certified","basis","blocks"],
+      "additionalProperties": false
+    },
+    "opaque_scores": {
+      "type": "object",
+      "properties": {
+        "schema": {"const":"qicn.paso4b.opaque-scores.v2"},
+        "evidence_label": {"$ref":"#/$defs/evidence"},
+        "external_holdout_used": {"type":"boolean","const":false},
+        "external_support_certified": {"type":"boolean","const":false},
+        "acquisition_sha256": {"$ref":"#/$defs/sha256"},
+        "freeze_sha256": {"$ref":"#/$defs/sha256"},
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {"$ref":"#/$defs/opaque_id"},
+              "losses": {
+                "type": "object",
+                "properties": {
+                  "reference": {"type":"number","minimum":0},
+                  "qicn": {"type":"number","minimum":0},
+                  "m1": {"type":"number","minimum":0},
+                  "m2": {"type":"number","minimum":0}
+                },
+                "required": ["reference","qicn","m1","m2"],
+                "additionalProperties": false
+              }
+            },
+            "required": ["id","losses"],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "schema",
+        "evidence_label",
+        "external_holdout_used",
+        "external_support_certified",
+        "acquisition_sha256",
+        "freeze_sha256",
+        "rows"
+      ],
+      "additionalProperties": false
+    },
+    "opened_assignment": {
+      "type": "object",
+      "properties": {
+        "schema": {"const":"qicn.paso4b.opened-assignment.v2"},
+        "evidence_label": {"$ref":"#/$defs/evidence"},
+        "external_holdout_used": {"type":"boolean","const":false},
+        "external_support_certified": {"type":"boolean","const":false},
+        "salt": {"$ref":"#/$defs/sha256"},
+        "blocks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {"type":"string","minLength":1},
+              "arms": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {"id":{"$ref":"#/$defs/opaque_id"},"name":{"$ref":"#/$defs/arm_names"}},
+                  "required": ["id","name"],
+                  "additionalProperties": false
+                },
+                "minItems": 7,
+                "maxItems": 10
+              }
+            },
+            "required": ["id","arms"],
+            "additionalProperties": false
+          },
+          "minItems": 4
+        }
+      },
+      "required": ["schema","evidence_label","external_holdout_used","external_support_certified","salt","blocks"],
+      "additionalProperties": false
+    },
+    "review_decision": {
+      "type": "object",
+      "properties": {
+        "schema": {"const":"qicn.paso4b.review-decision.v2"},
+        "evidence_label": {"$ref":"#/$defs/evidence"},
+        "external_holdout_used": {"type":"boolean","const":false},
+        "external_support_certified": {"type":"boolean","const":false},
+        "decision": {"enum":["authorize_protocol_review","veto","request_revision"]},
+        "rationale": {"type":"string","minLength":1}
+      },
+      "required": ["schema","evidence_label","external_holdout_used","external_support_certified","decision","rationale"],
+      "additionalProperties": false
+    },
+    "eb_contrasts_input": {
+      "type": "object",
+      "properties": {
+        "schema": {"const":"qicn.paso4b.contrasts.v2"},
+        "evidence_label": {"$ref":"#/$defs/evidence"},
+        "external_holdout_used": {"type":"boolean","const":false},
+        "external_support_certified": {"type":"boolean","const":false},
+        "independence_record_sha256": {"$ref":"#/$defs/sha256"},
+        "planned_blocks": {"type":"integer","minimum":0},
+        "block_ids": {"type":"array","items":{"type":"string","minLength":1},"minItems":4,"uniqueItems":true},
+        "contrasts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {"$ref":"#/$defs/contrast_names"},
+              "range": {"type":"array","items":{"$ref":"#/$defs/quantity"},"minItems":2,"maxItems":2},
+              "alpha": {"$ref":"#/$defs/quantity"},
+              "deltas": {"type":"array","items":{"type":"number"},"minItems":4}
+            },
+            "required": ["id","range","alpha","deltas"],
+            "additionalProperties": false
+          },
+          "minItems": 6,
+          "maxItems": 6
+        }
+      },
+      "required": [
+        "schema",
+        "evidence_label",
+        "external_holdout_used",
+        "external_support_certified",
+        "independence_record_sha256",
+        "planned_blocks",
+        "block_ids",
+        "contrasts"
+      ],
+      "additionalProperties": false
+    },
+    "interval": {
+      "type": "object",
+      "properties": {
+        "mean": {"type":"number"},
+        "variance": {"type":"number"},
+        "radius_bernstein": {"type":"number"},
+        "radius_hoeffding": {"type":"number"},
+        "instrumental_penalty": {"type":"number"},
+        "lower_bernstein": {"type":"number"},
+        "upper_bernstein": {"type":"number"},
+        "lower_hoeffding": {"type":"number"},
+        "upper_hoeffding": {"type":"number"}
+      },
+      "required": [
+        "mean",
+        "variance",
+        "radius_bernstein",
+        "radius_hoeffding",
+        "instrumental_penalty",
+        "lower_bernstein",
+        "upper_bernstein",
+        "lower_hoeffding",
+        "upper_hoeffding"
+      ],
+      "additionalProperties": false
+    },
+    "eb_extension_receipt": {
+      "type": "object",
+      "properties": {
+        "schema": {"const":"qicn.paso4b.receipt.v2"},
+        "evidence_label": {"$ref":"#/$defs/evidence"},
+        "external_holdout_used": {"type":"boolean","const":false},
+        "external_support_certified": {"type":"boolean","const":false},
+        "mode": {"$ref":"#/$defs/mode"},
+        "n_frozen": {"type":"integer","minimum":0},
+        "verdict": {
+          "enum": [
+            "INTERNAL_DRY_RUN_DISTINCTIVE_VS_MEMORY_RIVAL",
+            "INCONCLUSIVE_NO_DISTINCTIVE_ADVANTAGE_OVER_MEMORY_RIVAL"
+          ]
+        },
+        "memory_diagnostic": {
+          "enum": ["RIVAL_MATCHES_OR_EXCEEDS_QICN","MEMORY_RIVAL_MARGIN_EXCEEDED","MEMORY_RIVAL_ADVANTAGE_UNRESOLVED"]
+        },
+        "legacy": {"type":["object","null"]},
+        "intervals": {
+          "type": "object",
+          "properties": {
+            "erasure_drop": {
+              "type": "object",
+              "properties": {
+                "interval": {"$ref":"#/$defs/interval"},
+                "dependence_p": {"type":"number","minimum":0,"maximum":1},
+                "passed": {"type":"boolean"}
+              },
+              "required": ["interval","dependence_p","passed"],
+              "additionalProperties": false
+            },
+            "transplant_gain": {
+              "type": "object",
+              "properties": {
+                "interval": {"$ref":"#/$defs/interval"},
+                "dependence_p": {"type":"number","minimum":0,"maximum":1},
+                "passed": {"type":"boolean"}
+              },
+              "required": ["interval","dependence_p","passed"],
+              "additionalProperties": false
+            },
+            "plasticity_off_erasure_drop": {
+              "type": "object",
+              "properties": {
+                "interval": {"$ref":"#/$defs/interval"},
+                "dependence_p": {"type":"number","minimum":0,"maximum":1},
+                "passed": {"type":"boolean"}
+              },
+              "required": ["interval","dependence_p","passed"],
+              "additionalProperties": false
+            },
+            "sham_equivalence": {
+              "type": "object",
+              "properties": {
+                "interval": {"$ref":"#/$defs/interval"},
+                "dependence_p": {"type":"number","minimum":0,"maximum":1},
+                "passed": {"type":"boolean"}
+              },
+              "required": ["interval","dependence_p","passed"],
+              "additionalProperties": false
+            },
+            "off_target_equivalence": {
+              "type": "object",
+              "properties": {
+                "interval": {"$ref":"#/$defs/interval"},
+                "dependence_p": {"type":"number","minimum":0,"maximum":1},
+                "passed": {"type":"boolean"}
+              },
+              "required": ["interval","dependence_p","passed"],
+              "additionalProperties": false
+            },
+            "qicn_vs_strong_memory_rival": {
+              "type": "object",
+              "properties": {
+                "interval": {"$ref":"#/$defs/interval"},
+                "dependence_p": {"type":"number","minimum":0,"maximum":1},
+                "passed": {"type":"boolean"}
+              },
+              "required": ["interval","dependence_p","passed"],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "erasure_drop",
+            "transplant_gain",
+            "plasticity_off_erasure_drop",
+            "sham_equivalence",
+            "off_target_equivalence",
+            "qicn_vs_strong_memory_rival"
+          ],
+          "additionalProperties": false
+        },
+        "signed_chain_head_sha256": {"$ref":"#/$defs/sha256"},
+        "extension_evaluator_sha256": {"$ref":"#/$defs/sha256"},
+        "independence_record_sha256": {"$ref":"#/$defs/sha256"},
+        "contrasts_sha256": {"$ref":"#/$defs/sha256"}
+      },
+      "required": [
+        "schema",
+        "evidence_label",
+        "external_holdout_used",
+        "external_support_certified",
+        "mode",
+        "n_frozen",
+        "verdict",
+        "memory_diagnostic",
+        "legacy",
+        "intervals",
+        "signed_chain_head_sha256",
+        "extension_evaluator_sha256",
+        "independence_record_sha256",
+        "contrasts_sha256"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

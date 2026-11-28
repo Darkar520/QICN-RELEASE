@@ -184,4 +184,4 @@ function ingest(rawBytes, design, schedule, plan, config, model, timeline) {
   };
 }
 
-module.exports = { OFF_TARGET, REFERENCE, TELEMETRY, auditTelemetry, ingest };
+module.exports = { OFF_TARGET, REFERENCE, TELEMETRY, auditTelemetry, deriveArm, ingest };

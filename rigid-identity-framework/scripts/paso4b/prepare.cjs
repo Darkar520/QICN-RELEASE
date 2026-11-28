@@ -1,20 +1,19 @@
 "use strict";
 
 const crypto = require("node:crypto");
-const fs = require("node:fs");
 const { stableJson } = require("../external-session-zero-adjudicator-v30");
 const { SCHEMA, TRUST_SCHEMA, RECORD_TYPES, FILES_V2, DESIGN_V2, DRY_RUN, EXTERNAL_CANDIDATE,
   digestRecord, isDigest, exactKeys, evaluatorFingerprint } = require("../lib/campaign-provenance");
 const { FREEZE, PREFIX, requireGate, sha256, loadJson, readBytes, saveJson, analyze,
-  boundFiles, createManifest, freshOutput, command } = require("./common.cjs");
+  boundFiles, createManifest, command } = require("./common.cjs");
 const { checkFreeze, fingerprint } = require("./pipeline.cjs");
 
-function prepareFreeze(directory, input, origin) {
+function prepareFreeze(directory, input, origin, source) {
   const { model, specification, config, design, calibration, schedule, predictions } = input;
   const cert = analyze("certify", model);
   const plan = analyze("calibrate", specification);
   const frozenConfig = { ...config, evaluator_sha256: fingerprint() };
-  checkFreeze(plan, cert, frozenConfig, design, origin);
+  checkFreeze(plan, cert, frozenConfig, design, origin, source);
   saveJson(directory, "calibration_4b_plan", plan);
   saveJson(directory, "plant_uncertainty_cert", cert);
   saveJson(directory, "eb_extension_config", frozenConfig);
@@ -53,29 +52,23 @@ function verifyFreeze(directory, trust) {
     && crypto.verify(null, Buffer.from(stableJson(unsigned)), keys.freeze, signature),
   "BLOCKED_PREREGISTRATION_SIGNATURE");
   requireGate(exactKeys(phase.artifacts, FILES_V2.freeze), "BLOCKED_CAMPAIGN_SCHEMA");
-  const frozen = Object.fromEntries(FILES_V2.freeze.map(name => {
+  const exact = Object.fromEntries(FILES_V2.freeze.map(name => {
     const bytes = readBytes(directory, name);
     requireGate(sha256(bytes) === phase.artifacts[name], "BLOCKED_PREREGISTRATION_SHA256", name);
-    return [name, JSON.parse(bytes)];
+    return [name, bytes.toString("utf8")];
   }));
+  const frozen = Object.fromEntries(Object.entries(exact).map(([name, json]) => [name, JSON.parse(json)]));
   requireGate(frozen.design.schema === DESIGN_V2 && frozen.design.evaluator_sha256 === evaluatorFingerprint()
     && frozen.design.evidence_label === phase.origin, "BLOCKED_EVALUATOR_FINGERPRINT");
   const source = frozen.calibration.source_id;
   requireGate(typeof source === "string" && source.startsWith(PREFIX), "BLOCKED_EXTENSION_FREEZE_SHA256");
   const { documents: { calibration_4b_plan: plan, plant_uncertainty_cert: cert, eb_extension_config: config } } =
     boundFiles(directory, "freeze", source.slice(PREFIX.length), FREEZE);
-  return { ...frozen, origin: phase.origin, freeze: phase.issued_at, plan, cert, config };
+  return { ...frozen, design_json: exact.design, origin: phase.origin, freeze: phase.issued_at, plan, cert, config };
 }
 
 if (require.main === module) {
-  command(() => {
-    const [inputPath, output] = process.argv.slice(2);
-    const input = JSON.parse(fs.readFileSync(inputPath, "utf8"));
-    const directory = freshOutput(output);
-    const { source_id, plan } = prepareFreeze(directory, input, input.design.evidence_label);
-    return { status: "READY_FOR_FREEZE_SIGNATURE", source_id, n_frozen: plan.n_frozen,
-      evidence_label: plan.evidence_label, external_support_certified: false };
-  });
+  command(() => requireGate(false, "BLOCKED_ARCHIVED_PREPARATION_CLI", "Use pipeline.cjs prepare_v2 --input ... --output ..."));
 }
 
 module.exports = { prepareFreeze, verifyFreeze };

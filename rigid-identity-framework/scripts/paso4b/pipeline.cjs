@@ -3,11 +3,10 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const { verifyProvenance, digestRecord, DRY_RUN } = require("../lib/campaign-provenance");
-const { alphaAllocation } = require("../lib/campaign-v2-design");
 const { ARMS, PULSE_ARMS, finiteUnit } = require("../lib/campaign-cn3");
 const { evaluateCampaign } = require("../lib/external-campaign-kit");
 const { SCHEMA, PENDING, FREEZE, ACQUISITION, PREFIX, Blocked, requireGate, sha256,
-  saveJson, boundFiles, analyze, freshOutput, command } = require("./common.cjs");
+  boundFiles, analyze, command, readBytes } = require("./common.cjs");
 const { OFF_TARGET, auditTelemetry, ingest } = require("./ingest.cjs");
 
 const DEFINITIONS = [
@@ -28,7 +27,7 @@ function fingerprint() {
   })));
 }
 
-function checkFreeze(plan, cert, config, design, origin) {
+function checkFreeze(plan, cert, config, design, origin, source = { design_json: JSON.stringify(design) }) {
   const { validate } = require("./schema.cjs");
   validate("calibration_4b_plan", plan);
   validate("plant_uncertainty_cert", cert);
@@ -60,10 +59,7 @@ function checkFreeze(plan, cert, config, design, origin) {
     && Number.isFinite(config.phase_reference_rad)
     && Number.isFinite(config.nrmse_divisor) && config.nrmse_divisor > 0,
   "BLOCKED_EXTENSION_FROZEN_CONFIG");
-  const legacy = plan.specification.legacy;
-  requireGate(Number(legacy.alpha) === design.alpha && Number(legacy.pulse_alpha) === alphaAllocation(design).pulse
-    && Number(legacy.pulse_equivalence) === design.pulse.negative_equivalence_margin
-    && plan.n_frozen === design.cn3.independent_blocks, "BLOCKED_JOINT_FAMILY_CONTRACT");
+  analyze("legacy_budget", { ...source, legacy: plan.specification.legacy, n_frozen: plan.n_frozen });
   const reserve = plan.specification.reserve_manifest;
   requireGate(Object.keys(config.off_target_schedule).length === reserve.length
     && reserve.every(({ id }) => typeof config.off_target_schedule[id]?.id === "string"
@@ -169,6 +165,9 @@ function checkIntervals(intervals) {
 }
 
 function evaluate(directory, trust, rawBytes) {
+  if (trust?.schema === require("./custody.cjs").TRUST_SCHEMA) {
+    return require("./bench_v2.cjs").evaluateV2(directory, trust, rawBytes);
+  }
   const { validate } = require("./schema.cjs");
   const signed = verifyProvenance(directory, trust);
   requireGate(signed.blockers.length === 0, signed.blockers[0], signed.error ?? signed.blockers);
@@ -181,7 +180,9 @@ function evaluate(directory, trust, rawBytes) {
   const { calibration_4b_plan: plan, plant_uncertainty_cert: cert, eb_extension_config: config } = frozen;
   validate("bench_physical_telemetry", acquired.bench_physical_telemetry);
   validate("independence_record", acquired.independence_record);
-  checkFreeze(plan, cert, config, design, signed.origin);
+  const designBytes = readBytes(directory, "design");
+  requireGate(sha256(designBytes) === signed.artifactDigests.design, "BLOCKED_PREREGISTRATION_SHA256", "design");
+  checkFreeze(plan, cert, config, design, signed.origin, { design_json: designBytes.toString("utf8") });
   auditTelemetry(acquired.bench_physical_telemetry.blocks, config, cert.model);
   const independenceDigest = digests.independence_record;
   if (rawBytes !== undefined) {
@@ -216,26 +217,9 @@ function evaluate(directory, trust, rawBytes) {
 
 if (require.main === module) {
   command(() => {
-    const [operation, directory, trustPath, output, rawPath, acquisitionAt] = process.argv.slice(2);
-    const trust = JSON.parse(fs.readFileSync(trustPath, "utf8"));
-    if (operation === "evaluate") {
-      const { receipt, inputs } = evaluate(directory, trust, rawPath ? fs.readFileSync(rawPath) : undefined);
-      const dest = freshOutput(output);
-      saveJson(dest, "eb_contrasts_input", inputs);
-      saveJson(dest, "eb_extension_receipt", receipt);
-      return { verdict: receipt.verdict, n_frozen: receipt.n_frozen, external_support_certified: false };
-    }
-    requireGate(operation === "ingest_bench_run", "BLOCKED_UNKNOWN_COMMAND");
-    const { verifyFreeze } = require("./prepare.cjs");
-    const { origin, freeze, design, schedule, plan, cert, config } = verifyFreeze(directory, trust);
-    checkFreeze(plan, cert, config, design, origin);
-    const data = ingest(fs.readFileSync(rawPath), design, schedule, plan, config, cert.model,
-      { freeze, acquisition: acquisitionAt });
-    const dest = freshOutput(output);
-    for (const [name, body] of Object.entries(data)) saveJson(dest, name, body);
-    const digest = require("./common.cjs").createManifest(dest, "acquisition", ACQUISITION);
-    return { status: "INGESTED_PENDING_ACQUISITION_SIGNATURE", acquisition_receipt_sha256: digest,
-      n_frozen: plan.n_frozen, evidence_label: plan.evidence_label, external_support_certified: false };
+    const [operation, ...args] = process.argv.slice(2);
+    requireGate(args.includes("--output"), "BLOCKED_1B_OUTPUT_ARGUMENT_REQUIRED");
+    return require("./cli_v2.cjs").runCli(operation, args);
   });
 }
 

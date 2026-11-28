@@ -11883,3 +11883,9 @@ Verificación aprobada:
 | `ad1e793`, archivo 4A `0b8bb37` | Canon y gobernanza, BaseCore, custodia y protocolo de Frente D, resultados 4A por bloque. Se agregan prerregistro y expediente, especificación TeX modular, biblioteca Lean hermana y banco Python/Node. | Raíz 3/3, `verify:v1` en copia aislada, conservación 82/51/75, `verify:v2` y Lake Lean 4.31.0 con 59 declaraciones auditadas y cero axiomas adicionales. Quedan registrados el contraste retrospectivo y los controles de estabilidad e inferencia. Faltan los coeficientes ajustados para certificar directamente el rival SISO archivado. |
 
 `external_support_certified=false`. La calibración, seguridad instrumental, independencia y custodia del ensayo civil corresponden al Paso 4B. [Ejecución y evidencia](v2-foundations/PASO_5_V2_FOUNDATIONS_2026-11-27/EJECUCION.md)
+
+## 2026-11-27 · Codex · Paso 4B, calificación y banco civil prospectivo
+
+| Base de lectura | Cambios y pruebas | Frontera y evidencia |
+| --- | --- | --- |
+| `3326bd4`, Paso 4A `0b8bb37`, canon, especificación de Paso 5, conservación de Frente D y kit v2 | Prerregistro y digest previo, extensión en `scripts/paso4b/`, esquema, guía y `verify:paso4b`. Caja racional, calibración disjunta, seis brazos y referencia intacta, ingesta y replay, cinco custodios y 19 controles con código 2. Raíz 3/3, release 6/6, Node 9/9, matemáticas 38/38 y `verify:v2` con 59 declaraciones en Lean 4.31.0. | `INTERNAL_DRY_RUN_ONLY` sobre 2.048 bloques y `BLOCKED_EXTERNAL_HOLDOUT_ATTESTATION` para la candidatura sin atestación. `external_support_certified=false` y `external_holdout_used=false`. Reproducción Frente D `PASS` en su expediente de 237 rutas, 36/36 controles. El intento directo sobre la base posterior produce una discrepancia reconocida en el manifiesto histórico. [Ejecución, veredictos crudos y hashes](external-campaigns/PASO_4B_CALIBRATION_AND_KIT_2026-11-27/EJECUCION_4B.md) |

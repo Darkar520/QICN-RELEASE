@@ -244,6 +244,8 @@ function buildRaw(planned, model, config, regime) {
 function makeCampaignV2(output, options = {}) {
   const { mode = STANDALONE, regime = STRUCTURAL, origin = DRY_RUN, times = TIMES,
     mutatePhysical = () => {}, mutateAcquisition = () => {}, mutateFreeze = () => {},
+    beforeAcquisition = () => {}, transformReserve = blocks => blocks,
+    reserveStream = "reserve-" + regime + "-" + mode,
     forceInvalidScoreChain = false, legacyHarness } = options;
   const label = origin === DRY_RUN ? DRY_RUN : PENDING;
   const planning = options.planning ?? buildPlanning(mode, regime, label);
@@ -252,7 +254,7 @@ function makeCampaignV2(output, options = {}) {
   const directory = path.join(output, "bundle");
   const blind = path.join(output, "blind");
   fs.mkdirSync(directory);
-  const planned = makePlanBlocks("reserve-" + regime + "-" + mode, n_frozen, mode, regime, legacyHarness?.template);
+  const planned = transformReserve(makePlanBlocks(reserveStream, n_frozen, mode, regime, legacyHarness?.template));
   specification.reserve_manifest = planned.map(({ id, preparation_sha256 }) => ({ id, preparation_sha256 }));
   const forecast = fitMemory(model, config, training, validation, makeForecastInput(planned));
   const envelope = schema => ({ schema, ...FLAGS, evidence_label: label });
@@ -279,11 +281,12 @@ function makeCampaignV2(output, options = {}) {
       keys[role].publicKey.export({ type: "spki", format: "pem" })]))
   };
   saveJson(output, "trust", trust);
+  const frozen = readChain(directory, trust, "freeze");
+  beforeAcquisition(frozen);
   const raw = buildRaw(planned, model, config, regime);
   mutatePhysical(raw, labels);
   const rawBytes = Buffer.from(JSON.stringify(raw) + "\n");
   fs.writeFileSync(path.join(output, "bench-raw.json"), rawBytes, { flag: "wx" });
-  const frozen = readChain(directory, trust, "freeze");
   const acquired = ingestOpaque(rawBytes, frozen, Date.parse(times.acquisition));
   const originalAcquisition = forceInvalidScoreChain ? structuredClone(acquired) : null;
   mutateAcquisition(acquired);

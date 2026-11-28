@@ -185,12 +185,22 @@ function evaluateV2(directory, trust, rawBytes) {
   const inputs = deriveContrastInput(bundle, blocks);
   const intervals = analyze("infer", { ...inputs, plan });
   const legacy = verifyLinkedLegacy(directory, trust, bundle, blocks);
-  if (origin !== DRY_RUN) throw new Blocked("BLOCKED_EXTERNAL_HOLDOUT_ATTESTATION", { legacy, intervals });
+  const { verifyMemoryContract } = require("./memory_contract.cjs");
+  if (origin !== DRY_RUN) {
+    let memory_rival_audit = { verdict: "MEMORY_CONTRACT_VERIFIED" };
+    try {
+      verifyMemoryContract(bundle);
+    } catch (error) {
+      if (!(error instanceof Blocked)) throw error;
+      memory_rival_audit = { verdict: error.reason, detail: error.detail };
+    }
+    throw new Blocked("BLOCKED_EXTERNAL_HOLDOUT_ATTESTATION", { legacy, intervals, memory_rival_audit });
+  }
   requireGate(intervals.off_target_equivalence.passed, "BLOCKED_OFF_TARGET_SWITCH_DETERIORATION", intervals);
   requireGate(intervals.sham_equivalence.passed, "BLOCKED_SHAM_EQUIVALENCE", intervals);
   requireGate(CONTRASTS.every(([id]) => intervals[id].passed), "INCONCLUSIVE_CONFIRMATORY_CONTRASTS", intervals);
   // The deterministic replay rejects unqualified rivals before using the comparative result.
-  require("./memory_contract.cjs").verifyMemoryContract(bundle);
+  verifyMemoryContract(bundle);
   const distinctive = intervals[MEMORY].passed;
   const interval = intervals[MEMORY].interval;
   const margin = fraction(plan.specification.decision_margins[MEMORY]);

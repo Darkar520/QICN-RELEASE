@@ -9,10 +9,11 @@ const { command, requireGate, sha256, loadJson } = require("./common.cjs");
 const repo = path.resolve(__dirname, "../../..");
 const dossier = path.join(__dirname, "../../docs/ai-platform-outputs/external-campaigns",
   "PASO_4B_1B_STRONG_MEMORY_RIVAL_2026-11-27");
+const caminoA = path.join(path.dirname(dossier), "CAMINO_A_TRAINED_CLOSED_LOOP_RIVALS_2026-11-28");
 const git = (...args) => execFileSync("git", args, { cwd: repo, encoding: "utf8" }).trim();
 
-function verifyConservation() {
-  const baseline = loadJson(dossier, "SHA256_PRE");
+function verifyConservation(snapshot = dossier) {
+  const baseline = loadJson(snapshot, "SHA256_PRE");
   const counts = {};
   const seen = new Map();
   for (const [group, files] of Object.entries(baseline.groups)) {
@@ -44,6 +45,10 @@ function verifyConservation() {
   };
 }
 
-if (require.main === module) command(verifyConservation);
+if (require.main === module) command(() => {
+  const args = process.argv.slice(2);
+  requireGate(args.length === 0 || (args.length === 1 && args[0] === "--camino-a"), "BLOCKED_PRESERVATION_ARGUMENTS");
+  return verifyConservation(args.length ? caminoA : dossier);
+});
 
 module.exports = { verifyConservation };

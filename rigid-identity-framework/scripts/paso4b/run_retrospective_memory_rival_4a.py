@@ -68,18 +68,20 @@ def confined(root, relative):
     return value
 
 
-def read_manifests(data_dir, archived):
+def read_manifests(data_dir, archived, cases=None):
     snapshot = json.loads(INVENTORY.read_text(encoding="utf-8"))
     commit = snapshot["step_4a_commit"]
     verified = {}
     missing = []
     for relative, expected in snapshot["retrospective_manifest_sha256"].items():
+        case = {"1": "cubespec", "2": "kuka", "3": "gvt"}[Path(relative).stem[-1]]
+        if cases is not None and case not in cases:
+            continue
         raw = git_blob(commit, relative)
         check(sha(raw) == expected, "BLOCKED_4A_MANIFEST_SHA256")
         manifest = json.loads(raw)
         check(manifest["schema"] == "qicn.paso4a-freeze-manifest.v1" and
               manifest["status"] == "SEALED_BEFORE_BLIND_TEST_ACCESS", "BLOCKED_4A_MANIFEST_SCHEMA")
-        case = {"1": "cubespec", "2": "kuka", "3": "gvt"}[Path(relative).stem[-1]]
         linked = []
         for row in manifest["files"]:
             name, digest, length = row["path"], row["sha256"], row["bytes"]

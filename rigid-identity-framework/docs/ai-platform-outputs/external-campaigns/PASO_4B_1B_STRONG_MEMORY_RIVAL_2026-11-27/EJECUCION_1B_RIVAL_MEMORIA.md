@@ -139,4 +139,8 @@ Los resúmenes exactos `suite-summary.json` de ambos comandos tienen SHA-256 `40
 
 Los veredictos históricos de la v1.0.0 siguen siendo `INTERNAL_DIAGNOSTIC_PASS_SYNTHETIC_ONLY` para v26, `BLOCKED_MULTIPLE_GATES` para v27/v28/v30 y `BLOCKED_FOUNDATION_FIRST_GATES` para v31, con `cn3_erased_history=false`, `H4=-0.45` y 16 objetivos `EMPIRICAL_OR_PROTOCOL_BOUNDED`. [Acta congelada de Paso 5](../../v2-foundations/PASO_5_V2_FOUNDATIONS_2026-11-27/EJECUCION.md)
 
+## Conservación posterior al commit
+
+Se verificó el commit local de implementación `f0ce19d9978a34dc04e4bd5313ce9840e1285346` contra `SHA256_PRE.json`, con código 0 y veredicto `PRESERVATION_SHA256_EXACT`. Coincidieron 375/375 rutas únicas, incluidos los 13/13 archivos del evaluador, y los tres manifiestos históricos de Paso 4A. La huella LF del evaluador fue `a0d145ff98970adac3ad5c529a2b6a9db8ff022e264b5f837b84c8da2f824efb`. La huella sobre los bytes del checkout fue `eec1ee3235877992619d3969fe4c933827dabbaa031c4b6a54bc9f793229f7d6`. El recibo de conservación tiene SHA-256 `4084a97da561d187ae86fe88d13811672cb744f66f664bc7a0ecdb9127551c7f`. La entrega se registró localmente, sin publicación remota.
+
 La comparación retrospectiva deja una señal descriptiva en CubeSpec y GVT y una ventaja descriptiva de M2 en KUKA. El siguiente paso científico es una adquisición civil autónoma con calibración externa de soporte e instrumento, intervenciones y ablaciones congeladas, y un conjunto independiente de bloques. Antes de adquirir, se fijan la población de excitaciones, el horizonte, el margen de relevancia, los rivales a igual presupuesto, el control con memoria genérica, la vía alternativa y la réplica.

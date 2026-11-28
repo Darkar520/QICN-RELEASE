@@ -129,6 +129,10 @@ El resumen de la regresión de rivales tiene SHA-256 `2e0455f6545dab9c9a98f4acd8
 
 Se conservan los veredictos históricos de v1.0.0. v26 mantiene `INTERNAL_DIAGNOSTIC_PASS_SYNTHETIC_ONLY`, v27/v28/v30 mantienen `BLOCKED_MULTIPLE_GATES` y v31 mantiene `BLOCKED_FOUNDATION_FIRST_GATES`. También se conservan `cn3_erased_history=false`, `H4=-0.45` y 16 objetivos `EMPIRICAL_OR_PROTOCOL_BOUNDED`. [Acta congelada de Paso 5](../../v2-foundations/PASO_5_V2_FOUNDATIONS_2026-11-27/EJECUCION.md)
 
+## Conservación después del commit
+
+El commit de implementación `082cafe389cb3fb1cb01b664fa387c9fea2b2706` pasó `node scripts/paso4b/conservation.cjs --camino-a` desde la raíz, con veredicto `PRESERVATION_SHA256_EXACT`. Coincidieron 380/380 rutas, incluidos los 13 archivos del evaluador, y los tres manifiestos de Paso 4A. La huella LF del evaluador fue `a0d145ff98970adac3ad5c529a2b6a9db8ff022e264b5f837b84c8da2f824efb`. La huella en el checkout fue `eec1ee3235877992619d3969fe4c933827dabbaa031c4b6a54bc9f793229f7d6`. SHA-256 del recibo `3e982a43868e071d967dc69d8177b6d90f2db29d8c46d0e8a1f7a53390e84dac`. La entrega se registró en una rama local sin publicación remota.
+
 ## Juicio científico
 
 La ventaja descriptiva en ambos archivos sobrevivió al entrenamiento recurrente de estas tres familias. El criterio distintivo preespecificado quedó sin satisfacer. En CubeSpec las cotas *sign-flip* quedaron por debajo de la penalización. En GVT, seis unidades dejan el intervalo bilateral sin extremos finitos al alfa familiar asignado. La calificación frente a ARX y MEAN se cumplió y los rivales 1B siguen siendo los más competitivos en promedio en los dos archivos. Los ajustes nuevos se seleccionaron sobre ventanas de hasta 256 pasos de entrenamiento y 512 de validación. Los barridos completos verifican acotación y error fuera de esa ventana, y dejan abierta la comparación con otros entrenamientos de horizonte más largo.

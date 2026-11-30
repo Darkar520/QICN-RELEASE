@@ -3,6 +3,8 @@ import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Positivity
+import Mathlib.Topology.Order.IntermediateValue
+import Mathlib.Topology.Order.Lattice
 
 /-!
 # Discrete storage and collocated midpoint interconnection of bilateral stops
@@ -16,7 +18,7 @@ open QICNLeanV2.LureSmallGain (clamp clamp_monotone)
 
 def stopStep (r m d : ℝ) : ℝ := clamp (-r) r (m + d)
 
-def storage (s : ℝ) : ℝ := s ^ 2 / 2
+noncomputable def storage (s : ℝ) : ℝ := s ^ 2 / 2
 
 private theorem clamp_mem {r : ℝ} (hr : 0 ≤ r) (x : ℝ) :
     -r ≤ clamp (-r) r x ∧ clamp (-r) r x ≤ r :=
@@ -32,7 +34,7 @@ theorem clamp_variational {r x v : ℝ} (hr : 0 ≤ r) (hl : -r ≤ v) (hu : v �
   by_cases high : r ≤ x
   · rw [min_eq_left high]
     exact mul_nonneg_of_nonpos_of_nonpos (sub_nonpos.mpr high) (sub_nonpos.mpr hu)
-  rw [min_eq_right (le_of_not_ge high), sub_self, zero_mul]
+  simp [min_eq_right (le_of_not_ge high)]
 
 theorem stop_motion {r m d : ℝ} (hr : 0 ≤ r) (hl : -r ≤ m) (hu : m ≤ r) :
     (stopStep r m d - m) ^ 2 ≤ (stopStep r m d - m) * d ∧
@@ -61,7 +63,7 @@ theorem stop_incremental_storage {r m n d e : ℝ} (hr : 0 ≤ r) :
 
 def bankPort {ι : Type*} (I : Finset ι) (α m : ι → ℝ) : ℝ := ∑ i ∈ I, α i * m i
 
-def bankEnergy {ι : Type*} (I : Finset ι) (α m : ι → ℝ) : ℝ :=
+noncomputable def bankEnergy {ι : Type*} (I : Finset ι) (α m : ι → ℝ) : ℝ :=
   ∑ i ∈ I, α i * storage (m i)
 
 theorem bank_storage {ι : Type*} (I : Finset ι) (α r m : ι → ℝ) (d : ℝ)
@@ -88,7 +90,7 @@ theorem bank_incremental_storage {ι : Type*} (I : Finset ι) (α r m n : ι →
   simpa only [bankEnergy, bankPort, mul_add, mul_sub, mul_assoc, Finset.sum_add_distrib,
     Finset.sum_sub_distrib, Finset.sum_mul] using h
 
-def oscillatorEnergy (k x v : ℝ) : ℝ := (v ^ 2 + k * x ^ 2) / 2
+noncomputable def oscillatorEnergy (k x v : ℝ) : ℝ := (v ^ 2 + k * x ^ 2) / 2
 
 theorem midpoint_balance {k D x X v V f q : ℝ}
     (hx : X - x = (v + V)/2)
@@ -163,6 +165,36 @@ theorem port_unique {ι : Type*} (I : Finset ι) {a : ℝ} (α r m : ι → ℝ)
   · have hpos := mul_pos ha (sub_pos.mpr gt)
     linarith [port_strong_monotonicity I a α r m gt.le hw]
 
+theorem port_exists {ι : Type*} (I : Finset ι) {a : ℝ} (α r m : ι → ℝ)
+    (ha : 0 < a) (hw : ∀ i ∈ I, 0 ≤ α i) (b : ℝ) :
+    ∃ d : ℝ, portEquation I a α r m d = b := by
+  classical
+  have hs : Continuous (fun d : ℝ => bankPort I α (fun i => stopStep (r i) (m i) d)) := by
+    unfold bankPort
+    induction I using Finset.induction_on with
+    | empty => simp
+    | @insert i I hi ih =>
+      simp only [Finset.sum_insert hi]
+      have hc : Continuous (fun d : ℝ => stopStep (r i) (m i) d) := by
+        unfold stopStep clamp
+        exact continuous_const.min (continuous_const.max (continuous_const.add continuous_id))
+      exact (continuous_const.mul hc).add ih
+  have hc : Continuous (portEquation I a α r m) := (continuous_const.mul continuous_id).add hs
+  let p := portEquation I a α r m 0
+  let t := (|b-p|+1)/a
+  have htt : 0 < t := div_pos (by positivity) ha
+  have ht : a*t = |b-p|+1 := by
+    dsimp [t]
+    field_simp
+  have hl := port_strong_monotonicity I a α r m (show -t ≤ 0 by linarith) hw
+  have hu := port_strong_monotonicity I a α r m (show 0 ≤ t from htt.le) hw
+  change a*(0 - -t) ≤ p - portEquation I a α r m (-t) at hl
+  change a*(t - 0) ≤ portEquation I a α r m t - p at hu
+  have hb : b ∈ Set.Icc (portEquation I a α r m (-t)) (portEquation I a α r m t) :=
+    ⟨by linarith [neg_abs_le (b-p)], by linarith [le_abs_self (b-p)]⟩
+  obtain ⟨d, _, hd⟩ := (intermediate_value_Icc (show -t ≤ t by linarith) hc.continuousOn) hb
+  exact ⟨d,hd⟩
+
 /-- Conditional affine branch of the monotone breakpoint equation. -/
 theorem port_closed_form {ι : Type*} (I : Finset ι) (α slack : ι → ℝ)
     (active : ι → Bool) {a b d : ℝ} (ha : 0 < a) (hw : ∀ i ∈ I, 0 ≤ α i)
@@ -176,7 +208,12 @@ theorem port_closed_form {ι : Type*} (I : Finset ι) (α slack : ι → ℝ)
     rw [Finset.sum_mul, ← Finset.sum_add_distrib]
     apply Finset.sum_congr rfl
     intro i hi
-    cases hc : active i <;> simp_all [min_eq_left, min_eq_right]
+    have test := hact i hi
+    cases hc : active i
+    · have hd : d ≤ slack i := by simpa [hc] using test
+      simp [hc, min_eq_right hd]
+    · have hd : slack i ≤ d := by simpa [hc] using test
+      simp [hc, min_eq_left hd]
   have hden : 0 < a + ∑ i ∈ I, if active i then 0 else α i := by
     apply add_pos_of_pos_of_nonneg ha
     exact Finset.sum_nonneg (fun i hi => by split <;> simp [hw i hi])
@@ -184,7 +221,7 @@ theorem port_closed_form {ι : Type*} (I : Finset ι) (α slack : ι → ℝ)
   rw [hsum] at h
   nlinarith
 
-def quarterTurn (ρ : ℝ) (x : ℝ × ℝ) : ℝ × ℝ :=
+noncomputable def quarterTurn (ρ : ℝ) (x : ℝ × ℝ) : ℝ × ℝ :=
   ((1-ρ^2)/2*x.1+(1+ρ^2)/4*x.2, -(1+ρ^2)*x.1-(1-ρ^2)/2*x.2)
 
 theorem quarter_turn_midpoint (ρ x v f : ℝ) :
@@ -204,7 +241,7 @@ theorem quarter_turn_square (ρ : ℝ) (x : ℝ × ℝ) :
     quarterTurn ρ (quarterTurn ρ x) = (-ρ^2*x.1,-ρ^2*x.2) := by
   apply Prod.ext <;> simp [quarterTurn] <;> ring
 
-def quarterResponse (ρ : ℝ) : ℕ → ℝ × ℝ
+noncomputable def quarterResponse (ρ : ℝ) : ℕ → ℝ × ℝ
   | 0 => ((1+ρ^2)/8,(1+ρ^2)/4)
   | n+1 => quarterTurn ρ (quarterResponse ρ n)
 
@@ -219,10 +256,12 @@ theorem quarter_turn_impulse (ρ : ℝ) (n : ℕ) :
   | zero => simp [quarterResponse]
   | succ n ih =>
     rw [show 2*(n+1) = 2*n+1+1 by omega]
-    simp only [quarterResponse, quarter_turn_square, pow_succ, ← ih]
+    change (quarterTurn ρ (quarterTurn ρ (quarterResponse ρ (2*n)))).1 = _
+    rw [quarter_turn_square]
+    simp only [ih, pow_succ]
     ring
 
-def phaseBlindLower (ρ : ℝ) : ℝ := (1+ρ^2)/(8*(1-ρ^2))
+noncomputable def phaseBlindLower (ρ : ℝ) : ℝ := (1+ρ^2)/(8*(1-ρ^2))
 
 theorem gain_separation (α M : ℝ) (ha : 0 < α) (hM : 0 < M) :
     ∃ q : ℝ, 0 < q ∧ q < 1 ∧

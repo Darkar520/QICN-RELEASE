@@ -94,3 +94,4 @@ import QICNLeanV2
 #print axioms QICNLeanV2.StopPassivity.remanent_equilibrium
 #print axioms QICNLeanV2.StopPassivity.quarter_turn_midpoint
 #print axioms QICNLeanV2.StopPassivity.quarter_turn_next_impulse
+#print axioms QICNLeanV2.StopPassivity.port_exists

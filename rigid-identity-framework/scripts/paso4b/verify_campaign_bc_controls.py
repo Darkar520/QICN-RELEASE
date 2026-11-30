@@ -8,10 +8,11 @@ negative controls invoking the real production functions on perturbed inputs in
 isolated output directories outside the repository.
 
 Required Python environment: see `scripts/paso4b/requirements-camino2.txt`
-(`numpy`, `scipy`, `jax` with 64-bit CPU mode).
+(`numpy`, `scipy`, `jax` with 64-bit CPU mode) for `verify:camino2`,
+`verify:camino-a2`, `verify:hysteresis`, and `verify:camino2:controls`.
 """
 import argparse
-from dataclasses import asdict
+from dataclasses import asdict, dataclass
 import io
 import json
 import os
@@ -53,6 +54,18 @@ import verify_hysteresis as hyst
 
 FLAGS = {"external_support_certified": False, "external_holdout_used": False}
 
+
+@dataclass(frozen=True)
+class OverOpsStopPlantSpec(hyst_models.StopPlantSpec):
+    """Perturbed 128-parameter StopPlantSpec exceeding untouched OPS_BUDGET=1024."""
+
+    extra_ops_per_step: int = 820
+
+    @property
+    def ops_per_step(self):
+        return super().ops_per_step + self.extra_ops_per_step
+
+
 CONTROLS = {
     "a2_budget": {
         "subphase": "B",
@@ -68,8 +81,8 @@ CONTROLS = {
         "original_name": "leak",
         "expected_verdict": "BLOCKED_HOLDOUT_LEAK_OR_TEACHER_FORCING",
         "production_targets": [
-            "trained_closed_loop_rivals.assert_partition",
-            "campaign_recurrent.forward + campaign_residual.forward (prefix-only invariance)",
+            "trained_closed_loop_rivals.assert_partition (via run_camino_a_trained_rivals_4a.roster)",
+            "verify_camino_a2.score (full Track 1 + Track 2 future-y[n:] mutation invariance)",
             "verify_camino_a2.score (line 293 holdout roster guard)",
         ],
     },
@@ -87,9 +100,9 @@ CONTROLS = {
         "original_name": "adjoint",
         "expected_verdict": "BLOCKED_ADJOINT",
         "production_targets": [
-            "campaign_recurrent.check_gradient",
-            "campaign_residual.check_gradient",
-            "campaign_hysteresis_models.check_stop_plant_gradient",
+            "campaign_recurrent.check_gradient (gru/leaky/narx positive + perturbed rejection)",
+            "campaign_hysteresis_models.check_stop_plant_gradient (QICN_stop/LINEAR_SS positive + perturbed rejection)",
+            "campaign_residual.check_gradient (R1/R2/R3 positive + perturbed rejection)",
         ],
     },
     "a2_replay": {
@@ -97,8 +110,9 @@ CONTROLS = {
         "original_name": "replay",
         "expected_verdict": "BLOCKED_CAMINO_A2_REPLAY",
         "production_targets": [
-            "verify_camino_a2.persist (line 39 tamper check)",
-            "verify_camino_a2.score (line 290 freeze_sha256 check)",
+            "verify_camino_a2.prepare (line 183-184 cached seed inputs/spec/adjoint_error checks)",
+            "verify_camino_a2.score (line 318 block-00.json replay tamper via persist)",
+            "verify_camino_a2.score (line 290 freeze_sha256 tamper check)",
         ],
     },
     "hyst_budget": {
@@ -107,7 +121,7 @@ CONTROLS = {
         "expected_verdict": "BLOCKED_HYSTERESIS_BUDGET",
         "production_targets": [
             "campaign_hysteresis_models.make_specs",
-            "verify_hysteresis.prepare (line 172 trainable_parameters gate)",
+            "verify_hysteresis.prepare (line 172 untouched TRAINABLE_BUDGET=128 gate on R_gru & QICN_stop)",
         ],
     },
     "hyst_ops": {
@@ -116,7 +130,7 @@ CONTROLS = {
         "expected_verdict": "BLOCKED_HYSTERESIS_OPS_BUDGET",
         "production_targets": [
             "campaign_hysteresis_models.make_specs (ops ceiling)",
-            "verify_hysteresis.prepare (line 173 ops_per_step gate)",
+            "verify_hysteresis.prepare (line 173 untouched OPS_BUDGET=1024 gate with 128-param/1025-ops spec)",
         ],
     },
     "hyst_sha256": {
@@ -125,7 +139,7 @@ CONTROLS = {
         "expected_verdict": "BLOCKED_EXTERNAL_DATA_SHA256",
         "production_targets": [
             "campaign_hysteresis_data.load",
-            "verify_hysteresis.prepare (line 111 load_benchmark SHA-256 gate)",
+            "verify_hysteresis.prepare (line 111 load_benchmark SHA-256 gate against real frozen digest)",
         ],
     },
     "hyst_label": {
@@ -133,7 +147,7 @@ CONTROLS = {
         "original_name": "label",
         "expected_verdict": "BLOCKED_SIMULATOR_MIXED_WITH_HARDWARE",
         "production_targets": [
-            "verify_hysteresis.main (line 364 hardware/simulator disjointness guard)",
+            "verify_hysteresis.main (line 364 hardware/simulator disjointness guard + no mixed scores.json emitted)",
         ],
     },
     "hyst_replay": {
@@ -141,9 +155,9 @@ CONTROLS = {
         "original_name": "replay",
         "expected_verdict": "BLOCKED_HYSTERESIS_REPLAY",
         "production_targets": [
-            "verify_hysteresis.persist (line 56 tamper check)",
-            "verify_hysteresis.prepare (line 190 cached seed inputs check)",
-            "verify_hysteresis.score (line 234 freeze_sha256 check)",
+            "verify_hysteresis.prepare (line 190 cached seed inputs/spec/adjoint_error checks)",
+            "verify_hysteresis.score (future-y[N:] mutation invariance + line 279 scored-00.json tamper via persist)",
+            "verify_hysteresis.score (line 234 freeze_sha256 tamper check)",
         ],
     },
 }
@@ -312,6 +326,56 @@ def probe_a2_inputs_digest(data_dir, root):
     return file_sha(out / "training-inputs.json")
 
 
+def build_a2_score_fixture(plant, n_init=8, seed=77):
+    """Build an authentic 6-block GVT scoring context with all Track 1 + Track 2 models."""
+    models = {}
+    for fam in a2.FAMILIES:
+        spec = recurrent.design(fam, 1, 3, BUDGET["gvt"], 2)
+        w = recurrent.initial(spec, 101)
+        models[f"R_{fam}_full"] = {
+            "spec": asdict(spec),
+            "weights": w.tolist(),
+            "residual": False,
+            "track": "Track_2_autonomous",
+            "effective_parameters": int(spec.size + spec.overhead),
+            "state_dim": int(spec.state_dim),
+            "ops_per_step": int(spec.ops_per_step),
+            "selected_seed": 101,
+        }
+    for fam in ("R1", "R2", "R3"):
+        shape, w = residual_model.layout("gvt", fam, plant, 101)
+        width = len(residual_model.unpack(shape, w)["V"]) // (3 if fam == "R3" else 1)
+        cost_info = residual_model.cost(fam, plant, width)
+        models[f"R_{fam}_residual"] = {
+            "spec": {"archived_input_port": fam, "width": width},
+            "weights": w.tolist(),
+            "residual": True,
+            "track": "Track_1_residual",
+            "effective_parameters": int(2 + sum(getattr(plant, k).size for k in ("a", "b", "c", "d")) + len(w)),
+            "state_dim": int(cost_info["state_dim"]),
+            "ops_per_step": int(cost_info["ops_per_step"]),
+            "selected_seed": 101,
+        }
+
+    rng = np.random.default_rng(seed)
+    tests = [f"GVT_EXPECTED_{i:02d}" for i in range(6)]
+    strata = {tid: ("low_mid" if i < 2 else "mid" if i < 4 else "high") for i, tid in enumerate(tests)}
+    blocks_clean = []
+    for i, tid in enumerate(tests):
+        subset = "multisine" if i < 3 else "sinesweep"
+        u = rng.normal(0.0, 0.3, (40, 1, 1))
+        y = rng.normal(0.0, 0.3, (40, 1, 3))
+        blocks_clean.append(Block(tid, subset, u, y))
+
+    def refs(drive, pre):
+        # Reference predictor depends strictly on drive and prefix (never on future y).
+        base = np.repeat(np.mean(pre, axis=0, keepdims=True), len(drive), axis=0)
+        qicn = base + 0.05 * np.repeat(drive, 3, axis=-1)
+        return {"QICN": qicn, "MEAN": base}
+
+    return models, refs, tests, strata, blocks_clean
+
+
 def write_synthetic_emps_zip(data_dir, tamper=False):
     data_dir.mkdir(parents=True, exist_ok=True)
     path = data_dir / "EMPS.zip"
@@ -426,53 +490,69 @@ def control_a2_budget(case_dir):
 
 
 def control_a2_leak(case_dir):
-    # 1. Real partition guard rejects holdout ID leaked into training.
+    # 1. Real partition guard via roster() / assert_partition() rejects holdout ID leaked into training.
     expect_blocked(
         lambda: assert_partition(["T1", "T2"], ["T1"], ["T2"], ["T1"]),
         "BLOCKED_HOLDOUT_LEAK_OR_TEACHER_FORCING",
         "assert_partition(holdout-in-train)",
     )
-    # 2. Real prefix-only free-rollout invariance: forward signatures cannot read y[n:].
-    plant = Plant.prepare(synthetic_plant_dict(4, q=1, p=3, seed=7), sy=1.0, su=1.0, n_init=8)
-    spec = recurrent.design("gru", 1, 3, BUDGET["gvt"], 2)
-    w_rec = recurrent.initial(spec, 101)
-    shape, w_res = residual_model.layout("gvt", "R1", plant, 101)
-    rng = np.random.default_rng(77)
-    u = rng.normal(0.0, 0.3, (40, 1, 1))
-    y = rng.normal(0.0, 0.3, (40, 1, 3))
-    prefix = y[:8].copy()
-    prefix.flags.writeable = False
-    pred_rec_1 = np.asarray(recurrent.forward(spec, w_rec, u, prefix, np.zeros_like(y)))
-    pred_res_1 = np.asarray(residual_model.forward("R1", shape, w_res, residual_model.matrices(plant), u, prefix))
-    y_mutated = y.copy()
-    y_mutated[8:] = 999.0  # Extreme future corruption; cannot enter prefix-only forward.
-    prefix_2 = y_mutated[:8].copy()
-    prefix_2.flags.writeable = False
-    pred_rec_2 = np.asarray(recurrent.forward(spec, w_rec, u, prefix_2, np.zeros_like(y)))
-    pred_res_2 = np.asarray(residual_model.forward("R1", shape, w_res, residual_model.matrices(plant), u, prefix_2))
-    require(np.array_equal(pred_rec_1, pred_rec_2) and np.array_equal(pred_res_1, pred_res_2), "BLOCKED_LEAK_CHECK")
+    install_synthetic_gvt_env(case_dir, nx_total=4)
+    mod = sys.modules["run_paso4a_f16_gvt"]
+    orig_blind = mod.BLIND_TEST_FILES
+    try:
+        mod.BLIND_TEST_FILES = [
+            (f"TRAIN:{mod.TRAIN_MSINE_FILES[0]}:P2", "leak.csv", "multisine", "mid"),
+            *orig_blind[1:],
+        ]
+        expect_blocked(
+            lambda: a2.roster("gvt", mod),
+            "BLOCKED_HOLDOUT_LEAK_OR_TEACHER_FORCING",
+            "roster(train-id-in-blind-test)",
+        )
+    finally:
+        mod.BLIND_TEST_FILES = orig_blind
 
-    # 3. Real verify_camino_a2.score() line 293 holdout roster mismatch guard.
-    out = case_dir / "gvt"
-    out.mkdir(parents=True, exist_ok=True)
-    a2.persist(out / "freeze.json", {"case": "gvt", "sealed": True, **FLAGS})
-    seal = file_sha(out / "freeze.json")
-    models = {
-        "R_gru_full": {
-            "spec": asdict(spec),
-            "weights": w_rec.tolist(),
-            "residual": False,
-            "track": "Track_2_autonomous",
-            "effective_parameters": int(spec.size + spec.overhead),
-            "state_dim": int(spec.state_dim),
-            "ops_per_step": int(spec.ops_per_step),
-            "selected_seed": 101,
-        }
-    }
-    refs = lambda drive, pre: {"QICN": np.zeros((len(drive), drive.shape[1], 3)), "MEAN": np.zeros((len(drive), drive.shape[1], 3))}
-    held = lambda: iter([Block("GVT_TAMPERED_ID", "multisine", u, y)])
-    ctx = (plant, models, refs, 8, 1.0, 1.0, held, ["GVT_EXPECTED_01"], {"GVT_EXPECTED_01": "mid"}, {})
-    a2.score("gvt", ctx, out, seal)
+    # 2. Genuine end-to-end free-rollout invariance THROUGH real verify_camino_a2.score():
+    #    Pass full Block(u, y) vs Block(u, y_mutated) where y_mutated[n:] = 999.0 directly into score().
+    #    All 6 Track 1 + Track 2 models must produce bit-identical prediction_sha256 despite mutated future y[n:],
+    #    while ground-truth NRMSE must jump drastically (proving the mutation genuinely entered score()).
+    plant = Plant.prepare(synthetic_plant_dict(4, q=1, p=3, seed=7), sy=1.0, su=1.0, n_init=8)
+    models, refs, tests, strata, blocks_clean = build_a2_score_fixture(plant, n_init=8, seed=77)
+    blocks_mutated = []
+    for blk in blocks_clean:
+        y_mut = blk.y.copy()
+        y_mut[8:] = -blk.y[8:] + 999.0
+        blocks_mutated.append(Block(blk.id, blk.subset, blk.u, y_mut))
+
+    out_clean = case_dir / "score-clean"
+    out_mut = case_dir / "score-mutated"
+    out_clean.mkdir(parents=True, exist_ok=True)
+    out_mut.mkdir(parents=True, exist_ok=True)
+    freeze_payload = {"case": "gvt", "sealed": True, **FLAGS}
+    a2.persist(out_clean / "freeze.json", freeze_payload)
+    a2.persist(out_mut / "freeze.json", freeze_payload)
+    seal = file_sha(out_clean / "freeze.json")
+
+    ctx_clean = (plant, models, refs, 8, 1.0, 1.0, lambda: iter(blocks_clean), tests, strata, {})
+    ctx_mut = (plant, models, refs, 8, 1.0, 1.0, lambda: iter(blocks_mutated), tests, strata, {})
+    res_clean = a2.score("gvt", ctx_clean, out_clean, seal)
+    res_mut = a2.score("gvt", ctx_mut, out_mut, seal)
+
+    for idx in range(len(blocks_clean)):
+        rec_c = json.loads((out_clean / f"block-{idx:02d}.json").read_bytes())
+        rec_m = json.loads((out_mut / f"block-{idx:02d}.json").read_bytes())
+        if rec_c["prediction_sha256"] != rec_m["prediction_sha256"]:
+            raise RuntimeError(f"Future y[n:] leaked into verify_camino_a2.score predictions on block {idx}")
+    if not (res_mut["ranking"]["R_gru_full"] > 100.0 * res_clean["ranking"]["R_gru_full"]):
+        raise RuntimeError("Mutated future y[n:] did not affect evaluation NRMSE as expected")
+
+    # 3. Real verify_camino_a2.score() line 293 holdout roster mismatch guard -> exit code 2.
+    out_bad = case_dir / "score-tampered-id"
+    out_bad.mkdir(parents=True, exist_ok=True)
+    a2.persist(out_bad / "freeze.json", freeze_payload)
+    bad_blocks = [Block("GVT_TAMPERED_ID", "multisine", blocks_clean[0].u, blocks_clean[0].y), *blocks_clean[1:]]
+    ctx_bad = (plant, models, refs, 8, 1.0, 1.0, lambda: iter(bad_blocks), tests, strata, {})
+    a2.score("gvt", ctx_bad, out_bad, seal)
 
 
 def control_a2_steps(case_dir):
@@ -505,11 +585,14 @@ def control_a2_steps(case_dir):
 
 
 def control_a2_adjoint(case_dir):
-    # 1. Real campaign_recurrent.check_gradient: passes unperturbed, rejects +1e-4 analytic gradient bug.
-    spec = recurrent.design("gru", 1, 3, BUDGET["gvt"], 2)
-    ok_rec = recurrent.check_gradient(spec)
-    if not (np.isfinite(ok_rec) and ok_rec < 2e-9):
-        raise RuntimeError(f"Unperturbed recurrent adjoint failed: {ok_rec}")
+    # 1. Real campaign_recurrent.check_gradient: passes unperturbed on ALL 3 Track 2 families,
+    #    then rejects +1e-4 analytic gradient bug against numerical finite differences.
+    for fam in a2.FAMILIES:
+        sp = recurrent.design(fam, 1, 3, BUDGET["gvt"], 2)
+        ok_rec = recurrent.check_gradient(sp)
+        if not (np.isfinite(ok_rec) and ok_rec < 2e-9):
+            raise RuntimeError(f"Unperturbed recurrent adjoint failed for {fam}: {ok_rec}")
+    gru_spec = recurrent.design("gru", 1, 3, BUDGET["gvt"], 2)
     orig_loss_grad = recurrent.loss_grad
     try:
         def broken_loss_grad(sp, vec, *args):
@@ -517,18 +600,21 @@ def control_a2_adjoint(case_dir):
             return val, g.at[0].add(1e-4)
         recurrent.loss_grad = broken_loss_grad
         expect_blocked(
-            lambda: recurrent.check_gradient(spec),
+            lambda: recurrent.check_gradient(gru_spec),
             "BLOCKED_ADJOINT",
             "campaign_recurrent.check_gradient(perturbed)",
         )
     finally:
         recurrent.loss_grad = orig_loss_grad
 
-    # 2. Real campaign_hysteresis_models.check_stop_plant_gradient: passes unperturbed, rejects +1e-4 bug.
-    stop_spec = hyst_models.make_specs()["QICN_stop"]
-    ok_stop = hyst_models.check_stop_plant_gradient(stop_spec)
-    if not (np.isfinite(ok_stop) and ok_stop < 2e-9):
-        raise RuntimeError(f"Unperturbed stop_plant adjoint failed: {ok_stop}")
+    # 2. Real campaign_hysteresis_models.check_stop_plant_gradient: passes unperturbed on QICN_stop
+    #    and LINEAR_SS, then rejects +1e-4 analytic gradient bug.
+    specs_c = hyst_models.make_specs()
+    for name in ("QICN_stop", "LINEAR_SS"):
+        ok_stop = hyst_models.check_stop_plant_gradient(specs_c[name])
+        if not (np.isfinite(ok_stop) and ok_stop < 2e-9):
+            raise RuntimeError(f"Unperturbed stop_plant adjoint failed for {name}: {ok_stop}")
+    stop_spec = specs_c["QICN_stop"]
     orig_stop_lg = hyst_models.loss_grad_stop_plant
     try:
         def broken_stop_lg(sp, vec, *args):
@@ -543,16 +629,21 @@ def control_a2_adjoint(case_dir):
     finally:
         hyst_models.loss_grad_stop_plant = orig_stop_lg
 
-    # 3. Real campaign_residual.check_gradient: passes unperturbed, rejects +1e-4 analytic gradient bug.
+    # 3. Real campaign_residual.check_gradient: passes unperturbed on ALL 3 Track 1 families (R1/R2/R3),
+    #    then rejects +1e-4 analytic gradient bug against both historical_objective and 4th-order FD.
     plant = Plant.prepare(synthetic_plant_dict(4, q=1, p=3, seed=19), sy=1.0, su=1.0, n_init=4)
-    shape, v = residual_model.layout("gvt", "R1", plant, 101)
     rng = np.random.default_rng(19)
     u = rng.normal(0.0, 0.2, (16, 1, 1))
     y = rng.normal(0.0, 0.2, (16, 1, 3))
     train = (u, y[:4], y[4:])
-    ok_res = residual_model.check_gradient("R1", shape, v, plant, train)
-    if not (np.isfinite(ok_res) and ok_res < 2e-9):
-        raise RuntimeError(f"Unperturbed residual adjoint failed: {ok_res}")
+    r1_shape = r1_vec = None
+    for fam in ("R1", "R2", "R3"):
+        shape, v = residual_model.layout("gvt", fam, plant, 101)
+        ok_res = residual_model.check_gradient(fam, shape, v, plant, train)
+        if not (np.isfinite(ok_res) and ok_res < 2e-9):
+            raise RuntimeError(f"Unperturbed residual adjoint failed for {fam}: {ok_res}")
+        if fam == "R1":
+            r1_shape, r1_vec = shape, v
     orig_res_grad = residual_model.gradient
     try:
         def broken_res_grad(family, shp, vec, sys_m, *args):
@@ -560,30 +651,65 @@ def control_a2_adjoint(case_dir):
             return val, g.at[0].add(1e-4)
         residual_model.gradient = broken_res_grad
         # Propagate real ValueError("BLOCKED_ADJOINT R1 ...") to CLI exit code 2.
-        residual_model.check_gradient("R1", shape, v, plant, train)
+        residual_model.check_gradient("R1", r1_shape, r1_vec, plant, train)
     finally:
         residual_model.gradient = orig_res_grad
 
 
 def control_a2_replay(case_dir):
-    out = case_dir / "gvt"
-    out.mkdir(parents=True, exist_ok=True)
-    # 1. Real verify_camino_a2.persist() detects tampered replay write.
-    a2.persist(out / "block-00.json", {"block": "B0", "nrmse": 0.125, **FLAGS})
-    expect_blocked(
-        lambda: a2.persist(out / "block-00.json", {"block": "B0", "nrmse": 0.126, **FLAGS}),
-        "BLOCKED_CAMINO_A2_REPLAY",
-        "verify_camino_a2.persist(tampered)",
+    # 1. Real verify_camino_a2.prepare() lines 183-184: reject tampered inputs, spec, and bad adjoint_error.
+    data_dir = install_synthetic_gvt_env(case_dir, nx_total=4)
+    prep_root = case_dir / "prep"
+    prep_root.mkdir(parents=True, exist_ok=True)
+    inputs_digest = probe_a2_inputs_digest(data_dir, prep_root)  # tests mismatched `inputs`
+    spec = recurrent.design("gru", 1, 3, BUDGET["gvt"], 2)
+    w = recurrent.initial(spec, 101)
+    bad_spec = dict(asdict(spec), width=spec.width + 1)
+    seed_101 = prep_root / "gvt" / "R_gru_full-seed-101.json"
+    seed_101.write_text(
+        json.dumps(make_synthetic_seed_row(bad_spec, w, 101, inputs_digest, adjoint_error=1e-12), sort_keys=True) + "\n",
+        encoding="utf-8",
     )
-    # 2. Real verify_camino_a2.score() detects freeze.json modified after sealing.
+    expect_blocked(
+        lambda: a2.prepare("gvt", data_dir, prep_root, prep_root, {"synthetic": True}),
+        "BLOCKED_CAMINO_A2_REPLAY",
+        "verify_camino_a2.prepare(tampered-spec)",
+    )
+    seed_101.write_text(
+        json.dumps(make_synthetic_seed_row(asdict(spec), w, 101, inputs_digest, adjoint_error=1e-4), sort_keys=True) + "\n",
+        encoding="utf-8",
+    )
+    expect_blocked(
+        lambda: a2.prepare("gvt", data_dir, prep_root, prep_root, {"synthetic": True}),
+        "BLOCKED_CAMINO_A2_REPLAY",
+        "verify_camino_a2.prepare(bad-adjoint-error)",
+    )
+
+    # 2. Real verify_camino_a2.score() line 318: authentic pass 1 + clean replay pass 2 + tampered block-00.json!
+    out = case_dir / "score"
+    out.mkdir(parents=True, exist_ok=True)
+    plant = Plant.prepare(synthetic_plant_dict(4, q=1, p=3, seed=5), sy=1.0, su=1.0, n_init=8)
+    models, refs, tests, strata, blocks = build_a2_score_fixture(plant, n_init=8, seed=88)
     a2.persist(out / "freeze.json", {"case": "gvt", "weights": [0.1, 0.2], **FLAGS})
     seal = file_sha(out / "freeze.json")
+    ctx = (plant, models, refs, 8, 1.0, 1.0, lambda: iter(blocks), tests, strata, {})
+    a2.score("gvt", ctx, out, seal)  # pass 1 writes block-00..05.json
+    a2.score("gvt", ctx, out, seal)  # pass 2 verifies identical replay
+    blk0_path = out / "block-00.json"
+    blk0 = json.loads(blk0_path.read_bytes())
+    blk0["metrics"]["R_gru_full"]["nrmse"] += 1e-3
+    blk0_path.write_text(json.dumps(blk0, sort_keys=True) + "\n", encoding="utf-8")
+    expect_blocked(
+        lambda: a2.score("gvt", ctx, out, seal),
+        "BLOCKED_CAMINO_A2_REPLAY",
+        "verify_camino_a2.score(tampered-block-00)",
+    )
+
+    # 3. Real verify_camino_a2.score() line 290: freeze.json modified after sealing -> exit code 2.
     (out / "freeze.json").write_text(
         json.dumps({"case": "gvt", "weights": [0.1, 0.200001], **FLAGS}) + "\n",
         encoding="utf-8",
     )
-    plant = Plant.prepare(synthetic_plant_dict(4, q=1, p=3, seed=5), sy=1.0, su=1.0, n_init=8)
-    ctx = (plant, {}, lambda u, p: {}, 8, 1.0, 1.0, lambda: iter([]), [], {}, {})
     a2.score("gvt", ctx, out, seal)
 
 
@@ -600,16 +726,26 @@ def control_hyst_budget(case_dir):
     finally:
         hyst_models.TRAINABLE_BUDGET = orig_budget
 
-    # 2. Real verify_hysteresis.prepare() line 172 rejects QICN_stop with 136 > 128 params.
+    # 2. Real verify_hysteresis.prepare() line 172 (untouched TRAINABLE_BUDGET=128) rejects
+    #    over-budget recurrent protagonist R_gru (width=5 -> 142 > 128 params, 350 <= 1024 ops).
     data_dir = case_dir / "data"
     out_root = case_dir / "out"
     out_root.mkdir(parents=True, exist_ok=True)
     emps_zip = write_synthetic_emps_zip(data_dir)
     register_fixture_archive("EMPS", emps_zip)
-    specs = hyst_models.make_specs()
-    specs["QICN_stop"] = hyst_models.StopPlantSpec("QICN_stop", blocks=3, stops=50, taps=4)  # 136 params > 128
-    grad_errors = {k: 1e-12 for k in specs}
-    hyst.prepare("EMPS", data_dir, out_root, specs, grad_errors)
+    specs_gru = hyst_models.make_specs()
+    specs_gru["R_gru"] = recurrent.Design("gru", 1, 1, 5, 150, 0, 0)  # 142 > 128
+    expect_blocked(
+        lambda: hyst.prepare("EMPS", data_dir, out_root, specs_gru, {k: 1e-12 for k in specs_gru}),
+        "BLOCKED_HYSTERESIS_BUDGET",
+        "verify_hysteresis.prepare(R_gru-142-params)",
+    )
+
+    # 3. Real verify_hysteresis.prepare() line 172 (untouched TRAINABLE_BUDGET=128) rejects
+    #    QICN_stop with stops=50 (136 > 128 params, 217 <= 1024 ops) -> exit code 2.
+    specs_stop = hyst_models.make_specs()
+    specs_stop["QICN_stop"] = hyst_models.StopPlantSpec("QICN_stop", blocks=3, stops=50, taps=4)
+    hyst.prepare("EMPS", data_dir, out_root, specs_stop, {k: 1e-12 for k in specs_stop})
 
 
 def control_hyst_ops(case_dir):
@@ -625,20 +761,18 @@ def control_hyst_ops(case_dir):
     finally:
         hyst_models.OPS_BUDGET = orig_models_ops
 
-    # 2. Real verify_hysteresis.prepare() line 173 rejects ops_per_step > OPS_BUDGET (line 172 passes).
+    # 2. Real verify_hysteresis.prepare() line 173 with UNTOUCHED TRAINABLE_BUDGET=128 and OPS_BUDGET=1024:
+    #    OverOpsStopPlantSpec has trainable_parameters=128 (passes line 172) and ops_per_step=1025 > 1024 (fails line 173).
     data_dir = case_dir / "data"
     out_root = case_dir / "out"
     out_root.mkdir(parents=True, exist_ok=True)
     emps_zip = write_synthetic_emps_zip(data_dir)
     register_fixture_archive("EMPS", emps_zip)
     specs = hyst_models.make_specs()
-    grad_errors = {k: 1e-12 for k in specs}
-    orig_hyst_ops = hyst.OPS_BUDGET
-    try:
-        hyst.OPS_BUDGET = 200
-        hyst.prepare("EMPS", data_dir, out_root, specs, grad_errors)
-    finally:
-        hyst.OPS_BUDGET = orig_hyst_ops
+    specs["QICN_stop"] = OverOpsStopPlantSpec("QICN_stop", blocks=3, stops=46, taps=4, extra_ops_per_step=820)
+    if specs["QICN_stop"].size != 128 or specs["QICN_stop"].ops_per_step != 1025:
+        raise RuntimeError("OverOpsStopPlantSpec geometry mismatch")
+    hyst.prepare("EMPS", data_dir, out_root, specs, {k: 1e-12 for k in specs})
 
 
 def control_hyst_sha256(case_dir):
@@ -653,10 +787,9 @@ def control_hyst_sha256(case_dir):
         "BLOCKED_EXTERNAL_DATA_SHA256",
         "campaign_hysteresis_data.load(tampered-zip)",
     )
-    # 2. End-to-end verify_hysteresis.prepare() line 111 load_benchmark() check.
+    # 2. End-to-end verify_hysteresis.prepare() line 111 load_benchmark() check -> exit code 2.
     specs = hyst_models.make_specs()
-    grad_errors = {k: 1e-12 for k in specs}
-    hyst.prepare("EMPS", data_dir, out_root, specs, grad_errors)
+    hyst.prepare("EMPS", data_dir, out_root, specs, {k: 1e-12 for k in specs})
 
 
 def control_hyst_label(case_dir):
@@ -677,7 +810,20 @@ def control_hyst_label(case_dir):
     try:
         hyst.ALL_CASES = ("EMPS", "BoucWen")
         hyst.HARDWARE_CASES = ("EMPS", "BoucWen")  # Illegal mixing of simulator into hardware table.
-        hyst.main(out_root, data_dir)
+        try:
+            hyst.main(out_root, data_dir)
+        except Blocked as err:
+            if err.reason != "BLOCKED_SIMULATOR_MIXED_WITH_HARDWARE":
+                raise
+            # Verify the guard genuinely aborted BEFORE emitting a mixed scores.json,
+            # and that per-case evidence labels remained strictly separated.
+            if (out_root / "scores.json").exists():
+                raise RuntimeError("Mixed scores.json was emitted despite BLOCKED_SIMULATOR_MIXED_WITH_HARDWARE")
+            emps_lbl = json.loads((out_root / "EMPS" / "scored-00.json").read_bytes())["evidence_label"]
+            bw_lbl = json.loads((out_root / "BoucWen" / "scored-00.json").read_bytes())["evidence_label"]
+            if emps_lbl != "retrospective_external_benchmark_uncertified" or bw_lbl != "third_party_simulator_uncertified":
+                raise RuntimeError(f"Unexpected evidence labels: EMPS={emps_lbl}, BoucWen={bw_lbl}")
+            raise
     finally:
         hyst.ALL_CASES, hyst.HARDWARE_CASES = orig_all, orig_hw
 
@@ -686,22 +832,71 @@ def control_hyst_replay(case_dir):
     data_dir = case_dir / "data"
     out_root = case_dir / "out"
     out_root.mkdir(parents=True, exist_ok=True)
-    # 1. Real verify_hysteresis.persist() detects tampered replay write.
-    hyst.persist(out_root / "scored-00.json", {"record_id": "R0", "nrmse": 0.5, **FLAGS})
-    expect_blocked(
-        lambda: hyst.persist(out_root / "scored-00.json", {"record_id": "R0", "nrmse": 0.6, **FLAGS}),
-        "BLOCKED_HYSTERESIS_REPLAY",
-        "verify_hysteresis.persist(tampered)",
-    )
-    # 2 & 3. Real verify_hysteresis.prepare() cached-seed check (via seed_hyst_case probe)
-    #        + real verify_hysteresis.score() line 234 tampered freeze.json check.
     register_fixture_archive("EMPS", write_synthetic_emps_zip(data_dir))
     specs = hyst_models.make_specs()
     adjoints = {k: 1e-12 for k in specs}
-    seed_hyst_case("EMPS", data_dir, out_root, specs, adjoints)
+
+    # 1. Real verify_hysteresis.prepare() line 190: rejects mismatched inputs (via seed_hyst_case),
+    #    tampered spec, and bad adjoint_error >= 2e-9.
+    inputs_sha = seed_hyst_case("EMPS", data_dir, out_root, specs, adjoints)
+    seed_path = out_root / "EMPS" / "QICN_stop-seed-101.json"
+    orig_seed_bytes = seed_path.read_bytes()
+    bad_spec_row = json.loads(orig_seed_bytes)
+    bad_spec_row["spec"]["stops"] = 99
+    seed_path.write_text(json.dumps(bad_spec_row, sort_keys=True) + "\n", encoding="utf-8")
+    expect_blocked(
+        lambda: hyst.prepare("EMPS", data_dir, out_root, specs, adjoints),
+        "BLOCKED_HYSTERESIS_REPLAY",
+        "verify_hysteresis.prepare(tampered-spec)",
+    )
+    bad_adj_row = json.loads(orig_seed_bytes)
+    bad_adj_row["adjoint_error"] = 1e-4
+    seed_path.write_text(json.dumps(bad_adj_row, sort_keys=True) + "\n", encoding="utf-8")
+    expect_blocked(
+        lambda: hyst.prepare("EMPS", data_dir, out_root, specs, adjoints),
+        "BLOCKED_HYSTERESIS_REPLAY",
+        "verify_hysteresis.prepare(bad-adjoint-error)",
+    )
+    seed_path.write_bytes(orig_seed_bytes)
+    assert json.loads(seed_path.read_bytes())["inputs"] == inputs_sha
+
+    # 2. Real verify_hysteresis.prepare() + score(): clean pass 1 + clean replay pass 2 +
+    #    future-y[N:] mutation invariance check + tampered scored-00.json rejection at line 279!
     ctx = hyst.prepare("EMPS", data_dir, out_root, specs, adjoints)
+    meta, models, held, ctx_specs = ctx
     freeze_path = out_root / "EMPS" / "freeze.json"
     seal = file_sha(freeze_path)
+    res_clean = hyst.score("EMPS", ctx, out_root / "EMPS", seal)
+    hyst.score("EMPS", ctx, out_root / "EMPS", seal)  # positive identical replay check
+
+    def mutated_held():
+        for rec_id, is_primary, (u_te, y_te) in held():
+            y_mut = y_te.copy()
+            y_mut[hyst.PREFIX_LEN:] = -y_te[hyst.PREFIX_LEN:] + 999.0
+            yield rec_id, is_primary, (u_te, y_mut)
+
+    mut_dir = case_dir / "out-mutated"
+    mut_dir.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(freeze_path, mut_dir / "freeze.json")
+    res_mut = hyst.score("EMPS", (meta, models, mutated_held, ctx_specs), mut_dir, seal)
+    rec_clean = json.loads((out_root / "EMPS" / "scored-00.json").read_bytes())
+    rec_mut = json.loads((mut_dir / "scored-00.json").read_bytes())
+    if rec_clean["prediction_sha256"] != rec_mut["prediction_sha256"]:
+        raise RuntimeError("Future y_te[N:] leaked into verify_hysteresis.score predictions")
+    if not (res_mut["records"][0]["metrics"]["QICN_stop"]["nrmse"] > 100.0 * res_clean["records"][0]["metrics"]["QICN_stop"]["nrmse"]):
+        raise RuntimeError("Mutated future y_te[N:] did not affect EMPS evaluation NRMSE as expected")
+
+    scored_path = out_root / "EMPS" / "scored-00.json"
+    tampered_scored = json.loads(scored_path.read_bytes())
+    tampered_scored["metrics"]["QICN_stop"]["nrmse"] += 1e-3
+    scored_path.write_text(json.dumps(tampered_scored, sort_keys=True) + "\n", encoding="utf-8")
+    expect_blocked(
+        lambda: hyst.score("EMPS", ctx, out_root / "EMPS", seal),
+        "BLOCKED_HYSTERESIS_REPLAY",
+        "verify_hysteresis.score(tampered-scored-00)",
+    )
+
+    # 3. Real verify_hysteresis.score() line 234: freeze.json modified after sealing -> exit code 2.
     tampered = json.loads(freeze_path.read_bytes())
     tampered["models"]["QICN_stop"]["weights"][0] += 1e-3
     freeze_path.write_text(json.dumps(tampered, sort_keys=True) + "\n", encoding="utf-8")
@@ -722,8 +917,13 @@ DISPATCH = {
 }
 
 
-def run_control(name, root):
+def validate_output_root(root):
     require(not root.is_relative_to(REPO_ROOT), "BLOCKED_OUTPUT_INSIDE_REPOSITORY")
+    require(not root.exists() or root.is_dir(), "BLOCKED_OUTPUT_NOT_DIRECTORY")
+
+
+def run_control(name, root):
+    validate_output_root(root)
     case_dir = root / name
     if case_dir.exists():
         shutil.rmtree(case_dir)
@@ -733,7 +933,7 @@ def run_control(name, root):
 
 
 def run_suite(root):
-    require(not root.is_relative_to(REPO_ROOT), "BLOCKED_OUTPUT_INSIDE_REPOSITORY")
+    validate_output_root(root)
     root.mkdir(parents=True, exist_ok=True)
     results = []
     for name, meta in CONTROLS.items():

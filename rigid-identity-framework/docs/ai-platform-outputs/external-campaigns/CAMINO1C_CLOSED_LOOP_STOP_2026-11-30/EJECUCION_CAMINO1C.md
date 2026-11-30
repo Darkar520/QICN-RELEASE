@@ -327,3 +327,7 @@ Controles reproducidos byte a byte en dos suites completas tras la adenda. Los d
 </details>
 
 La evaluación permite ordenar predictores con este protocolo. La evidencia confirmatoria requeriría nuevas adquisiciones independientes con variación de velocidad y amplitud, un margen prospectivo y revisión del método de selección.
+
+## Repetición desde la revisión sellada
+
+La revisión del protocolo fijada en el sello es `20fba63b88a97bc004834b11955861b9d7ae6da6`. La copia byte a byte de esa revisión reprodujo otra vez las puntuaciones oficiales con el comando `npm run verify:camino1c -- --phase score --output <directorio-oficial> --data-dir <directorio-de-archivos>`. El código de salida fue 0 y el veredicto fue `BYTE_IDENTICAL_SCORE_REPLAY`. El log tiene SHA-256 `45dcdaebc9bb9b4828afa8fa9622408dfdd037c751382574ac2485ddf852fb82`. La comprobación posterior al primer commit de cierre tiene SHA-256 `c8c19baecef372ac45606c21374ad0a9b105bd879cad159a1a2729300c993af3`.

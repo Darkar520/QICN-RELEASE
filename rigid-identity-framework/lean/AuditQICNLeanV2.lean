@@ -95,3 +95,5 @@ import QICNLeanV2
 #print axioms QICNLeanV2.StopPassivity.quarter_turn_midpoint
 #print axioms QICNLeanV2.StopPassivity.quarter_turn_next_impulse
 #print axioms QICNLeanV2.StopPassivity.port_exists
+#print axioms QICNLeanV2.StopPassivity.closed_unforced_lyapunov
+#print axioms QICNLeanV2.StopPassivity.quarter_turn_positive_damping

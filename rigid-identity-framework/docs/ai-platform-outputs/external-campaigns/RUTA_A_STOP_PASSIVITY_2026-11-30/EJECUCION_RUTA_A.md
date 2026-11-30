@@ -20,6 +20,8 @@ Base `36e4f8dbc16185775d044d7dc11fbe3c0b78513f`. Prerregistro `6b58373`, prototi
 | Registro de afirmaciones | `9575a176f07ddea748aaeefae4a12cd4afd688f9800e7733853631968c83736c` |
 | Release canónico | `92014dd9c4a2a21c950e1c9a13d40b130fa64ccdaea0e6ec4c0ba819b1aa3004` |
 | `verify:v1` | `323321dbdc957dd99bf32b77f8603fd53bafc99e947ac3ef889b710e6dda87b8` |
+| Resumen de controles, cada pasada | `325117893aaa0590655a3bff70000480e0f9dd11145ea8421c9d5831ce0f5dd5` |
+| Intento de elaboración nativa auxiliar | `703c51d1dc5489d296256d269708c40758916b73f868ca72d2e2e42888f27b0b` |
 
 Adjudicaciones históricas leídas de la copia aislada.
 
@@ -37,3 +39,5 @@ Para ρ=0,9985, la norma inducida del oscilador de cuarto de vuelta es (7988009/
 ## Trabajos de cierre
 
 El nuevo módulo requiere una auditoría completa de kernel en Lean 4.31.0 y un recibo verificable de `verify:v2`. Durante los intentos de elaborar el módulo en WSL se agotó el margen de recursos del host. Los arranques parciales y sus medidas se guardaron por separado. Tras la auditoría formal quedan el ajuste, el sello, la apertura y la reproducción de la corrida oficial. Silverbox, Bouc-Wen y el registro sintético de prueba permanecen cerrados en Ruta A. EMPS conserva el diagnóstico histórico `BLOCKED_EMPS_IN_DISTRIBUTION` de Camino 1C.
+
+El ejecutable nativo auxiliar confirmó Lean 4.31.0 y se detuvo al leer `Mathlib/Tactic/Linter/MinImports.olean`, antes de producir un dictamen del módulo. Los hashes del objeto y sus dos segmentos coinciden con el inventario de la extracción de solo lectura. La causa del fallo del cargador permanece abierta. En la comprobación posterior quedaron aproximadamente 121 MiB libres en el volumen de sistema y el archivo de paginación reportó 6.335 MiB de uso sobre 6.335 MiB asignados. Se conserva el intento como diagnóstico, separado de cualquier futura auditoría oficial.

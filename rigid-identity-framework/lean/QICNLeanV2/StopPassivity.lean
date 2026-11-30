@@ -112,6 +112,22 @@ theorem passive_closed_step {ι : Type*} (I : Finset ι) (α r m : ι → ℝ)
   dsimp only
   linarith [midpoint_balance hx hv, bank_storage I α r m (X-x) ha hr]
 
+theorem closed_unforced_lyapunov {ι : Type*} (I : Finset ι) (α r m : ι → ℝ)
+    {k D x X v V : ℝ} (hD : 0 ≤ D)
+    (ha : ∀ i ∈ I, 0 ≤ α i) (hr : ∀ i ∈ I, 0 ≤ r i)
+    (hx : X-x = (v+V)/2)
+    (hv : V-v = 0-k*(x+X)/2-D*(X-x) -
+      bankPort I α (fun i => stopStep (r i) (m i) (X-x))) :
+    oscillatorEnergy k X V + bankEnergy I α (fun i => stopStep (r i) (m i) (X-x))
+      ≤ oscillatorEnergy k x v + bankEnergy I α m := by
+  have noiseFree := passive_closed_step I α r m ha hr hx hv
+  have hmem : 0 ≤ bankEnergy I α (fun i => stopStep (r i) (m i) (X-x)-m i) := by
+    unfold bankEnergy
+    exact Finset.sum_nonneg (fun i hi =>
+      mul_nonneg (ha i hi) (div_nonneg (sq_nonneg _) (by norm_num)))
+  have damp : 0 ≤ D*(X-x)^2 := mul_nonneg hD (sq_nonneg _)
+  linarith
+
 theorem passive_closed_incremental {ι : Type*} (I : Finset ι) (α r m n : ι → ℝ)
     {k D x X v V f y Y w W g : ℝ}
     (ha : ∀ i ∈ I, 0 ≤ α i) (hr : ∀ i ∈ I, 0 ≤ r i)
@@ -169,9 +185,9 @@ theorem port_exists {ι : Type*} (I : Finset ι) {a : ℝ} (α r m : ι → ℝ)
     (ha : 0 < a) (hw : ∀ i ∈ I, 0 ≤ α i) (b : ℝ) :
     ∃ d : ℝ, portEquation I a α r m d = b := by
   classical
-  have hs : Continuous (fun d : ℝ => bankPort I α (fun i => stopStep (r i) (m i) d)) := by
+  have hs (J : Finset ι) : Continuous (fun d : ℝ => bankPort J α (fun i => stopStep (r i) (m i) d)) := by
     unfold bankPort
-    induction I using Finset.induction_on with
+    induction J using Finset.induction_on with
     | empty => simp
     | @insert i I hi ih =>
       simp only [Finset.sum_insert hi]
@@ -179,7 +195,7 @@ theorem port_exists {ι : Type*} (I : Finset ι) {a : ℝ} (α r m : ι → ℝ)
         unfold stopStep clamp
         exact continuous_const.min (continuous_const.max (continuous_const.add continuous_id))
       exact (continuous_const.mul hc).add ih
-  have hc : Continuous (portEquation I a α r m) := (continuous_const.mul continuous_id).add hs
+  have hc : Continuous (portEquation I a α r m) := (continuous_const.mul continuous_id).add (hs I)
   let p := portEquation I a α r m 0
   let t := (|b-p|+1)/a
   have htt : 0 < t := div_pos (by positivity) ha
@@ -223,6 +239,11 @@ theorem port_closed_form {ι : Type*} (I : Finset ι) (α slack : ι → ℝ)
 
 noncomputable def quarterTurn (ρ : ℝ) (x : ℝ × ℝ) : ℝ × ℝ :=
   ((1-ρ^2)/2*x.1+(1+ρ^2)/4*x.2, -(1+ρ^2)*x.1-(1-ρ^2)/2*x.2)
+
+theorem quarter_turn_positive_damping {ρ : ℝ} (hρ : 0 < ρ) (h1 : ρ < 1) :
+    0 < 4*(1-ρ^2)/(1+ρ^2) := by
+  have h : 0 < (1-ρ)*(1+ρ) := mul_pos (sub_pos.mpr h1) (by positivity)
+  exact div_pos (by nlinarith) (by positivity)
 
 theorem quarter_turn_midpoint (ρ x v f : ℝ) :
     let D := 4*(1-ρ^2)/(1+ρ^2)

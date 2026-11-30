@@ -50,7 +50,8 @@ function conservation() {
 
 function libraryCheck() {
   assert.deepEqual(leanModules.sort(), [
-    "DeltaISS.lean", "EmpiricalBernstein.lean", "LureSmallGain.lean", "WassersteinMarkov.lean"
+    "DeltaISS.lean", "EmpiricalBernstein.lean", "LureSmallGain.lean", "StopPassivity.lean",
+    "WassersteinMarkov.lean"
   ]);
   const moduleFiles = leanModules.map(file => "QICNLeanV2/" + file);
   for (const file of ["QICNLeanV2.lean", ...moduleFiles]) {
@@ -105,7 +106,12 @@ function libraryCheck() {
   for (const [name, axioms] of reported) {
     assert.ok(axioms.every(axiom => ["propext", "Classical.choice", "Quot.sound"].includes(axiom)), name);
   }
-  console.log(JSON.stringify({ lean_audited: reported.size, extra_axioms: 0, external_support_certified: false }));
+  console.log(JSON.stringify({
+    lean_audited: reported.size,
+    stop_passivity_audited: [...reported.keys()].filter(name => name.startsWith("QICNLeanV2.StopPassivity.")).length,
+    stop_passivity_sha256: digest(readFileSync(join(leanSource, "QICNLeanV2/StopPassivity.lean"))),
+    sorry: 0, extra_axioms: 0, external_support_certified: false, external_holdout_used: false
+  }));
 }
 
 if (process.argv.includes("--conservation")) {

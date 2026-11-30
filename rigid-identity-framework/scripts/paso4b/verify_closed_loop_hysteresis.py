@@ -20,6 +20,7 @@ PHYSICAL = "retrospective_external_benchmark_uncertified"
 SIMULATED = "third_party_simulator_uncertified"
 GROUPS = {"hardware":("Silverbox",),"simulator":("BoucWen",),"emps":("EMPS",)}
 LABELS = {"Silverbox":PHYSICAL,"BoucWen":SIMULATED,"EMPS":PHYSICAL}
+WINDOWS = {"Silverbox":(512,16),"BoucWen":(512,8),"EMPS":(2048,6)}
 DESCRIPTIVE = "DESCRIPTIVE_ONLY_SINGLE_ACQUISITION"
 REPLAY = "BLOCKED_HYSTERESIS_REPLAY"
 LEAK = "BLOCKED_HOLDOUT_LEAK_OR_TEACHER_FORCING"
@@ -168,9 +169,11 @@ def normalize(channels, scales):
     return (u-mu)/su,(y-my)/sy
 
 
-def window(u,y):
-    length = PREFIX+512
-    starts = np.linspace(0,len(u)-length,8,dtype=int)
+def window(case,u,y):
+    horizon,count = WINDOWS[case]
+    length = PREFIX+horizon
+    require(len(u)>=length,"BLOCKED_HYSTERESIS_WINDOW")
+    starts = np.linspace(0,len(u)-length,count,dtype=int)
     return tuple(np.stack([v[t:t+length] for t in starts],axis=1) for v in (u,y))
 
 
@@ -219,14 +222,15 @@ def prepare(case, data, root, specs, origin, gradients=None):
     require(scales[1]>0 and scales[3]>0,"BLOCKED_HYSTERESIS_SCORE_DOMAIN")
     un,yn = normalize(train,scales)
     uv,yv = normalize(val,scales)
-    base_train = window(un,yn)
+    base_train = window(case,un,yn)
     train_args = base_train[0],base_train[1][:PREFIX],base_train[1][PREFIX:]
     val_args = uv[:,None],yv[:PREFIX,None],yv[PREFIX:,None]
     out = root/case
     out.mkdir(parents=True,exist_ok=True)
     meta = dict(case=case,archive_sha256=archive,partitions=ids,scales=scales,
                 train_sha256=array_sha(*train),validation_sha256=array_sha(*val),
-                prefix=PREFIX,taps_shared=models.TAPS_SHARED,provenance=origin,**boundary(case))
+                prefix=PREFIX,taps_shared=models.TAPS_SHARED,provenance=origin,
+                training_windows=dict(zip(("free_steps","count"),WINDOWS[case])),**boundary(case))
     persist(out/"inputs.json",meta)
     inputs_hash = file_sha(out/"inputs.json")
     modes = ("direct","integrated") if case=="EMPS" else ("direct",)

@@ -1,5 +1,6 @@
 import QICNLeanV2.LureSmallGain
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Positivity
@@ -83,12 +84,18 @@ theorem bank_incremental_storage {ι : Type*} (I : Finset ι) (α r m n : ι →
     let q i := m i - n i
     bankEnergy I α p - bankEnergy I α q + bankEnergy I α (fun i => p i - q i)
       ≤ bankPort I α p * (d-e) := by
-  dsimp only
-  have h := Finset.sum_le_sum (s := I) (fun i hi =>
+  let p i := stopStep (r i) (m i) d - stopStep (r i) (n i) e
+  let q i := m i - n i
+  change bankEnergy I α p - bankEnergy I α q + bankEnergy I α (fun i => p i - q i)
+    ≤ bankPort I α p * (d-e)
+  have hleft : bankEnergy I α p - bankEnergy I α q + bankEnergy I α (fun i => p i - q i) =
+      ∑ i ∈ I, α i * (storage (p i) - storage (q i) + storage (p i - q i)) := by
+    simp only [bankEnergy, mul_add, mul_sub, Finset.sum_add_distrib, Finset.sum_sub_distrib]
+  rw [hleft, bankPort, Finset.sum_mul]
+  simp only [mul_assoc]
+  exact Finset.sum_le_sum (s := I) (fun i hi =>
     mul_le_mul_of_nonneg_left
       (stop_incremental_storage (m := m i) (n := n i) (d := d) (e := e) (hr i hi)) (ha i hi))
-  simpa only [bankEnergy, bankPort, mul_add, mul_sub, mul_assoc, Finset.sum_add_distrib,
-    Finset.sum_sub_distrib, Finset.sum_mul] using h
 
 noncomputable def oscillatorEnergy (k x v : ℝ) : ℝ := (v ^ 2 + k * x ^ 2) / 2
 
@@ -167,7 +174,7 @@ theorem port_strong_monotonicity {ι : Type*} (I : Finset ι) (a : ℝ) (α r m 
   have hp : bankPort I α (fun i => stopStep (r i) (m i) d) ≤
       bankPort I α (fun i => stopStep (r i) (m i) e) :=
     Finset.sum_le_sum (fun i hi => mul_le_mul_of_nonneg_left
-      (clamp_monotone le_rfl le_rfl (add_le_add_left h (m i))) (ha i hi))
+      (clamp_monotone le_rfl le_rfl (by linarith only [h])) (ha i hi))
   unfold portEquation
   nlinarith
 
@@ -188,7 +195,8 @@ theorem port_exists {ι : Type*} (I : Finset ι) {a : ℝ} (α r m : ι → ℝ)
   have hs (J : Finset ι) : Continuous (fun d : ℝ => bankPort J α (fun i => stopStep (r i) (m i) d)) := by
     unfold bankPort
     induction J using Finset.induction_on with
-    | empty => simp
+    | empty => simpa only [Finset.sum_empty] using
+        (continuous_const : Continuous (fun _ : ℝ => (0 : ℝ)))
     | @insert i I hi ih =>
       simp only [Finset.sum_insert hi]
       have hc : Continuous (fun d : ℝ => stopStep (r i) (m i) d) := by
@@ -227,9 +235,9 @@ theorem port_closed_form {ι : Type*} (I : Finset ι) (α slack : ι → ℝ)
     have test := hact i hi
     cases hc : active i
     · have hd : d ≤ slack i := by simpa [hc] using test
-      simp [hc, min_eq_right hd]
+      simp [min_eq_right hd]
     · have hd : slack i ≤ d := by simpa [hc] using test
-      simp [hc, min_eq_left hd]
+      simp [min_eq_left hd]
   have hden : 0 < a + ∑ i ∈ I, if active i then 0 else α i := by
     apply add_pos_of_pos_of_nonneg ha
     exact Finset.sum_nonneg (fun i hi => by split <;> simp [hw i hi])
@@ -282,7 +290,56 @@ theorem quarter_turn_impulse (ρ : ℝ) (n : ℕ) :
     simp only [ih, pow_succ]
     ring
 
+theorem quarter_turn_odd_impulse (ρ : ℝ) (n : ℕ) :
+    (quarterResponse ρ (2*n+1)).1 = (-ρ^2)^n*((1+ρ^2)/8) := by
+  induction n with
+  | zero => simpa only [Nat.mul_zero, Nat.zero_add, pow_zero, one_mul] using
+      quarter_turn_next_impulse ρ
+  | succ n ih =>
+    rw [show 2*(n+1)+1 = (2*n+1)+1+1 by omega]
+    change (quarterTurn ρ (quarterTurn ρ (quarterResponse ρ (2*n+1)))).1 = _
+    rw [quarter_turn_square]
+    simp only [ih, pow_succ]
+    ring
+
 noncomputable def phaseBlindLower (ρ : ℝ) : ℝ := (1+ρ^2)/(8*(1-ρ^2))
+
+theorem quarter_turn_even_impulse_sum {ρ : ℝ} (hρ : 0 < ρ) (h1 : ρ < 1) :
+    HasSum (fun n : ℕ => |(quarterResponse ρ (2*n)).1|) (phaseBlindLower ρ) := by
+  have hρ2 : ρ^2 < 1 := by
+    nlinarith [mul_pos (sub_pos.mpr h1) (show 0 < 1+ρ by linarith)]
+  have hc : 0 ≤ (1+ρ^2)/8 := by positivity
+  have hterm : (fun n : ℕ => |(quarterResponse ρ (2*n)).1|) =
+      (fun n => (ρ^2)^n * ((1+ρ^2)/8)) := by
+    funext n
+    rw [quarter_turn_impulse, abs_mul, abs_pow, abs_neg, abs_of_nonneg (sq_nonneg ρ),
+      abs_of_nonneg hc]
+  have hvalue : phaseBlindLower ρ = (1-ρ^2)⁻¹ * ((1+ρ^2)/8) := by
+    unfold phaseBlindLower
+    field_simp [ne_of_gt (sub_pos.mpr hρ2)]
+  rw [hterm, hvalue]
+  exact (hasSum_geometric_of_lt_one (sq_nonneg ρ) hρ2).mul_right ((1+ρ^2)/8)
+
+theorem quarter_turn_paired_impulse_sum {ρ : ℝ} (hρ : 0 < ρ) (h1 : ρ < 1) :
+    HasSum (fun n : ℕ => |(quarterResponse ρ (2*n)).1| + |(quarterResponse ρ (2*n+1)).1|)
+      (2*phaseBlindLower ρ) := by
+  have h := quarter_turn_even_impulse_sum hρ h1
+  have hodd (n : ℕ) : (quarterResponse ρ (2*n+1)).1 = (quarterResponse ρ (2*n)).1 := by
+    rw [quarter_turn_odd_impulse, quarter_turn_impulse]
+  have hsum : phaseBlindLower ρ + phaseBlindLower ρ = 2*phaseBlindLower ρ := by ring
+  simpa only [hodd, hsum] using h.add h
+
+theorem small_gain_weight_linear {ρ α : ℝ} (hρ : 0 < ρ) (h1 : ρ < 1)
+    (ha : 0 ≤ α) (hsmall : (2*phaseBlindLower ρ)*(2*α) < 1) :
+    α < 4*(1-ρ) := by
+  have hden : 0 < 8*(1-ρ^2) := by
+    nlinarith [mul_pos (sub_pos.mpr h1) (show 0 < 1+ρ by linarith)]
+  unfold phaseBlindLower at hsmall
+  have hg : 2*((1+ρ^2)/(8*(1-ρ^2)))*(2*α) = ((1+ρ^2)*(4*α))/(8*(1-ρ^2)) := by
+    ring
+  rw [hg] at hsmall
+  have hprod := (div_lt_iff₀ hden).mp hsmall
+  nlinarith [mul_nonneg ha (sq_nonneg ρ), sq_nonneg (1-ρ)]
 
 theorem gain_separation (α M : ℝ) (ha : 0 < α) (hM : 0 < M) :
     ∃ q : ℝ, 0 < q ∧ q < 1 ∧
@@ -318,7 +375,7 @@ theorem positive_feedback_counterexample :
     oscillatorEnergy 2 0 0 + 3*storage 0 < oscillatorEnergy 2 (1/2) 1 + 3*storage s := by
   norm_num [stopStep, clamp, storage, oscillatorEnergy]
 
-theorem wiping_out_up {r m d : ℝ} (hr : 0 ≤ r) (hm : -r ≤ m) (hd : 2*r ≤ d) :
+theorem wiping_out_up {r m d : ℝ} (_hr : 0 ≤ r) (hm : -r ≤ m) (hd : 2*r ≤ d) :
     stopStep r m d = r := by
   unfold stopStep clamp
   exact min_eq_left ((show r ≤ m+d by linarith).trans (le_max_right _ _))

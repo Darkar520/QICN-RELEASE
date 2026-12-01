@@ -85,7 +85,11 @@ import QICNLeanV2
 #print axioms QICNLeanV2.StopPassivity.quarter_turn_square
 #print axioms QICNLeanV2.StopPassivity.quarterResponse
 #print axioms QICNLeanV2.StopPassivity.quarter_turn_impulse
+#print axioms QICNLeanV2.StopPassivity.quarter_turn_odd_impulse
 #print axioms QICNLeanV2.StopPassivity.phaseBlindLower
+#print axioms QICNLeanV2.StopPassivity.quarter_turn_even_impulse_sum
+#print axioms QICNLeanV2.StopPassivity.quarter_turn_paired_impulse_sum
+#print axioms QICNLeanV2.StopPassivity.small_gain_weight_linear
 #print axioms QICNLeanV2.StopPassivity.gain_separation
 #print axioms QICNLeanV2.StopPassivity.negative_weight_counterexample
 #print axioms QICNLeanV2.StopPassivity.positive_feedback_counterexample

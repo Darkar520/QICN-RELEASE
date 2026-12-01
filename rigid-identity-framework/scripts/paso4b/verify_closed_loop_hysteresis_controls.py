@@ -12,10 +12,16 @@ os.environ["OPENBLAS_NUM_THREADS"] = "1"
 os.environ["OMP_NUM_THREADS"] = "1"
 os.environ.setdefault("XLA_FLAGS","--xla_cpu_multi_thread_eigen=false intra_op_parallelism_threads=1")
 
-import verify_closed_loop_hysteresis as run
-import closed_loop_stop_models as models
-from closed_loop_stop_models import Blocked, CL, GR, PREFIX
-import numpy as np
+try:
+    import verify_closed_loop_hysteresis as run
+    import closed_loop_stop_models as models
+    from closed_loop_stop_models import Blocked, CL, GR, PREFIX
+    import numpy as np
+except ModuleNotFoundError as error:
+    if __name__ != "__main__" or error.name not in {"jax", "numpy", "scipy"}:
+        raise
+    print("BLOCKED_PYTHON_ENV")
+    raise SystemExit(2) from None
 
 EXPECTED = {
     "budget_cl":"BLOCKED_HYSTERESIS_BUDGET","budget_gru":"BLOCKED_HYSTERESIS_BUDGET",

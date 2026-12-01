@@ -10,16 +10,21 @@ from pathlib import Path
 import subprocess
 import sys
 os.environ["OPENBLAS_NUM_THREADS"] = "1"
-import numpy as np
-
-from campaign_recurrent import Design, FLAGS, SEEDS, check_gradient, design, fit_seed, forward
-import campaign_residual as residual_model
-from retrospective_models import digest_arrays, fit_port_models, port_predictions
-from retrospective_statistics import exact_shift_interval
-from run_camino_a_trained_rivals_4a import (CASES, FILES, MODULES, contraction_plant, roster, scales,
-                                           cube_holdout, gvt_split, read_cube_train, read_manifests)
-from run_retrospective_memory_rival_4a import file_sha, metric, write_json
-from trained_closed_loop_rivals import BUDGET, Blocked, Plant, require
+try:
+    import numpy as np
+    from campaign_recurrent import Design, FLAGS, SEEDS, check_gradient, design, fit_seed, forward
+    import campaign_residual as residual_model
+    from retrospective_models import digest_arrays, fit_port_models, port_predictions
+    from retrospective_statistics import exact_shift_interval
+    from run_camino_a_trained_rivals_4a import (CASES, FILES, MODULES, contraction_plant, roster, scales,
+                                               cube_holdout, gvt_split, read_cube_train, read_manifests)
+    from run_retrospective_memory_rival_4a import file_sha, metric, write_json
+    from trained_closed_loop_rivals import BUDGET, Blocked, Plant, require
+except ModuleNotFoundError as error:
+    if __name__ != "__main__" or error.name not in {"jax", "numpy", "scipy"}:
+        raise
+    print("BLOCKED_PYTHON_ENV")
+    raise SystemExit(2) from None
 
 LABEL = "retrospective_archived_hardware_uncertified"
 BOUNDARY = dict(evidence_label=LABEL, **FLAGS)

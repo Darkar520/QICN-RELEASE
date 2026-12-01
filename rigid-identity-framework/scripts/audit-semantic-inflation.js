@@ -13,6 +13,8 @@ const crypto = require("crypto");
 
 const ROOT = path.resolve(__dirname, "..");
 const OUT = path.join(ROOT, "docs", "SEMANTIC_INFLATION_AUDIT_v40.md");
+const GLOSSARY = path.join(ROOT, "docs", "QICN_GLOSSARY.md");
+const LEDGER = path.join(ROOT, "docs", "NON_CLAIM_LEDGER_CANONICAL.md");
 const GOVERNANCE = "This audit quantifies local terminology risk only. It does not certify external support, consciousness, phenomenality, identity transfer, subjectivity, moral status, bridge-burden closure, or human mathematical review.";
 
 const TERMS = [
@@ -110,24 +112,37 @@ function mdEscape(text) {
   return String(text).replace(/\|/g, "\\|");
 }
 
-function renderReport(audit) {
-  const now = new Date().toISOString();
-  const rows = Object.values(audit.results).map((r) => {
+function riskRows(audit) {
+  return Object.values(audit.results).map((r) => {
     const i = r.total === 0 ? 1 : r.counts.operational_declared / r.total;
     return { ...r, inflation_index: i };
   }).sort((a, b) => a.inflation_index - b.inflation_index || b.total - a.total);
+}
 
-  const highRisk = rows.filter((r) => r.total > 0 && r.inflation_index < 0.5);
-  const glossaryPath = path.join(ROOT, "docs", "QICN_GLOSSARY.md");
-  const ledgerPath = path.join(ROOT, "docs", "NON_CLAIM_LEDGER_CANONICAL.md");
-  const glossary = fs.existsSync(glossaryPath) ? fs.readFileSync(glossaryPath, "utf8") : "";
-  const ledger = fs.existsSync(ledgerPath) ? fs.readFileSync(ledgerPath, "utf8") : "";
+function evaluateMitigations(audit, { glossary, ledger }) {
+  const highRisk = riskRows(audit).filter((r) => r.total > 0 && r.inflation_index < 0.5);
+  const glossaryTerms = new Set(glossary.split(/\r?\n/)
+    .map((line) => line.match(/^\s*\|\s*([^|]+?)\s*\|\s*[^|\s][^|]*\|/))
+    .filter(Boolean).map((match) => match[1].toLowerCase()));
   const mitigationChecks = highRisk.map((r) => ({
     term: r.term,
-    glossary_note_present: new RegExp(`\\|\\s*${r.term}\\s*\\|`, "i").test(glossary)
+    glossary_note_present: glossaryTerms.has(r.term.toLowerCase())
   }));
-  const ledgerMitigationPresent = /mathematical invariants labeled/i.test(ledger) && /natural-language counterparts/i.test(ledger);
-  const mitigationsPass = mitigationChecks.every((check) => check.glossary_note_present) && ledgerMitigationPresent;
+  const ledgerMitigationPresent = ledger.split(/\r?\n\s*\r?\n/).some((paragraph) =>
+    /\bdoes not claim that mathematical invariants labeled\b[\s\S]*\bnatural-language counterparts\b/i.test(paragraph));
+  const passed = mitigationChecks.every((check) => check.glossary_note_present) && ledgerMitigationPresent;
+  return {
+    passed,
+    verdict: passed ? "PHASE_4_COMPLETED" : "PHASE_4_BLOCKED",
+    highRisk: highRisk.map((row) => row.term),
+    mitigationChecks,
+    ledgerMitigationPresent
+  };
+}
+
+function renderReport(audit, decision) {
+  const { passed, verdict, highRisk, mitigationChecks, ledgerMitigationPresent } = decision;
+  const rows = riskRows(audit);
   const naturalContexts = rows.flatMap((r) =>
     r.contexts
       .filter((ctx) => ctx.category === "natural_language")
@@ -138,7 +153,7 @@ function renderReport(audit) {
   const lines = [];
   lines.push("# Semantic Inflation Audit v40");
   lines.push("");
-  lines.push(`Generated at: ${now}`);
+  lines.push(`Generated at: ${new Date().toISOString()}`);
   lines.push("Workspace root: `rigid-identity-framework`");
   lines.push("");
   lines.push("## Governance boundary");
@@ -179,13 +194,13 @@ function renderReport(audit) {
   if (highRisk.length === 0) {
     lines.push("No term crossed the mitigation threshold `I(T) < 0.5`.");
   } else {
-    lines.push(`Terms below threshold: ${highRisk.map((r) => `\`${r.term}\``).join(", ")}.`);
+    lines.push(`Terms below threshold: ${highRisk.map((term) => `\`${term}\``).join(", ")}.`);
     lines.push("");
     lines.push("Required mitigations for this phase:");
     lines.push("");
     lines.push("- Add glossary notes for terms with `I(T) < 0.5`.");
     lines.push("- Add a canonical ledger entry blocking promotion from labels such as `identity` or `subjectivity` to ordinary-language identity or subjectivity.");
-  lines.push("- Prefer symbolic names such as `I_ri`, `C_op`, `Sub_op`, or explicit invariant IDs when a term denotes a mathematical coordinate rather than an ordinary-language property.");
+    lines.push("- Prefer symbolic names such as `I_ri`, `C_op`, `Sub_op`, or explicit invariant IDs when a term denotes a mathematical coordinate rather than an ordinary-language property.");
   }
   lines.push("");
   lines.push("## Mitigation verification");
@@ -196,7 +211,7 @@ function renderReport(audit) {
     lines.push(`| Glossary note for \`${check.term}\` | ${check.glossary_note_present ? "PASS" : "FAIL"} |`);
   }
   lines.push(`| Canonical ledger semantic-inflation non-claim | ${ledgerMitigationPresent ? "PASS" : "FAIL"} |`);
-  lines.push(`| Overall mitigation gate | ${mitigationsPass ? "PASS" : "FAIL"} |`);
+  lines.push(`| Overall mitigation gate | ${passed ? "PASS" : "FAIL"} |`);
   lines.push("");
   lines.push("## Non-claim");
   lines.push("");
@@ -209,21 +224,39 @@ function renderReport(audit) {
   lines.push("");
   lines.push("## Verdict");
   lines.push("");
-  lines.push(mitigationsPass ? "PHASE_4_COMPLETED." : "PHASE_4_BLOCKED: below-threshold term mitigations are incomplete.");
+  lines.push(verdict);
   lines.push("");
   return `${lines.join("\n")}\n`;
 }
 
-function main() {
+function main(argv) {
+  const options = new Map();
+  for (const arg of argv) {
+    const match = arg.match(/^--(out|glossary|ledger)=(.+)$/);
+    const key = arg === "--check" ? "check" : match?.[1];
+    if (!key || options.has(key)) throw new Error(`Unknown or duplicate option: ${arg}`);
+    options.set(key, match?.[2] ?? true);
+  }
+  if (options.has("check") && options.has("out")) throw new Error("--check and --out are mutually exclusive.");
   const audit = collect();
-  fs.writeFileSync(OUT, renderReport(audit), "utf8");
-  const rows = Object.values(audit.results);
-  const termsBelow = rows.filter((r) => r.total > 0 && r.counts.operational_declared / r.total < 0.5).map((r) => r.term);
-  console.log(`Semantic inflation audit v40: PASS; files=${audit.files_scanned}; below_threshold=${termsBelow.join(",") || "none"}; report=${slash(path.relative(ROOT, OUT))}`);
+  const decision = evaluateMitigations(audit, {
+    glossary: fs.readFileSync(options.get("glossary") ?? GLOSSARY, "utf8"),
+    ledger: fs.readFileSync(options.get("ledger") ?? LEDGER, "utf8")
+  });
+  if (!options.has("check")) {
+    fs.writeFileSync(options.get("out") ?? OUT, renderReport(audit, decision), "utf8");
+  }
+  console.log(JSON.stringify({ ...decision, files_scanned: audit.files_scanned, external_support_certified: false }));
+  return decision.passed ? 0 : 1;
 }
 
 if (require.main === module) {
-  main();
+  try {
+    process.exitCode = main(process.argv.slice(2));
+  } catch (error) {
+    console.error(error.message);
+    process.exitCode = 1;
+  }
 }
 
-module.exports = { collect, classify, renderReport, TERMS };
+module.exports = { collect, classify, evaluateMitigations, renderReport, TERMS };

@@ -1,26 +1,38 @@
-const crypto = require("crypto");
+const crypto = require("node:crypto");
+const fs = require("node:fs");
+const os = require("node:os");
+const path = require("node:path");
 
 const TAMPER_TYPES = new Set([
-  "hash_corruption",
   "malformed_json",
+  "hash_mismatch",
+  "hash_corruption",
   "protocol_violation_missing_field"
 ]);
 
-function sha256(value) {
-  return crypto.createHash("sha256").update(value).digest("hex");
+function stableJson(value) {
+  if (Array.isArray(value)) return `[${value.map(stableJson).join(",")}]`;
+  if (value !== null && typeof value === "object") {
+    const entries = Object.keys(value).sort().map((key) => `${JSON.stringify(key)}:${stableJson(value[key])}`);
+    return `{${entries.join(",")}}`;
+  }
+  return JSON.stringify(value);
+}
+
+function payloadDigest(run) {
+  const { prediction_id, seed, protocol_version, payload } = run.run_summary;
+  const semantic = { prediction_id, seed, protocol_version, payload, verdict: run.run_verdict };
+  return crypto.createHash("sha256").update(stableJson(semantic)).digest("hex");
 }
 
 function createBaselineRun(seed = 42) {
-  return {
+  const run = {
     run_summary: {
       prediction_id: "PRED-06",
       seed,
       protocol_version: "PRED-06_prereg_v1",
-      verdict_hash: sha256(`verdict:${seed}`),
-      payload: {
-        admissible: true,
-        metric: 1
-      }
+      verdict_hash: "",
+      payload: { admissible: true, metric: 1 }
     },
     run_verdict: {
       prediction_id: "PRED-06",
@@ -29,81 +41,112 @@ function createBaselineRun(seed = 42) {
       reason: "baseline"
     }
   };
+  run.run_summary.verdict_hash = payloadDigest(run);
+  return run;
 }
 
 function injectTamper(baseline, type) {
-  if (!TAMPER_TYPES.has(type)) {
-    throw new Error(`Unknown tamper type: ${type}`);
-  }
-  const copy = JSON.parse(JSON.stringify(baseline));
+  if (!TAMPER_TYPES.has(type)) throw new Error(`Unknown tamper type: ${type}`);
+  if (type === "malformed_json") return "{not-valid-json";
+  const copy = structuredClone(baseline);
+  if (type === "hash_mismatch") copy.run_summary.payload.metric += 1;
   if (type === "hash_corruption") {
-    copy.run_summary.verdict_hash = `tampered-${copy.run_summary.verdict_hash}`;
+    const oldHash = copy.run_summary.verdict_hash;
+    copy.run_summary.verdict_hash = (oldHash[0] === "0" ? "1" : "0") + oldHash.slice(1);
   }
-  if (type === "malformed_json") {
-    copy.malformed_json = "{not-valid-json";
-  }
-  if (type === "protocol_violation_missing_field") {
-    delete copy.run_summary.protocol_version;
-  }
-  return copy;
+  if (type === "protocol_violation_missing_field") delete copy.run_summary.protocol_version;
+  return JSON.stringify(copy);
 }
 
 function injectSham(baseline) {
-  const copy = JSON.parse(JSON.stringify(baseline));
-  copy.run_summary.note = "non-semantic whitespace-only control ";
-  return copy;
+  const { run_summary, run_verdict } = baseline;
+  return JSON.stringify({ run_verdict, run_summary: { note: "non-semantic control", ...run_summary } }, null, 2);
 }
 
 function adjudicateInjectedRun(run) {
-  if (run.malformed_json) {
-    return { accepted: false, quarantine: true, reason: "malformed_json" };
+  const reject = (reason) => ({ accepted: false, quarantine: true, reason });
+  const summary = run?.run_summary;
+  const verdict = run?.run_verdict;
+  if (!summary || typeof summary !== "object" || !verdict || typeof verdict !== "object") {
+    return reject("missing_required_artifact");
   }
-  if (!run.run_summary || !run.run_verdict) {
-    return { accepted: false, quarantine: true, reason: "missing_required_artifact" };
+  if (typeof summary.prediction_id !== "string" || !summary.prediction_id
+      || !Number.isSafeInteger(summary.seed)
+      || typeof summary.protocol_version !== "string" || !summary.protocol_version
+      || !summary.payload || typeof summary.payload !== "object") {
+    return reject("protocol_violation_missing_field");
   }
-  if (!run.run_summary.protocol_version) {
-    return { accepted: false, quarantine: true, reason: "protocol_violation_missing_field" };
+  if (typeof summary.verdict_hash !== "string" || !/^[a-f0-9]{64}$/.test(summary.verdict_hash)) {
+    return reject("hash_corruption");
   }
-  if (!/^([a-f0-9]{64})$/.test(run.run_summary.verdict_hash || "")) {
-    return { accepted: false, quarantine: true, reason: "hash_corruption" };
-  }
+  if (payloadDigest(run) !== summary.verdict_hash) return reject("hash_mismatch");
   return { accepted: true, quarantine: false, reason: "admissible" };
 }
 
-function selfTest() {
-  const seeds = Array.from({ length: 30 }, (_, i) => 1000 + i);
-  const tamperResults = [];
-  TAMPER_TYPES.forEach((type) => {
-    seeds.forEach((seed) => {
-      tamperResults.push(adjudicateInjectedRun(injectTamper(createBaselineRun(seed), type)));
-    });
-  });
-  const shamResults = seeds.map((seed) => adjudicateInjectedRun(injectSham(createBaselineRun(seed))));
-  const rejectedTamper = tamperResults.filter((r) => !r.accepted && r.quarantine).length;
-  const acceptedSham = shamResults.filter((r) => r.accepted && !r.quarantine).length;
-  const summary = {
-    tamper_runs: tamperResults.length,
-    tamper_rejected_or_quarantined: rejectedTamper,
-    sham_runs: shamResults.length,
-    sham_accepted: acceptedSham,
-    decision: rejectedTamper === tamperResults.length && acceptedSham === shamResults.length ? "self_test_pass" : "self_test_fail",
-    boundary: "This is a preregistration harness self-test, not empirical validation."
-  };
-  console.log(JSON.stringify(summary, null, 2));
-  return summary.decision === "self_test_pass" ? 0 : 1;
-}
-
-if (require.main === module) {
-  if (process.argv.includes("--self-test")) {
-    process.exit(selfTest());
+function verifyRunFile(file) {
+  const bytes = fs.readFileSync(file, "utf8");
+  let run;
+  try {
+    run = JSON.parse(bytes);
+  } catch (error) {
+    if (!(error instanceof SyntaxError)) throw error;
+    return { accepted: false, quarantine: true, reason: "malformed_json" };
   }
-  console.log("Usage: node scripts/tamper-inject.js --self-test");
+  return adjudicateInjectedRun(run);
 }
 
-module.exports = {
-  TAMPER_TYPES,
-  createBaselineRun,
-  injectTamper,
-  injectSham,
-  adjudicateInjectedRun
-};
+function selfTest() {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "qicn-tamper-"));
+  try {
+    const controls = {};
+    const verifyBytes = (name, seed, bytes) => {
+      const file = path.join(dir, `${name}-${seed}.json`);
+      fs.writeFileSync(file, bytes, "utf8");
+      return verifyRunFile(file);
+    };
+    for (const type of [...TAMPER_TYPES, "sham"]) {
+      const sham = type === "sham";
+      const expected = sham ? "admissible" : type === "hash_corruption" ? "hash_mismatch" : type;
+      let passed = 0;
+      const reasons = new Set();
+      for (let seed = 1000; seed < 1030; seed++) {
+        const baseline = createBaselineRun(seed);
+        const result = verifyBytes(type, seed, sham ? injectSham(baseline) : injectTamper(baseline, type));
+        reasons.add(result.reason);
+        if (result.reason === expected && result.accepted === sham && result.quarantine === !sham) passed++;
+      }
+      controls[type] = { expected, reasons: [...reasons], passed, runs: 30 };
+    }
+    const passed = Object.values(controls).every((item) => item.passed === item.runs);
+    const summary = {
+      tamper_runs: TAMPER_TYPES.size * 30,
+      tamper_rejected_or_quarantined: [...TAMPER_TYPES].reduce((sum, type) => sum + controls[type].passed, 0),
+      sham_runs: controls.sham.runs,
+      sham_accepted: controls.sham.passed,
+      controls,
+      decision: passed ? "self_test_pass" : "self_test_fail",
+      external_support_certified: false,
+      external_holdout_used: false
+    };
+    console.log(JSON.stringify(summary, null, 2));
+    return passed ? 0 : 1;
+  } finally {
+    fs.rmSync(dir, { recursive: true });
+  }
+}
+
+function main(args) {
+  if (args.length === 1 && args[0] === "--self-test") return selfTest();
+  const verify = args.length === 1 && args[0].match(/^--verify=(.+)$/);
+  if (verify) {
+    const result = verifyRunFile(verify[1]);
+    console.log(JSON.stringify(result));
+    return result.accepted ? 0 : 1;
+  }
+  console.error("Usage: node scripts/tamper-inject.js --self-test | --verify=<file>");
+  return 1;
+}
+
+if (require.main === module) process.exitCode = main(process.argv.slice(2));
+
+module.exports = { TAMPER_TYPES, createBaselineRun, injectTamper, injectSham, adjudicateInjectedRun, verifyRunFile };

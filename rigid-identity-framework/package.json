@@ -7,6 +7,7 @@
   "scripts": {
     "verify:hygiene": "node scripts/verify-repo-hygiene.js",
     "test:hygiene": "node scripts/verify-repo-hygiene.js --self-test",
+    "test:phase1a": "node scripts/test-phase1a-sensors.cjs",
     "verify:v1:node": "npm run verify:corpus-registry && npm run verify:macro-registry && npm run verify:prediction-registry && npm run verify:preregistration-coverage && npm run lint:nonclaims && npm run verify:campaign-schema && npm run test:front-d && npm run test:hygiene && npm run verify:hygiene",
     "verify:v1:python": "npm run verify:math && npm run verify:prose && npm run verify:lean:coverage",
     "verify:v1": "npm run verify:release && npm run verify:v1:node && npm run verify:v1:python",

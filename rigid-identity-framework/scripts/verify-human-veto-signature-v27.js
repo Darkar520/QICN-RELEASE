@@ -7,12 +7,12 @@
  * still not human review and not a production PKI.
  */
 const fs = require("fs");
+const os = require("os");
 const path = require("path");
 const crypto = require("crypto");
 
 const ROOT = path.resolve(__dirname, "..");
 const REGISTRY = path.join(ROOT, "docs", "fixtures", "TRUSTED_KEYS_REGISTRY_v27.json");
-const OUT = path.join(ROOT, "docs", "reports", "HUMAN_VETO_SIGNATURE_SELF_TEST_v27.json");
 const GOVERNANCE = "This v27 signature self-test verifies local Ed25519 mechanics and trusted-registry lookup only. It does not certify external support, consciousness, phenomenality, identity transfer, bridge-burden closure, or human mathematical review.";
 
 function stableJson(value) {
@@ -83,7 +83,7 @@ function makeRecord(privateKey, publicKeyPem, reviewerId) {
   return record;
 }
 
-function selfTest() {
+function buildSelfTest(registryPath) {
   const registered = crypto.generateKeyPairSync("ed25519");
   const unregistered = crypto.generateKeyPairSync("ed25519");
   const registeredPublic = registered.publicKey.export({ type: "spki", format: "pem" });
@@ -104,34 +104,52 @@ function selfTest() {
     ],
     production_note: "A real deployment requires an external key server, certificate authority, revocation policy, and independent reviewer identity checks."
   };
-  writeJson(REGISTRY, registry);
+  writeJson(registryPath, registry);
   const registeredRecord = makeRecord(registered.privateKey, registeredPublic, "v27-self-test-registered-reviewer-not-human-review");
   const unregisteredRecord = makeRecord(unregistered.privateKey, unregisteredPublic, "v27-self-test-unregistered-reviewer");
-  const registeredResult = verifySignedRecord(registeredRecord);
-  const unregisteredResult = verifySignedRecord(unregisteredRecord);
-  const report = {
+  const registeredResult = verifySignedRecord(registeredRecord, registryPath);
+  const unregisteredResult = verifySignedRecord(unregisteredRecord, registryPath);
+  return {
     schema_version: "2.0.0",
     generated_at: "2026-05-27",
     governance_boundary: GOVERNANCE,
-    trusted_keys_registry_path: "docs/fixtures/TRUSTED_KEYS_REGISTRY_v27.json",
-    trusted_keys_registry_sha256: fileSha256(REGISTRY),
+    trusted_keys_registry_scope: "ephemeral_self_test_only",
+    trusted_keys_registry_sha256: fileSha256(registryPath),
     registered_key_verification: registeredResult,
     unregistered_key_rejection: unregisteredResult,
     result: registeredResult.ok && !unregisteredResult.ok && unregisteredResult.reason === "UNTRUSTED_PUBLIC_KEY" ? "PASS" : "FAIL",
     external_support_certified: false,
+    external_holdout_used: false,
     human_review_signed: false
   };
-  writeJson(OUT, report);
-  fs.writeFileSync(OUT.replace(/\.json$/, ".md"), `# Human Veto Signature Self-Test v27\n\n${GOVERNANCE}\n\n- Result: **${report.result}**\n- Registered key verified: ${registeredResult.ok}\n- Unregistered key rejected: ${!unregisteredResult.ok}\n- Human review signed: false\n`, "utf8");
-  return report;
 }
 
-function main() {
-  const report = selfTest();
-  console.log(`Human veto signature self-test v27: ${report.result}; registered=${report.registered_key_verification.ok}; unregistered_rejected=${!report.unregistered_key_rejection.ok}`);
-  if (report.result !== "PASS") process.exit(1);
+function selfTest(out) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "qicn-veto-v27-"));
+  try {
+    const report = buildSelfTest(path.join(dir, "registry.json"));
+    const reportPath = path.join(dir, "report.json");
+    writeJson(reportPath, report);
+    if (out) fs.copyFileSync(reportPath, out);
+    return report;
+  } finally {
+    fs.rmSync(dir, { recursive: true });
+  }
 }
 
-if (require.main === module) main();
+function main(args) {
+  const out = args[1]?.match(/^--out=(.+)$/);
+  if (args[0] !== "--self-test" || args.length > 2 || (args.length === 2 && !out)) {
+    console.error("Usage: node scripts/verify-human-veto-signature-v27.js --self-test [--out=<file>]");
+    return 1;
+  }
+  const report = selfTest(out?.[1]);
+  console.log("Human veto signature self-test v27: " + report.result
+    + "; registered=" + report.registered_key_verification.ok
+    + "; unregistered_rejected=" + !report.unregistered_key_rejection.ok);
+  return report.result === "PASS" ? 0 : 1;
+}
+
+if (require.main === module) process.exitCode = main(process.argv.slice(2));
 
 module.exports = { verifySignedRecord, publicKeyFingerprint, selfTest, stableJson };

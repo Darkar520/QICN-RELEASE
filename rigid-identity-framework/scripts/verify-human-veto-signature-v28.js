@@ -1,70 +1,32 @@
 #!/usr/bin/env node
 /*
- * v28 Ed25519 signature verifier with trusted-key registry check,
- * immutable registry, RFC 3161 timestamp enforcement, and report-hash
- * chaining to prevent replay attacks.
- *
- * Hardening over v27:
- *   1. Immutable registry: self-test writes to a TEMP registry, never
- *      overwrites the production TRUSTED_KEYS_REGISTRY_v27.json.
- *   2. Replay protection: each veto record must carry an RFC 3161
- *      timestamp token within ±300s of `signed_at` and the exact
- *      `report_sha256` of the adjudication report being vetoed.
- *   3. Duplicate detection: the registry tracks used (report_sha256,
- *      timestamp_token) pairs; any reuse is rejected.
- *   4. --strict flag (default on); --legacy-v27 disables replay checks.
+ * v28 verifies Ed25519 records against a trusted registry, an independently
+ * supplied report digest, and a recorded replay set. The self-test uses ISO
+ * timestamps as local test vectors. This does not verify a TSA signature.
  */
-const fs = require("fs");
-const path = require("path");
-const crypto = require("crypto");
+const fs = require("node:fs");
+const path = require("node:path");
+const os = require("node:os");
+const crypto = require("node:crypto");
+const { stableJson, publicKeyFingerprint } = require("./verify-human-veto-signature-v27");
 
 const ROOT = path.resolve(__dirname, "..");
 const PRODUCTION_REGISTRY = path.join(ROOT, "docs", "fixtures", "TRUSTED_KEYS_REGISTRY_v27.json");
-const TEMP_REGISTRY = path.join(ROOT, "docs", "fixtures", "TRUSTED_KEYS_REGISTRY_v28_selftest.json");
-const OUT = path.join(ROOT, "docs", "reports", "HUMAN_VETO_SIGNATURE_SELF_TEST_v28.json");
-const GOVERNANCE = "This v28 signature self-test verifies local Ed25519 mechanics, trusted-registry lookup, replay protection, and immutable-registry enforcement only. It does not certify external support, consciousness, phenomenality, identity transfer, bridge-burden closure, or human mathematical review.";
+const BOUNDARY = { external_support_certified: false, external_holdout_used: false, human_review_signed: false };
 const TIMESTAMP_TOLERANCE_SECONDS = 300;
-
-function stableJson(value) {
-  if (Array.isArray(value)) return `[${value.map(stableJson).join(",")}]`;
-  if (value && typeof value === "object") return `{${Object.keys(value).sort().map((key) => `${JSON.stringify(key)}:${stableJson(value[key])}`).join(",")}}`;
-  return JSON.stringify(value);
-}
-
-function sha256(value) {
-  return crypto.createHash("sha256").update(typeof value === "string" || Buffer.isBuffer(value) ? value : stableJson(value)).digest("hex");
-}
-
-function fileSha256(filePath) {
-  return sha256(fs.readFileSync(filePath));
-}
-
-function publicKeyFingerprint(publicKeyPem) {
-  const key = crypto.createPublicKey(publicKeyPem);
-  const der = key.export({ type: "spki", format: "der" });
-  return sha256(der);
-}
-
-function writeJson(filePath, value) {
-  fs.mkdirSync(path.dirname(filePath), { recursive: true });
-  fs.writeFileSync(filePath, `${JSON.stringify(value, null, 2)}\n`, "utf8");
-}
+const SHA256 = /^[a-f0-9]{64}$/;
 
 function canonicalRecordPayload(record) {
-  const clone = { ...record };
-  delete clone.signature_base64;
-  return stableJson(clone);
+  const { signature_base64, ...payload } = record;
+  return Buffer.from(stableJson(payload));
 }
 
-function parseRfc3161Timestamp(token) {
-  const m = token.match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})/);
-  if (!m) return null;
-  return new Date(`${m[1]}-${m[2]}-${m[3]}T${m[4]}:${m[5]}:${m[6]}Z`).getTime();
-}
-
-function parseSignedAt(signedAt) {
-  const d = new Date(signedAt);
-  return Number.isNaN(d.getTime()) ? null : d.getTime();
+function timestampMillis(value) {
+  const parts = value.match(/^(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2})(?:\.(\d{1,3}))?Z$/);
+  if (!parts) return null;
+  const canonical = parts[1] + "." + (parts[2] ?? "").padEnd(3, "0") + "Z";
+  const millis = Date.parse(canonical);
+  return Number.isFinite(millis) && new Date(millis).toISOString() === canonical ? millis : null;
 }
 
 function validateTimestampToken(record) {
@@ -72,174 +34,219 @@ function validateTimestampToken(record) {
   const signedAt = record.signed_at;
   if (!token || typeof token !== "string") return { ok: false, reason: "MISSING_TIMESTAMP_TOKEN" };
   if (!signedAt || typeof signedAt !== "string") return { ok: false, reason: "MISSING_SIGNED_AT" };
-  const tokenMs = parseRfc3161Timestamp(token);
-  const signedMs = parseSignedAt(signedAt);
+  const tokenMs = timestampMillis(token);
+  const signedMs = timestampMillis(signedAt);
   if (tokenMs === null) return { ok: false, reason: "MALFORMED_TIMESTAMP_TOKEN" };
   if (signedMs === null) return { ok: false, reason: "MALFORMED_SIGNED_AT" };
   const delta = Math.abs(tokenMs - signedMs) / 1000;
-  if (delta > TIMESTAMP_TOLERANCE_SECONDS) return { ok: false, reason: "TIMESTAMP_TOKEN_OUTSIDE_TOLERANCE", delta_seconds: delta };
+  if (delta > TIMESTAMP_TOLERANCE_SECONDS) {
+    return { ok: false, reason: "TIMESTAMP_TOKEN_OUTSIDE_TOLERANCE", delta_seconds: delta };
+  }
   return { ok: true, delta_seconds: delta };
 }
 
-function validateReportBinding(record) {
+function isDigest(value) {
+  return typeof value === "string" && SHA256.test(value);
+}
+
+function validateReportBinding(record, expectedReportSha256) {
   const reportSha = record.report_sha256;
-  if (!reportSha || typeof reportSha !== "string" || reportSha.length !== 64) return { ok: false, reason: "MISSING_OR_INVALID_REPORT_SHA256" };
+  if (!isDigest(reportSha)) return { ok: false, reason: "MISSING_OR_INVALID_REPORT_SHA256" };
+  if (!isDigest(expectedReportSha256)) return { ok: false, reason: "MISSING_OR_INVALID_EXPECTED_REPORT_SHA256" };
+  if (reportSha !== expectedReportSha256) return { ok: false, reason: "REPORT_SHA256_MISMATCH" };
   return { ok: true, report_sha256: reportSha };
 }
 
-function loadRegistry(registryPath) {
+function readRegistry(registryPath) {
   return JSON.parse(fs.readFileSync(registryPath, "utf8"));
 }
 
-function isTrustedPublicKey(publicKeyPem, registry) {
-  const fingerprint = publicKeyFingerprint(publicKeyPem);
-  const keys = registry.trusted_keys || [];
-  return {
-    trusted: keys.some((entry) => entry.key_fingerprint_sha256 === fingerprint && entry.public_key_pem === publicKeyPem && entry.status === "active"),
-    key_fingerprint_sha256: fingerprint
-  };
-}
-
-function isReplay(registry, reportSha256, timestampToken) {
-  const used = registry.used_replay_protection_entries || [];
-  return used.some((entry) => entry.report_sha256 === reportSha256 && entry.timestamp_token_rfc3161 === timestampToken);
-}
-
-function appendReplayEntry(registryPath, registry, reportSha256, timestampToken) {
-  if (!Array.isArray(registry.used_replay_protection_entries)) registry.used_replay_protection_entries = [];
-  registry.used_replay_protection_entries.push({ report_sha256: reportSha256, timestamp_token_rfc3161: timestampToken, recorded_at: new Date().toISOString() });
-  writeJson(registryPath, registry);
+function isReplay(registry, record) {
+  return (registry.used_replay_protection_entries ?? []).some((entry) =>
+    entry.report_sha256 === record.report_sha256 && entry.timestamp_token_rfc3161 === record.timestamp_token_rfc3161);
 }
 
 function verifySignedRecord(record, registryPath = PRODUCTION_REGISTRY, options = {}) {
   const strict = options.strict !== false;
-  const registry = loadRegistry(registryPath);
-  const trust = isTrustedPublicKey(record.public_key_pem, registry);
-  if (!trust.trusted) return { ok: false, reason: "UNTRUSTED_PUBLIC_KEY", ...trust };
-  const publicKey = crypto.createPublicKey(record.public_key_pem);
+  const registry = readRegistry(registryPath);
+  const fingerprint = publicKeyFingerprint(record.public_key_pem);
+  const trusted = (registry.trusted_keys ?? []).some((entry) =>
+    entry.status === "active" && entry.reviewer_id === record.reviewer_id
+    && entry.key_fingerprint_sha256 === fingerprint && entry.public_key_pem === record.public_key_pem);
+  const result = (ok, reason) => ({ ok, reason, trusted, key_fingerprint_sha256: fingerprint });
+  if (!trusted) return result(false, "UNTRUSTED_PUBLIC_KEY");
   const signature = Buffer.from(record.signature_base64 || "", "base64");
-  const sigOk = crypto.verify(null, Buffer.from(canonicalRecordPayload(record)), publicKey, signature);
-  if (!sigOk) return { ok: false, reason: "SIGNATURE_INVALID", ...trust };
-
-  if (strict) {
-    const tsCheck = validateTimestampToken(record);
-    if (!tsCheck.ok) return { ok: false, reason: tsCheck.reason, ...trust };
-
-    const bindCheck = validateReportBinding(record);
-    if (!bindCheck.ok) return { ok: false, reason: bindCheck.reason, ...trust };
-
-    if (isReplay(registry, bindCheck.report_sha256, record.timestamp_token_rfc3161)) {
-      return { ok: false, reason: "REPLAY_DETECTED", report_sha256: bindCheck.report_sha256, ...trust };
-    }
+  if (!crypto.verify(null, canonicalRecordPayload(record), record.public_key_pem, signature)) {
+    return result(false, "SIGNATURE_INVALID");
   }
 
-  return { ok: true, reason: strict ? "signature_verified_with_trusted_registry_key_plus_replay_protection" : "signature_verified_with_trusted_registry_key_legacy", ...trust };
+  if (strict) {
+    const timestamp = validateTimestampToken(record);
+    if (!timestamp.ok) return result(false, timestamp.reason);
+    const binding = validateReportBinding(record, options.expectedReportSha256);
+    if (!binding.ok) return result(false, binding.reason);
+    if (isReplay(registry, record)) return result(false, "REPLAY_DETECTED");
+  }
+
+  return result(true, strict ? "signature_verified_with_trusted_registry_key_plus_replay_protection"
+    : "signature_verified_with_trusted_registry_key_legacy");
 }
 
-function makeRecord(privateKey, publicKeyPem, reviewerId, reportSha256, timestampToken) {
-  const record = {
-    schema_version: "3.0.0",
-    reviewer_id: reviewerId,
-    decision: "approve_test_vector_only",
-    signed_at: "2026-05-27T00:00:00Z",
-    timestamp_token_rfc3161: timestampToken || "2026-05-27T00:00:00Z",
-    report_sha256: reportSha256 || sha256("v28-self-test-dummy-report"),
-    public_key_pem: publicKeyPem,
-    test_vector_not_human_review: true,
-    governance_boundary: GOVERNANCE
+function isActiveHumanReviewer(entry) {
+  if (!entry || entry.scope !== "human_review" || entry.status !== "active"
+      || entry.reviewer_type !== "human" || typeof entry.reviewer_id !== "string"
+      || entry.reviewer_id.trim() === "" || !entry.artifact_hashes
+      || typeof entry.artifact_hashes !== "object" || Array.isArray(entry.artifact_hashes)
+      || !Object.values(entry.artifact_hashes).some(isDigest)) return false;
+  try {
+    return crypto.createPublicKey(entry.public_key_pem).asymmetricKeyType === "ed25519"
+      && publicKeyFingerprint(entry.public_key_pem) === entry.key_fingerprint_sha256;
+  } catch {
+    return false;
+  }
+}
+
+function checkGovernance(registryPath = PRODUCTION_REGISTRY) {
+  const eligible = (readRegistry(registryPath).trusted_keys ?? []).filter(isActiveHumanReviewer);
+  return {
+    verdict: eligible.length ? "REGISTERED_HUMAN_REVIEWER_AVAILABLE" : "BLOCKED_NO_REGISTERED_HUMAN_REVIEWER",
+    registered_human_reviewers: eligible.length,
+    ...BOUNDARY
   };
-  record.signature_base64 = crypto.sign(null, Buffer.from(canonicalRecordPayload(record)), privateKey).toString("base64");
-  return record;
 }
 
-function selfTest() {
-  const strict = true;
-  const registered = crypto.generateKeyPairSync("ed25519");
-  const unregistered = crypto.generateKeyPairSync("ed25519");
-  const registeredPublic = registered.publicKey.export({ type: "spki", format: "pem" });
-  const unregisteredPublic = unregistered.publicKey.export({ type: "spki", format: "pem" });
-  const registeredFingerprint = publicKeyFingerprint(registeredPublic);
-  const testReportSha = sha256("v28-self-test-dummy-report");
-  const testTimestamp = "2026-05-27T00:00:00Z";
+function writeJson(file, value) {
+  fs.writeFileSync(file, JSON.stringify(value, null, 2) + "\n", "utf8");
+}
 
+function buildSelfTest(dir) {
+  function makeReviewer(id) {
+    const keys = crypto.generateKeyPairSync("ed25519");
+    const pem = keys.publicKey.export({ type: "spki", format: "pem" });
+    return { id, pem, privateKey: keys.privateKey };
+  }
+  const registered = makeReviewer("v28-registered-self-test-only");
+  const unregistered = makeReviewer("v28-unregistered-self-test-only");
+  const registryPath = path.join(dir, "registry.json");
   const registry = {
-    schema_version: "2.0.0",
-    generated_at: "2026-05-27",
-    governance_boundary: "This trusted-keys registry is a local v28 test registry only. It does not establish reviewer independence, production PKI, external support, consciousness, phenomenality, identity transfer, or bridge-burden closure.",
-    trusted_keys: [
-      {
-        reviewer_id: "v28-self-test-registered-reviewer-not-human-review",
-        key_fingerprint_sha256: registeredFingerprint,
-        public_key_pem: registeredPublic,
-        status: "active",
-        scope: "self_test_only"
-      }
-    ],
-    used_replay_protection_entries: [],
-    production_note: "A real deployment requires an external key server, certificate authority, revocation policy, RFC 3161 TSA, and independent reviewer identity checks."
+    trusted_keys: [{
+      reviewer_id: registered.id,
+      key_fingerprint_sha256: publicKeyFingerprint(registered.pem),
+      public_key_pem: registered.pem,
+      status: "active",
+      scope: "self_test_only"
+    }],
+    used_replay_protection_entries: []
   };
+  writeJson(registryPath, registry);
 
-  writeJson(TEMP_REGISTRY, registry);
+  function makeArtifact(name, content) {
+    const file = path.join(dir, name);
+    fs.writeFileSync(file, content, "utf8");
+    return crypto.createHash("sha256").update(fs.readFileSync(file)).digest("hex");
+  }
+  const expectedReportSha256 = makeArtifact("target.txt", "target report fixture");
+  const otherReportSha256 = makeArtifact("other.txt", "other report fixture");
+  const timestamp = "2026-05-27T00:00:00Z";
+  const expected = "signature_verified_with_trusted_registry_key_plus_replay_protection";
+  const test = (record) => verifySignedRecord(record, registryPath, { expectedReportSha256 });
 
-  const registeredRecord = makeRecord(registered.privateKey, registeredPublic, "v28-self-test-registered-reviewer-not-human-review", testReportSha, testTimestamp);
-  const unregisteredRecord = makeRecord(unregistered.privateKey, unregisteredPublic, "v28-self-test-unregistered-reviewer", testReportSha, testTimestamp);
+  function sign(reviewer, overrides = {}) {
+    const record = {
+      schema_version: "3.0.0",
+      reviewer_id: reviewer.id,
+      decision: "approve_test_vector_only",
+      signed_at: timestamp,
+      timestamp_token_rfc3161: timestamp,
+      report_sha256: expectedReportSha256,
+      public_key_pem: reviewer.pem,
+      test_vector_not_human_review: true
+    };
+    for (const [key, value] of Object.entries(overrides)) {
+      if (value === undefined) delete record[key];
+      else record[key] = value;
+    }
+    record.signature_base64 = crypto.sign(null, canonicalRecordPayload(record), reviewer.privateKey).toString("base64");
+    return record;
+  }
 
-  const registeredResult = verifySignedRecord(registeredRecord, TEMP_REGISTRY, { strict });
-  const unregisteredResult = verifySignedRecord(unregisteredRecord, TEMP_REGISTRY, { strict });
+  const valid = sign(registered);
+  const registeredResult = test(valid);
+  const mutatedSignature = Buffer.from(valid.signature_base64, "base64");
+  mutatedSignature[0] ^= 1;
+  const negative = [
+    ["unregistered_key_rejection", sign(unregistered), "UNTRUSTED_PUBLIC_KEY"],
+    ["altered_signature_rejection", { ...valid, signature_base64: mutatedSignature.toString("base64") }, "SIGNATURE_INVALID"],
+    ["wrong_artifact_rejection", sign(registered, { report_sha256: otherReportSha256 }), "REPORT_SHA256_MISMATCH"],
+    ["missing_timestamp_rejection", sign(registered, { timestamp_token_rfc3161: undefined }), "MISSING_TIMESTAMP_TOKEN"],
+    ["outside_timestamp_rejection", sign(registered, { timestamp_token_rfc3161: "2026-05-27T00:05:01Z" }), "TIMESTAMP_TOKEN_OUTSIDE_TOLERANCE"],
+    ["missing_report_sha256_rejection", sign(registered, { report_sha256: undefined }), "MISSING_OR_INVALID_REPORT_SHA256"],
+    ["invalid_report_sha256_rejection", sign(registered, { report_sha256: "z".repeat(64) }), "MISSING_OR_INVALID_REPORT_SHA256"]
+  ];
+  const checks = {};
+  let passed = registeredResult.ok && registeredResult.reason === expected;
+  for (const [name, record, reason] of negative) {
+    checks[name] = test(record);
+    if (checks[name].ok || checks[name].reason !== reason) passed = false;
+  }
 
-  appendReplayEntry(TEMP_REGISTRY, loadRegistry(TEMP_REGISTRY), testReportSha, testTimestamp);
-
-  const replayRecord = makeRecord(registered.privateKey, registeredPublic, "v28-self-test-registered-reviewer-not-human-review", testReportSha, testTimestamp);
-  const replayResult = verifySignedRecord(replayRecord, TEMP_REGISTRY, { strict });
-
-  const noTimestampRecord = { ...makeRecord(registered.privateKey, registeredPublic, "v28-self-test-registered-reviewer-not-human-review", testReportSha, testTimestamp) };
-  delete noTimestampRecord.timestamp_token_rfc3161;
-  noTimestampRecord.signature_base64 = crypto.sign(null, Buffer.from(canonicalRecordPayload(noTimestampRecord)), registered.privateKey).toString("base64");
-  const noTimestampResult = verifySignedRecord(noTimestampRecord, TEMP_REGISTRY, { strict });
-
-  const noReportShaRecord = { ...makeRecord(registered.privateKey, registeredPublic, "v28-self-test-registered-reviewer-not-human-review", testReportSha, testTimestamp) };
-  delete noReportShaRecord.report_sha256;
-  noReportShaRecord.signature_base64 = crypto.sign(null, Buffer.from(canonicalRecordPayload(noReportShaRecord)), registered.privateKey).toString("base64");
-  const noReportShaResult = verifySignedRecord(noReportShaRecord, TEMP_REGISTRY, { strict });
-
-  const allPass = registeredResult.ok
-    && !unregisteredResult.ok
-    && unregisteredResult.reason === "UNTRUSTED_PUBLIC_KEY"
-    && !replayResult.ok
-    && replayResult.reason === "REPLAY_DETECTED"
-    && !noTimestampResult.ok
-    && noTimestampResult.reason === "MISSING_TIMESTAMP_TOKEN"
-    && !noReportShaResult.ok
-    && noReportShaResult.reason === "MISSING_OR_INVALID_REPORT_SHA256";
-
-  const report = {
+  registry.used_replay_protection_entries.push({
+    report_sha256: valid.report_sha256,
+    timestamp_token_rfc3161: valid.timestamp_token_rfc3161
+  });
+  writeJson(registryPath, registry);
+  const replay = test(valid);
+  return {
     schema_version: "3.0.0",
-    generated_at: "2026-05-27",
-    governance_boundary: GOVERNANCE,
-    strict_mode: strict,
+    strict_mode: true,
     immutable_registry: true,
-    temp_registry_path: "docs/fixtures/TRUSTED_KEYS_REGISTRY_v28_selftest.json",
-    temp_registry_sha256: fileSha256(TEMP_REGISTRY),
+    temp_registry_scope: "ephemeral_self_test_only",
     registered_key_verification: registeredResult,
-    unregistered_key_rejection: unregisteredResult,
-    replay_attack_rejection: replayResult,
-    missing_timestamp_rejection: noTimestampResult,
-    missing_report_sha256_rejection: noReportShaResult,
-    result: allPass ? "PASS" : "FAIL",
-    external_support_certified: false,
-    human_review_signed: false
+    ...checks,
+    replay_attack_rejection: replay,
+    result: passed && !replay.ok && replay.reason === "REPLAY_DETECTED" ? "PASS" : "FAIL",
+    ...BOUNDARY
   };
-  writeJson(OUT, report);
-  fs.writeFileSync(OUT.replace(/\.json$/, ".md"), `# Human Veto Signature Self-Test v28\n\n${GOVERNANCE}\n\n- Result: **${report.result}**\n- Registered key verified: ${registeredResult.ok}\n- Unregistered key rejected: ${!unregisteredResult.ok}\n- Replay attack rejected: ${!replayResult.ok}\n- Missing timestamp rejected: ${!noTimestampResult.ok}\n- Missing report SHA256 rejected: ${!noReportShaResult.ok}\n- Immutable registry: true\n- Human review signed: false\n`, "utf8");
-  return report;
 }
 
-function main() {
-  const report = selfTest();
-  console.log(`Human veto signature self-test v28: ${report.result}; registered=${report.registered_key_verification.ok}; unregistered_rejected=${!report.unregistered_key_rejection.ok}; replay_rejected=${!report.replay_attack_rejection.ok}; immutable_registry=true`);
-  if (report.result !== "PASS") process.exit(1);
+function selfTest(out) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "qicn-veto-v28-"));
+  try {
+    const report = buildSelfTest(dir);
+    const reportPath = path.join(dir, "report.json");
+    writeJson(reportPath, report);
+    if (out) fs.copyFileSync(reportPath, out);
+    return report;
+  } finally {
+    fs.rmSync(dir, { recursive: true });
+  }
 }
 
-if (require.main === module) main();
+function main(args) {
+  const selfTestMode = args.includes("--self-test");
+  const mode = selfTestMode ? "--self-test" : "--check-governance";
+  const prefix = selfTestMode ? "--out=" : "--registry=";
+  const positional = args.filter((arg) => arg !== mode);
+  if (args.length - positional.length > 1 || positional.length > 1
+      || (positional.length && (!positional[0].startsWith(prefix) || positional[0].length === prefix.length))) {
+    console.error("Usage: node scripts/verify-human-veto-signature-v28.js --self-test [--out=<file>] | --check-governance [--registry=<file>]");
+    return 1;
+  }
+  const explicitPath = positional[0]?.slice(prefix.length);
+  if (!selfTestMode) {
+    const report = checkGovernance(explicitPath);
+    console.log(JSON.stringify(report));
+    return report.registered_human_reviewers ? 0 : 2;
+  }
 
-module.exports = { verifySignedRecord, publicKeyFingerprint, selfTest, stableJson, validateTimestampToken, validateReportBinding };
+  const report = selfTest(explicitPath);
+  console.log("Human veto signature self-test v28: " + report.result
+    + "; registered=" + report.registered_key_verification.ok
+    + "; unregistered_rejected=" + !report.unregistered_key_rejection.ok
+    + "; replay_rejected=" + !report.replay_attack_rejection.ok + "; immutable_registry=true");
+  return report.result === "PASS" ? 0 : 1;
+}
+
+if (require.main === module) process.exitCode = main(process.argv.slice(2));
+
+module.exports = { verifySignedRecord, publicKeyFingerprint, selfTest, stableJson, validateTimestampToken, validateReportBinding, checkGovernance };

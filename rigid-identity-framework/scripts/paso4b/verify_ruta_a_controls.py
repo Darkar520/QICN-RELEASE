@@ -7,12 +7,17 @@ import subprocess
 import sys
 from unittest.mock import patch
 
-import verify_ruta_a as campaign
-import passive_stop_models as model
-import closed_loop_stop_models as legacy
-import numpy as np
-
-from closed_loop_stop_models import Blocked, FLAGS, PREFIX
+try:
+    import verify_ruta_a as campaign
+    import passive_stop_models as model
+    import closed_loop_stop_models as legacy
+    import numpy as np
+    from closed_loop_stop_models import Blocked, FLAGS, PREFIX
+except ModuleNotFoundError as error:
+    if __name__ != "__main__" or error.name not in {"jax", "numpy", "scipy"}:
+        raise
+    print("BLOCKED_PYTHON_ENV")
+    raise SystemExit(2) from None
 
 EXPECTED = {
     "passivity_sign":model.CERTIFICATE,"kyp_or_energy":model.CERTIFICATE,

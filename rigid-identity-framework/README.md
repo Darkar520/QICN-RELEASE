@@ -73,6 +73,7 @@ npm run verify:science                # Perfiles disponibles y regresión en JSO
 npm run verify:profile:node           # Validadores, sensores, conservación y gobernanza
 npm run verify:profile:lean           # Elaboración y auditoría de axiomas
 npm run test:phase1c                   # Recibos incrementales y clasificación de fallos
+npm run test:phase1d                  # Contrato del CI y guardas de recibos sin red
 npm run verify:legacy-regression      # v35 aislado y tupla exacta de v31
 npm run verify:policy:strict          # Política cerrada con salida 2 ante bloqueo
 npm run verify:conservation:postmerge # Inventario de Ruta A y ancestros
@@ -90,6 +91,12 @@ npm run compile:monolithic # Ensamblado + compilación PDF
 `verify-lean.py` comprueba las huellas SHA-256 de los archivos de la copia de trabajo y compila `QICNLean` y `QICNLeanV2` con Lake. `--kernel-only` elabora y audita los módulos en serie. `--libraries=QICNLeanV2` selecciona una biblioteca. En modo serial, `--profile-module <nombre>` vuelve a elaborar ese módulo con el perfilador de Lean. `--resume --receipt-dir <directorio-externo>` activa la elaboración serial incremental. Los recibos se invalidan al cambiar la fuente, las opciones, las dependencias o el objeto compilado. Cada ejecución sin `--resume` parte de una copia limpia. Si se omite el directorio de recibos, el auditor usa una carpeta temporal y la elimina al salir.
 
 En el perfil npm se pasan `--lean-kernel-only`, `--lean-resume` y `--lean-receipt-dir=<directorio-externo>` después de `--`. `test:phase1c` usa un proyecto de dos módulos para comprobar en Lean la invalidación transitiva y el rechazo de una prueba inválida. También comprueba por separado la clasificación de abortos en subprocesos controlados.
+
+El [CI público](../.github/workflows/qicn-ci.yml) ejecuta perfiles independientes de Node, Lean y Python. `test:phase1d` comprueba localmente el contrato del workflow, las guardas de Python y el rechazo de recibos insuficientes. El resumen del CI conserva `BLOCKED_POLICY`, `BLOCKED_FOUNDATION_FIRST_GATES` y `BLOCKED_NO_REGISTERED_HUMAN_REVIEWER`. Un resultado `PASS` acredita la ejecución del protocolo de software. Los campos `external_support_certified`, `external_holdout_used` y `human_review_signed` siguen en `false`.
+
+`python scripts/verify-lean.py --prepare-packages-dir <directorio-externo>` prepara la caché de dependencias de Lean fuera del checkout para los imports transitivos de ambas bibliotecas. Si reutiliza la caché, verifica las revisiones fijadas y la presencia de los objetos requeridos. La auditoría limpia usa `--packages-dir <directorio-externo>` y un directorio de recibos separado. El CI audita con Lake por defecto y permite elaboración serial mediante la opción `lean_kernel_only`.
+
+`python scripts/paso4b/verify_ruta_a_controls.py --profile public --output <directorio-externo>` ejecuta nueve controles y cuatro guardas. El recibo identifica `skipped_due_to_external_data: ["sha256"]`. El perfil `full` es el predeterminado y requiere `--data-dir <directorio-de-datos>` con el `Silverbox.zip` auténtico. Ejecuta diez controles y cuatro guardas, incluida la comparación de la huella del archivo de datos. Cada perfil emite un recibo identificado por nombre.
 
 Para compilar un paper individual, compilar su `main.tex` in situ con
 pdflatex+biber+pdflatex (los papers usan `../../release/references.bib` por ruta

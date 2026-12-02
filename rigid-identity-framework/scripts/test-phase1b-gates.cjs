@@ -3,7 +3,7 @@
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
-const { FRAMEWORK, REPO, BOUNDARY, sha256, readJson, lfText, run, npmRun, withTemporaryDirectory } = require("./lib/phase1b-runtime.cjs");
+const { FRAMEWORK, REPO, BOUNDARY, sha256, readJson, lfText, run, npmRun, withTemporaryDirectory, withFrameworkSnapshot } = require("./lib/phase1b-runtime.cjs");
 const { V31_REPORT } = require("./verify-policy-and-regression.cjs");
 const { INVENTORY } = require("./verify-conservation-postmerge.cjs");
 
@@ -175,23 +175,17 @@ function conservation(dir) {
     }
   }
 
-  const anchored = (rootDir) => generated.find((file) => {
-    const candidate = path.join(rootDir, file);
-    if (!fs.existsSync(candidate)) return false;
-    const lf = lfText(fs.readFileSync(candidate));
-    return lf !== null && sha256(lf) === inventory[file];
-  });
-  let sourceRoot = REPO;
-  let file = anchored(sourceRoot);
-  if (!file) {
-    sourceRoot = checkout;
-    capture(run(process.execPath, ["scripts/build-monolithic-volume.js"], path.join(checkout, "rigid-identity-framework")),
+  const { file, lf } = withFrameworkSnapshot("phase1b-monolithic-probe", (snapshot) => {
+    capture(run(process.execPath, ["scripts/build-monolithic-volume.js"], snapshot),
       0, "regenerate sections from archived sources");
-    file = anchored(sourceRoot);
-  }
-  assert.ok(file, "A generated section must match the sealed LF digest");
+    for (const file of generated) {
+      const lf = lfText(fs.readFileSync(path.join(path.dirname(snapshot), file)));
+      if (lf !== null && sha256(lf) === inventory[file]) return { file, lf };
+    }
+    assert.fail("A generated section must match the sealed LF digest");
+  }, path.join(checkout, "rigid-identity-framework"));
+  record("generated_section_anchored_in_isolated_build", 0, "GENERATED_ARTIFACT_LF_VERIFIED");
   const target = path.join(checkout, file);
-  const lf = lfText(fs.readFileSync(path.join(sourceRoot, file)));
   fs.mkdirSync(path.dirname(target), { recursive: true });
   const crlf = Buffer.from(lf.replace(/\n/g, "\r\n"));
   assert.notEqual(sha256(crlf), inventory[file]);

@@ -1,0 +1,247 @@
+name: QICN Public Verification CI
+on:
+  push:
+    branches: [main, "codex/**"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      lean_kernel_only:
+        description: Use serial Lean elaboration on memory-constrained runners
+        type: boolean
+        default: false
+
+permissions: {}
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  node-canon:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions: { contents: read }
+    env:
+      QICN_GOVERNANCE_BLINDED: "true"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "20"
+          package-manager-cache: false
+      - name: Verify canonical release and reproducibility
+        run: |
+          node scripts/verify-canonical-integrity.cjs
+          node scripts/verify-claim-registry.cjs
+          node scripts/verify-canonical-release.cjs
+          node scripts/audit-public-release-reproducibility.cjs
+      - name: Run Node gates and check the expected policy block
+        working-directory: rigid-identity-framework
+        run: |
+          receipts="$RUNNER_TEMP/ci-receipts"
+          mkdir -p "$receipts"
+          npm run verify:release | tee "$receipts/node-release.log"
+          npm run verify:conservation:postmerge
+          npm run test:phase1a
+          npm run test:phase1b
+          npm run test:phase1d
+          policy_exit=0
+          npm run --silent verify:policy:strict > "$receipts/node-policy-input.json" || policy_exit=$?
+          cat "$receipts/node-policy-input.json"
+          test "$policy_exit" -eq 2
+          test -z "$(git status --short)"
+          node scripts/ci-public-receipts.cjs node-canon "$receipts"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: node-canon
+          path: ${{ runner.temp }}/ci-receipts/node-canon.json
+          retention-days: 14
+          if-no-files-found: error
+
+  lean-formal:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    permissions: { contents: read }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "20"
+          package-manager-cache: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.11"
+      - name: Install the pinned elan release and Lean toolchain
+        working-directory: rigid-identity-framework
+        run: |
+          archive="$RUNNER_TEMP/elan-v4.2.4.tar.gz"
+          bootstrap="$RUNNER_TEMP/elan-bootstrap"
+          mkdir -p "$bootstrap"
+          curl --fail --silent --show-error --location --retry 3 \
+            https://github.com/leanprover/elan/releases/download/v4.2.4/elan-x86_64-unknown-linux-gnu.tar.gz \
+            --output "$archive"
+          printf '%s  %s\n' '42b94d4244e8353142c456ec0e4ca6528fd898a6c604d4059f494e706e431f63' "$archive" | sha256sum --check
+          tar -xzf "$archive" -C "$bootstrap" elan-init
+          export ELAN_HOME="$RUNNER_TEMP/qicn-elan"
+          "$bootstrap/elan-init" -y --default-toolchain none --no-modify-path
+          export PATH="$ELAN_HOME/bin:$PATH"
+          elan --version | grep -E '^elan 4\.2\.4([[:space:]]|$)'
+          toolchain="$(tr -d '\r\n' < lean/lean-toolchain)"
+          test "$toolchain" = leanprover/lean4:v4.31.0
+          elan toolchain install "$toolchain"
+          elan default "$toolchain"
+          lean --version | grep -F 'version 4.31.0,'
+          lake --version | grep -F 'Lean version 4.31.0)'
+          printf '%s\n' "$ELAN_HOME/bin" >> "$GITHUB_PATH"
+          printf 'ELAN_HOME=%s\n' "$ELAN_HOME" >> "$GITHUB_ENV"
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/qicn-lean-packages
+          key: qicn-mathlib-${{ runner.os }}-${{ hashFiles('rigid-identity-framework/lean/lean-toolchain', 'rigid-identity-framework/lean/lakefile.toml', 'rigid-identity-framework/lean/lake-manifest.json') }}
+      - name: Verify the external Mathlib cache and audit both libraries
+        working-directory: rigid-identity-framework
+        env:
+          LEAN_KERNEL_ONLY: ${{ inputs.lean_kernel_only && 'true' || 'false' }}
+        run: |
+          receipts="$RUNNER_TEMP/ci-receipts"
+          packages="$RUNNER_TEMP/qicn-lean-packages"
+          mkdir -p "$receipts"
+          python3 -B scripts/verify-lean.py --prepare-packages-dir "$packages"
+          mode=()
+          if [[ "$LEAN_KERNEL_ONLY" = true ]]; then mode=(--kernel-only); fi
+          python3 -B scripts/verify-lean.py --packages-dir "$packages" \
+            --receipt-dir "$RUNNER_TEMP/lean-ci-receipts" "${mode[@]}"
+          npm run test:phase1c
+          npm run --silent verify:lean:coverage | tee "$receipts/lean-coverage.json"
+          cp "$RUNNER_TEMP/lean-ci-receipts/summary.json" "$receipts/summary.json"
+          node scripts/ci-public-receipts.cjs lean-formal "$receipts"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: lean-formal
+          path: |
+            ${{ runner.temp }}/ci-receipts/lean-formal.json
+            ${{ runner.temp }}/ci-receipts/summary.json
+          retention-days: 14
+          if-no-files-found: error
+
+  python-controls:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions: { contents: read }
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      JAX_ENABLE_X64: "true"
+      JAX_PLATFORMS: cpu
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: rigid-identity-framework/scripts/paso4b/requirements-ci-public.txt
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "20"
+          package-manager-cache: false
+      - name: Run standard-library checks and F10 guards
+        working-directory: rigid-identity-framework
+        run: |
+          python3 -B scripts/verify-math-regressions.py
+          python3 -B scripts/verify-prose-sync.py
+          python3 -B scripts/verify-lean-coverage.py
+          for program in verify_ruta_a_controls.py verify_closed_loop_hysteresis_controls.py verify_camino_a2.py; do
+            code=0
+            python3 -S -B "scripts/paso4b/$program" > "$RUNNER_TEMP/f10.out" 2> "$RUNNER_TEMP/f10.err" || code=$?
+            test "$code" -eq 2
+            printf 'BLOCKED_PYTHON_ENV\n' | cmp -s - "$RUNNER_TEMP/f10.out"
+            test ! -s "$RUNNER_TEMP/f10.err"
+            cat "$RUNNER_TEMP/f10.out"
+          done
+      - name: Run dataset-independent controls and dataset guards
+        working-directory: rigid-identity-framework
+        run: |
+          receipts="$RUNNER_TEMP/ci-receipts"
+          mkdir -p "$receipts"
+          unset QICN_RUTA_A_DATA_DIR
+          python3 -m venv "$RUNNER_TEMP/qicn-py-venv"
+          venv_python="$RUNNER_TEMP/qicn-py-venv/bin/python"
+          "$venv_python" -m pip install --only-binary=:all: -r scripts/paso4b/requirements-ci-public.txt
+          "$venv_python" -B scripts/paso4b/verify_ruta_a_controls.py --profile public \
+            --output "$RUNNER_TEMP/ruta-a-public" --python-without-deps "$(command -v python3)"
+          expect_data_block() {
+            local code=0
+            "$venv_python" -B scripts/paso4b/verify_ruta_a_controls.py "$@" \
+              > "$RUNNER_TEMP/ruta-guard.out" 2> "$RUNNER_TEMP/ruta-guard.err" || code=$?
+            test "$code" -eq 2
+            printf 'BLOCKED_EXTERNAL_DATA_SHA256\n' | cmp -s - "$RUNNER_TEMP/ruta-guard.out"
+            test ! -s "$RUNNER_TEMP/ruta-guard.err"
+            cat "$RUNNER_TEMP/ruta-guard.out"
+          }
+          expect_data_block --profile full --output "$RUNNER_TEMP/ruta-a-full-neg"
+          expect_data_block --profile public --control sha256 --output "$RUNNER_TEMP/ruta-a-sha256-neg"
+          test ! -e "$RUNNER_TEMP/ruta-a-full-neg"
+          test ! -e "$RUNNER_TEMP/ruta-a-sha256-neg"
+          "$venv_python" -B scripts/paso4b/verify_closed_loop_hysteresis_controls.py --help
+          "$venv_python" -B scripts/paso4b/verify_camino_a2.py --help
+          cp "$RUNNER_TEMP/ruta-a-public/controls-e2e-summary.json" "$receipts/ruta-a-public-input.json"
+          node scripts/ci-public-receipts.cjs python-controls "$receipts"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: python-controls
+          path: ${{ runner.temp }}/ci-receipts/python-controls.json
+          retention-days: 14
+          if-no-files-found: error
+
+  ci-summary:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    needs: [node-canon, lean-formal, python-controls]
+    if: always()
+    permissions: { contents: read }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "20"
+          package-manager-cache: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        continue-on-error: true
+        with:
+          name: node-canon
+          path: ${{ runner.temp }}/ci-receipts
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        continue-on-error: true
+        with:
+          name: lean-formal
+          path: ${{ runner.temp }}/ci-receipts
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        continue-on-error: true
+        with:
+          name: python-controls
+          path: ${{ runner.temp }}/ci-receipts
+      - name: Verify all receipts and summarize expected policy status
+        env:
+          QICN_CI_NEEDS: ${{ toJSON(needs) }}
+        run: node rigid-identity-framework/scripts/ci-public-receipts.cjs summary "$RUNNER_TEMP/ci-receipts"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: ci-science-summary
+          path: ${{ runner.temp }}/ci-receipts/ci-science-summary.json
+          retention-days: 14
+          if-no-files-found: error

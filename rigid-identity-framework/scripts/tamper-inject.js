@@ -147,6 +147,14 @@ function main(args) {
   return 1;
 }
 
-if (require.main === module) process.exitCode = main(process.argv.slice(2));
+if (require.main === module) {
+  try {
+    process.exitCode = main(process.argv.slice(2));
+  } catch (error) {
+    if (error.code !== "ENOENT") throw error;
+    console.error("Verification file not found.");
+    process.exitCode = 1;
+  }
+}
 
 module.exports = { TAMPER_TYPES, createBaselineRun, injectTamper, injectSham, adjudicateInjectedRun, verifyRunFile };

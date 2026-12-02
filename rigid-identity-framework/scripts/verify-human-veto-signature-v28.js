@@ -22,6 +22,7 @@ function canonicalRecordPayload(record) {
 }
 
 function timestampMillis(value) {
+  if (typeof value !== "string") return null;
   const parts = value.match(/^(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2})(?:\.(\d{1,3}))?Z$/);
   if (!parts) return null;
   const canonical = parts[1] + "." + (parts[2] ?? "").padEnd(3, "0") + "Z";
@@ -63,20 +64,33 @@ function readRegistry(registryPath) {
 
 function isReplay(registry, record) {
   return (registry.used_replay_protection_entries ?? []).some((entry) =>
-    entry.report_sha256 === record.report_sha256 && entry.timestamp_token_rfc3161 === record.timestamp_token_rfc3161);
+    isDigest(entry?.report_sha256) && timestampMillis(entry.timestamp_token_rfc3161) !== null
+    && entry.report_sha256 === record.report_sha256 && entry.timestamp_token_rfc3161 === record.timestamp_token_rfc3161);
 }
 
 function verifySignedRecord(record, registryPath = PRODUCTION_REGISTRY, options = {}) {
   const strict = options.strict !== false;
+  let fingerprint;
+  let publicKey;
+  try {
+    if (typeof record?.public_key_pem === "string") {
+      publicKey = crypto.createPublicKey(record.public_key_pem);
+      if (publicKey.asymmetricKeyType === "ed25519") fingerprint = publicKeyFingerprint(record.public_key_pem);
+    }
+  } catch {
+    // An invalid supplied key is a rejected record, not a verifier failure.
+  }
+  if (!fingerprint) return { ok: false, reason: "INVALID_PUBLIC_KEY", trusted: false, key_fingerprint_sha256: null };
   const registry = readRegistry(registryPath);
-  const fingerprint = publicKeyFingerprint(record.public_key_pem);
   const trusted = (registry.trusted_keys ?? []).some((entry) =>
-    entry.status === "active" && entry.reviewer_id === record.reviewer_id
+    entry?.status === "active"
+    && (entry.scope === "human_review" || (options.allowSelfTestScope === true && entry.scope === "self_test_only"))
+    && entry.reviewer_id === record.reviewer_id
     && entry.key_fingerprint_sha256 === fingerprint && entry.public_key_pem === record.public_key_pem);
   const result = (ok, reason) => ({ ok, reason, trusted, key_fingerprint_sha256: fingerprint });
   if (!trusted) return result(false, "UNTRUSTED_PUBLIC_KEY");
   const signature = Buffer.from(record.signature_base64 || "", "base64");
-  if (!crypto.verify(null, canonicalRecordPayload(record), record.public_key_pem, signature)) {
+  if (!crypto.verify(null, canonicalRecordPayload(record), publicKey, signature)) {
     return result(false, "SIGNATURE_INVALID");
   }
 
@@ -96,8 +110,9 @@ function isActiveHumanReviewer(entry) {
   if (!entry || entry.scope !== "human_review" || entry.status !== "active"
       || entry.reviewer_type !== "human" || typeof entry.reviewer_id !== "string"
       || entry.reviewer_id.trim() === "" || !entry.artifact_hashes
-      || typeof entry.artifact_hashes !== "object" || Array.isArray(entry.artifact_hashes)
-      || !Object.values(entry.artifact_hashes).some(isDigest)) return false;
+      || typeof entry.artifact_hashes !== "object" || Array.isArray(entry.artifact_hashes)) return false;
+  const hashes = Object.values(entry.artifact_hashes);
+  if (hashes.length === 0 || !hashes.every(isDigest)) return false;
   try {
     return crypto.createPublicKey(entry.public_key_pem).asymmetricKeyType === "ed25519"
       && publicKeyFingerprint(entry.public_key_pem) === entry.key_fingerprint_sha256;
@@ -149,7 +164,7 @@ function buildSelfTest(dir) {
   const otherReportSha256 = makeArtifact("other.txt", "other report fixture");
   const timestamp = "2026-05-27T00:00:00Z";
   const expected = "signature_verified_with_trusted_registry_key_plus_replay_protection";
-  const test = (record) => verifySignedRecord(record, registryPath, { expectedReportSha256 });
+  const test = (record) => verifySignedRecord(record, registryPath, { expectedReportSha256, allowSelfTestScope: true });
 
   function sign(reviewer, overrides = {}) {
     const record = {
@@ -247,6 +262,14 @@ function main(args) {
   return report.result === "PASS" ? 0 : 1;
 }
 
-if (require.main === module) process.exitCode = main(process.argv.slice(2));
+if (require.main === module) {
+  try {
+    process.exitCode = main(process.argv.slice(2));
+  } catch (error) {
+    if (error.code !== "ENOENT") throw error;
+    console.error("Registry file not found.");
+    process.exitCode = 1;
+  }
+}
 
 module.exports = { verifySignedRecord, publicKeyFingerprint, selfTest, stableJson, validateTimestampToken, validateReportBinding, checkGovernance };

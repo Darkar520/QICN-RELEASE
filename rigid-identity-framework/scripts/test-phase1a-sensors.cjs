@@ -74,7 +74,15 @@ function nonclaims() {
     ["yet_adversative", 1, "The framework does not claim sentience, yet the system exhibits phenomenal consciousness."],
     ["passive", 1, "Phenomenal consciousness was demonstrated."],
     ["evidence", 1, "The model provides evidence of moral status."],
-    ["equivalence", 1, "The system demonstrates human equivalence."]
+    ["equivalence", 1, "The system demonstrates human equivalence."],
+    ["polish_experience", 1, "The architecture experiences phenomenal consciousness."],
+    ["polish_feel", 1, "The agent felt qualia."],
+    ["polish_become", 1, "It became phenomenally conscious."],
+    ["polish_creating", 1, "The model is creating undeniable phenomenal consciousness."],
+    ["polish_generates", 1, "El sistema genera indiscutible conciencia fenomenal."],
+    ["polish_coordinated", 1, "The system achieves stability and phenomenal consciousness."],
+    ["polish_passive_adverb", 1, "Phenomenal consciousness was experimentally demonstrated."],
+    ["polish_passive_perfect", 1, "Phenomenal consciousness has finally been proven."]
   ];
   const file = path.join(dir, "claims.md");
   for (const [name, status, source] of cases) {
@@ -82,6 +90,17 @@ function nonclaims() {
     const data = node("lint-nonclaims.js", ["--file=" + file], status, name);
     assert.match(status ? data.stderr : data.stdout, status ? /Non-claim lint: [1-9]\d* violation/ : /Non-claim lint: 0 violations\./);
     record("F3/" + name, status, (status ? data.stderr : data.stdout).trimEnd().split(/\r?\n/).at(-1));
+  }
+  const missing = path.join(dir, "absent-input.json");
+  for (const [script, flag, message] of [
+    ["lint-nonclaims.js", "--file=", "Input file not found."],
+    ["tamper-inject.js", "--verify=", "Verification file not found."],
+    ["verify-human-veto-signature-v28.js", "--registry=", "Registry file not found."]
+  ]) {
+    const result = node(script, [flag + missing], 1, script + " clean ENOENT");
+    assert.equal(result.stdout, "");
+    assert.equal(result.stderr.trim(), message);
+    record(script + "/missing_input", 1, message);
   }
 }
 
@@ -172,8 +191,8 @@ function signatures() {
   assert.equal(node(script, [], 2, "safe default").stdout, explicit.stdout);
   record("F6/governance", 2, JSON.parse(explicit.stdout).verdict);
 
-  const { publicKey } = crypto.generateKeyPairSync("ed25519");
-  const { publicKeyFingerprint } = require("./verify-human-veto-signature-v28");
+  const { publicKey, privateKey } = crypto.generateKeyPairSync("ed25519");
+  const { publicKeyFingerprint, stableJson, verifySignedRecord } = require("./verify-human-veto-signature-v28");
   const pem = publicKey.export({ type: "spki", format: "pem" });
   const reviewer = {
     reviewer_id: "synthetic-governance-fixture", reviewer_type: "human", status: "active", scope: "human_review",
@@ -182,11 +201,37 @@ function signatures() {
   };
   const registry = path.join(dir, "governance-fixture.json");
   fs.writeFileSync(registry, JSON.stringify({ trusted_keys: [reviewer, { ...reviewer, scope: "self_test_only" },
-    { ...reviewer, status: "revoked" }, { ...reviewer, artifact_hashes: {} }] }));
+    { ...reviewer, status: "revoked" }, { ...reviewer, artifact_hashes: {} },
+    { ...reviewer, artifact_hashes: { good: reviewer.artifact_hashes.fixture, bad: "invalid" } }] }));
   const eligible = JSON.parse(node(script, ["--check-governance", "--registry=" + registry], 0, "eligible metadata fixture").stdout);
   assert.equal(eligible.registered_human_reviewers, 1);
   assert.equal(eligible.human_review_signed, false);
   record("F6/governance_fixture", 0, eligible.verdict);
+  record("F6/mixed_artifact_hashes", 0, "excluded_from_eligible_count");
+
+  const reportSha = reviewer.artifact_hashes.fixture;
+  const timestamp = "2026-05-27T00:00:00Z";
+  const signed = { reviewer_id: reviewer.reviewer_id, public_key_pem: pem, report_sha256: reportSha,
+    signed_at: timestamp, timestamp_token_rfc3161: timestamp };
+  signed.signature_base64 = crypto.sign(null, Buffer.from(stableJson(signed)), privateKey).toString("base64");
+  const options = { expectedReportSha256: reportSha };
+  fs.writeFileSync(registry, JSON.stringify({ trusted_keys: [{ ...reviewer, scope: "self_test_only" }] }));
+  assert.equal(verifySignedRecord(signed, registry, options).reason, "UNTRUSTED_PUBLIC_KEY");
+  record("F6/default_self_test_scope", 0, "UNTRUSTED_PUBLIC_KEY");
+  for (const invalid of [undefined, 5, "malformed PEM"]) {
+    assert.deepEqual(verifySignedRecord({ ...signed, public_key_pem: invalid }, registry, options),
+      { ok: false, reason: "INVALID_PUBLIC_KEY", trusted: false, key_fingerprint_sha256: null });
+  }
+  record("F6/invalid_public_key", 0, "INVALID_PUBLIC_KEY");
+
+  const replaySet = [null, { report_sha256: "invalid", timestamp_token_rfc3161: timestamp },
+    { report_sha256: reportSha, timestamp_token_rfc3161: 42 }];
+  fs.writeFileSync(registry, JSON.stringify({ trusted_keys: [reviewer], used_replay_protection_entries: replaySet }));
+  assert.equal(verifySignedRecord(signed, registry, options).ok, true);
+  replaySet.push({ report_sha256: reportSha, timestamp_token_rfc3161: timestamp });
+  fs.writeFileSync(registry, JSON.stringify({ trusted_keys: [reviewer], used_replay_protection_entries: replaySet }));
+  assert.equal(verifySignedRecord(signed, registry, options).reason, "REPLAY_DETECTED");
+  record("F6/replay_shape", 0, "REPLAY_DETECTED");
 }
 
 function pythonWithoutDeps() {
@@ -212,6 +257,11 @@ function pythonWithoutDeps() {
     assert.equal(incompatible.stdout, "");
     assert.match(incompatible.stderr, /ImportError: internal import fixture/);
     record("F10/" + name + "/internal_import_error", 1, "ImportError");
+    fs.writeFileSync(stub, "raise ModuleNotFoundError(name='jaxlib.submodule')\n");
+    const nested = run(basePython, ["-S", "-B", stubScript], 2, name + " nested external dependency");
+    assert.match(nested.stdout, /^BLOCKED_PYTHON_ENV\r?\n$/);
+    assert.equal(nested.stderr, "");
+    record("F10/" + name + "/missing_external_submodule", 2, "BLOCKED_PYTHON_ENV");
   }
 }
 
@@ -233,7 +283,7 @@ function liveJax() {
       return '"' + arg + '"';
     }).join(" ");
     const result = run("powershell.exe", ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", wrapper,
-      "-Owner", "codex", "-WorkDir", PY_DIR, "-Command", command], 0, name, PY_DIR);
+      "-Owner", process.env.QICN_PHASE1A_OWNER || "phase1a-sensors", "-WorkDir", PY_DIR, "-Command", command], 0, name, PY_DIR);
     assert.match(result.stderr, /^VERDICT: ACQUIRED\b/m);
     assert.match(result.stderr, /^VERDICT: RELEASED\b/m);
     return result.stdout;

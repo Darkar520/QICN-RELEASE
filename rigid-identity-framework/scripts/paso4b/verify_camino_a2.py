@@ -21,7 +21,7 @@ try:
     from run_retrospective_memory_rival_4a import file_sha, metric, write_json
     from trained_closed_loop_rivals import BUDGET, Blocked, Plant, require
 except ModuleNotFoundError as error:
-    if __name__ != "__main__" or error.name not in {"jax", "numpy", "scipy"}:
+    if __name__ != "__main__" or (error.name or "").split(".")[0] not in {"jax", "jaxlib", "numpy", "scipy"}:
         raise
     print("BLOCKED_PYTHON_ENV")
     raise SystemExit(2) from None

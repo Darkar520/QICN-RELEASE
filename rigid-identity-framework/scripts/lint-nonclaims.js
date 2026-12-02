@@ -24,15 +24,19 @@ const NEGATED_CLAIM = /\b(?:does|do|did|will|would|can|could|may|might|must|shou
 const NEGATED_INFERENCE = /\b(?:(?:not|never|cannot)\s+(?:(?:by itself|automatically|alone)\s+)?(?:claim|assert|prove|demonstrate|establish|imply|show|provide|certify|mean|report|execute)|(?:makes?\s+)?no\s+(?:claim|proof|evidence|inference))\b/iu;
 const OPEN_QUESTION = /\bwhether\b|\bremains? open\b/iu;
 const PROHIBITED_EXAMPLE = /\b(?:added\s+)?prohibited claim\s*:/iu;
-const CLAIM = /\b(?:yield(?:s|ed)?|exhibit(?:s|ed)?|achiev(?:e|es|ed)|attain(?:s|ed)?|establish(?:es|ed)?|prov(?:e|es|ed)|demonstrat(?:e|es|ed)|certif(?:y|ies|ied)|confirm(?:s|ed)?|possess(?:es|ed)?|provid(?:e|es|ed)|show(?:s|ed|n)?|instantiat(?:e|es|ed)|acquir(?:e|es|ed)|produc(?:e|es|ed)|has|have|had|is|are|was|were|demuestra|alcanza|exhibe|posee|certifica|produce|es|son)\b/giu;
+const CLAIM = /\b(?:yield(?:s|ed|ing)?|exhibit(?:s|ed|ing)?|achiev(?:e|es|ed|ing)|attain(?:s|ed|ing)?|establish(?:es|ed|ing)?|prov(?:e|es|ed|ing)|demonstrat(?:e|es|ed|ing)|certif(?:y|ies|ied|ying)|confirm(?:s|ed|ing)?|possess(?:es|ed|ing)?|provid(?:e|es|ed|ing)|show(?:s|ed|n|ing)?|instantiat(?:e|es|ed|ing)|acquir(?:e|es|ed|ing)|produc(?:e|es|ed|ing)|experienc(?:e|es|ed|ing)|feel(?:s|ing)?|felt|becom(?:e|es|ing)|became|generat(?:e|es|ed|ing)|creat(?:e|es|ed|ing)|has|have|had|is|are|was|were|demuestra|alcanza|exhibe|posee|certifica|produce|experimenta|siente|genera|crea|es|son)\b/giu;
 const COMPLEMENT = /^(?:(?:a|an|the|its|a real|full|true|genuine|actual|human|phenomenal|positive|strong|weak|independent|scientific|validated|external|observable|intrinsic|literal|definitive|verified|evidenced|new|simulated|finally|indeed|already|clearly|actually|truly|genuinely|real|la|el|una|un|esta|su|evidence (?:of|for)|proof of|certificate of)\s+)*$/iu;
-const PASSIVE = /^\s+(?:is|are|was|were|has been|have been)\s+(?:now\s+)?(?:achieved|attained|established|proven|proved|demonstrated|certified|confirmed|instantiated|acquired)\b/iu;
+const MODIFIER = /\p{L}+(?:able|ible|ive|iva|ous|ic|ica|ly|mente)/u;
+const QUALIFIERS = new RegExp(`^(?:[\\p{L}-]+\\s+){0,2}(?:${MODIFIER.source}\\s+){1,2}$`, "iu");
+const COORDINATED_OBJECT = /^(?:[\p{L}-]+\s+){1,3}(?:and|y)\s+/iu;
+const DIRECT_ACTION = /^(?:achiev|attain|establish|pro[vdu]|exhibit|yield|certif|possess|experienc|feel|felt|becom|became|generat|creat|alcanza|exhibe|posee|experimenta|siente|genera|crea)/iu;
+const PASSIVE = /^\s+(?:(?:is|are|was|were)\s+|(?:has|have)\s+(?:(?:\p{L}+ly|now)\s+){0,2}been\s+)(?:(?:\p{L}+ly|now)\s+){0,2}(?:achieved|attained|established|proven|proved|demonstrated|certified|confirmed|instantiated|acquired)\b/iu;
 const OPERATIONAL = /\boperational[\s-]+(?:class[\s-]+of[\s-]+)?consciousness\b|\bqualia[\s-]+operacion(?:ales|al)\b|\boperational[\s-]+qualia\b|\bconciencia[\s-]+operacional\b/giu;
 const EXAMPLE_MARKER = /\b(?:example of prohibited wording|prohibited example|verbatim quotation|negative control|fixture input|quoted excerpt)\b/iu;
 const STRUCTURAL_LINE = /^\s*(?:[|#]|[-*+]\s|\d+[.)]\s|\x60{3}|~{3}|\\(?:item|begin|end|(?:sub)*section)\b)/u;
 const MARKED_LIST = /^(?:#{1,6}\s+(?:Public claims prohibited|Prohibited claims)|(?:QICN|This (?:model|system)|We) (?:does|do) not (?:claim|assert) that:)$/iu;
 const MARKED_FENCE = /^(?:Prohibited without further evidence|Verbatim prohibited examples):$/iu;
-const TEX_MARKED_LIST = /^(?:(?:Conversely, )?statements of the following family are strictly prohibited|The following claim families remain strictly prohibited[^:]*):$/iu;
+const TEX_MARKED_LIST = /^(?:(?:Conversely, )?statements of the following family are strictly prohibited|The following claim families remain strictly prohibited[^:]*|(?:Several|The following) stronger sentences remain unavailable):$/iu;
 const TEX_LIST_START = /^\\begin\{(?:itemize|enumerate)\}/u;
 const LIST_ITEM = /^\s*(?:[-*+]\s|\d+[.)]\s|\\item\b)/u;
 const FENCE = /^\s*(?:\x60{3,}|~{3,})/u;
@@ -94,6 +98,10 @@ function classification(clause, match, line, column) {
     if (NEGATED_CLAIM.test(preamble) || NEGATION.test(tail) && /\b(?:claim|evidence|proof|ascribe|infer|assert|certify)\b/iu.test(tail)) return "negated_claim";
     if (/^(?:no|not|never|neither|nor|without)\b/iu.test(tail)) return "negated_claim";
     if (COMPLEMENT.test(tail)) return "assertion";
+    if (DIRECT_ACTION.test(cue[0])) {
+      const object = tail.replace(COORDINATED_OBJECT, "");
+      if (QUALIFIERS.test(object) || (object !== tail && COMPLEMENT.test(object))) return "assertion";
+    }
   }
   if (PASSIVE.test(after)) return "assertion";
   if (NEGATION.test(before + after)) return "boundary_or_mention";
@@ -213,6 +221,14 @@ function run(args = process.argv.slice(2)) {
   return 0;
 }
 
-if (require.main === module) process.exitCode = run();
+if (require.main === module) {
+  try {
+    process.exitCode = run();
+  } catch (error) {
+    if (error.code !== "ENOENT") throw error;
+    console.error("Input file not found.");
+    process.exitCode = 1;
+  }
+}
 
 module.exports = { run, scanFile, scanText };

@@ -14,7 +14,7 @@ try:
     import numpy as np
     from closed_loop_stop_models import Blocked, FLAGS, PREFIX
 except ModuleNotFoundError as error:
-    if __name__ != "__main__" or error.name not in {"jax", "numpy", "scipy"}:
+    if __name__ != "__main__" or (error.name or "").split(".")[0] not in {"jax", "jaxlib", "numpy", "scipy"}:
         raise
     print("BLOCKED_PYTHON_ENV")
     raise SystemExit(2) from None

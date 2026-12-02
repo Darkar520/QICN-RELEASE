@@ -1643,6 +1643,79 @@ def idPresentationTarget : Set AsymIdHist :=
 def idPresentationJump : Set AsymIdHist :=
   { p : AsymIdHist | p.r1 = wrapCircle (p.r0.val + 1 / 4) ∧ p.z ∈ hilbBox }
 
+private theorem asymIdHist_dist_eq (p q : AsymIdHist) :
+    dist p q = asymIdHistDist p q := rfl
+
+private theorem idPresentationGapLower (p : AsymIdHist) (hp : p ∈ idPresentationTarget)
+    (q : AsymIdHist) (hq : q ∈ idPresentationJump) : (1 / 16 : ℝ) ≤ dist p q := by
+  have hM0 : circleDist p.r0.val q.r0.val ≤ asymIdHistDist p q := le_max_left _ _
+  have hM1 : (1 / 3 : ℝ) * circleDist p.r1.val q.r1.val ≤ asymIdHistDist p q :=
+    (le_max_left _ _).trans (le_max_right _ _)
+  rw [hp.1, hq.1, wrapCircle_val, circleDist_frac_right] at hM1
+  have htri : circleDist q.r0.val (q.r0.val + 1 / 4) ≤
+      circleDist q.r0.val p.r0.val + circleDist p.r0.val (q.r0.val + 1 / 4) :=
+    circleDist_triangle _ _ _
+  have hqtr : circleDist q.r0.val (q.r0.val + 1 / 4) = 1 / 4 := by
+    rw [circleDist_eq_abs_of_le_half (by norm_num)]
+    norm_num
+  rw [hqtr, circleDist_symm q.r0.val p.r0.val] at htri
+  rw [asymIdHist_dist_eq]
+  linarith
+
+private theorem idPresentationGapFromTarget (p : AsymIdHist) (hp : p ∈ idPresentationTarget) :
+    ∃ q ∈ idPresentationJump, dist p q ≤ 1 / 16 := by
+  let θ' := wrapCircle (p.r0.val - 1 / 16)
+  let q : AsymIdHist := ⟨θ', wrapCircle (θ'.val + 1 / 4), p.b, p.z⟩
+  refine ⟨q, ⟨rfl, hp.2⟩, ?_⟩
+  rw [asymIdHist_dist_eq]
+  unfold asymIdHistDist
+  have h0 : dist p.r0 q.r0 = 1 / 16 := by
+    rw [circlePt_dist_eq]
+    dsimp [q, θ']
+    rw [wrapCircle_val, circleDist_frac_right, circleDist_eq_abs_of_le_half (by norm_num)]
+    norm_num
+  have h1 : (1 / 3 : ℝ) * dist p.r1 q.r1 = 1 / 16 := by
+    rw [circlePt_dist_eq, hp.1]
+    dsimp [q, θ']
+    rw [wrapCircle_val, circleDist_frac_right, wrapCircle_val]
+    have hsh : circleDist p.r0.val (frac (p.r0.val - 1 / 16) + 1 / 4) =
+        circleDist p.r0.val (p.r0.val - 1 / 16 + 1 / 4) := by
+      unfold circleDist frac
+      have hsub : p.r0.val - (p.r0.val - 1 / 16 - (Int.floor (p.r0.val - 1 / 16) : ℝ) + 1 / 4) =
+          (p.r0.val - (p.r0.val - 1 / 16 + 1 / 4)) + (Int.floor (p.r0.val - 1 / 16) : ℝ) := by
+        ring
+      rw [hsub, Int.floor_add_intCast]; push_cast; ring_nf
+    have hsub1 : p.r0.val - (p.r0.val - 1 / 16 + 1 / 4) = -(3 / 16 : ℝ) := by ring
+    rw [hsh, circleDist_eq_abs_of_le_half (by rw [hsub1]; norm_num), hsub1]
+    norm_num
+  have hb : dist p.b q.b = 0 := dist_self _
+  have hz : ‖p.z - q.z‖ = 0 := by simp [q]
+  rw [h0, h1, hb, hz]
+  norm_num
+
+private theorem idPresentationGapFromJump (q : AsymIdHist) (hq : q ∈ idPresentationJump) :
+    ∃ p ∈ idPresentationTarget, dist q p ≤ 1 / 16 := by
+  let θ := wrapCircle (q.r0.val + 1 / 16)
+  let p : AsymIdHist := ⟨θ, θ, q.b, q.z⟩
+  refine ⟨p, ⟨rfl, hq.2⟩, ?_⟩
+  rw [asymIdHist_dist_eq]
+  unfold asymIdHistDist
+  have h0 : dist q.r0 p.r0 = 1 / 16 := by
+    rw [circlePt_dist_eq]
+    dsimp [p, θ]
+    rw [wrapCircle_val, circleDist_frac_right, circleDist_eq_abs_of_le_half (by norm_num)]
+    norm_num
+  have h1 : (1 / 3 : ℝ) * dist q.r1 p.r1 = 1 / 16 := by
+    rw [circlePt_dist_eq, hq.1]
+    dsimp [p, θ]
+    rw [wrapCircle_val, wrapCircle_val, circleDist_frac_left, circleDist_frac_right,
+      circleDist_eq_abs_of_le_half (by norm_num)]
+    norm_num
+  have hb : dist q.b p.b = 0 := dist_self _
+  have hz : ‖q.z - p.z‖ = 0 := by simp [p]
+  rw [h0, h1, hb, hz]
+  norm_num
+
 /-- Exact Mathlib Hausdorff distance `1/16` between the two angular identity presentations
 `I_0` and `I_{1/4}` with weight `β = 1/3`. -/
 theorem hausdorffDist_idPresentations :
@@ -1651,70 +1724,8 @@ theorem hausdorffDist_idPresentations :
     ⟨⟨circleZero, circleZero, tapeZero, 0⟩, rfl, hilbBox_zero_mem⟩
   have hQne : idPresentationJump.Nonempty :=
     ⟨⟨circleZero, wrapCircle (circleZero.val + 1 / 4), tapeZero, 0⟩, rfl, hilbBox_zero_mem⟩
-  refine hausdorffDist_eq_of_uniform_gap (by norm_num) hPne hQne ?_ ?_ ?_
-  · intro p hp q hq
-    have hM0 : circleDist p.r0.val q.r0.val ≤ dist p q := le_max_left _ _
-    have hM1 : (1 / 3 : ℝ) * circleDist p.r1.val q.r1.val ≤ dist p q :=
-      (le_max_left _ _).trans (le_max_right _ _)
-    rw [hp.1, hq.1, wrapCircle_val, circleDist_frac_right] at hM1
-    have htri : circleDist q.r0.val (q.r0.val + 1 / 4) ≤
-        circleDist q.r0.val p.r0.val + circleDist p.r0.val (q.r0.val + 1 / 4) :=
-      circleDist_triangle _ _ _
-    have hqtr : circleDist q.r0.val (q.r0.val + 1 / 4) = 1 / 4 := by
-      rw [circleDist_eq_abs_of_le_half (by norm_num)]
-      norm_num
-    rw [hqtr, circleDist_symm q.r0.val p.r0.val] at htri
-    linarith
-  · intro p hp
-    let θ' := wrapCircle (p.r0.val - 1 / 16)
-    let q : AsymIdHist := ⟨θ', wrapCircle (θ'.val + 1 / 4), p.b, p.z⟩
-    refine ⟨q, ⟨rfl, hp.2⟩, ?_⟩
-    show asymIdHistDist p q ≤ 1 / 16
-    unfold asymIdHistDist
-    have h0 : dist p.r0 q.r0 = 1 / 16 := by
-      rw [circlePt_dist_eq]
-      dsimp [q, θ']
-      rw [wrapCircle_val, circleDist_frac_right, circleDist_eq_abs_of_le_half (by norm_num)]
-      norm_num
-    have h1 : (1 / 3 : ℝ) * dist p.r1 q.r1 = 1 / 16 := by
-      rw [circlePt_dist_eq, hp.1]
-      dsimp [q, θ']
-      rw [wrapCircle_val, circleDist_frac_right, wrapCircle_val]
-      have hsh : circleDist p.r0.val (frac (p.r0.val - 1 / 16) + 1 / 4) =
-          circleDist p.r0.val (p.r0.val - 1 / 16 + 1 / 4) := by
-        unfold circleDist frac
-        have hsub : p.r0.val - (p.r0.val - 1 / 16 - (Int.floor (p.r0.val - 1 / 16) : ℝ) + 1 / 4) =
-            (p.r0.val - (p.r0.val - 1 / 16 + 1 / 4)) + (Int.floor (p.r0.val - 1 / 16) : ℝ) := by
-          ring
-        rw [hsub, Int.floor_add_intCast]; push_cast; ring_nf
-      have hsub1 : p.r0.val - (p.r0.val - 1 / 16 + 1 / 4) = -(3 / 16 : ℝ) := by ring
-      rw [hsh, circleDist_eq_abs_of_le_half (by rw [hsub1]; norm_num), hsub1]
-      norm_num
-    have hb : dist p.b q.b = 0 := dist_self _
-    have hz : ‖p.z - q.z‖ = 0 := by simp [q]
-    rw [h0, h1, hb, hz]
-    norm_num
-  · intro q hq
-    let θ := wrapCircle (q.r0.val + 1 / 16)
-    let p : AsymIdHist := ⟨θ, θ, q.b, q.z⟩
-    refine ⟨p, ⟨rfl, hq.2⟩, ?_⟩
-    show asymIdHistDist q p ≤ 1 / 16
-    unfold asymIdHistDist
-    have h0 : dist q.r0 p.r0 = 1 / 16 := by
-      rw [circlePt_dist_eq]
-      dsimp [p, θ]
-      rw [wrapCircle_val, circleDist_frac_right, circleDist_eq_abs_of_le_half (by norm_num)]
-      norm_num
-    have h1 : (1 / 3 : ℝ) * dist q.r1 p.r1 = 1 / 16 := by
-      rw [circlePt_dist_eq, hq.1]
-      dsimp [p, θ]
-      rw [wrapCircle_val, wrapCircle_val, circleDist_frac_left, circleDist_frac_right,
-        circleDist_eq_abs_of_le_half (by norm_num)]
-      norm_num
-    have hb : dist q.b p.b = 0 := dist_self _
-    have hz : ‖q.z - p.z‖ = 0 := by simp [p]
-    rw [h0, h1, hb, hz]
-    norm_num
+  exact hausdorffDist_eq_of_uniform_gap (by norm_num) hPne hQne
+    idPresentationGapLower idPresentationGapFromTarget idPresentationGapFromJump
 
 /-- P2 (`I_ri`) on the asymmetric epoch plant with exact rigidity gap `1 / 16`. -/
 theorem asymEpoch_satisfies_iri :

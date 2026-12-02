@@ -116,7 +116,7 @@ function conservation(dir) {
   const local = JSON.parse(node(CONSERVATION_SCRIPT, [], 0));
   assert.equal(local.verdict, "POSTMERGE_CONSERVATION_PASS");
   assert.equal(local.ancestry, "VERIFIED_ANCESTORS");
-  assert.deepEqual([local.tracked_immutable, local.authorized_upgrades], [429, 4]);
+  assert.deepEqual([local.tracked_immutable, local.authorized_upgrades], [428, 5]);
   assert.equal(local.exact_disk_matches + local.lf_normalized_matches, 433);
   const inventory = readJson(path.join(REPO, INVENTORY)).files;
   const generated = Object.keys(inventory).filter((file) => file.includes("/monolithic/build/sections/"));
@@ -124,7 +124,7 @@ function conservation(dir) {
   assert.equal(local.untracked_monolithic_verified, verified);
   assert.equal(local.untracked_monolithic_not_present, 12 - verified);
   record("live_conservation", 0, local.verdict, {
-    ancestry: local.ancestry, tracked_immutable: 429, authorized_upgrades: 4,
+    ancestry: local.ancestry, tracked_immutable: 428, authorized_upgrades: 5,
     exact_disk_matches: local.exact_disk_matches, lf_normalized_matches: local.lf_normalized_matches,
     untracked_monolithic_verified: verified, untracked_monolithic_not_present: 12 - verified
   });
@@ -142,7 +142,7 @@ function conservation(dir) {
   assert.equal(detached.verdict, "POSTMERGE_CONSERVATION_PASS");
   assert.equal(detached.ancestry, "DETACHED_ARCHIVE_HASHES_ONLY");
   assert.deepEqual([detached.tracked_immutable, detached.authorized_upgrades, detached.untracked_monolithic_verified,
-    detached.untracked_monolithic_not_present], [429, 4, 0, 12]);
+    detached.untracked_monolithic_not_present], [428, 5, 0, 12]);
   assert.ok(detached.generated_sections.every((entry) => entry.status === "GENERATED_ARTIFACT_NOT_TRACKED"));
   assert.equal(detached.exact_disk_matches + detached.lf_normalized_matches, 433);
   assert.ok(detached.lf_normalized_matches > 0);

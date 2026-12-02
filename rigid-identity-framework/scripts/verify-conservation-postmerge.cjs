@@ -73,8 +73,8 @@ function evaluate(root, allowDetachedArchive) {
   const tracked = files.filter((file) => !GENERATED.test(file));
   const upgrades = tracked.filter((file) => Object.hasOwn(UPGRADE_PINS, file));
   const immutable = tracked.filter((file) => !Object.hasOwn(UPGRADE_PINS, file));
-  if (files.length !== 445 || generated.length !== 12 || upgrades.length !== 4 || immutable.length !== 429
-      || Object.keys(UPGRADE_PINS).length !== 4
+  if (files.length !== 445 || generated.length !== 12 || upgrades.length !== 5 || immutable.length !== 428
+      || Object.keys(UPGRADE_PINS).length !== 5
       || !files.every((file) => !path.isAbsolute(file) && !file.includes("\\") && !file.split("/").includes("..")
         && DIGEST.test(inventory.files[file]))) {
     throw new Error("Historical inventory layout mismatch.");

@@ -71,6 +71,8 @@ Todos los comandos desde la raíz del subproyecto:
 npm run verify:release                # Perfil Node y regresión legacy aislada
 npm run verify:science                # Perfiles disponibles y regresión en JSON
 npm run verify:profile:node           # Validadores, sensores, conservación y gobernanza
+npm run verify:profile:lean           # Elaboración y auditoría de axiomas
+npm run test:phase1c                   # Recibos incrementales y clasificación de fallos
 npm run verify:legacy-regression      # v35 aislado y tupla exacta de v31
 npm run verify:policy:strict          # Política cerrada con salida 2 ante bloqueo
 npm run verify:conservation:postmerge # Inventario de Ruta A y ancestros
@@ -79,9 +81,15 @@ npm run build:monolithic   # Ensamblado del volumen monolítico
 npm run compile:monolithic # Ensamblado + compilación PDF
 ```
 
-`verify:release` funciona con Node 20 y conserva los informes históricos del checkout. En una copia de fuentes sin Git, `verify:conservation:postmerge -- --allow-detached-archive` comprueba los hashes y registra que la relación de ancestros queda fuera de esa comprobación. La compilación Lean queda diferida en esta fase.
+`verify:release` funciona con Node 20 y conserva los informes históricos del checkout. En una copia de fuentes sin Git, `verify:conservation:postmerge -- --allow-detached-archive` comprueba los hashes y registra que la relación de ancestros queda fuera de esa comprobación.
 
 `verify:science` sin `--strict-policy` devuelve código `0` si pasan sus verificaciones, incluso con `policy.verdict: "BLOCKED_POLICY"`. El perfil `--profiles=node` omite `legacy_regression`. Para la verificación de publicación completa, usa `verify:release`. La opción `--strict-policy --v31-report=<archivo>` evalúa el informe suministrado sin autenticar una ejecución de v35.
+
+`verify:profile:lean` usa Lean 4.31.0 y verifica la revisión de Mathlib fijada en `lean/lake-manifest.json`. En ejecución nativa, resuelve `lean` y `lake` desde `PATH` o mediante `QICN_LEAN_EXE` y `QICN_LAKE_EXE`. En Windows se ejecuta mediante `qicn-lean.ps1`. El perfil usa WSL2 por defecto bajo el candado. Las dos variables de ejecutables seleccionan el modo nativo cuando se definen juntas. Si el agregador encuentra Lean en Windows fuera del candado, informa `NOT_RUN` con `LEAN_WRAPPER_REQUIRED`.
+
+`verify-lean.py` comprueba las huellas SHA-256 de los archivos de la copia de trabajo y compila `QICNLean` y `QICNLeanV2` con Lake. `--kernel-only` elabora y audita los módulos en serie. `--libraries=QICNLeanV2` selecciona una biblioteca. En modo serial, `--profile-module <nombre>` vuelve a elaborar ese módulo con el perfilador de Lean. `--resume --receipt-dir <directorio-externo>` activa la elaboración serial incremental. Los recibos se invalidan al cambiar la fuente, las opciones, las dependencias o el objeto compilado. Cada ejecución sin `--resume` parte de una copia limpia. Si se omite el directorio de recibos, el auditor usa una carpeta temporal y la elimina al salir.
+
+En el perfil npm se pasan `--lean-kernel-only`, `--lean-resume` y `--lean-receipt-dir=<directorio-externo>` después de `--`. `test:phase1c` usa un proyecto de dos módulos para comprobar en Lean la invalidación transitiva y el rechazo de una prueba inválida. También comprueba por separado la clasificación de abortos en subprocesos controlados.
 
 Para compilar un paper individual, compilar su `main.tex` in situ con
 pdflatex+biber+pdflatex (los papers usan `../../release/references.bib` por ruta

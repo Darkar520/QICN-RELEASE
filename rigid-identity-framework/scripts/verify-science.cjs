@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 "use strict";
 
+const fs = require("node:fs");
 const path = require("node:path");
 const { FRAMEWORK, BOUNDARY, run, npmRun, processSummary, withFrameworkSnapshot, parseFlags } = require("./lib/phase1b-runtime.cjs");
 const { legacyRegression, evaluateStrictPolicy, readGovernance } = require("./verify-policy-and-regression.cjs");
@@ -84,14 +85,72 @@ function runPythonProfile() {
   });
 }
 
+
+function resolveNativeExecutable(name, override) {
+  const command = override || name;
+  const candidates = path.isAbsolute(command) || /[\\/]/u.test(command)
+    ? [path.resolve(command)]
+    : (process.env.PATH || "").split(path.delimiter).filter(Boolean).map((dir) => path.join(dir, command));
+  for (const stem of candidates) {
+    const names = process.platform === "win32" && !path.extname(stem) ? [stem + ".exe", stem] : [stem];
+    for (const candidate of names) {
+      try {
+        if (!fs.statSync(candidate).isFile()) continue;
+        fs.accessSync(candidate, fs.constants.X_OK);
+        return candidate;
+      } catch {
+        // Continue through PATH if an executable is absent or inaccessible.
+      }
+    }
+  }
+  return null;
+}
+
+function runLeanProfile(options) {
+  const inherited = pythonEnvironment();
+  const wsl = process.platform === "win32" && inherited.QICN_V2_WSL_LEAN_DIR && inherited.QICN_V2_LAKE;
+  const nativeRequested = inherited.QICN_LEAN_EXE && inherited.QICN_LAKE_EXE;
+  if (!wsl || nativeRequested) {
+    const lean = resolveNativeExecutable("lean", inherited.QICN_LEAN_EXE);
+    const lake = resolveNativeExecutable("lake", inherited.QICN_LAKE_EXE);
+    if (!lean || !lake) return { status: "NOT_RUN", reason: "LEAN_TOOLCHAIN_UNAVAILABLE" };
+    if (process.platform === "win32" && !wsl) {
+      return { status: "NOT_RUN", reason: "LEAN_WRAPPER_REQUIRED" };
+    }
+    inherited.QICN_LEAN_EXE = lean;
+    inherited.QICN_LAKE_EXE = lake;
+  }
+  const python = process.env.QICN_PHASE1A_BASE_PYTHON || (process.platform === "win32" ? "python" : "python3");
+  const command = ["-B", "scripts/verify-lean.py"];
+  if (options["lean-kernel-only"]) command.push("--kernel-only");
+  if (options["lean-resume"]) command.push("--resume");
+  if (options["lean-receipt-dir"]) command.push("--receipt-dir", options["lean-receipt-dir"]);
+  const child = run(python, command, FRAMEWORK, inherited);
+  try {
+    const result = JSON.parse(child.stdout);
+    return { ...result, status: child.status === 0 && result.verdict === "PASS" ? "PASS" : "FAIL", exit: child.status };
+  } catch {
+    return { status: "FAIL", reason: "LEAN_AUDITOR_REPORT_INVALID", ...processSummary(child) };
+  }
+}
+
+
 function main(argv) {
   let report;
   try {
     const options = parseFlags(argv, { profiles: "value", "require-all": "switch",
-      "strict-policy": "switch", "allow-detached-archive": "switch" });
+      "strict-policy": "switch", "allow-detached-archive": "switch",
+      "lean-kernel-only": "switch", "lean-resume": "switch", "lean-receipt-dir": "value" });
     const selected = options.profiles === undefined ? PROFILE_NAMES : options.profiles.split(",");
     if (!selected.every((profile) => PROFILE_NAMES.includes(profile)) || new Set(selected).size !== selected.length) {
       throw new Error("Select a unique comma-separated list from node, python, lean.");
+    }
+    const leanOptions = ["lean-kernel-only", "lean-resume", "lean-receipt-dir"];
+    if (!selected.includes("lean") && leanOptions.some((name) => Object.hasOwn(options, name))) {
+      throw new Error("Lean options require the lean profile.");
+    }
+    if (options["lean-resume"] && !options["lean-receipt-dir"]) {
+      throw new Error("--lean-resume requires --lean-receipt-dir.");
     }
     const allowArchive = options["allow-detached-archive"] || process.env.QICN_CONTAINER_REPLICATION === "true";
     const profiles = {};
@@ -99,7 +158,7 @@ function main(argv) {
       try {
         if (profile === "node") profiles.node = runNodeProfile(allowArchive);
         if (profile === "python") profiles.python = runPythonProfile();
-        if (profile === "lean") profiles.lean = { status: "NOT_RUN", reason: "LEAN_TOOLCHAIN_UNAVAILABLE_OR_DEFERRED_TO_PHASE_1C" };
+        if (profile === "lean") profiles.lean = runLeanProfile(options);
       } catch (error) {
         profiles[profile] = { status: "FAIL", error: error.code ?? error.message };
       }

@@ -16,4 +16,4 @@ WORKDIR /workspace/qicn/rigid-identity-framework
 ENV QICN_GOVERNANCE_BLINDED=true
 ENV QICN_CONTAINER_REPLICATION=true
 
-CMD ["sh", "-lc", "cd /workspace/qicn && node scripts/verify-canonical-integrity.cjs && node scripts/verify-claim-registry.cjs && node scripts/verify-canonical-release.cjs && node scripts/audit-public-release-reproducibility.cjs && cd rigid-identity-framework && npm run verify:release && npm run verify:v1:node"]
+CMD ["sh", "-lc", "cd /workspace/qicn && node scripts/verify-canonical-integrity.cjs && node scripts/verify-claim-registry.cjs && node scripts/verify-canonical-release.cjs && node scripts/audit-public-release-reproducibility.cjs && cd rigid-identity-framework && npm run verify:release"]

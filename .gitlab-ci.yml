@@ -24,10 +24,11 @@ canonical_integrity:
 
 framework_release_gate:
   stage: verify
+  variables:
+    GIT_DEPTH: "0"
   script:
     - cd rigid-identity-framework
     - npm run verify:release
-    - npm run verify:v1:node
   artifacts:
     when: always
     expire_in: 30 days

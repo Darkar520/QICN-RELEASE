@@ -1,0 +1,222 @@
+"use strict";
+
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const { FRAMEWORK, REPO, BOUNDARY, sha256, readJson, run, npmRun, withTemporaryDirectory } = require("./lib/phase1b-runtime.cjs");
+const { V31_REPORT } = require("./verify-policy-and-regression.cjs");
+const { INVENTORY } = require("./verify-conservation-postmerge.cjs");
+
+const FROZEN_FILES = [
+  "docs/fixtures/TRUSTED_KEYS_REGISTRY_v27.json",
+  "docs/reports/HUMAN_VETO_SIGNATURE_SELF_TEST_v27.json",
+  V31_REPORT,
+  "docs/reports/V35_ALL_LEGACY_VERIFICATION.json",
+  "docs/reports/HUMAN_VETO_SIGNATURE_SELF_TEST_v26.json",
+  "scripts/external-session-zero-adjudicator-v31.js",
+  "scripts/legacy/run-all-legacy-verifications.js"
+];
+
+const POLICY_SCRIPT = "verify-policy-and-regression.cjs";
+const CONSERVATION_SCRIPT = "verify-conservation-postmerge.cjs";
+const SCIENCE_SCRIPT = "verify-science.cjs";
+const RAW_V31 = "BLOCKED_FOUNDATION_FIRST_GATES";
+const RAW_GOVERNANCE = "BLOCKED_NO_REGISTERED_HUMAN_REVIEWER";
+const controls = [];
+
+function capture(result, expected, description) {
+  assert.equal(result.error, undefined, description);
+  assert.equal(result.status, expected, description + "\n" + result.stdout + result.stderr);
+  return result.stdout;
+}
+
+function node(file, args, exit) {
+  return capture(run(process.execPath, ["scripts/" + file, ...args]), exit, file + " " + args.join(" "));
+}
+
+function npm(name) {
+  return capture(npmRun(name), 0, name).split(/\r?\n/u)
+    .filter((line) => line.startsWith("{")).map((line) => JSON.parse(line));
+}
+
+function record(name, exit, verdict, details = {}) {
+  const receipt = { name, exit, verdict, ...details };
+  controls.push(receipt);
+  console.log(JSON.stringify(receipt));
+}
+
+function state() {
+  const git = run("git", ["status", "--short", "--untracked-files=all"], REPO);
+  return {
+    status: capture(git, 0, "git status"),
+    tracked_sha256: Object.fromEntries(FROZEN_FILES.map((file) =>
+      [file, sha256(fs.readFileSync(path.join(FRAMEWORK, file)))]))
+  };
+}
+
+function verifyBoundary(record) {
+  for (const [key, expected] of Object.entries(BOUNDARY)) assert.equal(record[key], expected, key);
+}
+
+function evaluateFixture(dir) {
+  const baseline = readJson(path.join(FRAMEWORK, V31_REPORT));
+  const input = path.join(dir, "v31.json");
+  const arg = "--v31-report=" + input;
+  fs.writeFileSync(input, JSON.stringify(baseline));
+  const regression = JSON.parse(node(POLICY_SCRIPT, ["--regression", arg], 0));
+  assert.equal(regression.verdict, "LEGACY_EXACT_TUPLE_REGRESSION_PASS");
+  assert.equal(regression.v31_verdict, RAW_V31);
+  assert.equal(regression.v35_passed, null);
+  assert.equal(regression.blocking_reasons.length, 9);
+  verifyBoundary(regression);
+  record("exact_regression_same_fixture", 0, regression.verdict, { v31_verdict: regression.v31_verdict });
+
+  const strict = JSON.parse(node(POLICY_SCRIPT, ["--strict-policy", arg], 2));
+  assert.equal(strict.verdict, "BLOCKED_POLICY");
+  assert.deepEqual(strict.policy_blocking_reasons, [RAW_V31, RAW_GOVERNANCE]);
+  verifyBoundary(strict);
+  record("strict_same_fixture", 2, strict.verdict, { raw_verdicts: strict.policy_blocking_reasons });
+
+  for (const [name, blocking_reasons] of [
+    ["reordered_reasons", [...baseline.blocking_reasons].reverse()],
+    ["extra_reason", [...baseline.blocking_reasons, "BLOCKED_PHASE1B_FIXTURE_EXTRA"]],
+    ["missing_reason", baseline.blocking_reasons.slice(1)],
+    ["duplicate_reason", [...baseline.blocking_reasons.slice(1), baseline.blocking_reasons.at(-1)]]
+  ]) {
+    fs.writeFileSync(input, JSON.stringify({ ...baseline, blocking_reasons }));
+    const expected = name === "reordered_reasons" ? 0 : 1;
+    const report = JSON.parse(node(POLICY_SCRIPT, ["--regression", arg], expected));
+    assert.deepEqual(report.failures, expected ? ["V31_BLOCKING_REASON_SET_MISMATCH"] : []);
+    record(name, expected, report.verdict, { failures: report.failures });
+  }
+  fs.writeFileSync(input, JSON.stringify({ ...baseline, external_support_certified: true }));
+  const boundary = JSON.parse(node(POLICY_SCRIPT, ["--strict-policy", arg], 2));
+  assert.ok(boundary.policy_blocking_reasons.includes("EXTERNAL_SUPPORT_BOUNDARY_VIOLATION"));
+  record("unexpected_certification_flag", 2, boundary.verdict, { raw_verdicts: boundary.policy_blocking_reasons });
+}
+
+function conservation(dir) {
+  const local = JSON.parse(node(CONSERVATION_SCRIPT, [], 0));
+  assert.equal(local.verdict, "POSTMERGE_CONSERVATION_PASS");
+  assert.equal(local.ancestry, "VERIFIED_ANCESTORS");
+  assert.deepEqual([local.tracked_immutable, local.authorized_upgrades], [429, 4]);
+  assert.equal(local.exact_disk_matches + local.lf_normalized_matches, 433);
+  const inventory = readJson(path.join(REPO, INVENTORY)).files;
+  const generated = Object.keys(inventory).filter((file) => file.includes("/monolithic/build/sections/"));
+  const verified = generated.filter((file) => fs.existsSync(path.join(REPO, file))).length;
+  assert.equal(local.untracked_monolithic_verified, verified);
+  assert.equal(local.untracked_monolithic_not_present, 12 - verified);
+  record("live_conservation", 0, local.verdict, {
+    ancestry: local.ancestry, tracked_immutable: 429, authorized_upgrades: 4,
+    exact_disk_matches: local.exact_disk_matches, lf_normalized_matches: local.lf_normalized_matches,
+    untracked_monolithic_verified: verified, untracked_monolithic_not_present: 12 - verified
+  });
+
+  const archive = path.join(dir, "linux-like.tar");
+  const checkout = path.join(dir, "linux-like");
+  fs.mkdirSync(checkout);
+  capture(run("git", ["-c", "core.autocrlf=false", "archive", "--format=tar", "--output=" + archive, "HEAD"], REPO), 0,
+    "export LF source archive");
+  capture(run("tar", ["-xf", archive, "-C", checkout], dir), 0, "extract LF source archive");
+  assert.equal(fs.existsSync(path.join(checkout, ".git")), false);
+  const root = "--repo-root=" + checkout;
+  const flags = [root, "--allow-detached-archive"];
+  const detached = JSON.parse(node(CONSERVATION_SCRIPT, flags, 0));
+  assert.equal(detached.verdict, "POSTMERGE_CONSERVATION_PASS");
+  assert.equal(detached.ancestry, "DETACHED_ARCHIVE_HASHES_ONLY");
+  assert.deepEqual([detached.tracked_immutable, detached.authorized_upgrades, detached.untracked_monolithic_verified,
+    detached.untracked_monolithic_not_present], [429, 4, 0, 12]);
+  assert.ok(detached.generated_sections.every((entry) => entry.status === "GENERATED_ARTIFACT_NOT_TRACKED"));
+  assert.equal(detached.exact_disk_matches + detached.lf_normalized_matches, 433);
+  assert.ok(detached.lf_normalized_matches > 0);
+  record("linux_like_conservation", 0, detached.verdict, {
+    ancestry: detached.ancestry, exact_disk_matches: detached.exact_disk_matches,
+    lf_normalized_matches: detached.lf_normalized_matches, generated_verdict: "GENERATED_ARTIFACT_NOT_TRACKED",
+    untracked_monolithic_not_present: 12
+  });
+
+  const unauthorized = JSON.parse(node(CONSERVATION_SCRIPT, [root], 1));
+  assert.ok(unauthorized.failures.some((item) => item.reason === "GIT_ANCESTRY_REQUIRED"));
+  record("archive_requires_explicit_opt_in", 1, unauthorized.verdict);
+
+  for (const [name, file] of [
+    ["immutable_byte_change", "rigid-identity-framework/scripts/external-session-zero-adjudicator-v31.js"],
+    ["approved_upgrade_byte_change", "rigid-identity-framework/scripts/verify-human-veto-signature-v28.js"]
+  ]) {
+    const target = path.join(checkout, file);
+    const original = fs.readFileSync(target);
+    const mutation = Buffer.from(original);
+    mutation[0] ^= 1;
+    fs.writeFileSync(target, mutation);
+    try {
+      const report = JSON.parse(node(CONSERVATION_SCRIPT, flags, 1));
+      assert.equal(report.verdict, "POSTMERGE_CONSERVATION_FAIL");
+      assert.ok(report.failures.some((entry) => entry.path === file && entry.reason === "CONTENT_MISMATCH"));
+      record(name, 1, report.verdict, { reason: "CONTENT_MISMATCH" });
+    } finally {
+      fs.writeFileSync(target, original);
+    }
+  }
+}
+
+function profilesAndRelease() {
+  const [nodeProfile] = npm("verify:profile:node");
+  assert.equal(nodeProfile.verdict, "PASS");
+  assert.equal(nodeProfile.profiles.node.status, "PASS");
+  assert.equal(nodeProfile.governance.status, "BLOCKED_POLICY");
+  assert.equal(nodeProfile.governance.verdict, RAW_GOVERNANCE);
+  record("node_profile", 0, nodeProfile.verdict, {
+    governance_status: nodeProfile.governance.status, governance_verdict: nodeProfile.governance.verdict
+  });
+
+  const [science] = npm("verify:science");
+  assert.equal(science.verdict, "PASS");
+  assert.equal(science.profiles.node.status, "PASS");
+  assert.ok(["PASS", "NOT_RUN"].includes(science.profiles.python.status));
+  assert.equal(science.profiles.lean.status, "NOT_RUN");
+  assert.equal(science.policy.verdict, "BLOCKED_POLICY");
+  assert.deepEqual(science.policy.policy_blocking_reasons, [RAW_V31, RAW_GOVERNANCE]);
+  verifyBoundary(science);
+  record("science_profiles", 0, science.verdict, {
+    node: "PASS", python: science.profiles.python.status, lean: "NOT_RUN", policy: science.policy.verdict,
+    raw_verdicts: science.policy.policy_blocking_reasons
+  });
+
+  const strict = JSON.parse(node(SCIENCE_SCRIPT, ["--strict-policy"], 2));
+  assert.equal(strict.verdict, "BLOCKED_POLICY");
+  assert.deepEqual(strict.policy.policy_blocking_reasons, [RAW_V31, RAW_GOVERNANCE]);
+  record("science_strict_policy", 2, strict.verdict, { raw_verdicts: strict.policy.policy_blocking_reasons });
+
+  const [nodeRelease, legacyRelease] = npm("verify:release");
+  assert.equal(nodeRelease.verdict, "PASS");
+  assert.equal(nodeRelease.profiles.node.status, "PASS");
+  assert.equal(Object.hasOwn(nodeRelease.profiles, "python"), false);
+  assert.equal(legacyRelease.verdict, "LEGACY_EXACT_TUPLE_REGRESSION_PASS");
+  assert.equal(legacyRelease.v35_passed, "6/6");
+  assert.equal(legacyRelease.v31_verdict, RAW_V31);
+  verifyBoundary(legacyRelease);
+  record("release_gate", 0, "PASS", { v35: legacyRelease.v35_verdict, v31: legacyRelease.v31_verdict });
+}
+
+function main() {
+  if (process.argv.length !== 2) {
+    console.error("Unknown option for test:phase1b.");
+    return 1;
+  }
+  const before = state();
+  withTemporaryDirectory("qicn-phase1b-tests-", (dir) => {
+    evaluateFixture(dir);
+    conservation(dir);
+    for (const file of [POLICY_SCRIPT, CONSERVATION_SCRIPT, SCIENCE_SCRIPT, "test-phase1b-gates.cjs"]) {
+      node(file, ["--invalid-flag"], 1);
+      record(file + "/unknown_flag", 1, "REJECTED");
+    }
+    profilesAndRelease();
+  });
+  assert.deepEqual(state(), before);
+  console.log(JSON.stringify({ verdict: "PHASE_1B_GATES_PASS", checks: controls.length,
+    live_tree_unchanged: true, legacy_jsons_unchanged: 5, frozen_legacy_sources_unchanged: 2, ...BOUNDARY }));
+  return 0;
+}
+
+process.exitCode = main();

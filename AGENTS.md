@@ -62,9 +62,11 @@ Then run the inner framework gate from `rigid-identity-framework/`:
 cd rigid-identity-framework && npm run verify:release
 ```
 
+The release gate runs `verify:profile:node` and `verify:legacy-regression`. The latter runs v35 in a temporary byte-checked copy. Both commands leave the checkout and legacy reports clean.
+
 If any fails, **stop** and report. Do not patch around the failure.
 
-Verifier reporting convention: exit code 0 ≠ verdict approved. Always report the adjudicator verdict string verbatim (e.g. `BLOCKED_FOUNDATION_FIRST_GATES`) and `external_support_certified` together with any 'PASS'. `external_support_certified=false` is a deliberate scientific boundary, not a repo failure.
+`npm run verify:science` summarizes the available profiles and the exact legacy tuple. `npm run verify:policy:strict` exits 2 for blocked policy. Report software `PASS` alongside the raw adjudication and governance verdicts `BLOCKED_FOUNDATION_FIRST_GATES` and `BLOCKED_NO_REGISTERED_HUMAN_REVIEWER` and the value of `external_support_certified`.
 
 ## Compile a paper
 
@@ -82,7 +84,7 @@ Build the full assembled volume with `npm run compile:monolithic` (from `rigid-i
 
 ## Container reproducibility
 
-The `Dockerfile` at the root runs the full gate chain (root verifiers + `npm run verify:release`) with `QICN_GOVERNANCE_BLINDED=true`. Use it when reproducing CI locally. CI itself is `.gitlab-ci.yml` (stages: verify, audit).
+The root `Dockerfile` runs the root verifiers, the reproducibility audit and the Node-only `npm run verify:release` with `QICN_GOVERNANCE_BLINDED=true`. Its archive-mode conservation verifies file hashes. GitLab uses the same release gate with ancestry checks and runs Python in a separate job.
 
 ## Agent behavior
 

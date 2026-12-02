@@ -68,12 +68,18 @@ rigid-identity-framework/
 Todos los comandos desde la raíz del subproyecto:
 
 ```powershell
-npm run verify           # Gate estricto actual (v31)
-npm run verify:all-legacy  # Cadena legacy completa (v25..v31)
+npm run verify:release                # Perfil Node y regresión legacy aislada
+npm run verify:science                # Perfiles disponibles y regresión en JSON
+npm run verify:profile:node           # Validadores, sensores, conservación y gobernanza
+npm run verify:legacy-regression      # v35 aislado y tupla exacta de v31
+npm run verify:policy:strict          # Política cerrada con salida 2 ante bloqueo
+npm run verify:conservation:postmerge # Inventario de Ruta A y ancestros
 npm run extract:registry   # Extracción del registro formal
 npm run build:monolithic   # Ensamblado del volumen monolítico
 npm run compile:monolithic # Ensamblado + compilación PDF
 ```
+
+`verify:release` funciona con Node 20 y conserva los informes históricos del checkout. En una copia de fuentes sin Git, `verify:conservation:postmerge -- --allow-detached-archive` comprueba los hashes y registra que la relación de ancestros queda fuera de esa comprobación. La compilación Lean queda diferida en esta fase.
 
 Para compilar un paper individual, compilar su `main.tex` in situ con
 pdflatex+biber+pdflatex (los papers usan `../../release/references.bib` por ruta

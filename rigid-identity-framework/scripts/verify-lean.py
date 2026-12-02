@@ -23,7 +23,7 @@ BOUNDARY = {
 }
 ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 CONFIG = ("lean-toolchain", "lakefile.toml", "lake-manifest.json")
-FORBIDDEN = re.compile(r"(?<![\w.])(sorry|admit|axiom|unsafe|partial)(?![\w.])")
+FORBIDDEN = re.compile(r"(?<![\w.])(?:_root_\.)?(sorry|sorryAx|admit|axiom|unsafe|partial)(?![\w.])")
 IMPORT = re.compile(r"^\s*(?:(?:public|private|meta)\s+)*import\s+(?:all\s+)?([\w.]+)", re.M)
 OOM = re.compile(r"internal panic: out of memory|std::bad_alloc|cannot allocate memory|out of memory", re.I)
 AXIOMS = re.compile(r"^'([^\n]+?)' (?:does not depend on any axioms|depends on axioms:\s*\[([^\]]*)\])", re.M)
@@ -44,6 +44,8 @@ def options(argv):
     parser = CLI(description=__doc__, allow_abbrev=False)
     parser.add_argument("--project", type=Path, default=FRAMEWORK / "lean")
     parser.add_argument("--packages-dir", type=Path)
+    parser.add_argument("--prepare-packages-dir", type=Path, metavar="EXTERNAL_DIR",
+                        help="Prepare or verify the pinned external Mathlib package cache")
     parser.add_argument("--kernel-only", action="store_true")
     parser.add_argument("--fetch-cache", action="store_true")
     parser.add_argument("--resume", action="store_true")
@@ -56,6 +58,9 @@ def options(argv):
     if (not set(args.libraries) <= set(LIBRARIES)
             or len(set(args.libraries)) != len(args.libraries)):
         parser.error("Expected a unique comma-separated selection of Lean libraries")
+    if args.prepare_packages_dir and (args.resume or args.fetch_cache or args.packages_dir
+                                      or args.kernel_only or args.profile_module):
+        parser.error("--prepare-packages-dir cannot be combined with audit or cache-fetch switches")
     if args.resume and not args.receipt_dir:
         parser.error("--resume requires --receipt-dir")
     if args.resume:
@@ -67,12 +72,18 @@ def options(argv):
     args.project = args.project.resolve()
     if args.receipt_dir:
         args.receipt_dir = external_path(args.receipt_dir, args.project)
+    if args.prepare_packages_dir:
+        target = external_path(args.prepare_packages_dir, args.project, "PACKAGES_INSIDE_REPOSITORY")
+        if (FRAMEWORK.parent.is_relative_to(target) or args.project.is_relative_to(target)
+                or (args.receipt_dir and args.receipt_dir.is_relative_to(target))):
+            parser.error("Cache destination overlaps a project or receipt directory")
+        args.prepare_packages_dir = target
     return args
 
-def external_path(value, project):
+def external_path(value, project, reason="RECEIPTS_INSIDE_REPOSITORY"):
     resolved = value.resolve()
     if resolved.is_relative_to(FRAMEWORK.parent) or resolved.is_relative_to(project):
-        raise AuditFailure("CLI_ERROR", "RECEIPTS_INSIDE_REPOSITORY")
+        raise AuditFailure("CLI_ERROR", reason)
     return resolved
 
 def digest(data):
@@ -278,6 +289,100 @@ def snapshot_project(project, stage, sources):
         if file_digest(destination) != file_digest(project / name):
             raise AuditFailure("ENVIRONMENT_ERROR", "SOURCE_SNAPSHOT_SHA256_MISMATCH")
 
+def mathlib_imports(order):
+    return sorted({name for row in order.values() for name in row[3]
+                   if name == "Mathlib" or name.startswith("Mathlib.")})
+
+def require_toolchain(project):
+    if (project / "lean-toolchain").read_text(encoding="utf-8").strip() != "leanprover/lean4:v" + VERSION:
+        raise AuditFailure("ENVIRONMENT_ERROR", "LEAN_TOOLCHAIN_PIN_MISMATCH")
+
+def manifest_pins(project):
+    manifest = json.loads((project / "lake-manifest.json").read_bytes())
+    if manifest.get("packagesDir", ".lake/packages") != ".lake/packages":
+        raise AuditFailure("ENVIRONMENT_ERROR", "UNEXPECTED_MANIFEST_PACKAGES_DIR")
+    pins = {}
+    for package in manifest["packages"]:
+        name, revision = package["name"], package["rev"]
+        if (not re.fullmatch(r"[A-Za-z0-9_][A-Za-z0-9_.-]*", name)
+                or not re.fullmatch(r"[0-9a-f]{40}", revision)
+                or name in pins):
+            raise AuditFailure("ENVIRONMENT_ERROR", "INVALID_DEPENDENCY_PIN")
+        pins[name] = revision
+    return pins
+
+def cache_problems(directory, pins, imports, env):
+    if not directory.is_dir():
+        return ["PACKAGES_DIRECTORY_MISSING"]
+    problems = []
+    for name, revision in pins.items():
+        checkout = directory / name
+        if checkout.is_symlink() or not (checkout / ".git").exists():
+            problems.append("DEPENDENCY_CHECKOUT_MISSING_" + name)
+            continue
+        result = subprocess.run(["git", "-C", checkout, "rev-parse", "HEAD"], env=env,
+                                capture_output=True, text=True)
+        if result.returncode or result.stdout.strip() != revision:
+            problems.append("DEPENDENCY_REV_MISMATCH_" + name)
+    library = directory / "mathlib/.lake/build/lib/lean"
+    for name in imports:
+        if not (library / Path(*name.split(".")).with_suffix(".olean")).is_file():
+            problems.append("MATHLIB_OBJECT_MISSING_" + name)
+    return problems
+
+def prepare_packages(args, receipts, report):
+    target = args.prepare_packages_dir
+    sources, order = source_graph(args.project, args.libraries)
+    require_toolchain(args.project)
+    pins = manifest_pins(args.project)
+    imports = mathlib_imports(order)
+    if imports and "mathlib" not in pins:
+        raise AuditFailure("ENVIRONMENT_ERROR", "MATHLIB_NOT_PINNED")
+    env = dict(os.environ, LEAN_NUM_THREADS="1", LC_ALL="C.UTF-8", GIT_OPTIONAL_LOCKS="0")
+    env.pop("LEAN_PATH", None)
+    if target.exists() and (not target.is_dir() or any(item.name not in pins for item in target.iterdir())):
+        raise AuditFailure("CLI_ERROR", "PACKAGES_DIRECTORY_HAS_UNEXPECTED_CONTENTS")
+    problems = cache_problems(target, pins, imports, env)
+    if not problems:
+        report["cache_status"] = "REUSED_VERIFIED"
+    else:
+        target.parent.mkdir(parents=True, exist_ok=True)
+        # Stage beside the destination so publishing the verified directory is a rename.
+        with tempfile.TemporaryDirectory(prefix=".qicn-packages-", dir=target.parent) as workspace:
+            work = Path(workspace)
+            stage = work / "project"
+            stage.mkdir()
+            snapshot_project(args.project, stage, sources)
+            staged_packages = stage / ".lake/packages"
+            if pins:
+                version, _, _ = run([env.get("QICN_LEAN_EXE", "lean"), "--version"],
+                                    stage, env, receipts / "prepare-toolchain.log")
+                if not re.search(r"\bversion " + re.escape(VERSION) + r",", version):
+                    raise AuditFailure("ENVIRONMENT_ERROR", "LEAN_VERSION_MISMATCH")
+                env["MATHLIB_CACHE_DIR"] = str(work / "download-cache")
+                # No bare cache get, which would fetch all of Mathlib.
+                command = ["exe", "cache", "get", *imports] if imports else ["resolve-deps"]
+                run([env.get("QICN_LAKE_EXE", "lake"), *command], stage, env,
+                    receipts / "prepare-packages.log")
+            else:
+                staged_packages.mkdir(parents=True)
+            if manifest_pins(stage) != pins:
+                raise AuditFailure("ENVIRONMENT_ERROR", "DEPENDENCY_MANIFEST_CHANGED_DURING_PREPARATION")
+            missing = cache_problems(staged_packages, pins, imports, env)
+            if missing:
+                raise AuditFailure("ENVIRONMENT_ERROR", "; ".join(missing))
+            backup = work / "previous"
+            if target.exists():
+                target.rename(backup)
+            try:
+                staged_packages.rename(target)
+            except OSError:
+                if backup.exists():
+                    backup.rename(target)
+                raise
+        report["cache_status"] = "PREPARED_VERIFIED"
+    report.update(package_revisions=pins, mathlib_imports=imports)
+
 def audit_project(args, receipts, work, report):
     stage = work / "project"
     stage.mkdir()
@@ -286,8 +391,7 @@ def audit_project(args, receipts, work, report):
     if not profiled <= set(order):
         raise AuditFailure("CLI_ERROR", "PROFILE_MODULE_NOT_IN_SELECTED_LIBRARIES")
     snapshot_project(args.project, stage, sources)
-    if (stage / "lean-toolchain").read_text(encoding="utf-8").strip() != "leanprover/lean4:v" + VERSION:
-        raise AuditFailure("ENVIRONMENT_ERROR", "LEAN_TOOLCHAIN_PIN_MISMATCH")
+    require_toolchain(stage)
     env = dict(os.environ, LEAN_NUM_THREADS="1", LC_ALL="C.UTF-8")
     # Do not accept arbitrary project objects from the calling shell.
     env.pop("LEAN_PATH", None)
@@ -304,8 +408,7 @@ def audit_project(args, receipts, work, report):
     lake_dir = stage / ".lake"
     lake_dir.mkdir()
     if args.fetch_cache:
-        imports = sorted({dependency for row in order.values() for dependency in row[3]
-                          if dependency.startswith("Mathlib")})
+        imports = mathlib_imports(order)
         run([lake, "exe", "cache", "get", *imports], stage, env, receipts / "fetch-cache.log")
         packages_dir = lake_dir / "packages"
     else:
@@ -335,11 +438,8 @@ def audit_project(args, receipts, work, report):
         dep_dirs.append(checkout / ".lake/build/lib/lean")
 
     if args.kernel_only and not args.fetch_cache:
-        imports = {dependency for row in order.values() for dependency in row[3]}
         missing = []
-        for dependency in sorted(imports):
-            if not dependency.startswith("Mathlib"):
-                continue
+        for dependency in mathlib_imports(order):
             relative = Path(*dependency.split(".")).with_suffix(".olean")
             if not any((directory / relative).is_file() for directory in dep_dirs):
                 missing.append(dependency)
@@ -478,7 +578,9 @@ def wsl_command(args):
         "python3", "-B", translate(Path(__file__)), "--project", translate(args.project),
         "--libraries=" + ",".join(args.libraries),
     ]
-    if not args.fetch_cache:
+    if args.prepare_packages_dir:
+        launch.extend(["--prepare-packages-dir", translate(args.prepare_packages_dir)])
+    elif not args.fetch_cache:
         launch.extend(["--packages-dir", packages])
     if args.receipt_dir:
         launch.extend(["--receipt-dir", translate(args.receipt_dir)])
@@ -510,8 +612,12 @@ def main(argv):
             work = Path(stack.enter_context(tempfile.TemporaryDirectory(prefix="qicn-lean-", dir=parent)))
             receipts = args.receipt_dir or work / "receipts"
             receipts.mkdir(parents=True, exist_ok=True)
-            audit_project(args, receipts, work, report)
-            report.update(verdict="PASS", sorry=0, extra_axioms=0)
+            if args.prepare_packages_dir:
+                prepare_packages(args, receipts, report)
+                report["verdict"] = "PASS"
+            else:
+                audit_project(args, receipts, work, report)
+                report.update(verdict="PASS", sorry=0, extra_axioms=0)
             dump(receipts / "summary.json", report)
         code = 0
     except AuditFailure as error:

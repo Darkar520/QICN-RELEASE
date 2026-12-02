@@ -177,14 +177,19 @@ def execute(name,root,data):
     raise Blocked(expected)
 
 
-def main(root,data,base_python):
+def main(root,data,base_python,profile="full"):
     root.mkdir(parents=True,exist_ok=False)
     results = {}
+    skipped = ["sha256"] if profile == "public" else []
     for name,expected in EXPECTED.items():
+        if name in skipped:
+            continue
         child = root/name
         child.mkdir()
-        proc = subprocess.run([sys.executable,"-B",__file__,"--output",str(child),
-                               "--data-dir",str(data),"--control",name],capture_output=True,text=True)
+        command = [sys.executable,"-B",__file__,"--output",str(child),"--profile",profile,"--control",name]
+        if data is not None:
+            command.extend(["--data-dir",str(data)])
+        proc = subprocess.run(command,capture_output=True,text=True)
         lines = proc.stdout.splitlines()
         assert proc.returncode==2 and lines and lines[-1]==expected and not proc.stderr,(
             name,proc.returncode,proc.stdout,proc.stderr)
@@ -209,7 +214,8 @@ def main(root,data,base_python):
         assert proc.returncode==2 and proc.stdout.strip()==verdict and not proc.stderr,proc
         cli[verdict] = dict(code=2,verdict=verdict)
     assert not inside.exists() and not outside.exists()
-    campaign.persist(root/"controls-e2e-summary.json",dict(verdict="PASS",controls=results,cli=cli,**FLAGS))
+    campaign.persist(root/"controls-e2e-summary.json",dict(verdict="PASS",profile=profile,
+        skipped_due_to_external_data=skipped,controls=results,cli=cli,human_review_signed=False,**FLAGS))
     print("PASS",flush=True)
 
 
@@ -218,16 +224,22 @@ if __name__=="__main__":
     parser.add_argument("--output",type=Path,required=True)
     parser.add_argument("--data-dir",type=Path,default=os.environ.get("QICN_RUTA_A_DATA_DIR"))
     parser.add_argument("--python-without-deps",default=sys._base_executable)
+    parser.add_argument("--profile",choices=("full","public"),default="full")
     parser.add_argument("--control",choices=EXPECTED)
     args = parser.parse_args()
     try:
         root = args.output.resolve()
-        legacy.require(args.data_dir is not None,"BLOCKED_EXTERNAL_DATA_SHA256")
+        if args.profile == "full":
+            legacy.require(args.data_dir is not None,"BLOCKED_EXTERNAL_DATA_SHA256")
+            data = args.data_dir.resolve()
+        else:
+            legacy.require(args.control != "sha256","BLOCKED_EXTERNAL_DATA_SHA256")
+            data = None
         legacy.require(not root.is_relative_to(campaign.ROOT),"BLOCKED_OUTPUT_INSIDE_REPOSITORY")
         if args.control:
-            execute(args.control,root,args.data_dir.resolve())
+            execute(args.control,root,data)
         else:
-            main(root,args.data_dir.resolve(),args.python_without_deps)
+            main(root,data,args.python_without_deps,args.profile)
     except Blocked as error:
         print(str(error),flush=True)
         raise SystemExit(2) from None

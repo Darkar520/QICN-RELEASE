@@ -31,6 +31,16 @@ function guards(work) {
   const inside = json(invoke("--receipt-dir", path.join(FRAMEWORK, "scripts", "never-create-lean-receipts")), 1);
   assert.equal(inside.reason, "RECEIPTS_INSIDE_REPOSITORY");
   record("receipt_inside_repository", inside.reason);
+  const cacheInside = json(invoke("--prepare-packages-dir", path.join(FRAMEWORK, "lean", "never-create-packages")), 1);
+  assert.equal(cacheInside.reason, "PACKAGES_INSIDE_REPOSITORY");
+  record("packages_inside_repository", cacheInside.reason);
+  for (const flag of ["--resume", "--fetch-cache"]) {
+    const cacheConflict = json(invoke("--prepare-packages-dir", path.join(work, "never-create-packages"), flag), 1);
+    assert.equal(cacheConflict.failure_classification, "CLI_ERROR");
+    assert.match(cacheConflict.reason, /cannot be combined/);
+    assert.ok(!fs.existsSync(path.join(work, "never-create-packages")));
+    record("packages_conflicting_mode", cacheConflict.failure_classification, { flag });
+  }
   const science = (...args) => run(process.execPath, [SCIENCE, ...args]);
   assert.equal(json(science("--unknown"), 1).verdict, "FAIL");
   record("unknown_science_option", "FAIL");
@@ -84,8 +94,21 @@ function receiptControls(work) {
   fs.writeFileSync(path.join(root, "QICNLean.lean"), "import QICNLean.Dependent\n");
   const base = path.join(library, "Base.lean");
   const dependent = path.join(library, "Dependent.lean");
-  fs.writeFileSync(base, "/- Nested /- sorry -/ comment -/\ntheorem fixtureBase : True := trivial\n");
-  fs.writeFileSync(dependent, "import QICNLean.Base\ntheorem fixtureDependent : True := fixtureBase\n");
+  fs.writeFileSync(base, "/- Nested /- sorryAx -/ comment -/\ntheorem fixtureBase : True := trivial\n"
+    + "theorem fixturePrime' : True := trivial\n");
+  const dependentSource = "import QICNLean.Base\ntheorem fixtureDependent : True := fixtureBase\n";
+  fs.writeFileSync(dependent, dependentSource);
+
+  const cache = path.join(work, "external-packages");
+  for (const expected of ["PREPARED_VERIFIED", "REUSED_VERIFIED"]) {
+    const child = run(python, ["-B", AUDITOR, "--project", root, "--libraries=QICNLean", "--prepare-packages-dir", cache]);
+    const report = json(child, 0);
+    assert.equal(report.verdict, "PASS");
+    assert.equal(report.cache_status, expected);
+    assert.deepEqual(report.mathlib_imports, []);
+    assert.ok(!fs.existsSync(path.join(root, ".lake")));
+    record("external_cache_without_dependencies", expected);
+  }
 
   function audit(extra = [], exit = 0) {
     const result = run(python, ["-B", AUDITOR, "--project", root, "--libraries=QICNLean",
@@ -99,12 +122,15 @@ function receiptControls(work) {
     assert.deepEqual(report.modules.map((row) => [row.module, row.cache_hit]), [
       ["QICNLean.Base", hit], ["QICNLean.Dependent", hit], ["QICNLean", hit]
     ]);
-    assert.equal(report.libraries.QICNLean.public_declarations, 2);
+    assert.equal(report.libraries.QICNLean.public_declarations, 3);
     record(label, report.verdict, { module_receipts: report.modules });
     return report;
   }
 
   const initial = checkCache("clean_kernel_build", [], false);
+  assert.deepEqual(readJson(path.join(receipts, "QICNLean.Base.receipt.json"))
+    .axioms_by_declaration["fixturePrime'"], []);
+  record("apostrophe_in_audited_name", "PASS");
   assert.deepEqual(checkCache("resume_uses_verified_receipts", ["--resume"], true).modules,
     initial.modules.map((row) => ({ ...row, cache_hit: true })));
   fs.appendFileSync(base, "\n-- Source digest changes. The theorem type stays the same.\n");
@@ -129,6 +155,14 @@ function receiptControls(work) {
   const forbidden = audit(["--resume"], 1);
   assert.equal(forbidden.reason, "FORBIDDEN_LEAN_TOKEN_axiom");
   record("new_axiom_forbidden", forbidden.failure_classification, { reason: forbidden.reason });
+  for (const token of ["sorryAx", "_root_.sorryAx"]) {
+    fs.writeFileSync(dependent, dependentSource + "\nprivate theorem fixtureUnsafeProof : False := " + token + " False true\n");
+    const report = audit(["--resume"], 1);
+    assert.equal(report.failure_classification, "PROOF_ERROR");
+    assert.equal(report.reason, "FORBIDDEN_LEAN_TOKEN_sorryAx");
+    assert.equal(report.failed_module, "QICNLean.Dependent");
+    record("private_sorryAx_forbidden", report.failure_classification, { token, reason: report.reason });
+  }
 }
 
 try {

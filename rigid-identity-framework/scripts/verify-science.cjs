@@ -12,6 +12,13 @@ function nodeStep(file, argv = []) {
   return run(process.execPath, ["scripts/" + file, ...argv]);
 }
 
+function governanceStatus(report) {
+  if (report === undefined) {
+    return { status: "NOT_EVALUATED", verdict: null, registered_human_reviewers: null, ...BOUNDARY };
+  }
+  return { ...report, status: report.verdict.startsWith("BLOCKED_") ? "BLOCKED_POLICY" : "PASS" };
+}
+
 function runNodeProfile(allowDetachedArchive) {
   const cases = [
     ["verify:v1:node", () => npmRun("verify:v1:node")],
@@ -39,18 +46,15 @@ function runNodeProfile(allowDetachedArchive) {
   steps.conservation = conservation;
   let governance;
   try {
-    governance = readGovernance();
+    governance = governanceStatus(readGovernance());
   } catch (error) {
-    return { status: "FAIL", steps, governance_error: error.code ?? error.message };
+    return { status: "FAIL", steps, governance: governanceStatus(), governance_error: error.code ?? error.message };
   }
 
   return {
     status: Object.values(steps).every((result) => result.exit === 0) ? "PASS" : "FAIL",
     steps,
-    governance: {
-      status: governance.verdict.startsWith("BLOCKED_") ? "BLOCKED_POLICY" : "PASS",
-      ...governance
-    }
+    governance
   };
 }
 
@@ -102,7 +106,7 @@ function main(argv) {
     }
 
     const includeLegacy = options.profiles === undefined || options["strict-policy"];
-    const governance = profiles.node?.governance ?? (includeLegacy ? readGovernance() : null);
+    const governance = profiles.node?.governance ?? governanceStatus(includeLegacy ? readGovernance() : undefined);
     let legacy_regression;
     let policy;
     if (includeLegacy) {
@@ -118,7 +122,7 @@ function main(argv) {
     report = { verdict: profileFailed || legacyFailed ? "FAIL" : blocked ? "BLOCKED_POLICY" : "PASS",
       profiles, governance, legacy_regression, policy, ...BOUNDARY };
   } catch (error) {
-    report = { verdict: "FAIL", error: error.code ?? error.message, ...BOUNDARY };
+    report = { verdict: "FAIL", error: error.code ?? error.message, governance: governanceStatus(), ...BOUNDARY };
   }
   console.log(JSON.stringify(report));
   if (report.verdict === "BLOCKED_POLICY") return 2;

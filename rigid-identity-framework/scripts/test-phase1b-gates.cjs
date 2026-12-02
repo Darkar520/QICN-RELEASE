@@ -3,7 +3,7 @@
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
-const { FRAMEWORK, REPO, BOUNDARY, sha256, readJson, run, npmRun, withTemporaryDirectory } = require("./lib/phase1b-runtime.cjs");
+const { FRAMEWORK, REPO, BOUNDARY, sha256, readJson, lfText, run, npmRun, withTemporaryDirectory } = require("./lib/phase1b-runtime.cjs");
 const { V31_REPORT } = require("./verify-policy-and-regression.cjs");
 const { INVENTORY } = require("./verify-conservation-postmerge.cjs");
 
@@ -73,9 +73,10 @@ function evaluateFixture(dir) {
 
   const strict = JSON.parse(node(POLICY_SCRIPT, ["--strict-policy", arg], 2));
   assert.equal(strict.verdict, "BLOCKED_POLICY");
+  assert.equal(strict.source, "external_supplied_report");
   assert.deepEqual(strict.policy_blocking_reasons, [RAW_V31, RAW_GOVERNANCE]);
   verifyBoundary(strict);
-  record("strict_same_fixture", 2, strict.verdict, { raw_verdicts: strict.policy_blocking_reasons });
+  record("strict_same_fixture", 2, strict.verdict, { source: strict.source, raw_verdicts: strict.policy_blocking_reasons });
 
   for (const [name, blocking_reasons] of [
     ["reordered_reasons", [...baseline.blocking_reasons].reverse()],
@@ -93,6 +94,22 @@ function evaluateFixture(dir) {
   const boundary = JSON.parse(node(POLICY_SCRIPT, ["--strict-policy", arg], 2));
   assert.ok(boundary.policy_blocking_reasons.includes("EXTERNAL_SUPPORT_BOUNDARY_VIOLATION"));
   record("unexpected_certification_flag", 2, boundary.verdict, { raw_verdicts: boundary.policy_blocking_reasons });
+
+  fs.writeFileSync(input, "{\n");
+  for (const [args, reason] of [
+    [["--strict-policy", "--v31-report=" + path.join(dir, "missing.json")], "REPORT_FILE_NOT_FOUND"],
+    [["--strict-policy", arg], "INVALID_JSON_REPORT"],
+    [["--strict-policy", "--unknown"], "INVALID_CLI_OPTIONS"]
+  ]) {
+    const child = run(process.execPath, ["scripts/" + POLICY_SCRIPT, ...args]);
+    const report = JSON.parse(capture(child, 1, reason));
+    assert.equal(child.stderr, "");
+    assert.equal(report.verdict, "FAIL");
+    assert.equal(report.reason, reason);
+    assert.ok(!child.stdout.includes(dir));
+    verifyBoundary(report);
+    record("policy_cli_error", 1, report.verdict, { reason });
+  }
 }
 
 function conservation(dir) {
@@ -157,6 +174,37 @@ function conservation(dir) {
       fs.writeFileSync(target, original);
     }
   }
+
+  const anchored = (rootDir) => generated.find((file) => {
+    const candidate = path.join(rootDir, file);
+    if (!fs.existsSync(candidate)) return false;
+    const lf = lfText(fs.readFileSync(candidate));
+    return lf !== null && sha256(lf) === inventory[file];
+  });
+  let sourceRoot = REPO;
+  let file = anchored(sourceRoot);
+  if (!file) {
+    sourceRoot = checkout;
+    capture(run(process.execPath, ["scripts/build-monolithic-volume.js"], path.join(checkout, "rigid-identity-framework")),
+      0, "regenerate sections from archived sources");
+    file = anchored(sourceRoot);
+  }
+  assert.ok(file, "A generated section must match the sealed LF digest");
+  const target = path.join(checkout, file);
+  const lf = lfText(fs.readFileSync(path.join(sourceRoot, file)));
+  fs.mkdirSync(path.dirname(target), { recursive: true });
+  const crlf = Buffer.from(lf.replace(/\n/g, "\r\n"));
+  assert.notEqual(sha256(crlf), inventory[file]);
+  fs.writeFileSync(target, crlf);
+  const normalized = JSON.parse(node(CONSERVATION_SCRIPT, flags, 0));
+  assert.ok(normalized.generated_sections.some((entry) => entry.path === file && entry.status === "GENERATED_ARTIFACT_LF_VERIFIED"));
+  record("normalized_generated_section", 0, "GENERATED_ARTIFACT_LF_VERIFIED");
+
+  crlf[0] ^= 1;
+  fs.writeFileSync(target, crlf);
+  const changed = JSON.parse(node(CONSERVATION_SCRIPT, flags, 1));
+  assert.ok(changed.failures.some((entry) => entry.path === file && entry.reason === "GENERATED_ARTIFACT_HASH_MISMATCH"));
+  record("altered_generated_section", 1, "GENERATED_ARTIFACT_HASH_MISMATCH");
 }
 
 function profilesAndRelease() {
@@ -168,6 +216,10 @@ function profilesAndRelease() {
   record("node_profile", 0, nodeProfile.verdict, {
     governance_status: nodeProfile.governance.status, governance_verdict: nodeProfile.governance.verdict
   });
+
+  const lean = JSON.parse(node(SCIENCE_SCRIPT, ["--profiles=lean"], 0));
+  assert.deepEqual(lean.governance, { status: "NOT_EVALUATED", verdict: null, registered_human_reviewers: null, ...BOUNDARY });
+  record("lean_profile_without_governance", 0, lean.verdict, { governance_status: lean.governance.status });
 
   const [science] = npm("verify:science");
   assert.equal(science.verdict, "PASS");

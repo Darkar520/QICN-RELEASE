@@ -111,7 +111,7 @@ function readGovernance(registry) {
   return report;
 }
 
-function evaluateStrictPolicy(v31, governance) {
+function evaluateStrictPolicy(v31, governance, source = "isolated_legacy_run") {
   const policy_blocking_reasons = [];
   const v31_verdict = v31?.verdict ?? null;
   const governance_verdict = governance?.verdict ?? null;
@@ -129,7 +129,7 @@ function evaluateStrictPolicy(v31, governance) {
     policy_blocking_reasons.push("EXTERNAL_SUPPORT_BOUNDARY_VIOLATION");
   }
   return {
-    mode: "strict_policy", verdict: policy_blocking_reasons.length ? "BLOCKED_POLICY" : "PASS",
+    mode: "strict_policy", verdict: policy_blocking_reasons.length ? "BLOCKED_POLICY" : "PASS", source,
     v31_verdict, governance_verdict, v31_blocking_reasons: v31?.blocking_reasons ?? null,
     policy_blocking_reasons, ...BOUNDARY
   };
@@ -143,17 +143,22 @@ function legacyRegression() {
 }
 
 function main(argv) {
+  let options;
   try {
-    const options = parseFlags(argv, { regression: "switch", "strict-policy": "switch", "v31-report": "value", registry: "value" });
+    options = parseFlags(argv, { regression: "switch", "strict-policy": "switch", "v31-report": "value", registry: "value" });
     if (Boolean(options.regression) === Boolean(options["strict-policy"]) || (options.registry && !options["strict-policy"])) {
       throw new Error("Choose --regression or --strict-policy. --registry applies to strict policy.");
     }
+  } catch {
+    return cliFailure(null, "INVALID_CLI_OPTIONS");
+  }
+  const mode = options.regression ? "legacy_exact_tuple_regression" : "strict_policy";
+  try {
     const input = options["v31-report"];
     const supplied = input !== undefined;
     const evidence = supplied ? { ok: true, v31: readJson(path.resolve(input)) } : executeLegacy();
     if (!evidence.ok) {
-      console.log(JSON.stringify({ mode: options.regression ? "legacy_exact_tuple_regression" : "strict_policy",
-        verdict: "LEGACY_RUN_FAIL", ...evidence, ...BOUNDARY }));
+      console.log(JSON.stringify({ mode, verdict: "LEGACY_RUN_FAIL", ...evidence, ...BOUNDARY }));
       return 1;
     }
     if (options.regression) {
@@ -161,13 +166,20 @@ function main(argv) {
       console.log(JSON.stringify(report));
       return report.failures.length === 0 ? 0 : 1;
     }
-    const report = evaluateStrictPolicy(evidence.v31, readGovernance(options.registry));
+    const report = evaluateStrictPolicy(evidence.v31, readGovernance(options.registry),
+      supplied ? "external_supplied_report" : "isolated_legacy_run");
     console.log(JSON.stringify(report));
     return report.verdict === "BLOCKED_POLICY" ? 2 : 0;
   } catch (error) {
-    console.error(error.code ?? error.message);
-    return 1;
+    if (error.code === "ENOENT") return cliFailure(mode, "REPORT_FILE_NOT_FOUND");
+    if (error instanceof SyntaxError) return cliFailure(mode, "INVALID_JSON_REPORT");
+    return cliFailure(mode, "VERIFICATION_ERROR");
   }
+}
+
+function cliFailure(mode, reason) {
+  console.log(JSON.stringify({ mode, verdict: "FAIL", reason, ...BOUNDARY }));
+  return 1;
 }
 
 if (require.main === module) process.exitCode = main(process.argv.slice(2));

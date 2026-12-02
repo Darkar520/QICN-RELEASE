@@ -118,8 +118,12 @@ function evaluate(root, allowDetachedArchive) {
   for (const file of generated) {
     let status;
     try {
-      if (sha256(regularBytes(root, file)) === inventory.files[file]) {
+      const content = regularBytes(root, file);
+      if (sha256(content) === inventory.files[file]) {
         status = "GENERATED_ARTIFACT_VERIFIED";
+        counts.untracked_monolithic_verified++;
+      } else if (normalizedMatch(content, inventory.files[file])) {
+        status = "GENERATED_ARTIFACT_LF_VERIFIED";
         counts.untracked_monolithic_verified++;
       } else {
         status = "GENERATED_ARTIFACT_HASH_MISMATCH";

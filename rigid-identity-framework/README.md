@@ -81,6 +81,8 @@ npm run compile:monolithic # Ensamblado + compilación PDF
 
 `verify:release` funciona con Node 20 y conserva los informes históricos del checkout. En una copia de fuentes sin Git, `verify:conservation:postmerge -- --allow-detached-archive` comprueba los hashes y registra que la relación de ancestros queda fuera de esa comprobación. La compilación Lean queda diferida en esta fase.
 
+`verify:science` sin `--strict-policy` devuelve código `0` si pasan sus verificaciones, incluso con `policy.verdict: "BLOCKED_POLICY"`. El perfil `--profiles=node` omite `legacy_regression`. Para la verificación de publicación completa, usa `verify:release`. La opción `--strict-policy --v31-report=<archivo>` evalúa el informe suministrado sin autenticar una ejecución de v35.
+
 Para compilar un paper individual, compilar su `main.tex` in situ con
 pdflatex+biber+pdflatex (los papers usan `../../release/references.bib` por ruta
 relativa al tier raíz del repo git).

@@ -29,7 +29,9 @@ const COMPLEMENT = /^(?:(?:a|an|the|its|a real|full|true|genuine|actual|human|ph
 const MODIFIER = /\p{L}+(?:able|ible|ive|iva|ous|ic|ica|ly|mente)/u;
 const QUALIFIERS = new RegExp(`^(?:[\\p{L}-]+\\s+){0,2}(?:${MODIFIER.source}\\s+){1,2}$`, "iu");
 const COORDINATED_OBJECT = /^(?:[\p{L}-]+\s+){1,3}(?:and|y)\s+/iu;
-const DIRECT_ACTION = /^(?:achiev|attain|establish|pro[vdu]|exhibit|yield|certif|possess|experienc|feel|felt|becom|became|generat|creat|alcanza|exhibe|posee|experimenta|siente|genera|crea)/iu;
+const DIRECT_ACTION = /^(?:achiev|attain|establish|pro[vdu]|exhibit|yield|certif|possess|experienc|feel|felt|becom|became|generat|creat|demonstrat|demuestra|confirm|show|instantiat|acquir|alcanza|exhibe|posee|experimenta|siente|genera|crea)/iu;
+const COPULA_OR_POSSESSION = /^(?:is|are|was|were|has|have|had|es|son)$/iu;
+const CERTAINTY_ADVERBS = /^(?:(?:undeniably|indisputably|indubitably|unquestionably|unequivocally|certainly|indiscutiblemente|indudablemente|inequívocamente)\s+){1,2}/iu;
 const PASSIVE = /^\s+(?:(?:is|are|was|were)\s+|(?:has|have)\s+(?:(?:\p{L}+ly|now)\s+){0,2}been\s+)(?:(?:\p{L}+ly|now)\s+){0,2}(?:achieved|attained|established|proven|proved|demonstrated|certified|confirmed|instantiated|acquired)\b/iu;
 const OPERATIONAL = /\boperational[\s-]+(?:class[\s-]+of[\s-]+)?consciousness\b|\bqualia[\s-]+operacion(?:ales|al)\b|\boperational[\s-]+qualia\b|\bconciencia[\s-]+operacional\b/giu;
 const EXAMPLE_MARKER = /\b(?:example of prohibited wording|prohibited example|verbatim quotation|negative control|fixture input|quoted excerpt)\b/iu;
@@ -98,6 +100,8 @@ function classification(clause, match, line, column) {
     if (NEGATED_CLAIM.test(preamble) || NEGATION.test(tail) && /\b(?:claim|evidence|proof|ascribe|infer|assert|certify)\b/iu.test(tail)) return "negated_claim";
     if (/^(?:no|not|never|neither|nor|without)\b/iu.test(tail)) return "negated_claim";
     if (COMPLEMENT.test(tail)) return "assertion";
+    if (COPULA_OR_POSSESSION.test(cue[0]) && CERTAINTY_ADVERBS.test(tail)
+        && COMPLEMENT.test(tail.replace(CERTAINTY_ADVERBS, ""))) return "assertion";
     if (DIRECT_ACTION.test(cue[0])) {
       const object = tail.replace(COORDINATED_OBJECT, "");
       if (QUALIFIERS.test(object) || (object !== tail && COMPLEMENT.test(object))) return "assertion";

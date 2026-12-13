@@ -5,7 +5,7 @@
 ## Overview
 
 - Total formal entries: 952
-- Theorem entries: 169
+- Theorem entries: 164
 - Hypothesis entries: 22
 - Conjecture entries: 0
 - Audit overlays: 21
@@ -29,17 +29,17 @@
 | basecore:theorem:thm-fixedpoint | theorem | thm:fixedpoint | proved | present | basecore/core/sections/01_foundation_from_core.tex:147 |
 | basecore:definition:def-attractor | definition | def:attractor | conditional | not_applicable | basecore/core/sections/01_foundation_from_core.tex:162 |
 | basecore:theorem:thm-compactness | theorem | thm:compactness | proved | present | basecore/core/sections/01_foundation_from_core.tex:169 |
-| basecore:definition:constant-subspace-l172 | definition | n/a | conditional | not_applicable | basecore/core/sections/01_foundation_from_core.tex:189 |
-| basecore:definition:parameterwise-non-collapsible-family-l176 | definition | n/a | conditional | not_applicable | basecore/core/sections/01_foundation_from_core.tex:193 |
-| basecore:hypothesis:hyp-h5 | hypothesis | hyp:H5 | conditional | not_applicable | basecore/core/sections/01_foundation_from_core.tex:202 |
-| basecore:theorem:thm-noncollapse | theorem | thm:noncollapse | proved | present | basecore/core/sections/01_foundation_from_core.tex:209 |
-| basecore:remark:what-h5-does-not-say-l209 | remark | n/a | heuristic | not_applicable | basecore/core/sections/01_foundation_from_core.tex:226 |
-| basecore:definition:def-normal-cone | definition | def:normal-cone | conditional | not_applicable | basecore/core/sections/01_foundation_from_core.tex:232 |
-| basecore:theorem:thm-variational-h5-equivalence | theorem | thm:variational-h5-equivalence | proved | present | basecore/core/sections/01_foundation_from_core.tex:240 |
-| basecore:theorem:thm-variational-quantitative-noncollapse | theorem | thm:variational-quantitative-noncollapse | proved | present | basecore/core/sections/01_foundation_from_core.tex:260 |
-| basecore:corollary:cor-partial-regime-orthogonal-forcing | corollary | cor:partial-regime-orthogonal-forcing | proved | present | basecore/core/sections/01_foundation_from_core.tex:302 |
-| basecore:proposition:prop-normal-cone-collapse-control | proposition | prop:normal-cone-collapse-control | proved | present | basecore/core/sections/01_foundation_from_core.tex:320 |
-| basecore:proposition:prop-h5-not-derived | proposition | prop:h5-not-derived | proved | present | basecore/core/sections/01_foundation_from_core.tex:348 |
+| basecore:definition:constant-subspace-l172 | definition | def:constant-subspace | conditional | not_applicable | basecore/core/sections/01_foundation_from_core.tex:189 |
+| basecore:definition:parameterwise-non-collapsible-family-l176 | definition | n/a | conditional | not_applicable | basecore/core/sections/01_foundation_from_core.tex:202 |
+| basecore:hypothesis:hyp-h5 | hypothesis | hyp:H5 | conditional | not_applicable | basecore/core/sections/01_foundation_from_core.tex:211 |
+| basecore:theorem:thm-noncollapse | corollary | thm:noncollapse | proved | present | basecore/core/sections/01_foundation_from_core.tex:218 |
+| basecore:remark:what-h5-does-not-say-l209 | remark | n/a | heuristic | not_applicable | basecore/core/sections/01_foundation_from_core.tex:235 |
+| basecore:definition:def-normal-cone | definition | def:normal-cone | conditional | not_applicable | basecore/core/sections/01_foundation_from_core.tex:241 |
+| basecore:theorem:thm-variational-h5-equivalence | theorem | thm:variational-h5-equivalence | proved | present | basecore/core/sections/01_foundation_from_core.tex:249 |
+| basecore:theorem:thm-variational-quantitative-noncollapse | theorem | thm:variational-quantitative-noncollapse | proved | present | basecore/core/sections/01_foundation_from_core.tex:269 |
+| basecore:corollary:cor-partial-regime-orthogonal-forcing | corollary | cor:partial-regime-orthogonal-forcing | proved | present | basecore/core/sections/01_foundation_from_core.tex:313 |
+| basecore:proposition:prop-normal-cone-collapse-control | proposition | prop:normal-cone-collapse-control | proved | present | basecore/core/sections/01_foundation_from_core.tex:332 |
+| basecore:proposition:prop-h5-not-derived | proposition | prop:h5-not-derived | proved | present | basecore/core/sections/01_foundation_from_core.tex:360 |
 | basecore:definition:golden-mean-shift-parameter-space-l8 | definition | n/a | conditional | not_applicable | basecore/core/sections/02_model_and_spectral_extensions.tex:8 |
 | basecore:definition:parameter-encoding-l20 | definition | n/a | conditional | not_applicable | basecore/core/sections/02_model_and_spectral_extensions.tex:20 |
 | basecore:definition:ambient-space-and-constant-embedding-l32 | definition | n/a | conditional | not_applicable | basecore/core/sections/02_model_and_spectral_extensions.tex:36 |
@@ -77,7 +77,7 @@
 | basecore:hypothesis:hyp-topo | hypothesis | hyp:topo | conditional | not_applicable | basecore/core/sections/03_identity_rigidity_absorbed.tex:36 |
 | basecore:hypothesis:hyp-nfd | hypothesis | hyp:nfd | conditional | not_applicable | basecore/core/sections/03_identity_rigidity_absorbed.tex:40 |
 | basecore:remark:persistent-future-branching-as-an-operational-form-of-nfd-l57 | remark | n/a | heuristic | not_applicable | basecore/core/sections/03_identity_rigidity_absorbed.tex:57 |
-| basecore:theorem:prop-nonlocality | theorem | prop:nonlocality | proved | present | basecore/core/sections/03_identity_rigidity_absorbed.tex:63 |
+| basecore:theorem:prop-nonlocality | proposition | prop:nonlocality | proved | present | basecore/core/sections/03_identity_rigidity_absorbed.tex:63 |
 | basecore:remark:what-is-emphnot-proved-here-l75 | remark | n/a | heuristic | not_applicable | basecore/core/sections/03_identity_rigidity_absorbed.tex:75 |
 | basecore:proposition:thm-noprogressive | proposition | thm:noprogressive | conditional | present | basecore/core/sections/03_identity_rigidity_absorbed.tex:79 |
 | basecore:assumption:ass-rig1 | assumption | ass:rig1 | conditional | not_applicable | basecore/core/sections/03_identity_rigidity_absorbed.tex:91 |
@@ -187,33 +187,33 @@
 | basecore:definition:def-margins | definition | def:margins | conditional | not_applicable | basecore/core/sections/07_operational_criterion_absorbed.tex:68 |
 | basecore:definition:def-iper | definition | def:iper | conditional | not_applicable | basecore/core/sections/07_operational_criterion_absorbed.tex:110 |
 | basecore:definition:def-iri | definition | def:iri | conditional | not_applicable | basecore/core/sections/07_operational_criterion_absorbed.tex:121 |
-| basecore:definition:def-iint | definition | def:iint | conditional | not_applicable | basecore/core/sections/07_operational_criterion_absorbed.tex:127 |
-| basecore:remark:class-relative-integration-margin-l140 | remark | n/a | heuristic | not_applicable | basecore/core/sections/07_operational_criterion_absorbed.tex:147 |
-| basecore:lemma:lem-two-factor-label-obstruction | lemma | lem:two-factor-label-obstruction | proved | present | basecore/core/sections/07_operational_criterion_absorbed.tex:161 |
-| basecore:definition:def-icont | definition | def:icont | conditional | not_applicable | basecore/core/sections/07_operational_criterion_absorbed.tex:172 |
-| basecore:definition:def-idiff | definition | def:idiff | conditional | not_applicable | basecore/core/sections/07_operational_criterion_absorbed.tex:187 |
-| basecore:definition:def-decoder | definition | def:decoder | conditional | not_applicable | basecore/core/sections/07_operational_criterion_absorbed.tex:197 |
-| basecore:definition:def-ileg | definition | def:ileg | conditional | not_applicable | basecore/core/sections/07_operational_criterion_absorbed.tex:201 |
-| basecore:proposition:prop-invariant-necessity | proposition | prop:invariant-necessity | proved | present | basecore/core/sections/07_operational_criterion_absorbed.tex:220 |
-| basecore:definition:certified-decoder-l210 | definition | n/a | conditional | not_applicable | basecore/core/sections/07_operational_criterion_absorbed.tex:230 |
-| basecore:definition:criterion-indistinguishability-l214 | definition | n/a | conditional | not_applicable | basecore/core/sections/07_operational_criterion_absorbed.tex:234 |
-| basecore:proposition:prop-qop-welldefined | proposition | prop:qop-welldefined | proved | present | basecore/core/sections/07_operational_criterion_absorbed.tex:242 |
-| basecore:remark:rem-tolerance-control | remark | rem:tolerance-control | heuristic | not_applicable | basecore/core/sections/07_operational_criterion_absorbed.tex:250 |
-| basecore:definition:def-qop | definition | def:qop | conditional | not_applicable | basecore/core/sections/07_operational_criterion_absorbed.tex:254 |
-| basecore:definition:def-cop | definition | def:cop | conditional | not_applicable | basecore/core/sections/07_operational_criterion_absorbed.tex:261 |
-| basecore:remark:neutrality-of-the-class-symbol-l244 | remark | n/a | heuristic | not_applicable | basecore/core/sections/07_operational_criterion_absorbed.tex:268 |
-| basecore:definition:def-rupture | definition | def:rupture | conditional | not_applicable | basecore/core/sections/07_operational_criterion_absorbed.tex:272 |
-| basecore:theorem:thm-rupture | theorem | thm:rupture | proved | present | basecore/core/sections/07_operational_criterion_absorbed.tex:276 |
-| basecore:definition:reduced-criterion-l267 | definition | n/a | conditional | not_applicable | basecore/core/sections/07_operational_criterion_absorbed.tex:286 |
-| basecore:definition:single-rupture-witness-family-l278 | definition | n/a | conditional | not_applicable | basecore/core/sections/07_operational_criterion_absorbed.tex:297 |
-| basecore:proposition:single-rupture-witnesses-create-false-positives-l282 | proposition | n/a | proved | present | basecore/core/sections/07_operational_criterion_absorbed.tex:301 |
-| basecore:theorem:thm-invariant-basis-minimality | theorem | thm:invariant-basis-minimality | proved | present | basecore/core/sections/07_operational_criterion_absorbed.tex:314 |
-| basecore:criterion:crit-legibility | criterion | crit:legibility | conditional | not_applicable | basecore/core/sections/07_operational_criterion_absorbed.tex:324 |
-| basecore:proposition:prop-legibility | proposition | prop:legibility | proved | present | basecore/core/sections/07_operational_criterion_absorbed.tex:336 |
-| basecore:definition:def-cert | definition | def:cert | conditional | not_applicable | basecore/core/sections/07_operational_criterion_absorbed.tex:346 |
-| basecore:criterion:crit-cert | criterion | crit:cert | conditional | not_applicable | basecore/core/sections/07_operational_criterion_absorbed.tex:361 |
-| basecore:theorem:certified-criterion-membership-l354 | theorem | n/a | proved | present | basecore/core/sections/07_operational_criterion_absorbed.tex:373 |
-| basecore:remark:boundary-discipline-l362 | remark | n/a | heuristic | not_applicable | basecore/core/sections/07_operational_criterion_absorbed.tex:381 |
+| basecore:definition:def-iint | definition | def:iint | conditional | not_applicable | basecore/core/sections/07_operational_criterion_absorbed.tex:168 |
+| basecore:remark:class-relative-integration-margin-l140 | remark | n/a | heuristic | not_applicable | basecore/core/sections/07_operational_criterion_absorbed.tex:188 |
+| basecore:lemma:lem-two-factor-label-obstruction | lemma | lem:two-factor-label-obstruction | proved | present | basecore/core/sections/07_operational_criterion_absorbed.tex:202 |
+| basecore:definition:def-icont | definition | def:icont | conditional | not_applicable | basecore/core/sections/07_operational_criterion_absorbed.tex:213 |
+| basecore:definition:def-idiff | definition | def:idiff | conditional | not_applicable | basecore/core/sections/07_operational_criterion_absorbed.tex:228 |
+| basecore:definition:def-decoder | definition | def:decoder | conditional | not_applicable | basecore/core/sections/07_operational_criterion_absorbed.tex:238 |
+| basecore:definition:def-ileg | definition | def:ileg | conditional | not_applicable | basecore/core/sections/07_operational_criterion_absorbed.tex:242 |
+| basecore:proposition:prop-invariant-necessity | proposition | prop:invariant-necessity | proved | present | basecore/core/sections/07_operational_criterion_absorbed.tex:261 |
+| basecore:definition:certified-decoder-l210 | definition | n/a | conditional | not_applicable | basecore/core/sections/07_operational_criterion_absorbed.tex:271 |
+| basecore:definition:criterion-indistinguishability-l214 | definition | n/a | conditional | not_applicable | basecore/core/sections/07_operational_criterion_absorbed.tex:275 |
+| basecore:proposition:prop-qop-welldefined | proposition | prop:qop-welldefined | proved | present | basecore/core/sections/07_operational_criterion_absorbed.tex:283 |
+| basecore:remark:rem-tolerance-control | remark | rem:tolerance-control | heuristic | not_applicable | basecore/core/sections/07_operational_criterion_absorbed.tex:291 |
+| basecore:definition:def-qop | definition | def:qop | conditional | not_applicable | basecore/core/sections/07_operational_criterion_absorbed.tex:295 |
+| basecore:definition:def-cop | definition | def:cop | conditional | not_applicable | basecore/core/sections/07_operational_criterion_absorbed.tex:302 |
+| basecore:remark:neutrality-of-the-class-symbol-l244 | remark | n/a | heuristic | not_applicable | basecore/core/sections/07_operational_criterion_absorbed.tex:309 |
+| basecore:definition:def-rupture | definition | def:rupture | conditional | not_applicable | basecore/core/sections/07_operational_criterion_absorbed.tex:313 |
+| basecore:theorem:thm-rupture | corollary | thm:rupture | proved | present | basecore/core/sections/07_operational_criterion_absorbed.tex:317 |
+| basecore:definition:reduced-criterion-l267 | definition | n/a | conditional | not_applicable | basecore/core/sections/07_operational_criterion_absorbed.tex:327 |
+| basecore:definition:single-rupture-witness-family-l278 | definition | n/a | conditional | not_applicable | basecore/core/sections/07_operational_criterion_absorbed.tex:338 |
+| basecore:proposition:single-rupture-witnesses-create-false-positives-l282 | proposition | n/a | proved | present | basecore/core/sections/07_operational_criterion_absorbed.tex:342 |
+| basecore:theorem:thm-invariant-basis-minimality | corollary | thm:invariant-basis-minimality | proved | present | basecore/core/sections/07_operational_criterion_absorbed.tex:355 |
+| basecore:criterion:crit-legibility | criterion | crit:legibility | conditional | not_applicable | basecore/core/sections/07_operational_criterion_absorbed.tex:365 |
+| basecore:proposition:prop-legibility | proposition | prop:legibility | proved | present | basecore/core/sections/07_operational_criterion_absorbed.tex:377 |
+| basecore:definition:def-cert | definition | def:cert | conditional | not_applicable | basecore/core/sections/07_operational_criterion_absorbed.tex:387 |
+| basecore:criterion:crit-cert | criterion | crit:cert | conditional | not_applicable | basecore/core/sections/07_operational_criterion_absorbed.tex:402 |
+| basecore:theorem:certified-criterion-membership-l354 | corollary | cor:certified-criterion-membership | proved | present | basecore/core/sections/07_operational_criterion_absorbed.tex:414 |
+| basecore:remark:boundary-discipline-l362 | remark | n/a | heuristic | not_applicable | basecore/core/sections/07_operational_criterion_absorbed.tex:422 |
 | basecore:definition:def-forensic-packet | definition | def:forensic-packet | conditional | not_applicable | basecore/core/sections/08_claim_boundary_and_falsation.tex:5 |
 | basecore:assumption:ass-packet-admissibility | assumption | ass:packet-admissibility | conditional | not_applicable | basecore/core/sections/08_claim_boundary_and_falsation.tex:12 |
 | basecore:definition:def-severe-violation | definition | def:severe-violation | conditional | not_applicable | basecore/core/sections/08_claim_boundary_and_falsation.tex:18 |

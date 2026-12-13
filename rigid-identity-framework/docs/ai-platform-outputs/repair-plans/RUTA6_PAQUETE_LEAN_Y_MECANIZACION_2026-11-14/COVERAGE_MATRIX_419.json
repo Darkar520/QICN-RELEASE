@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "scope": "462 active source targets after Frente A.",
-  "registry_sha256": "8ead5da921b52b1d9e0017f128ae54b8784bd460e7cffdc76293638a712e1982",
-  "source_revision": "Frente A source FCR; Lean B1c a74ee80; Frente C proof-status metadata concordance.",
+  "registry_sha256": "32939c2202316b099f50ff6534d5ed9af203c63e2fbed6789dcb31338ce3d032",
+  "source_revision": "Subfase 2A (F11 y F12). Se conservan los IDs históricos y las clasificaciones de cobertura.",
   "lean_package_path": "rigid-identity-framework/lean",
   "lean_version": "4.31.0",
   "classification_method": "Registry dependencies and typed topic obligations, plus explicit reviewed Lean links. Only adjudicated full source-equivalence annotations receive EXACT_MATCH. A link to a module proves component availability, not full manuscript coverage.",
@@ -291,17 +291,17 @@
     },
     {
       "registry_id": "basecore:theorem:thm-noncollapse",
-      "type": "theorem",
+      "type": "corollary",
       "paper": "basecore",
       "title": "Structural Non-Collapsibility",
       "label": "thm:noncollapse",
       "source": {
         "file": "basecore/core/sections/01_foundation_from_core.tex",
-        "line_start": 209,
-        "line_end": 216
+        "line_start": 218,
+        "line_end": 225
       },
-      "source_statement_tex": "\\begin{theorem}[Structural Non-Collapsibility]\\label{thm:noncollapse}\nUnder Hypotheses~\\ref{hyp:H1}--\\ref{hyp:H5}, the family is parameterwise non-collapsible:\n\\[\nf_u^\\ast\\notin\\mathcal{N}\n\\qquad\n\\forall u\\in\\U.\n\\]\n\\end{theorem}",
-      "source_statement_sha256": "85b0e9f5a407c3bf1de8f9361ae755d51eb43eac6a2fc81279748b63599d995d",
+      "source_statement_tex": "\\begin{corollary}[Structural Non-Collapsibility]\\label{thm:noncollapse}\nUnder Hypotheses~\\ref{hyp:H1}--\\ref{hyp:H5}, the family is parameterwise non-collapsible relative to Definition~\\ref{def:constant-subspace}:\n\\[\nf_u^\\ast\\notin\\mathcal{N}\n\\qquad\n\\forall u\\in\\U.\n\\]\n\\end{corollary}",
+      "source_statement_sha256": "b572b8097f012b76aa78b30268c923ccf60479a4a0deee73d57610ccbbe88cc5",
       "source_epistemic_status": "proved",
       "classification": "EXACT_MATCH",
       "kernel_kind": "analytic_or_logical_theorem",
@@ -314,6 +314,7 @@
       "fidelity_notes": "Translate the manuscript family T and its fixed-point selector to the abstract functions. The conclusion is exactly forall u, f(u) notin N. H5 remains an explicit premise; this does not derive H5 or certify an empirical instance.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [
+        "basecore:definition:constant-subspace-l172",
         "basecore:hypothesis:hyp-h1",
         "basecore:hypothesis:hyp-h5"
       ],
@@ -357,14 +358,16 @@
       "label": "thm:variational-h5-equivalence",
       "source": {
         "file": "basecore/core/sections/01_foundation_from_core.tex",
-        "line_start": 240,
-        "line_end": 248
+        "line_start": 249,
+        "line_end": 257
       },
-      "source_statement_tex": "\\begin{theorem}[Variational Characterization of H5]\\label{thm:variational-h5-equivalence}\nUnder H1--H3, let $v_u(c)=(K-\\operatorname{Id})c+\\Gamma(u)$.\nFor every $u\\in\\U$ and $c\\in C_{\\mathrm{proj}}$,\n\\[\n T_u(c)=c \\quad\\Longleftrightarrow\\quad v_u(c)\\in N_{C_{\\mathrm{proj}}}(c).\n\\]\nIn particular H5 holds exactly when $v_u(c)$ lies outside that cone for\nevery $(u,c)\\in\\U\\times(C_{\\mathrm{proj}}\\cap\\mathcal N)$.\n\\end{theorem}",
-      "source_statement_sha256": "028c8159a6d9528aba452af8f4ef0dd11ad64e3e98f711259bfa8626aaf9657b",
+      "source_statement_tex": "\\begin{theorem}[Variational Characterization of H5]\\label{thm:variational-h5-equivalence}\nUnder H1--H3, let $v_u(c)=(K-\\operatorname{Id})c+\\Gamma(u)$.\nFor every $u\\in\\U$ and $c\\in C_{\\mathrm{proj}}$,\n\\[\n T_u(c)=c \\quad\\Longleftrightarrow\\quad v_u(c)\\in N_{C_{\\mathrm{proj}}}(c).\n\\]\nIn particular H5 holds exactly when $v_u(c)$ lies outside that cone for\nevery $(u,c)\\in\\U\\times(C_{\\mathrm{proj}}\\cap\\mathcal N)$ with $\\mathcal N$ as in Definition~\\ref{def:constant-subspace}.\n\\end{theorem}",
+      "source_statement_sha256": "78c65928b29f440bcf5e8abf7f668f8d6a583b126a2ffb607e567862ec709a92",
       "source_epistemic_status": "proved",
       "target_dependency_ids": [],
-      "other_registry_dependency_ids": [],
+      "other_registry_dependency_ids": [
+        "basecore:definition:constant-subspace-l172"
+      ],
       "source_refs_outside_formal_registry": []
     },
     {
@@ -405,16 +408,18 @@
       "label": "thm:variational-quantitative-noncollapse",
       "source": {
         "file": "basecore/core/sections/01_foundation_from_core.tex",
-        "line_start": 260,
-        "line_end": 275
+        "line_start": 269,
+        "line_end": 285
       },
-      "source_statement_tex": "\\begin{theorem}[Quantitative Non-Collapse by Admissible Directions]\n\\label{thm:variational-quantitative-noncollapse}\nAssume H1--H4 and let $\\U$ and $D=C_{\\mathrm{proj}}\\cap\\mathcal N$ be\nnonempty. Suppose $R,\\alpha>0$ satisfy the following test. For every\n$(u,c)\\in\\U\\times D$ there exists $y\\in C_{\\mathrm{proj}}$ with\n\\[\n \\|y-c\\|\\leq R,\\qquad \\inner{v_u(c)}{y-c}\\geq\\alpha.\n\\]\nFor $q=\\|K\\|$ and $M=\\sup_{u\\in\\U}\\|v_u(f_u^\\ast)\\|$, H5 follows and\n\\[\n \\dist(f_u^\\ast,D)\\geq\\frac{\\alpha}{(1+q)R+M}\\qquad(u\\in\\U).\n\\]\nEvery $z_0\\in C_{\\mathrm{proj}}$ gives the explicit estimate\n$M\\leq\\sup_u\\|v_u(z_0)\\|/(1-q)<\\infty$.\nThe equilibria also have strictly positive uniform distance from $\\mathcal N$.\n\\end{theorem}",
-      "source_statement_sha256": "27f01c55b33fa0936b29cd4317d5797dd17a1e529d14e596074a33846d0c856d",
+      "source_statement_tex": "\\begin{theorem}[Quantitative Non-Collapse by Admissible Directions]\n\\label{thm:variational-quantitative-noncollapse}\nUse the subspace and Hilbert norm of Definition~\\ref{def:constant-subspace}.\nAssume H1--H4 and let $\\U$ and $D=C_{\\mathrm{proj}}\\cap\\mathcal N$ be\nnonempty. Suppose $R,\\alpha>0$ satisfy the following test. For every\n$(u,c)\\in\\U\\times D$ there exists $y\\in C_{\\mathrm{proj}}$ with\n\\[\n \\|y-c\\|\\leq R,\\qquad \\inner{v_u(c)}{y-c}\\geq\\alpha.\n\\]\nFor $q=\\|K\\|$ and $M=\\sup_{u\\in\\U}\\|v_u(f_u^\\ast)\\|$, H5 follows and\n\\[\n \\dist_{\\Hilb}(f_u^\\ast,D)\\geq\\frac{\\alpha}{(1+q)R+M}\\qquad(u\\in\\U).\n\\]\nEvery $z_0\\in C_{\\mathrm{proj}}$ gives the explicit estimate\n$M\\leq\\sup_u\\|v_u(z_0)\\|/(1-q)<\\infty$.\nSeparately, $\\min_{u\\in\\U}\\dist_{\\Hilb}(f_u^\\ast,\\mathcal N)>0$.\n\\end{theorem}",
+      "source_statement_sha256": "23eabb98d7f89b64554263fa5fd3e16b24613cb1fff2bd3778c734d707d50b94",
       "source_epistemic_status": "proved",
       "target_dependency_ids": [
         "basecore:theorem:thm-variational-h5-equivalence"
       ],
-      "other_registry_dependency_ids": [],
+      "other_registry_dependency_ids": [
+        "basecore:definition:constant-subspace-l172"
+      ],
       "source_refs_outside_formal_registry": []
     },
     {
@@ -443,16 +448,18 @@
       "label": "cor:partial-regime-orthogonal-forcing",
       "source": {
         "file": "basecore/core/sections/01_foundation_from_core.tex",
-        "line_start": 302,
-        "line_end": 312
+        "line_start": 313,
+        "line_end": 324
       },
-      "source_statement_tex": "\\begin{corollary}[Orthogonal Forcing in a Transverse Tube]\n\\label{cor:partial-regime-orthogonal-forcing}\nUnder H1--H4, suppose $\\U,D\\ne\\varnothing$ and every $c\\in D$ admits\n$c+\\{h\\in\\mathcal N^\\perp:\\|h\\|\\leq r_0\\}\\subseteq C_{\\mathrm{proj}}$,\nwhere $r_0>0$. If\n$\\|P_{\\mathcal N^\\perp}(Kc+\\Gamma(u))\\|\\geq\\mu>0$ for all $(u,c)$,\nthen Theorem~\\ref{thm:variational-quantitative-noncollapse} applies with\n$R=r_0$ and $\\alpha=r_0\\mu$. This includes cylinders of the form\n$D_0+\\{h\\in\\mathcal N^\\perp:\\|h\\|\\leq r_0\\}$ with a nonempty proper\nclosed convex base $D_0\\subset\\mathcal N$.\n\\end{corollary}",
-      "source_statement_sha256": "01395196c69bca53b8b31e54d2c9790538a0c8c3cac2e571e1ffa8ad27688ec4",
+      "source_statement_tex": "\\begin{corollary}[Orthogonal Forcing in a Transverse Tube]\n\\label{cor:partial-regime-orthogonal-forcing}\nUse Definition~\\ref{def:constant-subspace} and $D=C_{\\mathrm{proj}}\\cap\\mathcal N$.\nUnder H1--H4, suppose $\\U,D\\ne\\varnothing$ and every $c\\in D$ admits\n$c+\\{h\\in\\mathcal N^\\perp:\\|h\\|\\leq r_0\\}\\subseteq C_{\\mathrm{proj}}$,\nwhere $r_0>0$. If\n$\\|P_{\\mathcal N^\\perp}(Kc+\\Gamma(u))\\|\\geq\\mu>0$ for all $(u,c)$,\nthen Theorem~\\ref{thm:variational-quantitative-noncollapse} applies with\n$R=r_0$ and $\\alpha=r_0\\mu$. This includes cylinders of the form\n$D_0+\\{h\\in\\mathcal N^\\perp:\\|h\\|\\leq r_0\\}$ with a nonempty proper\nclosed convex base $D_0\\subset\\mathcal N$.\n\\end{corollary}",
+      "source_statement_sha256": "0587d61fc4915a00dd892ed7d0a915552a019c730991dfeaec8a059719ccc72f",
       "source_epistemic_status": "proved",
       "target_dependency_ids": [
         "basecore:theorem:thm-variational-quantitative-noncollapse"
       ],
-      "other_registry_dependency_ids": [],
+      "other_registry_dependency_ids": [
+        "basecore:definition:constant-subspace-l172"
+      ],
       "source_refs_outside_formal_registry": []
     },
     {
@@ -497,14 +504,16 @@
       "label": "prop:normal-cone-collapse-control",
       "source": {
         "file": "basecore/core/sections/01_foundation_from_core.tex",
-        "line_start": 320,
-        "line_end": 329
+        "line_start": 332,
+        "line_end": 341
       },
-      "source_statement_tex": "\\begin{proposition}[Partial-Intersection Controls at an Active Face]\n\\label{prop:normal-cone-collapse-control}\nLet $\\Hilb=\\mathbb R^2$, $C_{\\mathrm{proj}}=[0,1]^2$,\n$\\mathcal N=\\{(t,t):t\\in\\mathbb R\\}$, $K=0$ and $\\U=\\{0\\}$.\nFor $\\Gamma(0)=(-1,0)$ the equilibrium is the constant origin even\nthough the transverse component of the forcing is nonzero. For\n$\\Gamma(0)=(1,0)$ the equilibrium satisfies\n$\\dist(f_0^\\ast,D)\\geq1/2$. In both cases $D$ is a nonempty proper\nsubset of $\\mathcal N$.\n\\end{proposition}",
-      "source_statement_sha256": "f0206c07d210f3e60304f78cc1378625f3017a9a634c8d0d9f9d9671b210288b",
+      "source_statement_tex": "\\begin{proposition}[Partial-Intersection Controls at an Active Face]\n\\label{prop:normal-cone-collapse-control}\nIn Definition~\\ref{def:constant-subspace} take $\\Hilb=\\mathbb R^2$ with the Euclidean norm, $C_{\\mathrm{proj}}=[0,1]^2$,\n$\\mathcal N=\\{(t,t):t\\in\\mathbb R\\}$, $K=0$ and $\\U=\\{0\\}$.\nFor $\\Gamma(0)=(-1,0)$ the equilibrium is the constant origin even\nthough the transverse component of the forcing is nonzero. For\n$\\Gamma(0)=(1,0)$ the equilibrium satisfies\n$\\dist_{\\Hilb}(f_0^\\ast,D)\\geq1/2$. In both cases $D=C_{\\mathrm{proj}}\\cap\\mathcal N$ is a nonempty proper\nsubset of $\\mathcal N$.\n\\end{proposition}",
+      "source_statement_sha256": "596276cc1b8b598d15921f89aba13b19b0657de7f4aaefbfaca81d4bdf03b926",
       "source_epistemic_status": "proved",
       "target_dependency_ids": [],
-      "other_registry_dependency_ids": [],
+      "other_registry_dependency_ids": [
+        "basecore:definition:constant-subspace-l172"
+      ],
       "source_refs_outside_formal_registry": []
     },
     {
@@ -515,11 +524,11 @@
       "label": "prop:h5-not-derived",
       "source": {
         "file": "basecore/core/sections/01_foundation_from_core.tex",
-        "line_start": 348,
-        "line_end": 350
+        "line_start": 360,
+        "line_end": 362
       },
-      "source_statement_tex": "\\begin{proposition}[H5 Is Not Implied by H1--H4]\\label{prop:h5-not-derived}\nThere exists a family satisfying H1--H4 for which H5 fails and its unique equilibrium is constant. There also exists a family satisfying H1--H4 for which H5 holds with a positive uniform distance of the equilibria from the constant subspace.\n\\end{proposition}",
-      "source_statement_sha256": "4c035ba727ccae30789b760cce4bb3c4216a3b09f925295285addeaabfe51208",
+      "source_statement_tex": "\\begin{proposition}[H5 Is Not Implied by H1--H4]\\label{prop:h5-not-derived}\nThere exists a family satisfying H1--H4 for which H5 fails and its unique equilibrium is constant. There also exists a family satisfying H1--H4 for which H5 holds with a positive uniform distance of the equilibria from the constant subspace of Definition~\\ref{def:constant-subspace} in $L^2([0,1])$ with Lebesgue measure.\n\\end{proposition}",
+      "source_statement_sha256": "e2d1c81c3406a94c1ffc0217d4b877c53ca2bb1dace87ceedcfb15c520b13437",
       "source_epistemic_status": "proved",
       "classification": "EXACT_MATCH",
       "kernel_kind": "GENERAL_OR_FINITE_COMPONENTS_EXPLICIT_SCOPE",
@@ -550,6 +559,7 @@
         "basecore:theorem:thm-realized-nonconstant-bridge"
       ],
       "other_registry_dependency_ids": [
+        "basecore:definition:constant-subspace-l172",
         "basecore:example:ex-common-bridge-witness"
       ],
       "source_refs_outside_formal_registry": [],
@@ -1255,7 +1265,7 @@
     },
     {
       "registry_id": "basecore:theorem:prop-nonlocality",
-      "type": "theorem",
+      "type": "proposition",
       "paper": "basecore",
       "title": "Non-Locality of Identity under NFD",
       "label": "prop:nonlocality",
@@ -1264,8 +1274,8 @@
         "line_start": 63,
         "line_end": 69
       },
-      "source_statement_tex": "\\begin{theorem}[Non-Locality of Identity under NFD]\\label{prop:nonlocality}\nAssume Hypotheses~\\ref{hyp:topo} and \\ref{hyp:nfd}. Then no canonical finite-time observation determines identity. More precisely, for every $t$ the canonical projection\n\\[\np_t:\\Id\\to S_t\n\\]\nis not injective, so identity is not recoverable from any finite slice through the projective observation maps.\n\\end{theorem}",
-      "source_statement_sha256": "c1f644e1b4cf53f037e6e3821da150400e83f59510dc927a636b296b5156590e",
+      "source_statement_tex": "\\begin{proposition}[Non-Locality of Identity under NFD]\\label{prop:nonlocality}\nAssume Hypotheses~\\ref{hyp:topo} and \\ref{hyp:nfd}. Then no canonical finite-time observation determines identity. More precisely, for every $t$ the canonical projection\n\\[\np_t:\\Id\\to S_t\n\\]\nis not injective, so identity is not recoverable from any finite slice through the projective observation maps.\n\\end{proposition}",
+      "source_statement_sha256": "57889e583e7390ab3f37ffef6cc4468078b0506d230d0d1414ef2ee38632d8e3",
       "source_epistemic_status": "proved",
       "classification": "FINITE_OR_PARTIAL_KERNEL",
       "kernel_kind": "analytic_or_algebraic_components",
@@ -1275,7 +1285,7 @@
           "symbol": "QICNLean.binary_prefix_has_late_branch"
         }
       ],
-      "fidelity_notes": "Type the complete ambient space, nonempty closed convex set and operator/forcing hypotheses. Prove the exact universal conclusion; distinguish anti-constant premises and compact parameter hypotheses from their derivation.",
+      "fidelity_notes": "The binary-prefix witness illustrates branching. NFD already supplies indistinguishable pairs for each canonical projection in the general statement.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [
         "basecore:hypothesis:hyp-nfd",
@@ -1283,13 +1293,13 @@
       ],
       "source_refs_outside_formal_registry": [],
       "candidate_mathlib_modules": [
-        "Mathlib.Analysis.InnerProductSpace.Projection.Basic",
-        "Mathlib.Topology.MetricSpace.Contracting"
+        "Mathlib.Topology.Constructions",
+        "Mathlib.Topology.Compactness.Compact"
       ],
-      "topic": "hilbert-projection",
+      "topic": "projective-topology",
       "priority": 0,
       "remaining_obligations": [
-        "Type the complete ambient space, nonempty closed convex set and operator/forcing hypotheses. Prove the exact universal conclusion; distinguish anti-constant premises and compact parameter hypotheses from their derivation."
+        "Formalize the decoder obstruction for every canonical slice under NFD on an arbitrary compatible tower."
       ],
       "empirical_or_external_obligations": []
     },
@@ -1311,7 +1321,9 @@
       "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
       "lean_witnesses": [],
       "fidelity_notes": "Encode the entire inverse system and product-subspace topology; prove compatibility, all-stage quantifiers and the claimed continuity/separation. A finite prefix, chosen lift or algebraic square is not the general topological statement.",
-      "target_dependency_ids": [],
+      "target_dependency_ids": [
+        "basecore:theorem:prop-nonlocality"
+      ],
       "other_registry_dependency_ids": [
         "basecore:hypothesis:hyp-nfd"
       ],
@@ -3239,8 +3251,8 @@
       "label": "lem:two-factor-label-obstruction",
       "source": {
         "file": "basecore/core/sections/07_operational_criterion_absorbed.tex",
-        "line_start": 161,
-        "line_end": 163
+        "line_start": 202,
+        "line_end": 204
       },
       "source_statement_tex": "\\begin{lemma}[Two Factor Fibers Cannot Share a Nonconstant Label]\\label{lem:two-factor-label-obstruction}\nLet $\\chi:A\\to A_1\\times A_2$ be surjective. If a label $g:A\\to L$ is constant on every fiber of each of the two factor projections of $\\chi$, then $g$ is constant on $A$.\n\\end{lemma}",
       "source_statement_sha256": "6d667f36b3428cef415d11963fd27a3a32bae98b5f97f80dd123eee1f00e5a91",
@@ -3271,8 +3283,8 @@
       "label": "prop:invariant-necessity",
       "source": {
         "file": "basecore/core/sections/07_operational_criterion_absorbed.tex",
-        "line_start": 220,
-        "line_end": 222
+        "line_start": 261,
+        "line_end": 263
       },
       "source_statement_tex": "\\begin{proposition}[Each invariant is individually necessary]\\label{prop:invariant-necessity}\nIf any one of $\\Iper,\\allowbreak \\Iri,\\allowbreak \\Iint,\\allowbreak \\Icont,\\allowbreak \\Idiff,\\allowbreak \\Ileg$ fails, then $S\\notin\\Critop$.\n\\end{proposition}",
       "source_statement_sha256": "4226cab63f2dfb11e1318ea6ca7331103f58cb29e1322b038256d2db7f6dc441",
@@ -3305,8 +3317,8 @@
       "label": "prop:qop-welldefined",
       "source": {
         "file": "basecore/core/sections/07_operational_criterion_absorbed.tex",
-        "line_start": 242,
-        "line_end": 244
+        "line_start": 283,
+        "line_end": 285
       },
       "source_statement_tex": "\\begin{proposition}[Well-definedness of the certified partition]\\label{prop:qop-welldefined}\nOn any declared support $\\Aset$ with a structurally closed decoder family, the relation $\\sim_{\\Partop,S}$ is an equivalence relation. This conclusion does not require the other critical invariants; certification of criterion membership still does.\n\\end{proposition}",
       "source_statement_sha256": "fd64f9741e6a0cb797bae72cb821eb528a0c249cb2b70077e66f590ca46888ea",
@@ -3333,33 +3345,37 @@
     },
     {
       "registry_id": "basecore:theorem:thm-rupture",
-      "type": "theorem",
+      "type": "corollary",
       "paper": "basecore",
       "title": "Rupture by Invariant Loss",
       "label": "thm:rupture",
       "source": {
         "file": "basecore/core/sections/07_operational_criterion_absorbed.tex",
-        "line_start": 276,
-        "line_end": 278
+        "line_start": 317,
+        "line_end": 319
       },
-      "source_statement_tex": "\\begin{theorem}[Rupture by Invariant Loss]\\label{thm:rupture}\nIf a critical invariant has no admissible witness on any support, then $S\\notin\\Critop$. Loss of a witness on one chosen support invalidates that support's certificate, but does not exclude a certificate on another support without further analysis. Quotient undefinedness, triviality and loss of legibility are not mutually exclusive labels and need not accompany every loss of criterion membership.\n\\end{theorem}",
-      "source_statement_sha256": "4121c372d4eb711c8cd3793fb015e01ecc78dffe1b0cfff0153c9ec26350d73e",
+      "source_statement_tex": "\\begin{corollary}[Rupture by Invariant Loss]\\label{thm:rupture}\nIf a critical invariant has no admissible witness on any support, then $S\\notin\\Critop$. Loss of a witness on one chosen support invalidates that support's certificate, but does not exclude a certificate on another support without further analysis. Quotient undefinedness, triviality and loss of legibility are not mutually exclusive labels and need not accompany every loss of criterion membership.\n\\end{corollary}",
+      "source_statement_sha256": "70810d932e38823d5146170f85cc27935111015de173aa6ba4fccbf08c83d076",
       "source_epistemic_status": "proved",
       "classification": "PENDING_MATHLIB",
       "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
       "lean_witnesses": [],
-      "fidelity_notes": "Declare the probability/model and independent unit, loss, conditioning/coupling, leakage and coverage assumptions. Mechanize the conditional bound; dataset admissibility, calibration and external replication remain separate.",
-      "target_dependency_ids": [],
-      "other_registry_dependency_ids": [],
+      "fidelity_notes": "Membership requires a common support. Local loss invalidates the supplied witness, while global loss excludes every support.",
+      "target_dependency_ids": [
+        "basecore:proposition:prop-qop-welldefined"
+      ],
+      "other_registry_dependency_ids": [
+        "basecore:definition:def-cop"
+      ],
       "source_refs_outside_formal_registry": [],
       "candidate_mathlib_modules": [
-        "Mathlib.Probability.ProbabilityMassFunction.Basic",
-        "Mathlib.MeasureTheory.Measure.ProbabilityMeasure"
+        "Mathlib.Order.Filter.Basic",
+        "Mathlib.Analysis.Normed.Group.Basic"
       ],
-      "topic": "statistical-identification",
+      "topic": "certificate-model",
       "priority": 1,
       "remaining_obligations": [
-        "Declare the probability/model and independent unit, loss, conditioning/coupling, leakage and coverage assumptions. Mechanize the conditional bound; dataset admissibility, calibration and external replication remain separate."
+        "Formalize the support quantifiers and independence of the quotient construction from integration."
       ],
       "empirical_or_external_obligations": []
     },
@@ -3371,8 +3387,8 @@
       "label": null,
       "source": {
         "file": "basecore/core/sections/07_operational_criterion_absorbed.tex",
-        "line_start": 301,
-        "line_end": 308
+        "line_start": 342,
+        "line_end": 349
       },
       "source_statement_tex": "\\begin{proposition}[Single-rupture witnesses create false positives]\nLet $J_k=\\mathfrak{I}\\setminus\\{I_k\\}$ and assume $\\mathcal{W}_k\\neq \\varnothing$. Then every $S\\in \\mathcal{W}_k$ satisfies\n\\[\nS\\in \\mathcal{C}_{\\mathrm{op}}(J_k)\n\\qquad\\text{but}\\qquad\nS\\notin \\Critop.\n\\]\n\\end{proposition}",
       "source_statement_sha256": "8027053e31d41743c814cc7b679b53b1138c9aaca3379fa15b3dd7977a182e45",
@@ -3399,17 +3415,17 @@
     },
     {
       "registry_id": "basecore:theorem:thm-invariant-basis-minimality",
-      "type": "theorem",
+      "type": "corollary",
       "paper": "basecore",
       "title": "Minimality of the six-invariant basis",
       "label": "thm:invariant-basis-minimality",
       "source": {
         "file": "basecore/core/sections/07_operational_criterion_absorbed.tex",
-        "line_start": 314,
-        "line_end": 316
+        "line_start": 355,
+        "line_end": 357
       },
-      "source_statement_tex": "\\begin{theorem}[Minimality of the six-invariant basis]\\label{thm:invariant-basis-minimality}\nLet $\\mathfrak{U}$ be any admissible universe containing at least one single-rupture witness for each invariant. Then no strict subset of $\\mathfrak{I}$ is extensionally equivalent to $\\Critop$ on $\\mathfrak{U}$.\n\\end{theorem}",
-      "source_statement_sha256": "f0b6c3b61a452d63331f299eecd8c358e83161bc55f356b787cc7bb9033da78e",
+      "source_statement_tex": "\\begin{corollary}[Minimality of the six-invariant basis]\\label{thm:invariant-basis-minimality}\nLet $\\mathfrak{U}$ be any admissible universe containing at least one single-rupture witness for each invariant. Then no strict subset of $\\mathfrak{I}$ is extensionally equivalent to $\\Critop$ on $\\mathfrak{U}$.\n\\end{corollary}",
+      "source_statement_sha256": "87e2a09e51029ef91f775c4d17032e6c354062ec360424224dd80746935a8c85",
       "source_epistemic_status": "proved",
       "classification": "PENDING_MATHLIB",
       "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
@@ -3437,8 +3453,8 @@
       "label": "prop:legibility",
       "source": {
         "file": "basecore/core/sections/07_operational_criterion_absorbed.tex",
-        "line_start": 336,
-        "line_end": 338
+        "line_start": 377,
+        "line_end": 379
       },
       "source_statement_tex": "\\begin{proposition}[Legibility is jointly constrained]\\label{prop:legibility}\nNo single legibility metric is sufficient for $\\Ileg$. The invariant requires simultaneous control of separation, admissible noise robustness, persistence window, intervention fidelity, negative controls, and structured compressibility.\n\\end{proposition}",
       "source_statement_sha256": "79fcab6de81aab2f27270613d9910902896c1e4c900865444a8070a621e020c0",
@@ -3465,17 +3481,17 @@
     },
     {
       "registry_id": "basecore:theorem:certified-criterion-membership-l354",
-      "type": "theorem",
+      "type": "corollary",
       "paper": "basecore",
       "title": "Certified criterion membership",
-      "label": null,
+      "label": "cor:certified-criterion-membership",
       "source": {
         "file": "basecore/core/sections/07_operational_criterion_absorbed.tex",
-        "line_start": 373,
-        "line_end": 375
+        "line_start": 414,
+        "line_end": 416
       },
-      "source_statement_tex": "\\begin{theorem}[Certified criterion membership]\nIf $\\Cert(S)$ exists and satisfies Criterion~\\ref{crit:cert}, then $S\\in\\Critop$ and $\\Partop(S)$ is well-defined.\n\\end{theorem}",
-      "source_statement_sha256": "8408e7783a8bb0c3c5dd6673423e38a5011d36e5261742396b906c14b0c44d9f",
+      "source_statement_tex": "\\begin{corollary}[Certified criterion membership]\\label{cor:certified-criterion-membership}\nIf $\\Cert(S)$ exists and satisfies Criterion~\\ref{crit:cert}, then $S\\in\\Critop$ and $\\Partop(S)$ is well-defined.\n\\end{corollary}",
+      "source_statement_sha256": "ed8c9528f73aecb399f92ee3f9fac0eb415cc80a80e3a8a9b97149992b07182a",
       "source_epistemic_status": "proved",
       "classification": "PENDING_MATHLIB",
       "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
@@ -3486,6 +3502,7 @@
       ],
       "other_registry_dependency_ids": [
         "basecore:criterion:crit-cert",
+        "basecore:definition:def-cert",
         "basecore:definition:def-cop"
       ],
       "source_refs_outside_formal_registry": [],

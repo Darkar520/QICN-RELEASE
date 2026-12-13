@@ -116,7 +116,16 @@ function conservation(dir) {
   const local = JSON.parse(node(CONSERVATION_SCRIPT, [], 0));
   assert.equal(local.verdict, "POSTMERGE_CONSERVATION_PASS");
   assert.equal(local.ancestry, "VERIFIED_ANCESTORS");
-  assert.deepEqual([local.tracked_immutable, local.authorized_upgrades], [428, 5]);
+  assert.deepEqual([local.tracked_immutable, local.authorized_upgrades], [423, 10]);
+  const pins = require("./lib/phase1b-conservation-pins.json");
+  assert.equal(pins.phase1_revision, "7e0e104232fc4406837cee32f64df6e7e5e060db");
+  assert.equal(local.authorized_phase1_upgrades.length, 5);
+  assert.equal(local.authorized_phase2_upgrades.length, 5);
+  for (const { path: file, status, ...pin } of local.authorized_phase2_upgrades) {
+    assert.deepEqual(pin, pins.authorized_phase2_upgrades[file]);
+    assert.equal(pin.approved_disk_sha256, pin.approved_git_sha256);
+    assert.ok(["EXACT_DISK_MATCH", "LF_NORMALIZED_MATCH"].includes(status));
+  }
   assert.equal(local.exact_disk_matches + local.lf_normalized_matches, 433);
   const inventory = readJson(path.join(REPO, INVENTORY)).files;
   const generated = Object.keys(inventory).filter((file) => file.includes("/monolithic/build/sections/"));
@@ -124,7 +133,7 @@ function conservation(dir) {
   assert.equal(local.untracked_monolithic_verified, verified);
   assert.equal(local.untracked_monolithic_not_present, 12 - verified);
   record("live_conservation", 0, local.verdict, {
-    ancestry: local.ancestry, tracked_immutable: 428, authorized_upgrades: 5,
+    ancestry: local.ancestry, tracked_immutable: 423, authorized_upgrades: 10,
     exact_disk_matches: local.exact_disk_matches, lf_normalized_matches: local.lf_normalized_matches,
     untracked_monolithic_verified: verified, untracked_monolithic_not_present: 12 - verified
   });
@@ -142,7 +151,9 @@ function conservation(dir) {
   assert.equal(detached.verdict, "POSTMERGE_CONSERVATION_PASS");
   assert.equal(detached.ancestry, "DETACHED_ARCHIVE_HASHES_ONLY");
   assert.deepEqual([detached.tracked_immutable, detached.authorized_upgrades, detached.untracked_monolithic_verified,
-    detached.untracked_monolithic_not_present], [428, 5, 0, 12]);
+    detached.untracked_monolithic_not_present], [423, 10, 0, 12]);
+  assert.equal(detached.authorized_phase2_upgrades.length, 5);
+  assert.ok(detached.authorized_phase2_upgrades.every(row => row.status === "EXACT_DISK_MATCH"));
   assert.ok(detached.generated_sections.every((entry) => entry.status === "GENERATED_ARTIFACT_NOT_TRACKED"));
   assert.equal(detached.exact_disk_matches + detached.lf_normalized_matches, 433);
   assert.ok(detached.lf_normalized_matches > 0);
@@ -158,7 +169,8 @@ function conservation(dir) {
 
   for (const [name, file] of [
     ["immutable_byte_change", "rigid-identity-framework/scripts/external-session-zero-adjudicator-v31.js"],
-    ["approved_upgrade_byte_change", "rigid-identity-framework/scripts/verify-human-veto-signature-v28.js"]
+    ["approved_upgrade_byte_change", "rigid-identity-framework/scripts/verify-human-veto-signature-v28.js"],
+    ["phase2_upgrade_byte_change", "rigid-identity-framework/registry/theorems.jsonl"]
   ]) {
     const target = path.join(checkout, file);
     const original = fs.readFileSync(target);

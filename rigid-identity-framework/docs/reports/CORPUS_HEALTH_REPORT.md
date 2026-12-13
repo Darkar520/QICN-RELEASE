@@ -6,7 +6,7 @@ Status: FCR structural registry generated from active LaTeX sources. This report
 
 - Formal registry entries: 952
 - Macro registry entries: 383
-- Theorem entries: 169
+- Theorem entries: 164
 - Hypothesis entries: 22
 - Conjecture entries: 0
 - Audit v5 overlays: 21
@@ -66,8 +66,12 @@ graph TD
     basecore_theorem_thm_contraction["basecore:theorem:thm-contraction"] --> basecore_theorem_thm_fixedpoint["basecore:theorem:thm-fixedpoint"]
     basecore_hypothesis_hyp_h1["basecore:hypothesis:hyp-h1"] --> basecore_theorem_thm_compactness["basecore:theorem:thm-compactness"]
     basecore_hypothesis_hyp_h4["basecore:hypothesis:hyp-h4"] --> basecore_theorem_thm_compactness["basecore:theorem:thm-compactness"]
+    basecore_definition_constant_subspace_l172["basecore:definition:constant-subspace-l172"] --> basecore_hypothesis_hyp_h5["basecore:hypothesis:hyp-h5"]
+    basecore_definition_constant_subspace_l172["basecore:definition:constant-subspace-l172"] --> basecore_theorem_thm_noncollapse["basecore:theorem:thm-noncollapse"]
     basecore_hypothesis_hyp_h1["basecore:hypothesis:hyp-h1"] --> basecore_theorem_thm_noncollapse["basecore:theorem:thm-noncollapse"]
     basecore_hypothesis_hyp_h5["basecore:hypothesis:hyp-h5"] --> basecore_theorem_thm_noncollapse["basecore:theorem:thm-noncollapse"]
+    basecore_definition_constant_subspace_l172["basecore:definition:constant-subspace-l172"] --> basecore_theorem_thm_variational_h5_equivalence["basecore:theorem:thm-variational-h5-equivalence"]
+    basecore_definition_constant_subspace_l172["basecore:definition:constant-subspace-l172"] --> basecore_theorem_thm_variational_quantitative_noncollapse["basecore:theorem:thm-variational-quantitative-noncollapse"]
     basecore_theorem_thm_variational_h5_equivalence["basecore:theorem:thm-variational-h5-equivalence"] --> basecore_theorem_thm_variational_quantitative_noncollapse["basecore:theorem:thm-variational-quantitative-noncollapse"]
     basecore_theorem_thm_spectrum["basecore:theorem:thm-spectrum"] --> basecore_theorem_thm_relaxation["basecore:theorem:thm-relaxation"]
     basecore_hypothesis_hyp_nfd["basecore:hypothesis:hyp-nfd"] --> basecore_theorem_prop_nonlocality["basecore:theorem:prop-nonlocality"]
@@ -86,7 +90,10 @@ graph TD
     basecore_theorem_thm_phenomenological_instability["basecore:theorem:thm-phenomenological-instability"] --> basecore_theorem_thm_null_closure_by_non_alternatives["basecore:theorem:thm-null-closure-by-non-alternatives"]
     basecore_theorem_thm_rigidity_inheritance["basecore:theorem:thm-rigidity-inheritance"] --> basecore_theorem_thm_null_closure_by_non_alternatives["basecore:theorem:thm-null-closure-by-non-alternatives"]
     basecore_theorem_thm_universal_intensity_bound["basecore:theorem:thm-universal-intensity-bound"] --> basecore_theorem_thm_null_closure_by_non_alternatives["basecore:theorem:thm-null-closure-by-non-alternatives"]
+    basecore_definition_def_cop["basecore:definition:def-cop"] --> basecore_theorem_thm_rupture["basecore:theorem:thm-rupture"]
+    basecore_proposition_prop_qop_welldefined["basecore:proposition:prop-qop-welldefined"] --> basecore_theorem_thm_rupture["basecore:theorem:thm-rupture"]
     basecore_criterion_crit_cert["basecore:criterion:crit-cert"] --> basecore_theorem_certified_criterion_membership_l354["basecore:theorem:certified-criterion-membership-l354"]
+    basecore_definition_def_cert["basecore:definition:def-cert"] --> basecore_theorem_certified_criterion_membership_l354["basecore:theorem:certified-criterion-membership-l354"]
     basecore_definition_def_cop["basecore:definition:def-cop"] --> basecore_theorem_certified_criterion_membership_l354["basecore:theorem:certified-criterion-membership-l354"]
     basecore_proposition_prop_qop_welldefined["basecore:proposition:prop-qop-welldefined"] --> basecore_theorem_certified_criterion_membership_l354["basecore:theorem:certified-criterion-membership-l354"]
     basecore_assumption_ass_discrete_regularity["basecore:assumption:ass-discrete-regularity"] --> basecore_theorem_thm_discrete_contraction["basecore:theorem:thm-discrete-contraction"]
@@ -147,11 +154,4 @@ graph TD
     paper2_theorem_thm_dichotomy["paper2:theorem:thm-dichotomy"] --> paper2_theorem_thm_asymmetry["paper2:theorem:thm-asymmetry"]
     paper2_theorem_thm_loss["paper2:theorem:thm-loss"] --> paper2_theorem_thm_asymmetry["paper2:theorem:thm-asymmetry"]
     paper3_theorem_thm_compact_polish_consistency["paper3:theorem:thm-compact-polish-consistency"] --> paper3_theorem_thm_channel_projection_detectability["paper3:theorem:thm-channel-projection-detectability"]
-    paper3_theorem_thm_instability["paper3:theorem:thm-instability"] --> paper3_theorem_thm_bound["paper3:theorem:thm-bound"]
-    paper3_corollary_cor_intensity["paper3:corollary:cor-intensity"] --> paper3_theorem_thm_closure["paper3:theorem:thm-closure"]
-    paper3_theorem_thm_bound["paper3:theorem:thm-bound"] --> paper3_theorem_thm_closure["paper3:theorem:thm-closure"]
-    paper3_theorem_thm_instability["paper3:theorem:thm-instability"] --> paper3_theorem_thm_closure["paper3:theorem:thm-closure"]
-    paper3_theorem_thm_minimal["paper3:theorem:thm-minimal"] --> paper3_theorem_thm_closure["paper3:theorem:thm-closure"]
-    basecore_theorem_thm_basecore_irreducible_observation["basecore:theorem:thm-basecore-irreducible-observation"] --> paper5_theorem_thm_iint_irreducible_derivation["paper5:theorem:thm-iint-irreducible-derivation"]
-    paper5_theorem_thm_response_atomic_factorization["paper5:theorem:thm-response-atomic-factorization"] --> paper5_theorem_thm_iint_irreducible_derivation["paper5:theorem:thm-iint-irreducible-derivation"]
 ```

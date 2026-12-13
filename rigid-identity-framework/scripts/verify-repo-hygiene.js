@@ -115,12 +115,14 @@ function audits() {
   const total = records.length;
   const theorems = records.filter(row => row.type === "theorem").length;
   const proved = records.filter(row => row.epistemic_status === "proved").length;
-  if (total !== 952 || theorems !== 169 || proved !== 386) errors.push(`v1 FCR counts ${total}/${theorems}/${proved}`);
+  if (total !== 952 || theorems !== 164 || proved !== 386) errors.push(`v1 FCR counts ${total}/${theorems}/${proved}`);
   for (const [name, label] of [["THEOREM_ATLAS.md", "Total formal entries"], ["CORPUS_HEALTH_REPORT.md", "Formal registry entries"]]) {
     errors.push(...checkCounts(read(`${reports}/${name}`), { [label]: total, "Theorem entries": theorems, "Proved-status entries": proved })
       .map(error => `${name}: ${error}`));
   }
-  errors.push(...checkCounts(read(`${reports}/THEORY_DEPENDENCY_GRAPH_v1_REPORT.md`), { "Registry entries total": total, "Unresolved references": 0 }));
+  errors.push(...checkCounts(read(`${reports}/THEORY_DEPENDENCY_GRAPH_v1_REPORT.md`), {
+    "Registry entries total": total, "Theorem nodes": theorems, "Unresolved references": 0
+  }));
   const prereg = `${reports}/PREREGISTRATION_COVERAGE_MATRIX.md`;
   if (read(prereg).replace(/\r\n/g, "\n") !== require("./report-preregistration-coverage").render()) {
     errors.push("preregistration coverage report differs from the active map");

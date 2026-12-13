@@ -33,7 +33,8 @@ function mermaidLabel(value) {
 
 function generateMermaidGraph(entries) {
   const keyDeps = entries
-    .filter((entry) => entry.depends_on?.length > 0 && ["theorem", "hypothesis", "conjecture"].includes(entry.type))
+    .filter((entry) => entry.depends_on?.length > 0 && (["theorem", "hypothesis", "conjecture"].includes(entry.type)
+      || entry.id.split(":")[1] === "theorem"))
     .slice(0, 50);
 
   const lines = ["## Dependency Graph", "", "```mermaid", "graph TD"];

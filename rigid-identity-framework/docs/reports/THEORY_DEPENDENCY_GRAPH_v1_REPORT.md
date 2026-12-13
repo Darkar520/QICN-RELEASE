@@ -7,16 +7,24 @@ This graph maps machine-extracted theorem dependencies. It does not prove consis
 ## Summary
 
 - Registry entries total: 952
-- Theorem nodes: 169
-- Theorem-to-any-formal edges: 166
+- Theorem nodes: 164
+- Theorem-to-any-formal edges: 157
 - Theorem-to-theorem edges: 58
 - Unresolved references: 0
 - Resolved document references outside the FCR: 2
 - Cycles: 0
-- Leaves not used by other theorem nodes: 127
-- Roots with no theorem dependencies: 132
+- Leaves not used by other theorem nodes: 122
+- Roots with no theorem dependencies: 127
 - Conditional or open theorem nodes: 28
-- Proved but not human-reviewed theorem nodes: 141
+- Proved but not human-reviewed theorem nodes: 136
+
+## Historical theorem IDs outside the current theorem graph
+
+- `basecore:theorem:thm-noncollapse` (corollary)
+- `basecore:theorem:prop-nonlocality` (proposition)
+- `basecore:theorem:thm-rupture` (corollary)
+- `basecore:theorem:thm-invariant-basis-minimality` (corollary)
+- `basecore:theorem:certified-criterion-membership-l354` (corollary)
 
 ## Interpretation
 

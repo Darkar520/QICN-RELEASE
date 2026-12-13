@@ -614,6 +614,48 @@ function applyAuditOverrides(entry) {
   };
 }
 
+// An FCR id records the original classification or line. The current type,
+// label and source range are extracted independently of that provenance.
+const BASECORE_IDS = new Map([
+  ["def:constant-subspace", "definition:constant-subspace-l172"],
+  ["thm:noncollapse", "theorem:thm-noncollapse"],
+  ["prop:nonlocality", "theorem:prop-nonlocality"],
+  ["def:weighted-metric", "definition:weighted-product-metric-l125"],
+  ["thm:finite-budget-approximation", "theorem:approximation-barrier-l213"],
+  ["thm:rupture", "theorem:thm-rupture"],
+  ["thm:invariant-basis-minimality", "theorem:thm-invariant-basis-minimality"],
+  ["cor:certified-criterion-membership", "theorem:certified-criterion-membership-l354"],
+]);
+
+// Unlabelled entries moved by the foundation and criterion revisions.
+const BASECORE_LINES = new Map([
+  ["01:remark:logical-status-of-completeness", 47],
+  ["01:definition:parameterwise-non-collapsible-family", 176],
+  ["01:remark:what-h5-does-not-say", 209],
+  ["03:definition:weighted-deformation-size", 118],
+  ["03:corollary:conditional-isomorphism-requires-extra-structure", 148],
+  ["03:remark:interpretation-discipline", 168],
+  ["03:remark:what-has-been-removed", 221],
+  ["07:remark:class-relative-integration-margin", 140],
+  ["07:definition:certified-decoder", 210],
+  ["07:definition:criterion-indistinguishability", 214],
+  ["07:remark:neutrality-of-the-class-symbol", 244],
+  ["07:definition:reduced-criterion", 267],
+  ["07:definition:single-rupture-witness-family", 278],
+  ["07:proposition:single-rupture-witnesses-create-false-positives", 282],
+  ["07:remark:boundary-discipline", 362],
+]);
+
+function formalId(file, paper, env, label, title, line) {
+  const key = env + ":" + slugify(title || env);
+  if (paper === "basecore") {
+    if (BASECORE_IDS.has(label)) return "basecore:" + BASECORE_IDS.get(label);
+    const anchor = path.basename(file).slice(0, 2) + ":" + key;
+    if (!label && BASECORE_LINES.has(anchor)) line = BASECORE_LINES.get(anchor);
+  }
+  return paper + ":" + (label ? env + ":" + slugify(label) : key + "-l" + line);
+}
+
 function extractFormalEnvironments(frameworkRoot, options = {}) {
   const envPattern = FORMAL_ENVIRONMENTS.join("|");
   const beginPattern = new RegExp(`\\\\begin\\{(${envPattern})\\}(?:\\s*\\[([^\\]]*)\\])?`, "g");
@@ -640,10 +682,9 @@ function extractFormalEnvironments(frameworkRoot, options = {}) {
       const lineEnd = lineOfIndex(text, blockEndIndex);
       const label = extractFirstLabel(texBlock);
       const proofStatus = inferProofStatus(env, text.slice(blockEndIndex));
-      const idCore = label ? slugify(label) : `${slugify(title || env)}-l${lineStart}`;
       const refs = Array.from(new Set([...extractRefs(texBlock), ...extractRefs(proofBlock)])).sort();
       const entry = applyAuditOverrides({
-        id: `${paper}:${env}:${idCore}`,
+        id: formalId(relative, paper, env, label, title, lineStart),
         type: env,
         paper,
         section: null,

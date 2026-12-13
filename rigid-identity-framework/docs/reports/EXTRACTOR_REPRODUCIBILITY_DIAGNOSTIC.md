@@ -14,8 +14,8 @@ identity transfer, agency, moral status, or external adjudication.
 
 | Quantity | Count |
 |---|---:|
-| Registry formal entries | 699 |
-| Registry macro entries | 377 |
+| Registry formal entries | 952 |
+| Registry macro entries | 383 |
 | Formal entries whose source file is missing | 0 |
 | Macro entries whose source file is missing | 0 |
 | Fresh-extraction formal delta | 0 |

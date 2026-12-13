@@ -11,7 +11,15 @@ const INVENTORY = "rigid-identity-framework/docs/ai-platform-outputs/external-ca
 const GENERATED = /^rigid-identity-framework\/monolithic\/build\/sections\/(?:0[1-9]|1[0-2])-[^/]+\.tex$/u;
 const HISTORICAL_BINARY = /\.(?:pdf|zip)$/iu;
 const DIGEST = /^[a-f0-9]{64}$/u;
-const UPGRADE_PINS = pins.authorized_phase1_upgrades;
+const PHASE2 = pins.authorized_phase2_upgrades;
+const UPGRADE_PINS = { ...pins.authorized_phase1_upgrades, ...PHASE2 };
+const PHASE2_FILES = [
+  "rigid-identity-framework/basecore/core/sections/01_foundation_from_core.tex",
+  "rigid-identity-framework/basecore/core/sections/03_identity_rigidity_absorbed.tex",
+  "rigid-identity-framework/basecore/core/sections/07_operational_criterion_absorbed.tex",
+  "rigid-identity-framework/registry/theorems.jsonl",
+  "rigid-identity-framework/scripts/verify-repo-hygiene.js"
+];
 
 function regularBytes(root, relative) {
   const file = path.join(root, relative);
@@ -26,7 +34,7 @@ function verifyGit(root, expectedTracked, generated, allowDetachedArchive, failu
     return "UNVERIFIED";
   }
 
-  for (const sha of [pins.historical_merge_base, pins.ruta_a_revision]) {
+  for (const sha of [pins.historical_merge_base, pins.ruta_a_revision, pins.phase1_revision]) {
     const ancestor = run("git", ["merge-base", "--is-ancestor", sha, "HEAD"], root);
     if (ancestor.status !== 0) failures.push({ reason: "REQUIRED_ANCESTOR_MISSING", commit: sha });
   }
@@ -44,16 +52,23 @@ function verifyGit(root, expectedTracked, generated, allowDetachedArchive, failu
     }
   }
 
-  for (const [file, pin] of Object.entries(UPGRADE_PINS)) {
+  function checkBlob(file, revision, expected, kind) {
     try {
-      const prior = execFileSync("git", ["show", pins.ruta_a_revision + ":" + file], {
-        cwd: root, windowsHide: true, stdio: ["ignore", "pipe", "pipe"]
+      const blob = execFileSync("git", ["cat-file", "blob", revision + ":" + file], {
+        cwd: root, windowsHide: true, stdio: ["ignore", "pipe", "pipe"], maxBuffer: 16 * 1024 * 1024
       });
-      if (sha256(prior) !== pin.previous_git_sha256) {
-        failures.push({ path: file, reason: "AUTHORIZED_BASELINE_BLOB_MISMATCH" });
+      if (sha256(blob) !== expected) {
+        failures.push({ path: file, revision, reason: kind + "_MISMATCH" });
       }
     } catch {
-      failures.push({ path: file, reason: "AUTHORIZED_BASELINE_BLOB_UNAVAILABLE" });
+      failures.push({ path: file, revision, reason: kind + "_UNAVAILABLE" });
+    }
+  }
+  for (const [file, pin] of Object.entries(UPGRADE_PINS)) {
+    checkBlob(file, pins.ruta_a_revision, pin.previous_git_sha256, "AUTHORIZED_BASELINE_BLOB");
+    if (Object.hasOwn(PHASE2, file)) {
+      checkBlob(file, pins.phase1_revision, pin.previous_git_sha256, "AUTHORIZED_BASELINE_BLOB");
+      checkBlob(file, "HEAD", pin.approved_git_sha256, "AUTHORIZED_APPROVED_BLOB");
     }
   }
   return failures.length ? "GIT_CHECK_FAILED" : "VERIFIED_ANCESTORS";
@@ -73,8 +88,12 @@ function evaluate(root, allowDetachedArchive) {
   const tracked = files.filter((file) => !GENERATED.test(file));
   const upgrades = tracked.filter((file) => Object.hasOwn(UPGRADE_PINS, file));
   const immutable = tracked.filter((file) => !Object.hasOwn(UPGRADE_PINS, file));
-  if (files.length !== 445 || generated.length !== 12 || upgrades.length !== 5 || immutable.length !== 428
-      || Object.keys(UPGRADE_PINS).length !== 5
+  if (pins.schema !== "qicn.phase1b.conservation-pins.v2"
+      || pins.phase1_revision !== "7e0e104232fc4406837cee32f64df6e7e5e060db"
+      || Object.keys(pins.authorized_phase1_upgrades).length !== 5
+      || Object.keys(PHASE2).length !== 5 || !PHASE2_FILES.every(file => Object.hasOwn(PHASE2, file))
+      || files.length !== 445 || generated.length !== 12 || upgrades.length !== 10 || immutable.length !== 423
+      || Object.keys(UPGRADE_PINS).length !== 10
       || !files.every((file) => !path.isAbsolute(file) && !file.includes("\\") && !file.split("/").includes("..")
         && DIGEST.test(inventory.files[file]))) {
     throw new Error("Historical inventory layout mismatch.");
@@ -88,11 +107,18 @@ function evaluate(root, allowDetachedArchive) {
     untracked_monolithic_verified: 0, untracked_monolithic_not_present: 0
   };
   const authorized_phase1_upgrades = [];
+  const authorized_phase2_upgrades = [];
   const generated_sections = [];
   for (const file of tracked) {
     const pin = UPGRADE_PINS[file];
     if (pin && pin.previous_disk_sha256 !== inventory.files[file]) {
       failures.push({ path: file, reason: "AUTHORIZED_BASELINE_INVENTORY_MISMATCH" });
+    }
+    const phase2 = Object.hasOwn(PHASE2, file);
+    if (phase2 && (pin.previous_git_sha256 !== (pins.historical_lf_variants[file] ?? inventory.files[file])
+        || !DIGEST.test(pin.approved_git_sha256) || pin.approved_disk_sha256 !== pin.approved_git_sha256
+        || pin.approved_git_sha256 === pin.previous_git_sha256)) {
+      failures.push({ path: file, reason: "INVALID_PHASE2_PIN" });
     }
     try {
       const content = regularBytes(root, file);
@@ -109,7 +135,7 @@ function evaluate(root, allowDetachedArchive) {
       } else {
         failures.push({ path: file, reason: status, actual_sha256: actual, expected_disk_sha256: diskExpected, expected_lf_sha256: lfExpected });
       }
-      if (pin) authorized_phase1_upgrades.push({ path: file, status, ...pin });
+      if (pin) (phase2 ? authorized_phase2_upgrades : authorized_phase1_upgrades).push({ path: file, status, ...pin });
     } catch (error) {
       failures.push({ path: file, reason: error.code === "ENOENT" ? "PROTECTED_FILE_MISSING" : "PROTECTED_FILE_UNREADABLE" });
     }
@@ -142,7 +168,7 @@ function evaluate(root, allowDetachedArchive) {
   }
   return {
     verdict: failures.length ? "POSTMERGE_CONSERVATION_FAIL" : "POSTMERGE_CONSERVATION_PASS",
-    ancestry, ...counts, authorized_phase1_upgrades, generated_sections, failures, ...BOUNDARY
+    ancestry, ...counts, authorized_phase1_upgrades, authorized_phase2_upgrades, generated_sections, failures, ...BOUNDARY
   };
 }
 

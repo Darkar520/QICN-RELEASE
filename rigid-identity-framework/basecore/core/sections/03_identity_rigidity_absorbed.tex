@@ -55,21 +55,21 @@ p_t(x)=p_t(y).
 \end{hypothesis}
 
 \begin{remark}[Persistent future branching as an operational form of NFD]
-A sufficient operational strengthening of Hypothesis~\ref{hyp:nfd} is: for every $t$ there exists $k>t$ and $x_t\in S_t$ such that the fiber of $\pi_{k\to t}$ over $x_t$ contains at least two globally extendable compatible histories. BaseCore keeps the weaker NFD statement as the primary assumption because it is exactly what the non-locality theorem needs.
+A sufficient condition for Hypothesis~\ref{hyp:nfd} is that for every $t$ there exist $k>t$ and $x_t\in S_t$ such that the fiber of $\pi_{k\to t}$ over $x_t$ contains two distinct points that extend to compatible histories. Their extensions agree at $t$ and differ at $k$.
 \end{remark}
 
 \subsection{Non-Locality of Identity}
 
-\begin{theorem}[Non-Locality of Identity under NFD]\label{prop:nonlocality}
+\begin{proposition}[Non-Locality of Identity under NFD]\label{prop:nonlocality}
 Assume Hypotheses~\ref{hyp:topo} and \ref{hyp:nfd}. Then no canonical finite-time observation determines identity. More precisely, for every $t$ the canonical projection
 \[
 p_t:\Id\to S_t
 \]
 is not injective, so identity is not recoverable from any finite slice through the projective observation maps.
-\end{theorem}
+\end{proposition}
 
 \begin{proof}
-This is exactly Hypothesis~\ref{hyp:nfd}. The theorem restates the structural consequence in claim-boundary language: finite slices can participate in the inverse-limit object, but no single canonical slice determines it.
+For a fixed $t$, Hypothesis~\ref{hyp:nfd} gives distinct $x,y$ with $p_t(x)=p_t(y)$. Every decoder applied to this common value gives the same output for both histories, so none can recover both. This reformulates NFD and uses no topological assumption.
 \end{proof}
 
 \begin{remark}[What is \emph{not} proved here]
@@ -81,7 +81,7 @@ Assume Hypothesis~\ref{hyp:nfd}. No finite canonical prefix map determines the i
 \end{proposition}
 
 \begin{proof}
-If some finite canonical prefix determined identity, then in particular one of the canonical coordinate maps would become injective after finite truncation, contradicting Hypothesis~\ref{hyp:nfd}.
+For a prefix ending at $t$, the earlier coordinates are $\pi_{t\to j}\circ p_t$ for $j<t$. Thus the two histories in Proposition~\ref{prop:nonlocality} agree on the entire prefix.
 \end{proof}
 
 \section{Rigidity under Admissible Perturbations}

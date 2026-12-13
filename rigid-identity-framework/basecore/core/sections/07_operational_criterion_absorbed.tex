@@ -119,7 +119,48 @@ An admissible system satisfies structural persistence, written $\Iper(S)=1$, if 
 \subsection{Rigid Identity}
 
 \begin{definition}[Rigid identity]\label{def:iri}
-An admissible system satisfies rigid identity, written $\Iri(S)=1$, if the observable family induced by $R$ on $\Aset$ determines a unique identity object $\Id_S$ and there exists a gap $\delta_{\mathrm{ri}}(S)>0$ such that every admissible alternative identity candidate remains at weighted deformation distance at least $\delta_{\mathrm{ri}}(S)$ from $\Id_S$.
+Fix an admissible support $\Aset$ and the family $\mathcal U_T$ of admitted
+schedules at each horizon $T$. The readouts induce the observation map
+\[
+ O_R:\Aset\longrightarrow \mathcal Y,\qquad
+ O_R(x)=\bigl(h_{S,T}(x;u_\bullet)\bigr)_{T\geq0,\,u_\bullet\in\mathcal U_T},
+ \qquad
+ \mathcal Y=\prod_{T\geq0}\prod_{u_\bullet\in\mathcal U_T}
+ \left(\prod_{\alpha\in\Lambda_R}Y_\alpha\right)^{T+1}.
+\]
+All windows in one profile start at the same state, as in
+Definition~\ref{def:history}.
+
+Before comparing observations, fix common metric stages $(S_t,d_t)$ and
+positive weights with $w_t\operatorname{diam}(S_t)\to0$. Use
+$d_w(x,y)=\sup_t w_t d_t(x_t,y_t)$ of Definition~\ref{def:weighted-metric}.
+Declare a nonempty class $\mathfrak C_S$ of candidate towers on these
+stages, with specified admissible bonding maps. Each tower $c$ must realize
+a nonempty closed bounded set $K_c$ of compatible histories in the common
+metric space, given by the equations $\pi^c_{t+1\to t}(z_{t+1})=z_t$ for
+all $t$. Fix a common observation rule $L:\bigcup_c K_c\to\mathcal Y$
+in the same readout coordinates and schedules. Identify $c\sim c'$ exactly
+when $K_c=K_{c'}$. On $Q_S=\mathfrak C_S/{\sim}$ the predicted data are
+$\mathcal O([c])=L(K_c)$ and the weighted deformation distance is
+\[
+ D_w([c],[c'])=\max\left\{
+ \sup_{z\in K_c}\inf_{y\in K_{c'}}d_w(z,y),\
+ \sup_{y\in K_{c'}}\inf_{z\in K_c}d_w(z,y)\right\}.
+\]
+Both maps are independent of the representative. Closedness makes this
+Hausdorff distance a metric on the quotient.
+
+On this support $\Iri(S)=1$ means that there are $\Id_S\in Q_S$ and
+$\delta_{\mathrm{ri}}(S)>0$ such that
+\[
+ \mathcal O^{-1}\bigl(\{O_R(\Aset)\}\bigr)=\{\Id_S\},\qquad
+ D_w(\Id_S,q)\geq\delta_{\mathrm{ri}}(S)
+ \quad(q\in Q_S\setminus\{\Id_S\}).
+\]
+The second clause ranges over every inequivalent candidate, including
+those that fail to fit. A sequence of such candidates approaching $\Id_S$
+can destroy the gap while leaving the fitting class unique. The gap is in
+history units and needs separate calibration as a perturbation radius.
 \end{definition}
 
 \subsection{Causal Integration}
@@ -273,12 +314,12 @@ The symbol $\Critop$ is a shorthand for a conjunctive operational criterion. It 
 A rupture is any loss of admissibility or loss of at least one critical invariant margin beyond its admissible threshold.
 \end{definition}
 
-\begin{theorem}[Rupture by Invariant Loss]\label{thm:rupture}
+\begin{corollary}[Rupture by Invariant Loss]\label{thm:rupture}
 If a critical invariant has no admissible witness on any support, then $S\notin\Critop$. Loss of a witness on one chosen support invalidates that support's certificate, but does not exclude a certificate on another support without further analysis. Quotient undefinedness, triviality and loss of legibility are not mutually exclusive labels and need not accompany every loss of criterion membership.
-\end{theorem}
+\end{corollary}
 
 \begin{proof}
-A criterion witness requires all six invariants on one admissible support. Global failure of one invariant rules out such a support. A certificate on a fixed support must satisfy every clause there, so a local witness loss invalidates that certificate. A structurally closed decoder relation may still define a quotient when another invariant, such as integration, fails; the quotient theorem does not assume that invariant. Hence an exclusive three-way classification cannot be inferred.
+Definition~\ref{def:cop} requires all six invariants on one admissible support. Global failure of one invariant rules out such a support. Losing a witness invalidates the certificate using it. Proposition~\ref{prop:qop-welldefined} still gives a quotient whenever the decoder relation is structurally closed, independently of integration.
 \end{proof}
 
 \section{Minimality of the Invariant Basis}
@@ -311,9 +352,9 @@ S\notin \Critop.
 All retained invariants remain positive by construction, but the omitted invariant fails exactly. Proposition~\ref{prop:invariant-necessity} then excludes $S$ from $\Critop$.
 \end{proof}
 
-\begin{theorem}[Minimality of the six-invariant basis]\label{thm:invariant-basis-minimality}
+\begin{corollary}[Minimality of the six-invariant basis]\label{thm:invariant-basis-minimality}
 Let $\mathfrak{U}$ be any admissible universe containing at least one single-rupture witness for each invariant. Then no strict subset of $\mathfrak{I}$ is extensionally equivalent to $\Critop$ on $\mathfrak{U}$.
-\end{theorem}
+\end{corollary}
 
 \begin{proof}
 Take any strict subset $J\subsetneq \mathfrak{I}$. Some invariant $I_k$ is omitted. By assumption, $\mathfrak{U}$ contains a witness $S_k\in \mathcal{W}_k$, which satisfies the reduced criterion but not $\Critop$. Hence the two classes differ on $\mathfrak{U}$.
@@ -370,12 +411,12 @@ A candidate system may be certified as a member of $\Critop$ only if all of the 
 \end{enumerate}
 \end{criterion}
 
-\begin{theorem}[Certified criterion membership]
+\begin{corollary}[Certified criterion membership]\label{cor:certified-criterion-membership}
 If $\Cert(S)$ exists and satisfies Criterion~\ref{crit:cert}, then $S\in\Critop$ and $\Partop(S)$ is well-defined.
-\end{theorem}
+\end{corollary}
 
 \begin{proof}
-Criterion~\ref{crit:cert} explicitly requires positive witnesses for all six invariants on a common admissible support. Definition~\ref{def:cop} then gives $S\in\Critop$, and Proposition~\ref{prop:qop-welldefined} gives a well-defined partition quotient.
+The evidence bundle in Definition~\ref{def:cert} supplies the six witnesses on the common support of Criterion~\ref{crit:cert}. Definition~\ref{def:cop} gives $S\in\Critop$, and Proposition~\ref{prop:qop-welldefined} gives a well-defined partition quotient.
 \end{proof}
 
 \begin{remark}[Boundary discipline]

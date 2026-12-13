@@ -124,10 +124,12 @@ function buildGraph(rows) {
 
   return {
     schema_version: "1.0.0",
-    generated_at: "2026-05-26",
+    generated_at: "2026-12-13",
     boundary: "This graph maps machine-extracted theorem dependencies. It does not prove consistency, completeness, theorem truth, external support, consciousness, phenomenality, identity transfer, or bridge-burden closure.",
     registry_source: path.relative(ROOT, REGISTRY_PATH).split(path.sep).join("/"),
     node_filter: { type_included: Array.from(THEOREM_TYPES) },
+    reclassified_entries: rows.filter(row => row.id.split(":")[1] === "theorem" && row.type !== "theorem")
+      .map(({ id, type, label, location }) => ({ id, type, label, location })),
     summary: {
       registry_entries_total: rows.length,
       theorem_nodes: nodes.length,
@@ -175,6 +177,10 @@ function writeReport(graph) {
     `- Roots with no theorem dependencies: ${graph.summary.roots_with_no_theorem_dependencies}`,
     `- Conditional or open theorem nodes: ${graph.summary.conditional_or_open_theorems}`,
     `- Proved but not human-reviewed theorem nodes: ${graph.summary.proved_but_not_human_reviewed_theorems}`,
+    "",
+    "## Historical theorem IDs outside the current theorem graph",
+    "",
+    ...graph.reclassified_entries.map(row => `- \`${row.id}\` (${row.type})`),
     "",
     "## Interpretation",
     "",

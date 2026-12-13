@@ -8,8 +8,8 @@ const { BOUNDARY } = require("./lib/phase1b-runtime.cjs");
 const JOBS = ["node-canon", "lean-formal", "python-controls"];
 const POLICY_REASONS = ["BLOCKED_FOUNDATION_FIRST_GATES", "BLOCKED_NO_REGISTERED_HUMAN_REVIEWER"];
 const AXIOMS = ["Classical.choice", "Quot.sound", "propext"];
-const PUBLIC_DECLARATIONS = { QICNLean: 1685, QICNLeanV2: 106 };
-const KERNEL_SYMBOLS = { QICNLean: 2407, QICNLeanV2: 140 };
+const PUBLIC_DECLARATIONS = { QICNLean: 1685, QICNLeanV2: 139 };
+const KERNEL_SYMBOLS = { QICNLean: 2407, QICNLeanV2: 183 };
 const PUBLIC_CONTROLS = {
   passivity_sign: "BLOCKED_PASSIVITY_CERTIFICATE",
   kyp_or_energy: "BLOCKED_PASSIVITY_CERTIFICATE",
@@ -127,7 +127,7 @@ function validateReceipt(job, receipt) {
       assert.equal(receipt.coverage_targets, 462);
       assert.deepEqual(receipt.kernel_public_declarations, PUBLIC_DECLARATIONS);
       assert.deepEqual(receipt.kernel_symbols_audited, KERNEL_SYMBOLS);
-      assert.equal(receipt.historical_v2_declarations_audited, 98);
+      assert.equal(receipt.historical_v2_declarations_audited, 131);
       assert.equal(receipt.sorry, 0);
       assert.equal(receipt.extra_axioms, 0);
       assert.deepEqual(receipt.axioms, AXIOMS);

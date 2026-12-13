@@ -51,6 +51,7 @@ jobs:
           npm run test:phase1a
           npm run test:phase1b
           npm run test:phase1d
+          npm run test:phase2a
           policy_exit=0
           npm run --silent verify:policy:strict > "$receipts/node-policy-input.json" || policy_exit=$?
           cat "$receipts/node-policy-input.json"
@@ -178,6 +179,7 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/qicn-py-venv"
           venv_python="$RUNNER_TEMP/qicn-py-venv/bin/python"
           "$venv_python" -m pip install --only-binary=:all: -r scripts/paso4b/requirements-ci-public.txt
+          "$venv_python" -B scripts/paso4b/test_proximal_phase2a.py
           "$venv_python" -B scripts/paso4b/verify_ruta_a_controls.py --profile public \
             --output "$RUNNER_TEMP/ruta-a-public" --python-without-deps "$(command -v python3)"
           expect_data_block() {

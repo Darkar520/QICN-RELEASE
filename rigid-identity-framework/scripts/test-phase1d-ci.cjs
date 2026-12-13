@@ -146,7 +146,7 @@ function workflowContract(text) {
     "node scripts/verify-canonical-integrity.cjs", "node scripts/verify-claim-registry.cjs",
     "node scripts/verify-canonical-release.cjs", "node scripts/audit-public-release-reproducibility.cjs",
     "npm run verify:release", "npm run verify:conservation:postmerge", "npm run test:phase1a",
-    "npm run test:phase1b", "npm run test:phase1d", "verify:policy:strict",
+    "npm run test:phase1b", "npm run test:phase1d", "npm run test:phase2a", "verify:policy:strict",
     'test "$policy_exit" -eq 2', 'git status --short', "ci-public-receipts.cjs node-canon"
   ]) assert.ok(code["node-canon"].includes(command), command);
   const cache = jobs["lean-formal"].steps.find((step) => step.uses?.startsWith("actions/cache@"));
@@ -159,7 +159,7 @@ function workflowContract(text) {
     "--kernel-only", "npm run test:phase1c", "verify:lean:coverage", "sha256sum --check"
   ]) assert.ok(code["lean-formal"].includes(fragment), fragment);
   for (const fragment of [
-    "verify_ruta_a_controls.py --profile public", "--only-binary=:all:",
+    "verify_ruta_a_controls.py --profile public", "--only-binary=:all:", "test_proximal_phase2a.py",
     "--profile public --control sha256", "--profile full --output", "-S -B", "BLOCKED_PYTHON_ENV",
     "verify_closed_loop_hysteresis_controls.py --help", "verify_camino_a2.py --help"
   ]) assert.ok(code["python-controls"].includes(fragment), fragment);
@@ -217,11 +217,26 @@ function receiptControls(work) {
     verdict: "PASS", mode: "lake-build", modules: Array.from({ length: 81 }, () => ({ cache_hit: false })),
     libraries: {
       QICNLean: { source_files: 75, aggregate_audited: true, public_declarations: 1685, kernel_symbols_audited: 2407, axioms },
-      QICNLeanV2: { source_files: 6, aggregate_audited: true, public_declarations: 106, kernel_symbols_audited: 140, axioms }
-    }, historical_v2_declarations_audited: 98, sorry: 0, extra_axioms: 0, ...BOUNDARY
+      QICNLeanV2: { source_files: 6, aggregate_audited: true, public_declarations: 139, kernel_symbols_audited: 183, axioms }
+    }, historical_v2_declarations_audited: 131, sorry: 0, extra_axioms: 0, ...BOUNDARY
   };
   put("summary.json", { ...receipt, sorry: 1 });
   invoke("lean-formal", 1);
+  for (const library of Object.keys(receipt.libraries)) {
+    for (const key of ["public_declarations", "kernel_symbols_audited"]) {
+      for (const delta of [-1, 1]) {
+        const wrong = structuredClone(receipt);
+        wrong.libraries[library][key] += delta;
+        put("summary.json", wrong);
+        invoke("lean-formal", 1);
+      }
+    }
+  }
+  for (const delta of [-1, 1]) {
+    put("summary.json", { ...receipt,
+      historical_v2_declarations_audited: receipt.historical_v2_declarations_audited + delta });
+    invoke("lean-formal", 1);
+  }
   put("summary.json", receipt);
   invoke("lean-formal", 0);
   record("lean_counts_and_zero_extra_axioms");

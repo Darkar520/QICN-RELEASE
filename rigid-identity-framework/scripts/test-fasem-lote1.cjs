@@ -75,7 +75,8 @@ function auditControls() {
     }
   }
   expected.sort();
-  assert.equal(expected.length, 178);
+  assert.equal(expected.filter(name => !name.startsWith("QICNLeanV2.MultivariableStopPassivity.")).length, 178);
+  assert.equal(expected.length, 274);
   assert.equal(new Set(expected).size, expected.length);
   const added = expected.filter(name => name.startsWith("QICNLeanV2.PureIntegratorStopPassivity."));
   assert.equal(added.length, 47);

@@ -98,7 +98,7 @@ const m1 = read("QICNLeanV2/MultivariableStopPassivity.lean");
 const audit = read("AuditQICNLeanV2.lean");
 const checkAudit = text => assert.deepEqual(
   Array.from(code(text).matchAll(/^#print axioms (\S+)/gmu), match => match[1]).sort(), expected);
-const checkStop = text => assert.equal(sha(text), stopSHA);
+const checkStop = text => assert.equal(sha(text.replace(/\r\n/gu, "\n")), stopSHA);
 const stop = read("QICNLeanV2/StopPassivity.lean");
 const sources = [...files("QICNLean").map(read), ...v2];
 assert.equal(sources.length, 84);
@@ -111,6 +111,12 @@ checkSignatures(m1);
 checkStop(stop);
 checkImports(sources);
 
+const crlf = text => text.replace(/\r?\n/gu, "\r\n");
+checkStop(crlf(stop));
+assert.deepEqual(v2.map(crlf).flatMap(declarations).sort(), expected);
+checkSignatures(crlf(m1));
+checkImports(sources.map(crlf));
+
 const line = "#print axioms " + moduleName + ".strong_duality_boxQP";
 const reject = fn => assert.throws(fn, assert.AssertionError);
 reject(() => checkAudit(audit.replace(line, "")));
@@ -120,6 +126,7 @@ reject(() => checkSignatures(m1.replace("B < phaseBlindLower", "B ≤ phaseBlind
 for (const token of ["axiom", "sorry", "admit"]) reject(() => declarations(m1 + "\n-- " + token));
 reject(() => declarations(m1 + "\nlemma forbidden : True := trivial"));
 reject(() => checkStop(stop + "\n"));
+reject(() => checkStop(stop.replace("import ", "Import ")));
 reject(() => checkImports([...sources, "import Mathlib.Outside"]));
 reject(() => checkImports(sources.map(s => s.replaceAll("Mathlib.Tactic.Abel", "Mathlib.Outside"))));
 console.log(JSON.stringify({ verdict: "FASEM_LOTE2_M1_PASS", audited: expected.length,

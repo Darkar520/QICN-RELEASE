@@ -138,6 +138,7 @@ def projection_checks(rng):
             n = r * rng.uniform(-1., 1., 8)
             t = clips(n + C @ e, r)
             inc = port(C, a, s-t) @ (d-e) - .5 * (a @ ((s-t)**2 - (m-n)**2))
+            inc -= .5 * (a @ ((s-t) - (m-n))**2)
             require(inc >= -1e-13, "incremental bank")
             # A box vertex exposes the supporting hyperplane in direction e.
             corner = r * np.sign(C @ e)
@@ -155,8 +156,9 @@ def projection_checks(rng):
             energy = lambda u: .5 * (a @ np.sum(u*u, axis=1))
             loss = energy(s) - energy(m) + energy(s-m) + (a*r) @ norm(z-s, axis=1)
             max_ball = max(max_ball, check_error((a @ s) @ d - loss, 1e-13, "ball dissipation"))
-            require((a @ (s-t)) @ (d-e) >= energy(s-t) - energy(m-n) - 1e-13,
-                    "incremental ball bank")
+            inc = (a @ (s-t)) @ (d-e) - (energy(s-t) - energy(m-n))
+            inc -= energy((s-t) - (m-n))
+            require(inc >= -1e-13, "incremental ball bank")
     return dict(coupled=max_box, isotropic=max_ball)
 
 
@@ -192,21 +194,25 @@ def static_checks(rng):
             step = lambda u: u - eta * residual(op, b, C, a, r, m, u)
             require(rate < 1 and norm(step(d)-step(e)) <= rate * norm(d-e) + 1e-13,
                     "Banach contraction")
-        # Differentiate the affine solve in b, m, weights and radii on one open face.
+        # C perturbs both the sensing map and the transposed effort map.
         free = abs(z) < r
         free_count.add(int(sum(free)))
         J = A + C[free].T @ (a[free, None] * C[free])
         db = rng.normal(size=3)
         dm, da, dr = rng.normal(size=(3, 8))
-        ds = np.where(free, dm, np.sign(z)*dr)
-        tangent = solve(J, db - port(C, a, ds) - port(C, da, s))
+        dC = rng.normal(size=C.shape)
+        ds = np.where(free, dm + dC @ d, np.sign(z)*dr)
+        tangent = solve(J, db - port(dC, a, s) - port(C, a, ds) - port(C, da, s))
 
         def shifted(h):
-            u = pdas(A, b+h*db, C, a+h*da, r+h*dr, m+h*dm)[0]
-            require(np.array_equal(np.abs(m+h*dm+C @ u) < r+h*dr, free), "face changed")
+            Ch, rh, mh = C + h*dC, r + h*dr, m + h*dm
+            u = pdas(A, b+h*db, Ch, a+h*da, rh, mh)[0]
+            zh = mh + Ch @ u
+            require(np.all(np.where(free, abs(zh) < rh, np.sign(z)*zh > rh)), "face changed")
             return u
 
-        h = 1e-5
+        # Bound the perturbation of C by the central-difference scale in float64.
+        h = np.cbrt(np.finfo(float).eps) / max(1., norm(dC))
         errors.append(check_error((shifted(h)-shifted(-h))/(2*h) - tangent, 1e-9, "tangent"))
     require(len(free_count) > 1, "face coverage")
     return dict(cases=len(gaps), max_gap=max(gaps), max_sensitivity_error=max(errors),

@@ -1,11 +1,3 @@
-/-
-Copyright (c) 2019 Zhouhang Zhou (Mathlib projection theorem). All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Zhouhang Zhou, Frédéric Dupuis, Heather Macbeth
--/
--- The notice above is for Mathlib.Analysis.InnerProductSpace.Projection.Minimal
--- (Mathlib LICENSE). QICN code below is copyright (c) 2026 QICN-FRAMEWORK (MIT LICENSE).
-
 import QICNLeanV2.PureIntegratorStopPassivity
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Analysis.InnerProductSpace.Projection.Basic
@@ -13,7 +5,11 @@ import Mathlib.Topology.MetricSpace.Contracting
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.FinCases
 
+-- Mathlib's header rule requires its own license text. QICN uses the MIT license.
+set_option linter.style.header false in
 /-!
+Copyright (c) 2026 QICN-FRAMEWORK. All rights reserved.
+
 # Passive multivariable stops on a real Hilbert space
 
 A scalar bank observes and actuates along the same directions. Ball stops instead

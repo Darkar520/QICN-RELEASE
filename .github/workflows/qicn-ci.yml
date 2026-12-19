@@ -52,6 +52,7 @@ jobs:
           npm run test:phase1b
           npm run test:phase1d
           npm run test:phase2a
+          npm run test:fasem:lote1
           policy_exit=0
           npm run --silent verify:policy:strict > "$receipts/node-policy-input.json" || policy_exit=$?
           cat "$receipts/node-policy-input.json"

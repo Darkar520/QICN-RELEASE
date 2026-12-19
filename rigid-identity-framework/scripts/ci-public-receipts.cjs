@@ -8,8 +8,8 @@ const { BOUNDARY } = require("./lib/phase1b-runtime.cjs");
 const JOBS = ["node-canon", "lean-formal", "python-controls"];
 const POLICY_REASONS = ["BLOCKED_FOUNDATION_FIRST_GATES", "BLOCKED_NO_REGISTERED_HUMAN_REVIEWER"];
 const AXIOMS = ["Classical.choice", "Quot.sound", "propext"];
-const PUBLIC_DECLARATIONS = { QICNLean: 1685, QICNLeanV2: 139 };
-const KERNEL_SYMBOLS = { QICNLean: 2407, QICNLeanV2: 183 };
+const PUBLIC_DECLARATIONS = { QICNLean: 1712, QICNLeanV2: 186 };
+const KERNEL_SYMBOLS = { QICNLean: 2437, QICNLeanV2: 236 };
 const PUBLIC_CONTROLS = {
   passivity_sign: "BLOCKED_PASSIVITY_CERTIFICATE",
   kyp_or_energy: "BLOCKED_PASSIVITY_CERTIFICATE",
@@ -72,16 +72,20 @@ function leanReceipt(dir) {
   requireBoundary(audit);
   assert.equal(coverage.passed, true);
   assert.equal(coverage.external_support_certified, false);
-  assert.equal(coverage.public_lean_declarations, 925);
+  assert.equal(coverage.public_lean_declarations, 948);
   assert.equal(coverage.targets, 462);
+  assert.deepEqual(coverage.counts, {
+    EXACT_MATCH: 47, FINITE_OR_PARTIAL_KERNEL: 56, PENDING_MATHLIB: 343, EMPIRICAL_OR_PROTOCOL_BOUNDED: 16
+  });
   assert.equal(audit.verdict, "PASS");
   assert.ok(["lake-build", "kernel-only"].includes(audit.mode));
-  assert.equal(audit.modules.length, 81);
+  assert.equal(audit.modules.length, 83);
+  assert.equal(audit.historical_v2_declarations_audited, 178);
   assert.ok(audit.modules.every((row) => row.cache_hit === false));
   exactKeys(audit.libraries, Object.keys(PUBLIC_DECLARATIONS));
   for (const [name, data] of Object.entries(audit.libraries)) {
     assert.equal(data.aggregate_audited, true);
-    assert.equal(data.source_files, name === "QICNLean" ? 75 : 6);
+    assert.equal(data.source_files, name === "QICNLean" ? 76 : 7);
     assert.equal(data.public_declarations, PUBLIC_DECLARATIONS[name]);
     assert.equal(data.kernel_symbols_audited, KERNEL_SYMBOLS[name]);
     assert.deepEqual([...data.axioms].sort(), AXIOMS);
@@ -123,11 +127,11 @@ function validateReceipt(job, receipt) {
       break;
     case "lean-formal":
       assert.ok(["lake-build", "kernel-only"].includes(receipt.mode));
-      assert.equal(receipt.syntactic_theorems_and_lemmas, 925);
+      assert.equal(receipt.syntactic_theorems_and_lemmas, 948);
       assert.equal(receipt.coverage_targets, 462);
       assert.deepEqual(receipt.kernel_public_declarations, PUBLIC_DECLARATIONS);
       assert.deepEqual(receipt.kernel_symbols_audited, KERNEL_SYMBOLS);
-      assert.equal(receipt.historical_v2_declarations_audited, 131);
+      assert.equal(receipt.historical_v2_declarations_audited, 178);
       assert.equal(receipt.sorry, 0);
       assert.equal(receipt.extra_axioms, 0);
       assert.deepEqual(receipt.axioms, AXIOMS);

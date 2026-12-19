@@ -1,0 +1,137 @@
+#!/usr/bin/env node
+"use strict";
+
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const { FRAMEWORK, REPO, BOUNDARY, readJson, withTemporaryDirectory } = require("./lib/phase1b-runtime.cjs");
+const { evaluate, INVENTORY } = require("./verify-conservation-postmerge.cjs");
+const pins = require("./lib/phase1b-conservation-pins.json");
+
+const plan = "docs/ai-platform-outputs/repair-plans/RUTA6_PAQUETE_LEAN_Y_MECANIZACION_2026-11-14";
+const bridge = "QICNLean.QICNM5ExactMatchBridge";
+const ns = "QICNLean.M5ExactMatchBridge.";
+const targets = new Map([
+  ["basecore:lemma:the-typed-projection-is-non-expansive-l157", "projection_nonexpansive"],
+  ["basecore:proposition:prop-q3verify", "prop_q3verify_complete"],
+  ["basecore:theorem:prop-nonlocality", "nfd_obstructs_all_decoders"],
+  ["paper1:proposition:prop-nonlocality", "late_branch_obstructs_cut"],
+  ["paper1:theorem:thm-completeness", "coherent_full_metric_complete"],
+  ["paper3:proposition:metric-completeness-rigid-identity-l150", "coherent_normalized_complete"]
+]);
+const read = file => fs.readFileSync(path.join(FRAMEWORK, file), "utf8");
+const code = file => read(file).replace(/\/-[\s\S]*?-\/|--[^\n]*/gu, "");
+const proofs = new Set(Array.from(code("lean/QICNLean/QICNM5ExactMatchBridge.lean")
+  .matchAll(/^theorem (\w+)/gmu), m => ns + m[1]));
+const counts = {
+  EXACT_MATCH: 47, FINITE_OR_PARTIAL_KERNEL: 56, PENDING_MATHLIB: 343, EMPIRICAL_OR_PROTOCOL_BOUNDED: 16
+};
+
+function coverage(matrix) {
+  assert.equal(matrix.target_count, 462);
+  assert.equal(matrix.rows.length, 462);
+  assert.deepEqual(matrix.counts, counts);
+  const rows = new Map(matrix.rows.map(row => [row.registry_id, row]));
+  assert.equal(rows.size, 462);
+  for (const [key, count] of Object.entries(counts)) {
+    assert.equal(matrix.rows.filter(row => row.classification === key).length, count);
+  }
+  for (const [id, name] of targets) {
+    const row = rows.get(id);
+    assert.equal(row?.classification, "EXACT_MATCH", id);
+    assert.deepEqual(row.remaining_obligations, []);
+    const linked = row.lean_witnesses.filter(w => w.module === bridge);
+    assert.ok(linked.some(w => w.symbol === ns + name), id);
+    for (const w of linked) assert.ok(proofs.has(w.symbol), w.symbol);
+  }
+  assert.equal(matrix.rows.filter(row => row.lean_witnesses.some(w => w.module === bridge)).length, 6);
+}
+
+function coverageControls() {
+  const matrix = JSON.parse(read(plan + "/COVERAGE_MATRIX_419.json"));
+  coverage(matrix);
+  const md = read(plan + "/COVERAGE_MATRIX_419.md").split(/\r?\n/u);
+  for (const [id, name] of targets) {
+    const line = md.find(line => line.includes("`" + id + "`"));
+    assert.ok(line.includes("| EXACT_MATCH |") && line.includes(ns + name) && !line.includes("Pendiente:"));
+    const copy = structuredClone(matrix);
+    const row = copy.rows.find(row => row.registry_id === id);
+    row.remaining_obligations.push("incomplete");
+    assert.throws(() => coverage(copy), assert.AssertionError);
+    row.remaining_obligations.pop();
+    row.lean_witnesses.find(w => w.symbol === ns + name).symbol += "_missing";
+    assert.throws(() => coverage(copy), assert.AssertionError);
+  }
+  assert.throws(() => coverage({ ...matrix, target_count: 461 }), assert.AssertionError);
+}
+
+function auditControls() {
+  const expected = [];
+  for (const file of fs.readdirSync(path.join(FRAMEWORK, "lean/QICNLeanV2")).filter(s => s.endsWith(".lean"))) {
+    const source = code("lean/QICNLeanV2/" + file);
+    const namespace = source.match(/^namespace (\S+)/mu)[1];
+    for (const [, name] of source.matchAll(/^(?:noncomputable )?(?:theorem|lemma|def|abbrev|structure) (\w+)/gmu)) {
+      expected.push(namespace + "." + name);
+    }
+  }
+  expected.sort();
+  assert.equal(expected.length, 178);
+  assert.equal(new Set(expected).size, expected.length);
+  const added = expected.filter(name => name.startsWith("QICNLeanV2.PureIntegratorStopPassivity."));
+  assert.equal(added.length, 47);
+  const check = text => assert.deepEqual(
+    Array.from(text.matchAll(/^#print axioms (\S+)/gmu), m => m[1]).sort(), expected);
+  const audit = read("lean/AuditQICNLeanV2.lean");
+  check(audit);
+  const line = "#print axioms " + added[0];
+  assert.throws(() => check(audit.replace(line, "")), assert.AssertionError);
+  assert.throws(() => check(audit + "\n" + line), assert.AssertionError);
+  return expected.length;
+}
+
+function conservationControls(root) {
+  const files = Object.keys(readJson(path.join(REPO, INVENTORY)).files);
+  for (const file of [INVENTORY, ...files]) {
+    if (file.includes("/monolithic/build/sections/")) continue;
+    const dest = path.join(root, file);
+    fs.mkdirSync(path.dirname(dest), { recursive: true });
+    fs.copyFileSync(path.join(REPO, file), dest);
+  }
+  const upgrades = Object.keys(pins.authorized_phaseM_lote1_upgrades);
+  assert.equal(upgrades.length, 3);
+  const frozen = "rigid-identity-framework/lean/QICNLean/QICNTypedBanachWitness.lean";
+  assert.ok(files.includes(frozen));
+  for (const stage of [pins.authorized_phase1_upgrades, pins.authorized_phase2_upgrades,
+    pins.authorized_phaseM_lote1_upgrades]) assert.ok(!Object.hasOwn(stage, frozen));
+  let rejected = 0;
+  for (const eol of ["\n", "\r\n"]) {
+    for (const file of upgrades) {
+      const dest = path.join(root, file);
+      fs.writeFileSync(dest, fs.readFileSync(dest, "utf8").replace(/\r?\n/gu, eol));
+    }
+    const clean = evaluate(root, true);
+    assert.equal(clean.verdict, "POSTMERGE_CONSERVATION_PASS");
+    assert.deepEqual([clean.tracked_immutable, clean.authorized_upgrades], [421, 12]);
+    assert.equal(clean.authorized_phaseM_lote1_upgrades.length, 3);
+    assert.ok(clean.authorized_phaseM_lote1_upgrades.every(row =>
+      row.status === (eol === "\n" ? "EXACT_DISK_MATCH" : "LF_NORMALIZED_MATCH")));
+    for (const file of [frozen, ...upgrades]) {
+      const dest = path.join(root, file);
+      const original = fs.readFileSync(dest);
+      const altered = Buffer.from(original);
+      altered[0] ^= 1;
+      fs.writeFileSync(dest, altered);
+      const report = evaluate(root, true);
+      assert.equal(report.verdict, "POSTMERGE_CONSERVATION_FAIL");
+      assert.deepEqual(report.failures.map(e => [e.path, e.reason]), [[file, "CONTENT_MISMATCH"]]);
+      rejected++;
+      fs.writeFileSync(dest, original);
+    }
+  }
+  return rejected;
+}
+
+coverageControls();
+const audited = auditControls();
+const rejected = withTemporaryDirectory("qicn-fasem-lote1-", conservationControls);
+console.log(JSON.stringify({ verdict: "FASEM_LOTE1_PASS", promoted: targets.size, audited, rejected, ...BOUNDARY }));

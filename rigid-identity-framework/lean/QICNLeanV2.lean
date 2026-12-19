@@ -1,6 +1,7 @@
 import QICNLeanV2.DeltaISS
 import QICNLeanV2.LureSmallGain
 import QICNLeanV2.StopPassivity
+import QICNLeanV2.PureIntegratorStopPassivity
 import QICNLeanV2.WassersteinMarkov
 import QICNLeanV2.EmpiricalBernstein
 

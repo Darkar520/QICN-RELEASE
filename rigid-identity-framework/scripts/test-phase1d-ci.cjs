@@ -146,7 +146,8 @@ function workflowContract(text) {
     "node scripts/verify-canonical-integrity.cjs", "node scripts/verify-claim-registry.cjs",
     "node scripts/verify-canonical-release.cjs", "node scripts/audit-public-release-reproducibility.cjs",
     "npm run verify:release", "npm run verify:conservation:postmerge", "npm run test:phase1a",
-    "npm run test:phase1b", "npm run test:phase1d", "npm run test:phase2a", "verify:policy:strict",
+    "npm run test:phase1b", "npm run test:phase1d", "npm run test:phase2a", "npm run test:fasem:lote1",
+    "verify:policy:strict",
     'test "$policy_exit" -eq 2', 'git status --short', "ci-public-receipts.cjs node-canon"
   ]) assert.ok(code["node-canon"].includes(command), command);
   const cache = jobs["lean-formal"].steps.find((step) => step.uses?.startsWith("actions/cache@"));
@@ -211,19 +212,23 @@ function receiptControls(work) {
   put("node-policy-input.json", policy);
   invoke("node-canon", 0);
   record("expected_policy_block_required");
-  put("lean-coverage.json", { passed: true, public_lean_declarations: 925, targets: 462, ...BOUNDARY });
+  const coverage = {
+    passed: true, public_lean_declarations: 948, targets: 462, ...BOUNDARY,
+    counts: { EXACT_MATCH: 47, FINITE_OR_PARTIAL_KERNEL: 56, PENDING_MATHLIB: 343, EMPIRICAL_OR_PROTOCOL_BOUNDED: 16 }
+  };
+  put("lean-coverage.json", coverage);
   const axioms = ["Classical.choice", "Quot.sound", "propext"];
   const receipt = {
-    verdict: "PASS", mode: "lake-build", modules: Array.from({ length: 81 }, () => ({ cache_hit: false })),
+    verdict: "PASS", mode: "lake-build", modules: Array.from({ length: 83 }, () => ({ cache_hit: false })),
     libraries: {
-      QICNLean: { source_files: 75, aggregate_audited: true, public_declarations: 1685, kernel_symbols_audited: 2407, axioms },
-      QICNLeanV2: { source_files: 6, aggregate_audited: true, public_declarations: 139, kernel_symbols_audited: 183, axioms }
-    }, historical_v2_declarations_audited: 131, sorry: 0, extra_axioms: 0, ...BOUNDARY
+      QICNLean: { source_files: 76, aggregate_audited: true, public_declarations: 1712, kernel_symbols_audited: 2437, axioms },
+      QICNLeanV2: { source_files: 7, aggregate_audited: true, public_declarations: 186, kernel_symbols_audited: 236, axioms }
+    }, historical_v2_declarations_audited: 178, sorry: 0, extra_axioms: 0, ...BOUNDARY
   };
   put("summary.json", { ...receipt, sorry: 1 });
   invoke("lean-formal", 1);
   for (const library of Object.keys(receipt.libraries)) {
-    for (const key of ["public_declarations", "kernel_symbols_audited"]) {
+    for (const key of ["source_files", "public_declarations", "kernel_symbols_audited"]) {
       for (const delta of [-1, 1]) {
         const wrong = structuredClone(receipt);
         wrong.libraries[library][key] += delta;
@@ -236,6 +241,20 @@ function receiptControls(work) {
     put("summary.json", { ...receipt,
       historical_v2_declarations_audited: receipt.historical_v2_declarations_audited + delta });
     invoke("lean-formal", 1);
+    const modules = structuredClone(receipt.modules);
+    if (delta < 0) modules.pop();
+    else modules.push({ cache_hit: false });
+    put("summary.json", { ...receipt, modules });
+    invoke("lean-formal", 1);
+    put("summary.json", receipt);
+    for (const key of ["public_lean_declarations", "targets"]) {
+      put("lean-coverage.json", { ...coverage, [key]: coverage[key] + delta });
+      invoke("lean-formal", 1);
+    }
+    put("lean-coverage.json", { ...coverage, counts: { ...coverage.counts,
+      EXACT_MATCH: 47 + delta, FINITE_OR_PARTIAL_KERNEL: 56 - delta } });
+    invoke("lean-formal", 1);
+    put("lean-coverage.json", coverage);
   }
   put("summary.json", receipt);
   invoke("lean-formal", 0);

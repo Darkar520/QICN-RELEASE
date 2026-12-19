@@ -73,3 +73,4 @@ import QICNLean.QICNPaperVTaylorSpiral
 import QICNLean.QICNPaperVPredicates
 import QICNLean.QICNBridgeTowerSixPredicates
 import QICNLean.QICNBridgeBidirectionalComplete
+import QICNLean.QICNM5ExactMatchBridge

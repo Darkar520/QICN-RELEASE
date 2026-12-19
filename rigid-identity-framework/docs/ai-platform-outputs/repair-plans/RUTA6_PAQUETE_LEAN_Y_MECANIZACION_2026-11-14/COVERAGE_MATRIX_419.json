@@ -2,13 +2,13 @@
   "schema_version": 1,
   "scope": "462 active source targets after Frente A.",
   "registry_sha256": "32939c2202316b099f50ff6534d5ed9af203c63e2fbed6789dcb31338ce3d032",
-  "source_revision": "Subfase 2A (F11 y F12). Se conservan los IDs históricos y las clasificaciones de cobertura.",
+  "source_revision": "Fase M, lote 1. Se conservan los IDs históricos y se promueven seis objetivos de BaseCore y los artículos I y III.",
   "lean_package_path": "rigid-identity-framework/lean",
   "lean_version": "4.31.0",
   "classification_method": "Registry dependencies and typed topic obligations, plus explicit reviewed Lean links. Only adjudicated full source-equivalence annotations receive EXACT_MATCH. A link to a module proves component availability, not full manuscript coverage.",
   "counts": {
-    "EXACT_MATCH": 41,
-    "FINITE_OR_PARTIAL_KERNEL": 62,
+    "EXACT_MATCH": 47,
+    "FINITE_OR_PARTIAL_KERNEL": 56,
     "PENDING_MATHLIB": 343,
     "EMPIRICAL_OR_PROTOCOL_BOUNDED": 16
   },
@@ -667,7 +667,7 @@
       "source_statement_tex": "\\begin{lemma}[The Typed Projection is Non-Expansive]\nFor all $f,g\\in\\mathcal{B}$,\n\\[\n\\norm{\\aleph_{\\mathcal B}(f)-\\aleph_{\\mathcal B}(g)}_\\infty\\le \\norm{f-g}_\\infty.\n\\]\n\\end{lemma}",
       "source_statement_sha256": "b25505ed240e8950be3c19025f3e7b426be0dc9964d6fa6c4fe0f895e3472d37",
       "source_epistemic_status": "proved",
-      "classification": "FINITE_OR_PARTIAL_KERNEL",
+      "classification": "EXACT_MATCH",
       "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
       "lean_witnesses": [
         {
@@ -685,9 +685,17 @@
         {
           "module": "QICNLean.QICNTypedBanachWitness",
           "symbol": "QICNLean.TypedBanachWitness.transition_norm_bound"
+        },
+        {
+          "module": "QICNLean.QICNM5ExactMatchBridge",
+          "symbol": "QICNLean.M5ExactMatchBridge.projection_nonexpansive"
+        },
+        {
+          "module": "QICNLean.QICNM5ExactMatchBridge",
+          "symbol": "QICNLean.M5ExactMatchBridge.projection_lipschitz"
         }
       ],
-      "fidelity_notes": "All three proof ingredients (j_norm, average_norm_le, radialDisk_nonexpansive) and the composed transition contraction bound are proved on B = C([0,1], E), but the standalone inequality ||projection f - projection g|| <= ||f - g|| is not yet exposed as its own theorem.",
+      "fidelity_notes": "La desigualdad en norma supremo se prueba para todo par de funciones continuas en B mediante la media, la proyección radial y la inclusión isométrica de constantes.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -697,9 +705,7 @@
       ],
       "topic": "hilbert-projection",
       "priority": 0,
-      "remaining_obligations": [
-        "State and prove the direct standalone lemma ||TypedBanachWitness.projection f - TypedBanachWitness.projection g|| <= ||f - g|| for all f, g : B."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -861,7 +867,7 @@
       "source_statement_tex": "\\begin{proposition}[Typed Non-Vacuity of the Computable Model]\\label{prop:Q3verify}\nThe embedded constant-disk Golden Mean model is a fully typed, non-vacuous witness of the transition grammar:\n\\begin{enumerate}[leftmargin=*]\n\\item every operator has explicit domain and codomain;\n\\item the transition map $T_u$ is well-defined on $\\mathcal{B}$;\n\\item the family admits unique fixed points and a compact parameter image;\n\\item the state contraction bound is explicit and computable.\n\\end{enumerate}\n\\end{proposition}",
       "source_statement_sha256": "e63b81bf055405d019faed86d986f1e2f19a749c5af0076896bd9f8ca2ec1976",
       "source_epistemic_status": "proved",
-      "classification": "FINITE_OR_PARTIAL_KERNEL",
+      "classification": "EXACT_MATCH",
       "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
       "lean_witnesses": [
         {
@@ -879,9 +885,49 @@
         {
           "module": "QICNLean.QICNStateSpectralBounds",
           "symbol": "QICNLean.StateSpectralBounds.liftedK_norm"
+        },
+        {
+          "module": "QICNLean.QICNM5ExactMatchBridge",
+          "symbol": "QICNLean.M5ExactMatchBridge.projection_mem_constantDisk"
+        },
+        {
+          "module": "QICNLean.QICNM5ExactMatchBridge",
+          "symbol": "QICNLean.M5ExactMatchBridge.transition_mem_constantDisk"
+        },
+        {
+          "module": "QICNLean.QICNM5ExactMatchBridge",
+          "symbol": "QICNLean.M5ExactMatchBridge.admissible_isClosed"
+        },
+        {
+          "module": "QICNLean.QICNM5ExactMatchBridge",
+          "symbol": "QICNLean.M5ExactMatchBridge.admissible_isCompact"
+        },
+        {
+          "module": "QICNLean.QICNM5ExactMatchBridge",
+          "symbol": "QICNLean.M5ExactMatchBridge.encoding_dist_le_of_prefix_eq"
+        },
+        {
+          "module": "QICNLean.QICNM5ExactMatchBridge",
+          "symbol": "QICNLean.M5ExactMatchBridge.encoding_continuous"
+        },
+        {
+          "module": "QICNLean.QICNM5ExactMatchBridge",
+          "symbol": "QICNLean.M5ExactMatchBridge.parameterSet_isCompact"
+        },
+        {
+          "module": "QICNLean.QICNM5ExactMatchBridge",
+          "symbol": "QICNLean.M5ExactMatchBridge.equilibrium_continuous"
+        },
+        {
+          "module": "QICNLean.QICNM5ExactMatchBridge",
+          "symbol": "QICNLean.M5ExactMatchBridge.equilibrium_image_isCompact"
+        },
+        {
+          "module": "QICNLean.QICNM5ExactMatchBridge",
+          "symbol": "QICNLean.M5ExactMatchBridge.prop_q3verify_complete"
         }
       ],
-      "fidelity_notes": "Items (1), (2), unique fixed points of (3), and explicit state contraction bound 1/2 of (4) are proved on B = C([0,1], E) and GoldenMeanParameter.parameterSet; compactness of parameterSet and of its fixed-point image is not yet formalized in Lean.",
+      "fidelity_notes": "El disco constante contiene las imágenes de proyección y transición. La codificación continua del subshift compacto da parámetros no vacíos y compactos. Los equilibrios únicos forman una imagen compacta y la norma y la contracción son 1/2.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -891,9 +937,7 @@
       ],
       "topic": "hilbert-projection",
       "priority": 0,
-      "remaining_obligations": [
-        "Prove compactness of GoldenMeanParameter.parameterSet and continuity/compactness of u |-> TypedBanachWitness.equilibrium u on parameterSet."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -1277,15 +1321,23 @@
       "source_statement_tex": "\\begin{proposition}[Non-Locality of Identity under NFD]\\label{prop:nonlocality}\nAssume Hypotheses~\\ref{hyp:topo} and \\ref{hyp:nfd}. Then no canonical finite-time observation determines identity. More precisely, for every $t$ the canonical projection\n\\[\np_t:\\Id\\to S_t\n\\]\nis not injective, so identity is not recoverable from any finite slice through the projective observation maps.\n\\end{proposition}",
       "source_statement_sha256": "57889e583e7390ab3f37ffef6cc4468078b0506d230d0d1414ef2ee38632d8e3",
       "source_epistemic_status": "proved",
-      "classification": "FINITE_OR_PARTIAL_KERNEL",
+      "classification": "EXACT_MATCH",
       "kernel_kind": "analytic_or_algebraic_components",
       "lean_witnesses": [
         {
           "module": "QICNLean.QICNProjectiveTransport",
           "symbol": "QICNLean.binary_prefix_has_late_branch"
+        },
+        {
+          "module": "QICNLean.QICNM5ExactMatchBridge",
+          "symbol": "QICNLean.M5ExactMatchBridge.eq_le_of_eq_stage"
+        },
+        {
+          "module": "QICNLean.QICNM5ExactMatchBridge",
+          "symbol": "QICNLean.M5ExactMatchBridge.nfd_obstructs_all_decoders"
         }
       ],
-      "fidelity_notes": "The binary-prefix witness illustrates branching. NFD already supplies indistinguishable pairs for each canonical projection in the general statement.",
+      "fidelity_notes": "En toda torre de sucesores, NFD excluye la inyectividad de cada evaluación, de sus decodificadores y de los prefijos, así como toda inversa izquierda. La conclusión se limita a observaciones canónicas.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [
         "basecore:hypothesis:hyp-nfd",
@@ -1298,9 +1350,7 @@
       ],
       "topic": "projective-topology",
       "priority": 0,
-      "remaining_obligations": [
-        "Formalize the decoder obstruction for every canonical slice under NFD on an arbitrary compatible tower."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -5945,15 +5995,27 @@
       "source_statement_tex": "\\begin{proposition}[Non-locality of Identity]\\label{prop:nonlocality}\nLet $p_t:\\mathcal I\\to S_t$ be canonical evaluation. Assume active bonding maps are surjective. If some $n\\ge t$ has distinct $a,b\\in S_{n+1}$ with $\\pi_{n+1\\to n}(a)=\\pi_{n+1\\to n}(b)$, then $p_t$ is not injective. Every map factoring through $p_t$ fails to separate all compatible histories. Branching arbitrarily far out obstructs every finite canonical cut. This does not exclude arbitrary set injections $\\mathcal I\\hookrightarrow S_t$.\n\\end{proposition}",
       "source_statement_sha256": "b5640e98388042f6a0a6ac692077f0b64f5c5b2f2c4f3a3aeaa266905e208228",
       "source_epistemic_status": "proved",
-      "classification": "FINITE_OR_PARTIAL_KERNEL",
+      "classification": "EXACT_MATCH",
       "kernel_kind": "analytic_or_algebraic_components",
       "lean_witnesses": [
         {
           "module": "QICNLean.QICNProjectiveTransport",
           "symbol": "QICNLean.binary_prefix_has_late_branch"
+        },
+        {
+          "module": "QICNLean.QICNM5ExactMatchBridge",
+          "symbol": "QICNLean.M5ExactMatchBridge.late_branch_obstructs_cut"
+        },
+        {
+          "module": "QICNLean.QICNM5ExactMatchBridge",
+          "symbol": "QICNLean.M5ExactMatchBridge.persistent_branching_implies_nfd"
+        },
+        {
+          "module": "QICNLean.QICNM5ExactMatchBridge",
+          "symbol": "QICNLean.M5ExactMatchBridge.nfd_obstructs_all_decoders"
         }
       ],
-      "fidelity_notes": "Encode the entire inverse system and product-subspace topology; prove compatibility, all-stage quantifiers and the claimed continuity/separation. A finite prefix, chosen lift or algebraic square is not the general topological statement.",
+      "fidelity_notes": "Con enlaces sobreyectivos, cada par ramificado se levanta a dos historias distintas iguales hasta el nivel de la rama. Ningún mapa factorizado por el corte anterior las separa. Ramificación persistente implica NFD, sin restringir inyecciones arbitrarias.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -5963,9 +6025,7 @@
       ],
       "topic": "projective-topology",
       "priority": 0,
-      "remaining_obligations": [
-        "Encode the entire inverse system and product-subspace topology; prove compatibility, all-stage quantifiers and the claimed continuity/separation. A finite prefix, chosen lift or algebraic square is not the general topological statement."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -7799,7 +7859,7 @@
       "source_statement_tex": "\\begin{theorem}[Completeness Inheritance]\\label{thm:completeness}\nIf the coordinate spaces are complete and the bonding maps continuous, every finite-distance component of $(\\mathcal I,d_w)$ is complete. Under the full-product finiteness condition of Proposition~\\ref{prop:weighted-history}, this gives completeness on all of $\\mathcal I$.\n\\end{theorem}",
       "source_statement_sha256": "8ab84704cb3610517b6b0319f365222f857e351a0a3f4b6010f30a7247df921f",
       "source_epistemic_status": "conditional",
-      "classification": "FINITE_OR_PARTIAL_KERNEL",
+      "classification": "EXACT_MATCH",
       "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
       "lean_witnesses": [
         {
@@ -7825,9 +7885,29 @@
         {
           "module": "QICNLean.QICNInverseLimitTopology",
           "symbol": "QICNLean.InverseLimitTopology.coherent_set_closed"
+        },
+        {
+          "module": "QICNLean.QICNM5ExactMatchBridge",
+          "symbol": "QICNLean.M5ExactMatchBridge.coherentCarrier_isClosed"
+        },
+        {
+          "module": "QICNLean.QICNM5ExactMatchBridge",
+          "symbol": "QICNLean.M5ExactMatchBridge.coherentCarrier_complete"
+        },
+        {
+          "module": "QICNLean.QICNM5ExactMatchBridge",
+          "symbol": "QICNLean.M5ExactMatchBridge.coherent_sector_complete"
+        },
+        {
+          "module": "QICNLean.QICNM5ExactMatchBridge",
+          "symbol": "QICNLean.M5ExactMatchBridge.coherent_sector_metric_complete"
+        },
+        {
+          "module": "QICNLean.QICNM5ExactMatchBridge",
+          "symbol": "QICNLean.M5ExactMatchBridge.coherent_full_metric_complete"
         }
       ],
-      "fidelity_notes": "Completeness of the full weighted SUP product (carrier_complete) and of every finite-distance sector P_b (sector_complete), plus closedness of coherent histories in the product topology, are proved. Not yet bundled: closedness of I inside Carrier to deduce completeness of I cap P_b and global completeness of I under the full-product finiteness hypothesis.",
+      "fidelity_notes": "Las ecuaciones continuas definen un cerrado del producto SUP. Cada sector coherente es completo con distancia real igual al supremo ponderado. La finitud en el producto entero da la misma conclusión para todas las historias coherentes.",
       "target_dependency_ids": [
         "paper1:proposition:prop-weighted-history"
       ],
@@ -7839,9 +7919,7 @@
       ],
       "topic": "weighted-history",
       "priority": 0,
-      "remaining_obligations": [
-        "Prove closedness of coherent histories inside WeightedSupMetric.Carrier (using coordinate_lipschitz and continuous bonding maps) to conclude completeness of I cap P_b and global completeness of I under full-product finiteness."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -9695,7 +9773,7 @@
       "source_statement_tex": "\\begin{proposition}[Metric Completeness, Rigid Identity]\nWith the normalized complete coordinate metrics above and continuous projective maps, $(\\I,\\dw)$ is complete, when non-empty.\n\\end{proposition}",
       "source_statement_sha256": "b318a41e1447652aafc6b4e19d1bf22761ba187fc113328e770ff8808a9080be",
       "source_epistemic_status": "conditional",
-      "classification": "FINITE_OR_PARTIAL_KERNEL",
+      "classification": "EXACT_MATCH",
       "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
       "lean_witnesses": [
         {
@@ -9713,9 +9791,17 @@
         {
           "module": "QICNLean.QICNInverseLimitTopology",
           "symbol": "QICNLean.InverseLimitTopology.coherent_set_closed"
+        },
+        {
+          "module": "QICNLean.QICNM5ExactMatchBridge",
+          "symbol": "QICNLean.M5ExactMatchBridge.coherentCarrier_isClosed"
+        },
+        {
+          "module": "QICNLean.QICNM5ExactMatchBridge",
+          "symbol": "QICNLean.M5ExactMatchBridge.coherent_normalized_complete"
         }
       ],
-      "fidelity_notes": "Completeness of the weighted SUP carrier and sectors is proved, alongside closedness of coherent histories in the product topology; closedness/completeness directly on the normalized inverse-limit subspace (I, d_w) remains to be composed.",
+      "fidelity_notes": "Para métricas completas acotadas por uno, los pesos positivos sumables acotan el supremo por su suma. Con enlaces continuos se obtiene completitud en la distancia SUP real de todas las historias, incluso si el conjunto es vacío.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -9725,9 +9811,7 @@
       ],
       "topic": "projective-topology",
       "priority": 1,
-      "remaining_obligations": [
-        "Compose closedness of coherent histories inside WeightedSupMetric.Carrier with carrier_complete for normalized coordinate metrics to conclude completeness of (I, d_w)."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {

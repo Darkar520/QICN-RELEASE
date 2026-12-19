@@ -309,3 +309,10 @@ Cierre exacto de los dos P0 restantes y predicados operacionales de Paper V dent
 - [QICNBridgeBidirectionalComplete](QICNLean/QICNBridgeBidirectionalComplete.lean)
 - [QICNBridgeTowerSixPredicates](QICNLean/QICNBridgeTowerSixPredicates.lean)
 - [QICNPaperVPredicates](QICNLean/QICNPaperVPredicates.lean)
+
+### Fase M · Lote formal 1
+
+- [QICNM5ExactMatchBridge](QICNLean/QICNM5ExactMatchBridge.lean) reúne seis resultados de BaseCore y los artículos I y III. Prueba la no expansión y la compacidad del modelo de disco constante, la obstrucción para observaciones canónicas y la completitud en la métrica de supremo ponderado. La continuidad de los enlaces basta para cerrar las ecuaciones de compatibilidad. La cota de error sobre una fibra sirve de puente cuantitativo y queda fuera del recuento de ascensos.
+- El módulo de la segunda biblioteca `QICNLeanV2/PureIntegratorStopPassivity.lean` estudia el integrador sin resorte con actualización implícita de los stops. Distingue la ganancia del desplazamiento de la de la velocidad y separa la convergencia libre con banco activo del caso sin capacidad de fricción. Sus teoremas no amplían el denominador de cobertura de la primera biblioteca.
+
+La matriz contiene 47 coincidencias exactas, 56 resultados parciales, 343 pendientes y 16 objetivos empíricos o de protocolo. Los testigos son pruebas internas sobre los modelos indicados. Se mantienen `external_support_certified=false`, `external_holdout_used=false` y `human_review_signed=false`.

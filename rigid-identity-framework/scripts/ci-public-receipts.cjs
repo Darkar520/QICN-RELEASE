@@ -8,8 +8,8 @@ const { BOUNDARY } = require("./lib/phase1b-runtime.cjs");
 const JOBS = ["node-canon", "lean-formal", "python-controls"];
 const POLICY_REASONS = ["BLOCKED_FOUNDATION_FIRST_GATES", "BLOCKED_NO_REGISTERED_HUMAN_REVIEWER"];
 const AXIOMS = ["Classical.choice", "Quot.sound", "propext"];
-const PUBLIC_DECLARATIONS = { QICNLean: 1712, QICNLeanV2: 282 };
-const KERNEL_SYMBOLS = { QICNLean: 2437, QICNLeanV2: 356 };
+const PUBLIC_DECLARATIONS = { QICNLean: 1712, QICNLeanV2: 343 };
+const KERNEL_SYMBOLS = { QICNLean: 2437, QICNLeanV2: 435 };
 const PUBLIC_CONTROLS = {
   passivity_sign: "BLOCKED_PASSIVITY_CERTIFICATE",
   kyp_or_energy: "BLOCKED_PASSIVITY_CERTIFICATE",
@@ -79,13 +79,13 @@ function leanReceipt(dir) {
   });
   assert.equal(audit.verdict, "PASS");
   assert.ok(["lake-build", "kernel-only"].includes(audit.mode));
-  assert.equal(audit.modules.length, 84);
-  assert.equal(audit.historical_v2_declarations_audited, 274);
+  assert.equal(audit.modules.length, 86);
+  assert.equal(audit.historical_v2_declarations_audited, 332);
   assert.ok(audit.modules.every((row) => row.cache_hit === false));
   exactKeys(audit.libraries, Object.keys(PUBLIC_DECLARATIONS));
   for (const [name, data] of Object.entries(audit.libraries)) {
     assert.equal(data.aggregate_audited, true);
-    assert.equal(data.source_files, name === "QICNLean" ? 76 : 8);
+    assert.equal(data.source_files, name === "QICNLean" ? 76 : 10);
     assert.equal(data.public_declarations, PUBLIC_DECLARATIONS[name]);
     assert.equal(data.kernel_symbols_audited, KERNEL_SYMBOLS[name]);
     assert.deepEqual([...data.axioms].sort(), AXIOMS);
@@ -131,7 +131,7 @@ function validateReceipt(job, receipt) {
       assert.equal(receipt.coverage_targets, 462);
       assert.deepEqual(receipt.kernel_public_declarations, PUBLIC_DECLARATIONS);
       assert.deepEqual(receipt.kernel_symbols_audited, KERNEL_SYMBOLS);
-      assert.equal(receipt.historical_v2_declarations_audited, 274);
+      assert.equal(receipt.historical_v2_declarations_audited, 332);
       assert.equal(receipt.sorry, 0);
       assert.equal(receipt.extra_axioms, 0);
       assert.deepEqual(receipt.axioms, AXIOMS);

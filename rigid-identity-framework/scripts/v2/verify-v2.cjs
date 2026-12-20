@@ -51,6 +51,7 @@ function conservation() {
 function libraryCheck() {
   assert.deepEqual(leanModules.sort(), [
     "DeltaISS.lean", "EmpiricalBernstein.lean", "LureSmallGain.lean", "MultivariableStopPassivity.lean",
+    "PassiveOpacityAndHomotopy.lean", "ProbingObstructions.lean",
     "PureIntegratorStopPassivity.lean", "StopPassivity.lean",
     "WassersteinMarkov.lean"
   ]);

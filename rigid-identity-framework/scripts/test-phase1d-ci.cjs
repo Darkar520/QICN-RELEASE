@@ -148,6 +148,7 @@ function workflowContract(text) {
     "npm run verify:release", "npm run verify:conservation:postmerge", "npm run test:phase1a",
     "npm run test:phase1b", "npm run test:phase1d", "npm run test:phase2a", "npm run test:fasem:lote1",
     "npm run test:fasem:lote2",
+    "npm run test:fasem:lote3",
     "verify:policy:strict",
     'test "$policy_exit" -eq 2', 'git status --short', "ci-public-receipts.cjs node-canon"
   ]) assert.ok(code["node-canon"].includes(command), command);
@@ -163,6 +164,7 @@ function workflowContract(text) {
   for (const fragment of [
     "verify_ruta_a_controls.py --profile public", "--only-binary=:all:", "test_proximal_phase2a.py",
     '"$venv_python" -B scripts/paso4b/test_multivariable_stop_m1.py',
+    '"$venv_python" -B scripts/paso4b/test_interpretability_m2.py',
     "--profile public --control sha256", "--profile full --output", "-S -B", "BLOCKED_PYTHON_ENV",
     "verify_closed_loop_hysteresis_controls.py --help", "verify_camino_a2.py --help"
   ]) assert.ok(code["python-controls"].includes(fragment), fragment);
@@ -221,11 +223,11 @@ function receiptControls(work) {
   put("lean-coverage.json", coverage);
   const axioms = ["Classical.choice", "Quot.sound", "propext"];
   const receipt = {
-    verdict: "PASS", mode: "lake-build", modules: Array.from({ length: 84 }, () => ({ cache_hit: false })),
+    verdict: "PASS", mode: "lake-build", modules: Array.from({ length: 86 }, () => ({ cache_hit: false })),
     libraries: {
       QICNLean: { source_files: 76, aggregate_audited: true, public_declarations: 1712, kernel_symbols_audited: 2437, axioms },
-      QICNLeanV2: { source_files: 8, aggregate_audited: true, public_declarations: 282, kernel_symbols_audited: 356, axioms }
-    }, historical_v2_declarations_audited: 274, sorry: 0, extra_axioms: 0, ...BOUNDARY
+      QICNLeanV2: { source_files: 10, aggregate_audited: true, public_declarations: 343, kernel_symbols_audited: 435, axioms }
+    }, historical_v2_declarations_audited: 332, sorry: 0, extra_axioms: 0, ...BOUNDARY
   };
   put("summary.json", { ...receipt, sorry: 1 });
   invoke("lean-formal", 1);

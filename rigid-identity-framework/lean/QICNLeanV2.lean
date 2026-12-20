@@ -5,6 +5,8 @@ import QICNLeanV2.PureIntegratorStopPassivity
 import QICNLeanV2.MultivariableStopPassivity
 import QICNLeanV2.WassersteinMarkov
 import QICNLeanV2.EmpiricalBernstein
+import QICNLeanV2.ProbingObstructions
+import QICNLeanV2.PassiveOpacityAndHomotopy
 
 /-!
 Copyright (c) 2026 QICN-FRAMEWORK. All rights reserved.

@@ -75,11 +75,12 @@ function auditControls() {
     }
   }
   expected.sort();
-  const later = ["MultivariableStopPassivity", "ProbingObstructions", "PassiveOpacityAndHomotopy"];
+  const later = ["MultivariableStopPassivity", "ProbingObstructions", "PassiveOpacityAndHomotopy",
+    "WipingOutAndSynchronization", "GlobalIdentifiabilityAndZonotopes"];
   const historical = expected.filter(name =>
     !later.some(moduleName => name.startsWith("QICNLeanV2." + moduleName + ".")));
   assert.equal(historical.length, 178);
-  assert.equal(expected.length, 332);
+  assert.equal(expected.length, 373);
   assert.equal(new Set(expected).size, expected.length);
   const added = expected.filter(name => name.startsWith("QICNLeanV2.PureIntegratorStopPassivity."));
   assert.equal(added.length, 47);

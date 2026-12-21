@@ -50,10 +50,11 @@ function conservation() {
 
 function libraryCheck() {
   assert.deepEqual(leanModules.sort(), [
-    "DeltaISS.lean", "EmpiricalBernstein.lean", "LureSmallGain.lean", "MultivariableStopPassivity.lean",
+    "DeltaISS.lean", "EmpiricalBernstein.lean", "GlobalIdentifiabilityAndZonotopes.lean",
+    "LureSmallGain.lean", "MultivariableStopPassivity.lean",
     "PassiveOpacityAndHomotopy.lean", "ProbingObstructions.lean",
     "PureIntegratorStopPassivity.lean", "StopPassivity.lean",
-    "WassersteinMarkov.lean"
+    "WassersteinMarkov.lean", "WipingOutAndSynchronization.lean"
   ]);
   const moduleFiles = leanModules.map(file => "QICNLeanV2/" + file);
   for (const file of ["QICNLeanV2.lean", ...moduleFiles]) {

@@ -55,6 +55,7 @@ jobs:
           npm run test:fasem:lote1
           npm run test:fasem:lote2
           npm run test:fasem:lote3
+          npm run test:fasem:lote4
           policy_exit=0
           npm run --silent verify:policy:strict > "$receipts/node-policy-input.json" || policy_exit=$?
           cat "$receipts/node-policy-input.json"
@@ -185,6 +186,7 @@ jobs:
           "$venv_python" -B scripts/paso4b/test_proximal_phase2a.py
           "$venv_python" -B scripts/paso4b/test_multivariable_stop_m1.py
           "$venv_python" -B scripts/paso4b/test_interpretability_m2.py
+          "$venv_python" -B scripts/paso4b/test_wiping_out_identifiability_m4.py
           "$venv_python" -B scripts/paso4b/verify_ruta_a_controls.py --profile public \
             --output "$RUNNER_TEMP/ruta-a-public" --python-without-deps "$(command -v python3)"
           expect_data_block() {

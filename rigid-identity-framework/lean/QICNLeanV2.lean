@@ -7,6 +7,8 @@ import QICNLeanV2.WassersteinMarkov
 import QICNLeanV2.EmpiricalBernstein
 import QICNLeanV2.ProbingObstructions
 import QICNLeanV2.PassiveOpacityAndHomotopy
+import QICNLeanV2.WipingOutAndSynchronization
+import QICNLeanV2.GlobalIdentifiabilityAndZonotopes
 
 /-!
 Copyright (c) 2026 QICN-FRAMEWORK. All rights reserved.

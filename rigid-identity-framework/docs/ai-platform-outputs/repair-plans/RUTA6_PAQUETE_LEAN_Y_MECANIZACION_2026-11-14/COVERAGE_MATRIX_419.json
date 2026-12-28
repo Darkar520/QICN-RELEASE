@@ -2,14 +2,14 @@
   "schema_version": 1,
   "scope": "462 active source targets after Frente A.",
   "registry_sha256": "32939c2202316b099f50ff6534d5ed9af203c63e2fbed6789dcb31338ce3d032",
-  "source_revision": "Fase M, lote 1. Se conservan los IDs históricos y se promueven seis objetivos de BaseCore y los artículos I y III.",
+  "source_revision": "P0-A y P0-B. Se conservan los identificadores de los 462 objetivos y se actualizan 29 de BaseCore y el artículo I.",
   "lean_package_path": "rigid-identity-framework/lean",
   "lean_version": "4.31.0",
   "classification_method": "Registry dependencies and typed topic obligations, plus explicit reviewed Lean links. Only adjudicated full source-equivalence annotations receive EXACT_MATCH. A link to a module proves component availability, not full manuscript coverage.",
   "counts": {
-    "EXACT_MATCH": 47,
-    "FINITE_OR_PARTIAL_KERNEL": 56,
-    "PENDING_MATHLIB": 343,
+    "EXACT_MATCH": 76,
+    "FINITE_OR_PARTIAL_KERNEL": 52,
+    "PENDING_MATHLIB": 318,
     "EMPIRICAL_OR_PROTOCOL_BOUNDED": 16
   },
   "rows": [
@@ -1403,67 +1403,39 @@
       "source_statement_tex": "\\begin{proposition}[Finiteness, Completeness and Compactness of Weighted Histories]\\label{prop:weighted-history}\nThe formula is finite on every pair in the full product exactly when the weighted diameters are bounded outside a finite set of stages. For finite-diameter stages this is equivalent to $B=\\sup_t w_t\\operatorname{diam}(S_t)<\\infty$. For any nonempty inverse limit $I$ and $b\\in I$, it is finite on all of $I$ exactly when $I\\subseteq P_b$. If the coordinate spaces are complete and the bonding maps continuous, $P_b$ and $I\\cap P_b$ are complete. If $w_t\\operatorname{diam}(S_t)\\to0$, the weighted metric induces the product topology and\n\\[\n 0\\leq d_w(x,y)-\\max_{0\\leq t\\leq N} w_t d_t(x_t,y_t)\n \\leq \\sup_{t>N} w_t\\operatorname{diam}(S_t).\n\\]\nIn this case compact coordinate spaces give a compact inverse limit. Surjective bonding maps give a compatible history through each stage point.\n\\end{proposition}",
       "source_statement_sha256": "b036f10971f2bb7f323f38eb6d37a63ce57bcc6102239acd321aebe7e695e48f",
       "source_epistemic_status": "proved",
-      "classification": "FINITE_OR_PARTIAL_KERNEL",
-      "kernel_kind": "GENERAL_OR_FINITE_COMPONENTS_EXPLICIT_SCOPE",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_ANALYTIC_EXPLICIT_SCOPE",
       "lean_witnesses": [
         {
-          "module": "QICNLean.QICNWeightedChannels",
-          "symbol": "QICNLean.WeightedChannels.supremum_prefix_tail"
+          "module": "QICNLean.QICNP0B1WeightedHistoryAndTopology",
+          "symbol": "QICNLean.P0B.WeightedHistoryAndTopology.full_product_finite_iff_bounded_tail"
         },
         {
-          "module": "QICNLean.QICNWeightedChannels",
-          "symbol": "QICNLean.WeightedChannels.capped_weighted_sup_tail"
+          "module": "QICNLean.QICNP0B1WeightedHistoryAndTopology",
+          "symbol": "QICNLean.P0B.WeightedHistoryAndTopology.finite_diam_bounded_tail_iff_global"
         },
         {
-          "module": "QICNLean.QICNWeightedChannels",
-          "symbol": "QICNLean.WeightedChannels.bounded_metric_history_series"
+          "module": "QICNLean.QICNP0B1WeightedHistoryAndTopology",
+          "symbol": "QICNLean.P0B.WeightedHistoryAndTopology.inverse_limit_finite_iff_subset_sector"
         },
         {
-          "module": "QICNLean.QICNWeightedSupMetric",
-          "symbol": "QICNLean.WeightedSupMetric.edist_eq_rho"
+          "module": "QICNLean.QICNP0B1WeightedHistoryAndTopology",
+          "symbol": "QICNLean.P0B.WeightedHistoryAndTopology.weighted_sup_real_prefix_tail_diff"
         },
         {
-          "module": "QICNLean.QICNWeightedSupMetric",
-          "symbol": "QICNLean.WeightedSupMetric.sector_closed"
+          "module": "QICNLean.QICNP0B1WeightedHistoryAndTopology",
+          "symbol": "QICNLean.P0B.WeightedHistoryAndTopology.coherentCarrier_isCompact"
         },
         {
-          "module": "QICNLean.QICNWeightedSupMetric",
-          "symbol": "QICNLean.WeightedSupMetric.sector_pair_finite"
+          "module": "QICNLean.QICNP0B1WeightedHistoryAndTopology",
+          "symbol": "QICNLean.P0B.WeightedHistoryAndTopology.prop_weighted_history_surjective_lift"
         },
         {
-          "module": "QICNLean.QICNWeightedSupMetric",
-          "symbol": "QICNLean.WeightedSupMetric.finite_distance_equivalence"
-        },
-        {
-          "module": "QICNLean.QICNWeightedSupMetric",
-          "symbol": "QICNLean.WeightedSupMetric.sector_dist_eq_sup"
-        },
-        {
-          "module": "QICNLean.QICNWeightedSupCompleteness",
-          "symbol": "QICNLean.WeightedSupCompleteness.coordinate_lipschitz"
-        },
-        {
-          "module": "QICNLean.QICNWeightedSupCompleteness",
-          "symbol": "QICNLean.WeightedSupCompleteness.carrier_complete"
-        },
-        {
-          "module": "QICNLean.QICNWeightedSupCompleteness",
-          "symbol": "QICNLean.WeightedSupCompleteness.sector_complete"
-        },
-        {
-          "module": "QICNLean.QICNWeightedSupCompleteness",
-          "symbol": "QICNLean.WeightedSupCompleteness.sup_tendsto_of_coordinates_and_tail"
-        },
-        {
-          "module": "QICNLean.QICNCompactInverseLimit",
-          "symbol": "QICNLean.CompactInverseLimit.inverse_limit_nonempty_without_surjectivity"
-        },
-        {
-          "module": "QICNLean.QICNCompactInverseLimit",
-          "symbol": "QICNLean.CompactInverseLimit.canonical_projection_surjective"
+          "module": "QICNLean.QICNP0B1WeightedHistoryAndTopology",
+          "symbol": "QICNLean.P0B.WeightedHistoryAndTopology.prop_weighted_history_nonvanishing_tail_control"
         }
       ],
-      "fidelity_notes": "Actual all-stage weighted SUP extended metric, finite-distance equivalence sectors P_b, carrier and sector completeness, coordinate Lipschitz continuity, vanishing-tail SUP convergence, compact nonemptiness without surjectivity, and surjective canonical projections are now proved. Remaining parts: full-product iff finiteness criterion, closedness/completeness of I cap P_b inside Carrier, and full product-topology homeomorphism under w_t diam(S_t) -> 0.",
+      "fidelity_notes": "La finitud en todo el producto equivale a la acotación fuera de un prefijo. Se usa la completitud del sector coherente y se identifica la topología producto con cola nula. Se incluyen compacidad, error de prefijo y levantamiento por sobreyectividad.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -1473,9 +1445,7 @@
       ],
       "topic": "weighted-history",
       "priority": 0,
-      "remaining_obligations": [
-        "Prove the full-product iff finiteness criterion (bounded outside a finite set of stages), explicit completeness of I cap P_b inside Carrier, and full topological equality with the product topology under w_t diam(S_t) -> 0."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -1537,10 +1507,19 @@
       "source_statement_tex": "\\begin{corollary}[Conditional Isomorphism Requires Extra Structure]\nThe Hausdorff bound alone is a statement about the distance between sets. A homeomorphism follows under the commuting-bijection hypotheses below.\n\\end{corollary}",
       "source_statement_sha256": "e62d0c7a149382439a9cb0460ea8db15eaa04da3210808cb512d20fdcee80869",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Define the declared weighted/sector metric, admissible transports and all infinite-tail/coercivity bounds; finite ordered inequalities alone do not establish topology, completeness or a global factorization gap.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "analytic_or_logical_theorem",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNP0B1WeightedHistoryAndTopology",
+          "symbol": "QICNLean.P0B.WeightedHistoryAndTopology.hausdorff_exact_quarter_without_homeomorphism"
+        },
+        {
+          "module": "QICNLean.QICNP0B1WeightedHistoryAndTopology",
+          "symbol": "QICNLean.P0B.WeightedHistoryAndTopology.prop_coherent_history_transport"
+        }
+      ],
+      "fidelity_notes": "Las torres discretas tienen distancia de Hausdorff r/4 y difieren en la existencia de un punto aislado. La conjugación por coordenadas aporta la estructura adicional suficiente.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [
         "basecore:example:ex-hausdorff-not-isomorphism"
@@ -1552,9 +1531,7 @@
       ],
       "topic": "weighted-history",
       "priority": 0,
-      "remaining_obligations": [
-        "Define the declared weighted/sector metric, admissible transports and all infinite-tail/coercivity bounds; finite ordered inequalities alone do not establish topology, completeness or a global factorization gap."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -1571,23 +1548,19 @@
       "source_statement_tex": "\\begin{proposition}[Transport by Commuting Coordinate Bijections]\\label{prop:coherent-history-transport}\nSuppose the weighted metric induces the product topology and homeomorphisms $h_t:S_t\\to S_t$ satisfy $\\widetilde\\pi_t h_{t+1}=h_t\\pi_t$. Then $H(x)_t=h_t(x_t)$ maps the limits homeomorphically, with inverse $H^{-1}(y)_t=h_t^{-1}(y_t)$. Its displacement in the common history space is at most $\\sup_t w_t\\sup_{z\\in S_t}d_t(z,h_t(z))$.\n\\end{proposition}",
       "source_statement_sha256": "524b6e5c06d6ac227514c72571ad76e3f20eda4eb8f721a99e81077694c49760",
       "source_epistemic_status": "proved",
-      "classification": "FINITE_OR_PARTIAL_KERNEL",
-      "kernel_kind": "analytic_or_algebraic_components",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "analytic_or_logical_theorem",
       "lean_witnesses": [
         {
-          "module": "QICNLean.QICNProjectiveTransport",
-          "symbol": "QICNLean.inverse_projective_square"
+          "module": "QICNLean.QICNP0B1WeightedHistoryAndTopology",
+          "symbol": "QICNLean.P0B.WeightedHistoryAndTopology.prop_coherent_history_transport"
         },
         {
-          "module": "QICNLean.QICNProjectiveTransport",
-          "symbol": "QICNLean.projectiveTransport_leftInverse"
-        },
-        {
-          "module": "QICNLean.QICNProjectiveTransport",
-          "symbol": "QICNLean.projective_exact_lift"
+          "module": "QICNLean.QICNP0B1WeightedHistoryAndTopology",
+          "symbol": "QICNLean.P0B.WeightedHistoryAndTopology.coherentTransport_displacement_le"
         }
       ],
-      "fidelity_notes": "Define the declared weighted/sector metric, admissible transports and all infinite-tail/coercivity bounds; finite ordered inequalities alone do not establish topology, completeness or a global factorization gap.",
+      "fidelity_notes": "Las biyecciones continuas con inversas continuas que conmutan con los enlaces inducen el homeomorfismo de límites. Su desplazamiento queda acotado por el supremo ponderado.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -1597,9 +1570,7 @@
       ],
       "topic": "weighted-history",
       "priority": 0,
-      "remaining_obligations": [
-        "Define the declared weighted/sector metric, admissible transports and all infinite-tail/coercivity bounds; finite ordered inequalities alone do not establish topology, completeness or a global factorization gap."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -1706,75 +1677,31 @@
       "source_statement_tex": "\\begin{proposition}[Metric-Sector Stability of the Hilbert Wedge]\n\\label{prop:base-wedge-metric-sector}\nFor $Q=\\{0\\le z_j\\le2^{-j}\\}\\subset\\ell^2$ let\n$W=(Q\\times\\{0\\})\\cup(\\{0\\}\\times Q)$ and $R=1/\\sqrt3$.\nCartesian products in these fixed axes, with both factor diameters at least\n$d_0>0$, have Hausdorff distance at least $\\max\\{d_0/2,R/2\\}$ from W.\nMore generally, for maximum-metric products of compact factors with these\ndiameter bounds and embeddings with uniform constants $0<c\\le C$,\n\\[\n d_H(W,F(A\\times B))\\ge\n \\delta_W:=\\frac{c^2\\min\\{d_0/2,1/(4C)\\}}{2C+4c}>0.\n\\]\nEvery nonempty compact support at distance less than $\\delta_W/2$ from W\ntherefore retains a gap greater than $\\delta_W/2$ against this same sector.\n\\end{proposition}",
       "source_statement_sha256": "debf9458c10abefb2226d04e7226931bd6e8a335f068b0587f63c0c3b7d71a2a",
       "source_epistemic_status": "proved",
-      "classification": "FINITE_OR_PARTIAL_KERNEL",
-      "kernel_kind": "analytic_or_algebraic_components",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_ANALYTIC_EXPLICIT_SCOPE",
       "lean_witnesses": [
         {
-          "module": "QICNLean.QICNEpistemicWedgeStability",
-          "symbol": "QICNLean.EpistemicWedgeStability.chain_obstruction_gap"
+          "module": "QICNLean.QICNP0B3WedgeMetricSectorAndResistanceFamily",
+          "symbol": "QICNLean.P0B.WedgeAndSectorResistance.prop_base_wedge_metric_sector"
         },
         {
-          "module": "QICNLean.QICNEpistemicWedgeStability",
-          "symbol": "QICNLean.EpistemicWedgeStability.chain_strict_gap"
+          "module": "QICNLean.QICNP0B3WedgeMetricSectorAndResistanceFamily",
+          "symbol": "QICNLean.P0B.WedgeAndSectorResistance.wedge_cartesian_gap"
         },
         {
-          "module": "QICNLean.QICNEpistemicWedgeStability",
-          "symbol": "QICNLean.EpistemicWedgeStability.cheap_clamp_incompatible"
+          "module": "QICNLean.QICNP0B3WedgeMetricSectorAndResistanceFamily",
+          "symbol": "QICNLean.P0B.WedgeAndSectorResistance.wedge_bilipschitz_gap"
         },
         {
-          "module": "QICNLean.QICNEpistemicWedgeStability",
-          "symbol": "QICNLean.EpistemicWedgeStability.corner_norm_gap"
+          "module": "QICNLean.QICNP0B3WedgeMetricSectorAndResistanceFamily",
+          "symbol": "QICNLean.P0B.WedgeAndSectorResistance.hilbertWedge_eps_chain"
         },
         {
-          "module": "QICNLean.QICNEpistemicWedgeStability",
-          "symbol": "QICNLean.EpistemicWedgeStability.corner_parameters"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicWedgeStability",
-          "symbol": "QICNLean.EpistemicWedgeStability.damage_ratio_control"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicWedgeStability",
-          "symbol": "QICNLean.EpistemicWedgeStability.dyadic_arbitrarily_small"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicWedgeStability",
-          "symbol": "QICNLean.EpistemicWedgeStability.dyadic_tail_step"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicWedgeStability",
-          "symbol": "QICNLean.EpistemicWedgeStability.euclidean_corner_axis_distance"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicWedgeStability",
-          "symbol": "QICNLean.EpistemicWedgeStability.max_product_square"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicWedgeStability",
-          "symbol": "QICNLean.EpistemicWedgeStability.positive_support_radius"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicWedgeStability",
-          "symbol": "QICNLean.EpistemicWedgeStability.power_two_growth"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicWedgeStability",
-          "symbol": "QICNLean.EpistemicWedgeStability.protected_ratio_minimum"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicWedgeStability",
-          "symbol": "QICNLean.EpistemicWedgeStability.protected_regime_rational_bounds"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicWedgeStability",
-          "symbol": "QICNLean.EpistemicWedgeStability.two_arm_corner_gap"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicWedgeStability",
-          "symbol": "QICNLean.EpistemicWedgeStability.wedge_gap_positive"
+          "module": "QICNLean.QICNP0B3WedgeMetricSectorAndResistanceFamily",
+          "symbol": "QICNLean.P0B.WedgeAndSectorResistance.wedge_chain_cannot_switch_arms"
         }
       ],
-      "fidelity_notes": "Define the declared weighted/sector metric, admissible transports and all infinite-tail/coercivity bounds; finite ordered inequalities alone do not establish topology, completeness or a global factorization gap.",
+      "fidelity_notes": "En el espacio de sucesiones cuadrado sumables se prueban la brecha cartesiana, el desvío por una esquina del producto bilipschitz y la estabilidad ante perturbaciones compactas menores que media brecha.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -1784,9 +1711,7 @@
       ],
       "topic": "weighted-history",
       "priority": 0,
-      "remaining_obligations": [
-        "Define the declared weighted/sector metric, admissible transports and all infinite-tail/coercivity bounds; finite ordered inequalities alone do not establish topology, completeness or a global factorization gap."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -2039,10 +1964,27 @@
       "source_statement_tex": "\\begin{theorem}[Ternary Realization of E0--E2]\\label{thm:ternary-regime-realization}\nLet $S_t=\\{0,1\\}^{t+1}$ with bonding maps that delete the last bit. Identify its inverse limit with $\\mathcal I=\\{0,1\\}^{\\mathbb N}$ and let $\\mathcal E=[0,1]$. Define\n\\[\n\\phi_t(b_0,\\ldots,b_t)=\\sum_{j=0}^t\\frac{2b_j}{3^{j+1}},\n\\qquad\n\\Phi(b)=\\sum_{j=0}^{\\infty}\\frac{2b_j}{3^{j+1}}.\n\\]\nThese assignments satisfy E0, controlled E1, and E2, with\n\\[\na_t=\\frac{2}{3^{t+2}},\\qquad\nA_t=\\frac{1}{3^{t+1}},\\qquad\n\\sup_b|\\Phi(b)-\\phi_t(p_tb)|=A_t.\n\\]\nFor distinct histories first differing at position $m$, put $d_{\\mathcal I}(b,c)=3^{-(m+1)}$, and put $d_{\\mathcal I}(b,b)=0$. Then\n\\[\nd_{\\mathcal I}(b,c)\\leq|\\Phi(b)-\\Phi(c)|\\leq3d_{\\mathcal I}(b,c).\n\\]\nThe domain is compact and complete, and the readout is injective and bi-Lipschitz onto its image. Thus a global lower bound is realized here rather than inserted without a witness.\n\\end{theorem}",
       "source_statement_sha256": "b725fc8509a169e16923be2e781e016e53ad5910f6609409306f4cf72527f680",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Define the declared weighted/sector metric, admissible transports and all infinite-tail/coercivity bounds; finite ordered inequalities alone do not establish topology, completeness or a global factorization gap.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_ANALYTIC_EXPLICIT_SCOPE",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNP0B2CircleTowersTernaryAndHilbertDissipation",
+          "symbol": "QICNLean.P0B.CircleTowersAndHilbertDissipation.thm_ternary_regime_realization"
+        },
+        {
+          "module": "QICNLean.QICNP0B2CircleTowersTernaryAndHilbertDissipation",
+          "symbol": "QICNLean.P0B.CircleTowersAndHilbertDissipation.ternary_tail_exact"
+        },
+        {
+          "module": "QICNLean.QICNP0B2CircleTowersTernaryAndHilbertDissipation",
+          "symbol": "QICNLean.P0B.CircleTowersAndHilbertDissipation.ternary_E1_increment"
+        },
+        {
+          "module": "QICNLean.QICNP0B2CircleTowersTernaryAndHilbertDissipation",
+          "symbol": "QICNLean.P0B.CircleTowersAndHilbertDissipation.ternary_E2_nonfactorization"
+        }
+      ],
+      "fidelity_notes": "La codificación ternaria de la cinta compacta y completa tiene cola óptima, incremento acotado, imposibilidad de factorización finita y constantes bilipschitz 1 y 3.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -2052,9 +1994,7 @@
       ],
       "topic": "weighted-history",
       "priority": 0,
-      "remaining_obligations": [
-        "Define the declared weighted/sector metric, admissible transports and all infinite-tail/coercivity bounds; finite ordered inequalities alone do not establish topology, completeness or a global factorization gap."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -2134,10 +2074,27 @@
       "source_statement_tex": "\\begin{theorem}[Joint Realization of Transport and Controlled Readouts]\\label{thm:joint-transport-readout}\nUse circle-prefix stages $S_t=\\mathbb T\\times\\{0,1\\}^t$, stage metric $\\max(\\rho,\\mathbf{1}_{\\text{different prefix}})$, and weights $w_t=3^{-t}$, where $\\rho$ is circle distance with circumference one. Take the usual truncation tower $I_0$ and its variant $I_1$ with angle shift $-a$ at the single bonding level $k$, for $0<a<1/2$. Write $\\beta=3^{-(k+1)}$. In the common weighted history space put $Z=I_0\\cup I_1$. Let the complete codomain be $\\mathcal E=\\mathbb T^2\\times[0,1]$ with the maximum of the first circle distance, $\\beta$ times the second circle distance, and the absolute scalar difference. Define\n\\[\n F(x)=\\left(\\theta_0(x),\\theta_{k+1}(x),\\sum_{j\\geq1}2b_j(x)3^{-j}\\right).\n\\]\nThen $d_w(x,y)\\leq d_{\\mathcal E}(F(x),F(y))\\leq3d_w(x,y)$ on all of $Z$. On each tower the restriction satisfies E0--E2 with $a_t=2\\cdot3^{-(t+1)}$ and uniform tail $A_t=3^{-t}$. The coordinate homeomorphism $H:I_0\\to I_1$ shifts angles at stages $t>k$ by $a$. With projection-defect cost $E_w=3^{-k}a$, one has\n\\[\n d_w(x,Hx)=d_{\\mathcal E}(F(x),F(Hx))=\\beta a,\\qquad\n d_H(I_0,I_1)=\\frac{\\beta a}{1+\\beta}.\n\\]\n\\end{theorem}",
       "source_statement_sha256": "019e11c477313b16b0d140cb7da01bde801fc89ae139261453abe541bb0cf897",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Define the declared weighted/sector metric, admissible transports and all infinite-tail/coercivity bounds; finite ordered inequalities alone do not establish topology, completeness or a global factorization gap.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_ANALYTIC_EXPLICIT_SCOPE",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNP0B2CircleTowersTernaryAndHilbertDissipation",
+          "symbol": "QICNLean.P0B.CircleTowersAndHilbertDissipation.thm_joint_transport_readout"
+        },
+        {
+          "module": "QICNLean.QICNP0B2CircleTowersTernaryAndHilbertDissipation",
+          "symbol": "QICNLean.P0B.CircleTowersAndHilbertDissipation.joint_readout_biLipschitz"
+        },
+        {
+          "module": "QICNLean.QICNP0B2CircleTowersTernaryAndHilbertDissipation",
+          "symbol": "QICNLean.P0B.CircleTowersAndHilbertDissipation.joint_hausdorff_exact"
+        },
+        {
+          "module": "QICNLean.QICNP0B2CircleTowersTernaryAndHilbertDissipation",
+          "symbol": "QICNLean.P0B.CircleTowersAndHilbertDissipation.ternary_tail_exact"
+        }
+      ],
+      "fidelity_notes": "Las dos coordenadas angulares relevantes y la cinta determinan la métrica máxima. La lectura preserva el desplazamiento βa y la distancia entre torres es βa/(1+β).",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -2147,9 +2104,7 @@
       ],
       "topic": "weighted-history",
       "priority": 0,
-      "remaining_obligations": [
-        "Define the declared weighted/sector metric, admissible transports and all infinite-tail/coercivity bounds; finite ordered inequalities alone do not establish topology, completeness or a global factorization gap."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -3122,32 +3077,30 @@
     },
     {
       "registry_id": "basecore:theorem:thm-basecore-irreducible-observation",
-      "classification": "FINITE_OR_PARTIAL_KERNEL",
-      "kernel_kind": "GENERAL_OR_FINITE_COMPONENTS_EXPLICIT_SCOPE",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "analytic_or_logical_theorem",
       "lean_witnesses": [
         {
-          "module": "QICNLean.QICNIrreducibleObservation",
-          "symbol": "QICNLean.IrreducibleObservation.cyclic_independent"
+          "module": "QICNLean.QICNP0A2IrreducibleObservationAndBridgeIdentity",
+          "symbol": "QICNLean.P0A.FoundationsAndBridge.thm_basecore_irreducible_observation"
         },
         {
-          "module": "QICNLean.QICNIrreducibleObservation",
-          "symbol": "QICNLean.IrreducibleObservation.irreducible_observation_injective"
+          "module": "QICNLean.QICNP0A2IrreducibleObservationAndBridgeIdentity",
+          "symbol": "QICNLean.P0A.FoundationsAndBridge.universal_observability_implies_charpoly_irreducible"
         },
         {
-          "module": "QICNLean.QICNHybridBoundary",
-          "symbol": "QICNLean.HybridBoundary.faithful_quotient_injective"
+          "module": "QICNLean.QICNP0A2IrreducibleObservationAndBridgeIdentity",
+          "symbol": "QICNLean.P0A.FoundationsAndBridge.repSymbol_sep"
         }
       ],
-      "fidelity_notes": "General finite-dimensional vector space over an arbitrary field: an irreducible polynomial annihilating A generates a linearly independent cyclic orbit for every nonzero vector, and when deg(minpoly K A) = finrank K V the orbit observation map x ↦ (ell(A^i x)) is injective for every nonzero linear functional ell. Response-preserving quotients of an injective response map are injective. The converse direction (universal observability implies irreducibility of the characteristic polynomial) and the specific F_p integer-representative symbol encoding remain manuscript obligations.",
+      "fidelity_notes": "El resultado vale sobre un cuerpo con representantes enumerados por Fin p. Incluye inyectividad, separación 1/(p−1) y el recíproco para el polinomio característico por exclusión de subespacios invariantes propios.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
       "candidate_mathlib_modules": [],
       "topic": "atomic-coupled-structural-proof",
       "priority": 1,
-      "remaining_obligations": [
-        "Formalize the converse direction (observability from every nonzero linear functional implies irreducibility of the characteristic polynomial) and the specific F_p representative metric distance 1/(p-1); independent mathematical review."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": [
         "External bridge hypotheses remain open; external_support_certified=false."
       ],
@@ -3307,10 +3260,15 @@
       "source_statement_tex": "\\begin{lemma}[Two Factor Fibers Cannot Share a Nonconstant Label]\\label{lem:two-factor-label-obstruction}\nLet $\\chi:A\\to A_1\\times A_2$ be surjective. If a label $g:A\\to L$ is constant on every fiber of each of the two factor projections of $\\chi$, then $g$ is constant on $A$.\n\\end{lemma}",
       "source_statement_sha256": "6d667f36b3428cef415d11963fd27a3a32bae98b5f97f80dd123eee1f00e5a91",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Type the complete ambient space, nonempty closed convex set and operator/forcing hypotheses. Prove the exact universal conclusion; distinguish anti-constant premises and compact parameter hypotheses from their derivation.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "analytic_or_logical_theorem",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNP0A1DiscreteBridgeAndCoupled",
+          "symbol": "QICNLean.P0A.DiscreteBridge.lem_two_factor_label_obstruction"
+        }
+      ],
+      "fidelity_notes": "Sobre una aplicación sobreyectiva se elige un punto con las dos proyecciones prescritas y se encadenan las igualdades de etiqueta.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -3320,9 +3278,7 @@
       ],
       "topic": "hilbert-projection",
       "priority": 0,
-      "remaining_obligations": [
-        "Type the complete ambient space, nonempty closed convex set and operator/forcing hypotheses. Prove the exact universal conclusion; distinguish anti-constant premises and compact parameter hypotheses from their derivation."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -3811,10 +3767,19 @@
       "source_statement_tex": "\\begin{lemma}[Directed Resonance Bound]\\label{lem:directed-resonance-bound}\nUnder the first two regularity conditions, $R$ is $L_R$-Lipschitz in the normalized Hilbert norm.\n\\end{lemma}",
       "source_statement_sha256": "79a022ff746e4d3fd09157eb0b100e638265f5f769b3f1919c6d0106d51a3642",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Type the complete ambient space, nonempty closed convex set and operator/forcing hypotheses. Prove the exact universal conclusion; distinguish anti-constant premises and compact parameter hypotheses from their derivation.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_ANALYTIC_EXPLICIT_SCOPE",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNP0A1DiscreteBridgeAndCoupled",
+          "symbol": "QICNLean.P0A.DiscreteBridge.lem_directed_resonance_bound"
+        },
+        {
+          "module": "QICNLean.QICNP0A1DiscreteBridgeAndCoupled",
+          "symbol": "QICNLean.P0A.DiscreteBridge.schur_test_discNorm"
+        }
+      ],
+      "fidelity_notes": "Schur en norma normalizada con cotas distintas para las sumas por filas y columnas. Se usa el valor absoluto del coseno, sin suponer su positividad.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -3824,9 +3789,7 @@
       ],
       "topic": "hilbert-projection",
       "priority": 0,
-      "remaining_obligations": [
-        "Type the complete ambient space, nonempty closed convex set and operator/forcing hypotheses. Prove the exact universal conclusion; distinguish anti-constant premises and compact parameter hypotheses from their derivation."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -3843,10 +3806,19 @@
       "source_statement_tex": "\\begin{theorem}[Discrete Operator Contractivity]\\label{thm:discrete-contraction}\nUnder Assumption~\\ref{ass:discrete-regularity}, for fixed $u,e,\\phi$ the operator $\\widehat T_{N,u}^{e,\\phi}$ is a strict contraction on the complete set $C_N$:\n\\[\n\\norm{\\widehat T_{N,u}^{e,\\phi}(\\mathbf{x})-\\widehat T_{N,u}^{e,\\phi}(\\mathbf{y})}_N\n\\le\n\\rho_N\\norm{\\mathbf{x}-\\mathbf{y}}_N\n\\qquad\n\\forall \\mathbf{x},\\mathbf{y}\\in C_N.\n\\]\nIt has a unique fixed point in $C_N$, and every iterate starting there converges to it.\n\\end{theorem}",
       "source_statement_sha256": "2c693c419412e0ef86602c495306b369f93da49c4ed2d25c9ea5f45d58d83272",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Type the complete ambient space, nonempty closed convex set and operator/forcing hypotheses. Prove the exact universal conclusion; distinguish anti-constant premises and compact parameter hypotheses from their derivation.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_ANALYTIC_EXPLICIT_SCOPE",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNP0A1DiscreteBridgeAndCoupled",
+          "symbol": "QICNLean.P0A.DiscreteBridge.thm_discrete_contraction"
+        },
+        {
+          "module": "QICNLean.QICNP0A1DiscreteBridgeAndCoupled",
+          "symbol": "QICNLean.P0A.DiscreteBridge.discCube_dist_eq"
+        }
+      ],
+      "fidelity_notes": "La aplicación con saturación es contractiva sobre el cubo completo. Se obtienen el punto fijo único y la convergencia de todo iterado.",
       "target_dependency_ids": [
         "basecore:lemma:lem-directed-resonance-bound"
       ],
@@ -3860,9 +3832,7 @@
       ],
       "topic": "hilbert-projection",
       "priority": 0,
-      "remaining_obligations": [
-        "Type the complete ambient space, nonempty closed convex set and operator/forcing hypotheses. Prove the exact universal conclusion; distinguish anti-constant premises and compact parameter hypotheses from their derivation."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -3879,10 +3849,19 @@
       "source_statement_tex": "\\begin{theorem}[Hilbert--Discrete Bridge]\\label{thm:bridge}\nAssume Hypotheses~\\ref{hyp:H1}--\\ref{hyp:H4} and Assumptions~\\ref{ass:discrete-regularity} and~\\ref{ass:bridge-consistency}. For $f_0\\in C$ and $\\mathbf{x}_0\\in C_N$, set $f_{n+1}=T_u(f_n)$ and $\\mathbf{x}_{n+1}=\\widehat T_{N,u}^{e,\\phi}(\\mathbf{x}_n)$ with fixed $u,e,\\phi$. Then, for every $n\\geq0$,\n\\[\n\\norm{J_N\\mathbf{x}_n-f_n}_{\\Hilb}\n\\leq\\kappa^n\\norm{J_N\\mathbf{x}_0-f_0}_{\\Hilb}\n+\\eps_N\\frac{1-\\kappa^n}{1-\\kappa}.\n\\]\nThe convention $\\kappa^0=1$ applies also at $\\kappa=0$. If $\\eps_N\\to0$, the transition maps converge uniformly on $C$.\n\\end{theorem}",
       "source_statement_sha256": "bc0f3057c9a584769f65d675de1fc9184612461b3c649165d00a3aee7673313d",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Type the complete ambient space, nonempty closed convex set and operator/forcing hypotheses. Prove the exact universal conclusion; distinguish anti-constant premises and compact parameter hypotheses from their derivation.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_ANALYTIC_EXPLICIT_SCOPE",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNP0A1DiscreteBridgeAndCoupled",
+          "symbol": "QICNLean.P0A.DiscreteBridge.thm_bridge_orbit_bound"
+        },
+        {
+          "module": "QICNLean.QICNP0A1DiscreteBridgeAndCoupled",
+          "symbol": "QICNLean.P0A.DiscreteBridge.thm_bridge_uniform_convergence"
+        }
+      ],
+      "fidelity_notes": "La proyección de un levantamiento recupera el vector inicial. El error se propaga con el factor continuo y la suma geométrica, incluso en el paso cero.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [
         "basecore:assumption:ass-bridge-consistency",
@@ -3897,9 +3876,7 @@
       ],
       "topic": "hilbert-projection",
       "priority": 0,
-      "remaining_obligations": [
-        "Type the complete ambient space, nonempty closed convex set and operator/forcing hypotheses. Prove the exact universal conclusion; distinguish anti-constant premises and compact parameter hypotheses from their derivation."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -3916,10 +3893,19 @@
       "source_statement_tex": "\\begin{corollary}[Convergence of Fixed Points]\\label{cor:bridge-fixed-points}\nLet $f_u^\\ast$ and $\\widehat f_{N,u}^\\ast$ be the unique fixed points of $T_u$ and $\\widehat T_{N,u}^{e,\\phi}$. Under the assumptions of Theorem~\\ref{thm:bridge},\n\\[\n\\norm{J_N\\widehat f_{N,u}^\\ast-f_u^\\ast}_{\\Hilb}\n\\le\n\\frac{\\eps_N}{1-\\kappa}.\n\\]\nConsequently, for a fixed $\\kappa<1$, if $\\eps_N\\to0$, then\n\\[\n\\lim_{N\\to\\infty}\\norm{J_N\\widehat f_{N,u}^\\ast-f_u^\\ast}_{\\Hilb}=0.\n\\]\n\\end{corollary}",
       "source_statement_sha256": "e3e53cb86deff7637f2e49225d82f823835f06fabd811d1a4885032580da7dd3",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Type the complete ambient space, nonempty closed convex set and operator/forcing hypotheses. Prove the exact universal conclusion; distinguish anti-constant premises and compact parameter hypotheses from their derivation.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_ANALYTIC_EXPLICIT_SCOPE",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNP0A1DiscreteBridgeAndCoupled",
+          "symbol": "QICNLean.P0A.DiscreteBridge.cor_bridge_fixed_points"
+        },
+        {
+          "module": "QICNLean.QICNP0A1DiscreteBridgeAndCoupled",
+          "symbol": "QICNLean.P0A.DiscreteBridge.cor_bridge_fixed_points_tendsto"
+        }
+      ],
+      "fidelity_notes": "Para los puntos fijos la desigualdad se resuelve con el denominador 1−κ. El límite se toma con κ fijo.",
       "target_dependency_ids": [
         "basecore:theorem:thm-bridge"
       ],
@@ -3931,9 +3917,7 @@
       ],
       "topic": "hilbert-projection",
       "priority": 0,
-      "remaining_obligations": [
-        "Type the complete ambient space, nonempty closed convex set and operator/forcing hypotheses. Prove the exact universal conclusion; distinguish anti-constant premises and compact parameter hypotheses from their derivation."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -3982,10 +3966,19 @@
       "source_statement_tex": "\\begin{theorem}[Realized Contractive Bridge with Nonconstant Equilibria]\\label{thm:realized-nonconstant-bridge}\nLet $0<\\kappa<1$, let $\\U$ be a nonempty compact interval, and let a nonconstant Lipschitz profile $a:[0,1]\\to\\mathbb{R}$ satisfy\n\\[\n0\\leq a(s)+u\\leq1-\\kappa\\qquad(s\\in[0,1],\\ u\\in\\U).\n\\]\nTake ${C_{\\mathrm{proj}}}=C$, $Kf=\\kappa\\int_0^1f$, and $\\Gamma(u)(s)=a(s)+u$. Let $a_{N,i}=N\\int_{I_{N,i}}a$ and\n\\[\n\\widehat T_{N,u}(\\mathbf{x})_i\n=\\operatorname{clamp}_{[0,1]}\\left(\\kappa\\frac1N\\sum_jx_j+a_{N,i}+u\\right).\n\\]\nThis finite transition has the original increment form: choose all $N$ nodes as incoming neighbors (including self-edges), $I_j(x_j)=x_j$, $e_i=\\phi_i=0$, $k=T=1$, $\\theta=N/\\kappa$, $\\eta=\\alpha=\\beta=1$, $D=0$, $B(\\mathbf{x})=-\\mathbf{x}$ and $\\Gamma_{N,i}=a_{N,i}+u$. The assumptions of the discrete contraction and bridge theorems hold with $\\rho_N=\\kappa$ and\n\\[\n\\eps_N=\\norm{P_Na-a}\\leq\\frac{L_a}{\\sqrt{12}\\,N}.\n\\]\nWriting $\\bar a=\\int_0^1a$, the equilibria are\n\\[\nf_u^\\ast(s)=a(s)+u+\\kappa\\frac{\\bar a+u}{1-\\kappa},\\qquad\n\\widehat f_{N,u,i}^\\ast=a_{N,i}+u+\\kappa\\frac{\\bar a+u}{1-\\kappa}.\n\\]\nIn particular, H1--H5 hold and\n\\[\n\\norm{J_N\\widehat f_{N,u}^\\ast-f_u^\\ast}\n=\\norm{P_Na-a}\\leq\\frac{L_a}{\\sqrt{12}\\,N},\\qquad\n\\dist(f_u^\\ast,\\mathcal N)=\\norm{a-\\bar a}>0.\n\\]\nThese conclusions hold simultaneously for every $u\\in\\U$.\n\\end{theorem}",
       "source_statement_sha256": "4a0e2533e3d45420939b16c32a30a88cb54dacb6721d58b0e0b59799f69e2e3b",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Type the complete ambient space, nonempty closed convex set and operator/forcing hypotheses. Prove the exact universal conclusion; distinguish anti-constant premises and compact parameter hypotheses from their derivation.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_ANALYTIC_EXPLICIT_SCOPE",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNP0A1DiscreteBridgeAndCoupled",
+          "symbol": "QICNLean.P0A.DiscreteBridge.thm_realized_nonconstant_bridge"
+        },
+        {
+          "module": "QICNLean.QICNP0A1DiscreteBridgeAndCoupled",
+          "symbol": "QICNLean.P0A.DiscreteBridge.lem_cell_average_error"
+        }
+      ],
+      "fidelity_notes": "El operador de rango uno y el incremento discreto dan las fórmulas explícitas de equilibrio. El error coincide con el del promedio celular. La distancia positiva a constantes se expresa mediante el perfil centrado.",
       "target_dependency_ids": [
         "basecore:lemma:lem-cell-average-error"
       ],
@@ -3997,9 +3990,7 @@
       ],
       "topic": "hilbert-projection",
       "priority": 0,
-      "remaining_obligations": [
-        "Type the complete ambient space, nonempty closed convex set and operator/forcing hypotheses. Prove the exact universal conclusion; distinguish anti-constant premises and compact parameter hypotheses from their derivation."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -4016,10 +4007,39 @@
       "source_statement_tex": "\\begin{proposition}[Nontrivial Energy--Phase Coupled Bridge]\\label{prop:coupled-energy-phase-bridge}\nLet $\\nu=kT>0$, with energy coordinates and $\\nu$ expressed in the same normalized energy unit and phases in radians. Fix Lipschitz profiles $e:[0,1]\\to[0,1]$ and a real lift\n$\\phi:[0,1]\\to\\mathbb R$ with constants $L_e,L_\\phi$ such that\n\\[\n |e(s)-e(t)|\\leq E_0,\\qquad\n |\\phi(s)-\\phi(t)|\\leq\\theta_0<\\pi/2.\n\\]\nDefine the positive kernel and operator\n\\[\n w(s,t)=\\frac{\\exp(-|e(s)-e(t)|/\\nu)}{\\cos(\\phi(s)-\\phi(t))},\n \\qquad (K_wf)(s)=\\kappa\\int_0^1w(s,t)f(t)\\,dt.\n\\]\nAssume $0<\\kappa$, $q:=\\kappa\\sec\\theta_0<1$, and let a nonconstant\n$L_a$-Lipschitz profile $a$ and a nonempty compact control interval $\\U$ satisfy\n$0\\leq a(s)+u\\leq1-q$. Set $T^w_u=P_C(K_w\\cdot+a+u)$.\nFor $s_i=(i-1/2)/N$, freeze $e_i=e(s_i)$, $\\phi_i=\\phi(s_i)$ and set\n\\[\n (\\widehat T^w_{N,u}\\mathbf x)_i\n =\\operatorname{clamp}_{[0,1]}\n \\left(\\frac\\kappa N\\sum_{j=1}^Nw(s_i,s_j)x_j+a_{N,i}+u\\right).\n\\]\nThis is the original increment operator with the complete directed graph\n(self-edges included), $I_j=\\operatorname{Id}$, $\\theta=N/\\kappa$,\n$\\eta=\\alpha=\\beta=1$, $B=-\\operatorname{Id}$ and $D=0$.\n\nBoth maps are $q$-contractive in their Hilbert norms. More generally the\nsame phase sector gives the sufficient directed-graph factor\n\\[\n q_N=|1-\\alpha\\beta|\n +\\frac{\\eta L_I\\sqrt{d_N^{\\rm in}d_N^{\\rm out}}}{\\theta\\cos\\theta_0}\n +\\alpha L_D<1.\n\\]\nWith $P_N=J_NJ_N^\\dagger$ and\n\\[\n L_w=\\sec\\theta_0\\left(\\frac{L_e}{\\nu}+\\tan\\theta_0 L_\\phi\\right),\n \\qquad \\varepsilon_N=\\frac{\\kappa L_w+L_a/\\sqrt{12}}{N},\n\\]\nthe coupled discretization satisfies\n\\[\n \\sup_{f\\in C}\\|J_N\\widehat T^w_{N,u}J_N^\\dagger f-T^w_uf\\|_2\n \\leq\\varepsilon_N,\n \\qquad\n \\|J_Nx^*_{N,u}-f^*_{w,u}\\|_2\\leq\\frac{\\varepsilon_N}{1-q}.\n\\]\nIn particular the requested one-step comparison holds for $f=J_N\\mathbf x$.\nLet $d_0=\\|a-\\bar a\\|_2$, $d_{0,N}=\\|P_Na-\\bar a\\|_2$ and\n\\[\n b_w=\\max\\{1-e^{-E_0/\\nu},\\sec\\theta_0-1\\},\n \\qquad b_*:=\\frac{\\kappa b_w}{1-q}.\n\\]\nThen, uniformly in $u$,\n\\[\n \\operatorname{dist}(f^*_{w,u},\\mathcal N)\\geq d_0-b_* ,\\qquad\n \\operatorname{dist}_N(x^*_{N,u},\\mathcal N_N)\\geq d_{0,N}-b_* .\n\\]\nWhenever the respective right side is positive, non-collapse follows without\nassuming H5. Here $\\mathcal N_N$ is the space of constant vectors.\n\nA genuinely coupled, uniformly nonempty sector is\n\\[\n \\nu=1,\\quad\\kappa=1/4,\\quad a(s)=s/4,\\quad\\U=[0,1/4],\n \\quad e(s)=\\phi(s)=s/64.\n\\]\nFor this choice $q\\leq2048/8191$ and both gaps, for every $N\\geq2$, are at least\n\\[\n \\gamma:=\\frac1{16}-\\frac{8191}{256\\cdot6143}\n          =\\frac{90097}{1572608}>0.\n\\]\nEnergy and phase vary between nodes and across the declared parameter sector;\nthey remain fixed during each coherence iteration. No evolution law or\ncontractivity for a joint time-varying energy--phase state is asserted.\n\\end{proposition}",
       "source_statement_sha256": "16a67c09038bbe77cc4f441e7bdeaefd4980aeefdb22b59b5f07a687b7483d05",
       "source_epistemic_status": "conditional",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "MANUSCRIPT_CONDITIONAL_RESULT_NOT_MECHANIZED",
-      "lean_witnesses": [],
-      "fidelity_notes": "Mechanize the sampled positive energy-phase kernel, Schur/Lipschitz estimates, uniform O(1/N) operator discrepancy, fixed-point perturbation and explicit positive rational gap for all N>=2. Existing uncoupled/finite kernels are not this coupled theorem.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_ANALYTIC_EXPLICIT_SCOPE",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNP0A1DiscreteBridgeAndCoupled",
+          "symbol": "QICNLean.P0A.DiscreteBridge.prop_coupled_energy_phase_bridge"
+        },
+        {
+          "module": "QICNLean.QICNP0A1DiscreteBridgeAndCoupled",
+          "symbol": "QICNLean.P0A.DiscreteBridge.coupled_rational_sector_constants"
+        },
+        {
+          "module": "QICNLean.QICNP0A1DiscreteBridgeAndCoupled",
+          "symbol": "QICNLean.P0A.DiscreteBridge.coupled_one_step"
+        },
+        {
+          "module": "QICNLean.QICNP0A1DiscreteBridgeAndCoupled",
+          "symbol": "QICNLean.P0A.DiscreteBridge.frozen_row_quadrature"
+        },
+        {
+          "module": "QICNLean.QICNP0A1DiscreteBridgeAndCoupled",
+          "symbol": "QICNLean.P0A.DiscreteBridge.coupled_response_estimate"
+        },
+        {
+          "module": "QICNLean.QICNP0A1DiscreteBridgeAndCoupled",
+          "symbol": "QICNLean.P0A.DiscreteBridge.coupled_clamp_estimate"
+        },
+        {
+          "module": "QICNLean.QICNP0A1DiscreteBridgeAndCoupled",
+          "symbol": "QICNLean.P0A.DiscreteBridge.coupled_equilibrium_gap"
+        }
+      ],
+      "fidelity_notes": "Para perfiles fijos se combinan la cota de variación del núcleo, la cuadratura exacta y la proyección no expansiva. El mismo estimador compara entradas y núcleos y transfiere la separación al equilibrio. Se verifica la cota racional para N ≥ 2.",
       "target_dependency_ids": [
         "basecore:lemma:lem-cell-average-error",
         "basecore:lemma:lem-directed-resonance-bound",
@@ -4034,9 +4054,7 @@
       ],
       "topic": "etapa1-foundations",
       "priority": 0,
-      "remaining_obligations": [
-        "Mechanize the sampled positive energy-phase kernel, Schur/Lipschitz estimates, uniform O(1/N) operator discrepancy, fixed-point perturbation and explicit positive rational gap for all N>=2. Existing uncoupled/finite kernels are not this coupled theorem."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": [
         "Physical measurement identification, admissibility/calibration and independent review remain separate."
       ]
@@ -4202,10 +4220,31 @@
       "source_statement_tex": "\\begin{theorem}[Contractive Projective Evolution and Equilibrium Transport]\\label{thm:projective-dissipation}\nThe stage maps commute with their bonding maps and with the existing transport $h_t$ between towers. At fixed $u$, the map $D_{s,u}$ has sharp Lipschitz constant $1/3$ on $I_s$ in $d_w$. Its unique fixed history $x^\\ast_{s,u}$ has initial angle $u$ and binary sequence $0101\\ldots$. For $n\\geq 0$ its orbit satisfies\n\\[\n d_w(D_{s,u}^{\\,n}x,x^\\ast_{s,u})\\leq 3^{-n}d_w(x,x^\\ast_{s,u}).\n\\]\nThe existing transport $H$ conjugates the two evolutions and sends $x^\\ast_{0,u}$ to $x^\\ast_{1,u}$. Their $d_w$ and common readout distances are both $\\beta_k a$. The finite readouts retain E0--E2 on each history domain, with the original uniform tail $3^{-t}$.\n\\end{theorem}",
       "source_statement_sha256": "26fd4f5cfa68da80a41126b306d817a8f3fedd080bc7cc918ad3deef130a0ff9",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Type the complete ambient space, nonempty closed convex set and operator/forcing hypotheses. Prove the exact universal conclusion; distinguish anti-constant premises and compact parameter hypotheses from their derivation.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_ANALYTIC_EXPLICIT_SCOPE",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNP0B2CircleTowersTernaryAndHilbertDissipation",
+          "symbol": "QICNLean.P0B.CircleTowersAndHilbertDissipation.thm_projective_dissipation"
+        },
+        {
+          "module": "QICNLean.QICNP0B2CircleTowersTernaryAndHilbertDissipation",
+          "symbol": "QICNLean.P0B.CircleTowersAndHilbertDissipation.dissStageMap_commutes_bond"
+        },
+        {
+          "module": "QICNLean.QICNP0B2CircleTowersTernaryAndHilbertDissipation",
+          "symbol": "QICNLean.P0B.CircleTowersAndHilbertDissipation.dissStageMap_commutes_transport"
+        },
+        {
+          "module": "QICNLean.QICNP0B2CircleTowersTernaryAndHilbertDissipation",
+          "symbol": "QICNLean.P0B.CircleTowersAndHilbertDissipation.ternary_tail_exact"
+        },
+        {
+          "module": "QICNLean.QICNP0B2CircleTowersTernaryAndHilbertDissipation",
+          "symbol": "QICNLean.P0B.CircleTowersAndHilbertDissipation.ternary_E2_nonfactorization"
+        }
+      ],
+      "fidelity_notes": "Las etapas conmutan con los enlaces y con el transporte. En coordenadas de historia se demuestra la constante óptima 1/3, la órbita hacia el punto alternante y la distancia transportada. El prefijo de t bits usa el corte ternario t−1 para t positivo.",
       "target_dependency_ids": [
         "basecore:theorem:thm-joint-transport-readout"
       ],
@@ -4217,9 +4256,7 @@
       ],
       "topic": "hilbert-projection",
       "priority": 0,
-      "remaining_obligations": [
-        "Type the complete ambient space, nonempty closed convex set and operator/forcing hypotheses. Prove the exact universal conclusion; distinguish anti-constant premises and compact parameter hypotheses from their derivation."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -4236,10 +4273,43 @@
       "source_statement_tex": "\\begin{theorem}[Hilbert Realization of the Projective Dissipation]\\label{thm:hilbert-projective-dissipation}\nThe circle-prefix evolutions above embed into the BaseCore projected dynamics on $L^2([0,1])$ with $C=\\{0\\leq f\\leq1\\text{ a.e.}\\}$, $\\|K\\|=1/3$, and compact parameter space $\\{0,1\\}\\times\\mathbb T$. The embedding is bi-Lipschitz on $I_0\\cup I_1$ for fixed $k$. The equilibrium profiles $f^\\ast_{s,u}$ satisfy\n\\[\n \\inf_{s,u}\\operatorname{dist}(f^\\ast_{s,u},\\mathcal N)\\geq\\sqrt{2/45},\n\\]\nwhere $\\mathcal N$ is the subspace of constant $L^2$ functions. Thus H5 follows for this family.\n\nAt depth $t$ let $Q_t$ be the orthogonal projection onto the retained profile cells, with zero tail. The realized finite map has $N_t=8\\cdot 9^t$ equal-mesh nodes and its embedded update is $Q_tT_{s,u}$. It commutes with restriction in the sense $Q_tT_{s,u}=Q_tT_{s,u}Q_t$ on $C$. Its uniform one-step discrepancy on $C$ is at most $3^{-t}/\\sqrt{2}$, with equality for $t\\geq1$. Its fixed point is $Q_tf^\\ast_{s,u}$, with error at most the same bound. Starting the finite evolution at $Q_tf_0$ gives this bound at every iteration $n\\geq1$ relative to the orbit from $f_0$.\n\\end{theorem}",
       "source_statement_sha256": "a9d5b3e9bca9047cc8dff098562b1d2b704d79a973c16d651504a4ae3a85def7",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Define the declared weighted/sector metric, admissible transports and all infinite-tail/coercivity bounds; finite ordered inequalities alone do not establish topology, completeness or a global factorization gap.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_ANALYTIC_EXPLICIT_SCOPE",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNP0B2CircleTowersTernaryAndHilbertDissipation",
+          "symbol": "QICNLean.P0B.CircleTowersAndHilbertDissipation.thm_hilbert_projective_dissipation"
+        },
+        {
+          "module": "QICNLean.QICNP0B2CircleTowersTernaryAndHilbertDissipation",
+          "symbol": "QICNLean.P0B.CircleTowersAndHilbertDissipation.hilbShiftOp_norm_le"
+        },
+        {
+          "module": "QICNLean.QICNP0B2CircleTowersTernaryAndHilbertDissipation",
+          "symbol": "QICNLean.P0B.CircleTowersAndHilbertDissipation.binCellAvg_sq_le"
+        },
+        {
+          "module": "QICNLean.QICNP0B2CircleTowersTernaryAndHilbertDissipation",
+          "symbol": "QICNLean.P0B.CircleTowersAndHilbertDissipation.anglePair_l2_bounds"
+        },
+        {
+          "module": "QICNLean.QICNP0B2CircleTowersTernaryAndHilbertDissipation",
+          "symbol": "QICNLean.P0B.CircleTowersAndHilbertDissipation.hilbert_eq_dist_constants_ge"
+        },
+        {
+          "module": "QICNLean.QICNP0B2CircleTowersTernaryAndHilbertDissipation",
+          "symbol": "QICNLean.P0B.CircleTowersAndHilbertDissipation.truncTailProj_commutes_hilbDissOp"
+        },
+        {
+          "module": "QICNLean.QICNP0B2CircleTowersTernaryAndHilbertDissipation",
+          "symbol": "QICNLean.P0B.CircleTowersAndHilbertDissipation.hilbert_finite_orbit"
+        },
+        {
+          "module": "QICNLean.QICNP0B2CircleTowersTernaryAndHilbertDissipation",
+          "symbol": "QICNLean.P0B.CircleTowersAndHilbertDissipation.hilbert_sharp_truncation"
+        }
+      ],
+      "fidelity_notes": "En L² se acota el operador sobre entradas generales mediante promedios. La razón de longitudes da la cota óptima en perfiles de celda constante. Se prueban las cotas angulares y de separación por dos celdas, conmutación, órbitas y el error exacto de corte positivo.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -4249,9 +4319,7 @@
       ],
       "topic": "weighted-history",
       "priority": 0,
-      "remaining_obligations": [
-        "Define the declared weighted/sector metric, admissible transports and all infinite-tail/coercivity bounds; finite ordered inequalities alone do not establish topology, completeness or a global factorization gap."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -6315,10 +6383,19 @@
       "source_statement_tex": "\\begin{proposition}[Relation to Rigidity]\nUse Definition~\\ref{def:ontmass}, including its common Hausdorff metric component.\nSuppose all admitted finite-cost interventions satisfy Lemma~\\ref{lem:stability}\nwith one $C>0$ and $D_w\\leq A E_w$ with one $A>0$. Then\n$M_\\Omega\\geq1/(CA)$. One admitted finite-cost positive deformation implies\n$M_\\Omega<\\infty$; if no such deformation exists, $M_\\Omega=+\\infty$.\n\\end{proposition}",
       "source_statement_sha256": "fa095c40b697daa3a3bb4be1671d4b11d6d3ac93615f19e6ca27e7131e4ce912",
       "source_epistemic_status": "conditional",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Etapa 1 strengthened or typed this manuscript result and supplied/expanded its source proof. No source-equivalent Lean proof is claimed. Define the declared weighted/sector metric, admissible transports and all infinite-tail/coercivity bounds; finite ordered inequalities alone do not establish topology, completeness or a global factorization gap.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_ANALYTIC_EXPLICIT_SCOPE",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNP0B3WedgeMetricSectorAndResistanceFamily",
+          "symbol": "QICNLean.P0B.WedgeAndSectorResistance.prop_relation_to_rigidity"
+        },
+        {
+          "module": "QICNLean.QICNP0B3WedgeMetricSectorAndResistanceFamily",
+          "symbol": "QICNLean.P0B.WedgeAndSectorResistance.sectorMass_lt_top_iff"
+        }
+      ],
+      "fidelity_notes": "La estabilidad y la cota de coste implican la cota inferior recíproca. La finitud equivale a la existencia de una deformación positiva admitida a coste finito.",
       "target_dependency_ids": [
         "paper1:lemma:lem-stability"
       ],
@@ -6332,9 +6409,7 @@
       ],
       "topic": "weighted-history",
       "priority": 0,
-      "remaining_obligations": [
-        "Define the declared weighted/sector metric, admissible transports and all infinite-tail/coercivity bounds; finite ordered inequalities alone do not establish topology, completeness or a global factorization gap."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -6351,10 +6426,23 @@
       "source_statement_tex": "\\begin{theorem}[Finite Resistance Requires an Admitted Deformation Witness]\\label{thm:lml}\nIn a declared common metric space, finite resistance for a candidate of this class is equivalent to the existence of an admitted intervention of finite cost with positive Hausdorff deformation. Finite latent dimension and Lipschitz dynamics alone permit systems without such a witness.\n\\end{theorem}",
       "source_statement_sha256": "a859f503da2cc6668a3db9ef11e580dd1c8d448fb32df0a10efea3c9d7a09de8",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Define the declared weighted/sector metric, admissible transports and all infinite-tail/coercivity bounds; finite ordered inequalities alone do not establish topology, completeness or a global factorization gap.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "analytic_or_logical_theorem",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNP0B3WedgeMetricSectorAndResistanceFamily",
+          "symbol": "QICNLean.P0B.WedgeAndSectorResistance.thm_lml"
+        },
+        {
+          "module": "QICNLean.QICNP0B3WedgeMetricSectorAndResistanceFamily",
+          "symbol": "QICNLean.P0B.WedgeAndSectorResistance.latentStep_lipschitz_half"
+        },
+        {
+          "module": "QICNLean.QICNP0B3WedgeMetricSectorAndResistanceFamily",
+          "symbol": "QICNLean.P0B.WedgeAndSectorResistance.latentRollout_independent_of_input"
+        }
+      ],
+      "fidelity_notes": "La caracterización por testigo se acompaña de una dinámica escalar contractiva independiente de la entrada y sin testigo positivo.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -6364,9 +6452,7 @@
       ],
       "topic": "weighted-history",
       "priority": 0,
-      "remaining_obligations": [
-        "Define the declared weighted/sector metric, admissible transports and all infinite-tail/coercivity bounds; finite ordered inequalities alone do not establish topology, completeness or a global factorization gap."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -6383,10 +6469,19 @@
       "source_statement_tex": "\\begin{theorem}[Finite Witnesses for Deformation Resistance]\\label{thm:detectability}\nAssume the specified intervention sector and common metric of Definition~\\ref{def:ontmass}. For any finite family of interventions of finite cost with exactly known Hausdorff distances, its infimum ratio is an upper bound on $M_\\Omega$. This infimum is finite exactly when the family contains a positive-deformation witness. Moreover $M_\\Omega<+\\infty$ exactly when the full sector contains such a finite-cost witness. Exhaustion by nested families gives convergence to $M_\\Omega$ if their union contains witnesses with ratios arbitrarily close to the sector infimum.\n\\end{theorem}",
       "source_statement_sha256": "7ad3eb46f571ebe0ff2e26092f4bbe40ab4fb72f142511614e4819213ca1766b",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Define the declared weighted/sector metric, admissible transports and all infinite-tail/coercivity bounds; finite ordered inequalities alone do not establish topology, completeness or a global factorization gap.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "analytic_or_logical_theorem",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNP0B3WedgeMetricSectorAndResistanceFamily",
+          "symbol": "QICNLean.P0B.WedgeAndSectorResistance.thm_detectability"
+        },
+        {
+          "module": "QICNLean.QICNP0B3WedgeMetricSectorAndResistanceFamily",
+          "symbol": "QICNLean.P0B.WedgeAndSectorResistance.thm_detectability_exhaustion"
+        }
+      ],
+      "fidelity_notes": "El ínfimo restringido acota por arriba al global y es finito exactamente con un testigo. Las familias crecientes convergen cuando aproximan los cocientes del sector.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [
         "paper1:definition:def-ontmass"
@@ -6398,9 +6493,7 @@
       ],
       "topic": "weighted-history",
       "priority": 0,
-      "remaining_obligations": [
-        "Define the declared weighted/sector metric, admissible transports and all infinite-tail/coercivity bounds; finite ordered inequalities alone do not establish topology, completeness or a global factorization gap."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -6461,10 +6554,23 @@
       "source_statement_tex": "\\begin{corollary}[Resolution and Coercivity]\\label{cor:spectral-derivation}\nIf each of two observed values has error at most $\\eta$ in $d_O$, then true separation in $d_w$ of at least $r$ gives measured separation at least $\\omega_T(r)-2\\eta$. A global linear bound requires a positive lower Lipschitz constant $c$, established or assumed for the stated domain.\n\\end{corollary}",
       "source_statement_sha256": "dba84658447ebd2e57594f34906fc8dd37959d42f251ead12a57136c472a2097",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Define the declared weighted/sector metric, admissible transports and all infinite-tail/coercivity bounds; finite ordered inequalities alone do not establish topology, completeness or a global factorization gap.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_ANALYTIC_EXPLICIT_SCOPE",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNP0B3WedgeMetricSectorAndResistanceFamily",
+          "symbol": "QICNLean.P0B.WedgeAndSectorResistance.cor_spectral_derivation_noise"
+        },
+        {
+          "module": "QICNLean.QICNP0B3WedgeMetricSectorAndResistanceFamily",
+          "symbol": "QICNLean.P0B.WedgeAndSectorResistance.cor_spectral_derivation_linear"
+        },
+        {
+          "module": "QICNLean.QICNP0B3WedgeMetricSectorAndResistanceFamily",
+          "symbol": "QICNLean.P0B.WedgeAndSectorResistance.sq_unitInterval_modulus_eq"
+        }
+      ],
+      "fidelity_notes": "Dos errores de observación restan a lo sumo dos veces la tolerancia. La coercividad lineal se distingue del módulo cuadrático en el intervalo.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -6474,9 +6580,7 @@
       ],
       "topic": "weighted-history",
       "priority": 0,
-      "remaining_obligations": [
-        "Define the declared weighted/sector metric, admissible transports and all infinite-tail/coercivity bounds; finite ordered inequalities alone do not establish topology, completeness or a global factorization gap."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -7247,10 +7351,23 @@
       "source_statement_tex": "\\begin{theorem}[No--Alternative Representation]\\label{thm:noalt}\nLet $q_t:J\\to S_t$ be coherent: $\\pi_{t+1\\to t}q_{t+1}=q_t$. A faithful complete encoding means joint separation ($q_t(j)=q_t(k)$ for every $t$ implies $j=k$) and exhaustivity (every compatible history equals $(q_t(j))_t$ for some $j$). Then $Q(j)=(q_t(j))_t$ is the unique bijection $J\\to\\mathcal I$ commuting with cut evaluations. It is a topological isomorphism if $J$ is compact, $\\mathcal I$ Hausdorff, and all $q_t$ continuous.\n\\end{theorem}",
       "source_statement_sha256": "c4898c994ae955901b9c0197b6efed227ce7aeda5719afdce6ebd09ef935dca0",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Define the declared weighted/sector metric, admissible transports and all infinite-tail/coercivity bounds; finite ordered inequalities alone do not establish topology, completeness or a global factorization gap.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "analytic_or_logical_theorem",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNP0B1WeightedHistoryAndTopology",
+          "symbol": "QICNLean.P0B.WeightedHistoryAndTopology.thm_noalt_bijection"
+        },
+        {
+          "module": "QICNLean.QICNP0B1WeightedHistoryAndTopology",
+          "symbol": "QICNLean.P0B.WeightedHistoryAndTopology.thm_noalt"
+        },
+        {
+          "module": "QICNLean.QICNP0B1WeightedHistoryAndTopology",
+          "symbol": "QICNLean.P0B.WeightedHistoryAndTopology.projectiveHistories_t2Space"
+        }
+      ],
+      "fidelity_notes": "Separación y exhaustividad dan la única biyección que respeta las evaluaciones. La conclusión topológica usa compacidad del dominio, continuidad y separación de Hausdorff.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -7260,9 +7377,7 @@
       ],
       "topic": "weighted-history",
       "priority": 0,
-      "remaining_obligations": [
-        "Define the declared weighted/sector metric, admissible transports and all infinite-tail/coercivity bounds; finite ordered inequalities alone do not establish topology, completeness or a global factorization gap."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -7279,10 +7394,23 @@
       "source_statement_tex": "\\begin{theorem}[Collapse under Pure Progressive Causality]\\label{thm:collapse}\nSuppose $f_t:S_t\\to S_{t+1}$ satisfies $\\pi_{t+1\\to t}f_t=\\mathrm{id}_{S_t}$. Set $B_0=S_0$, $B_{t+1}=f_t(B_t)$ and restrict histories to $x_{t+1}=f_t(x_t)$. The restricted bonding map $B_{t+1}\\to B_t$ is bijective with inverse $f_t|_{B_t}$, and the orbital inverse limit is canonically bijective to $S_0$ (homeomorphic for continuous maps on compact Hausdorff stages). The original unrestricted limit need not collapse.\n\\end{theorem}",
       "source_statement_sha256": "c1d39741ddaf204fac6f4d750cf17d44b3f8ef9316cf35bda1425c6173e60e0e",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Define the declared weighted/sector metric, admissible transports and all infinite-tail/coercivity bounds; finite ordered inequalities alone do not establish topology, completeness or a global factorization gap.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "analytic_or_logical_theorem",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNP0B1WeightedHistoryAndTopology",
+          "symbol": "QICNLean.P0B.WeightedHistoryAndTopology.restricted_bond_bijective"
+        },
+        {
+          "module": "QICNLean.QICNP0B1WeightedHistoryAndTopology",
+          "symbol": "QICNLean.P0B.WeightedHistoryAndTopology.thm_collapse"
+        },
+        {
+          "module": "QICNLean.QICNP0B1WeightedHistoryAndTopology",
+          "symbol": "QICNLean.P0B.WeightedHistoryAndTopology.unrestricted_binary_does_not_collapse"
+        }
+      ],
+      "fidelity_notes": "La sección genera la órbita desde el primer corte y es inversa del enlace restringido. Se formaliza el homeomorfismo continuo y el control binario sin restricción.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -7292,9 +7420,7 @@
       ],
       "topic": "weighted-history",
       "priority": 0,
-      "remaining_obligations": [
-        "Define the declared weighted/sector metric, admissible transports and all infinite-tail/coercivity bounds; finite ordered inequalities alone do not establish topology, completeness or a global factorization gap."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -7342,10 +7468,27 @@
       "source_statement_tex": "\\begin{theorem}[Existence of Minimizers and Conditional Uniqueness of $\\aleph$]\\label{thm:aleph-unique}\nFor a nonempty inverse limit of compact metric stages with continuous bonding maps and the diameter-sum condition above, the objective $d(\\Phi,\\Psi)$ attains its minimum over $\\mathcal I$ for every ambient product point $\\Psi$. If $\\mathcal I$ is convex in a specified real linear ambient space and this objective is strictly convex on $\\mathcal I$, the minimizer is unique.\n\\end{theorem}",
       "source_statement_sha256": "951c0d8270abd44dc7b14f5a404f3b94372d129910c70f5831bcb1c70ab60c1f",
       "source_epistemic_status": "conditional",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Define the declared weighted/sector metric, admissible transports and all infinite-tail/coercivity bounds; finite ordered inequalities alone do not establish topology, completeness or a global factorization gap.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_ANALYTIC_EXPLICIT_SCOPE",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNP0B1WeightedHistoryAndTopology",
+          "symbol": "QICNLean.P0B.WeightedHistoryAndTopology.thm_aleph_exists_minimizer"
+        },
+        {
+          "module": "QICNLean.QICNP0B1WeightedHistoryAndTopology",
+          "symbol": "QICNLean.P0B.WeightedHistoryAndTopology.thm_aleph_unique_of_strictlyConvex"
+        },
+        {
+          "module": "QICNLean.QICNP0B1WeightedHistoryAndTopology",
+          "symbol": "QICNLean.P0B.WeightedHistoryAndTopology.weightedSumDist_continuous"
+        },
+        {
+          "module": "QICNLean.QICNP0B1WeightedHistoryAndTopology",
+          "symbol": "QICNLean.P0B.WeightedHistoryAndTopology.aleph_nonunique_convex_tie_control"
+        }
+      ],
+      "fidelity_notes": "La serie de diámetros domina el objetivo continuo en el límite compacto. La unicidad requiere convexidad estricta en el ambiente indicado. Se prueba el empate sin ella.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -7355,9 +7498,7 @@
       ],
       "topic": "weighted-history",
       "priority": 0,
-      "remaining_obligations": [
-        "Define the declared weighted/sector metric, admissible transports and all infinite-tail/coercivity bounds; finite ordered inequalities alone do not establish topology, completeness or a global factorization gap."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -7516,10 +7657,31 @@
       "source_statement_tex": "\\begin{lemma}[Structural Coupling: Observable--Identity]\\label{lem:bridge-identity}\nUse the connected operating channel and separating comparison of Definition~\\ref{def:coexist}, with CCR for its connecting perturbations. Its observable--identity assignment is unique up to zero deformation by Theorem~\\ref{thm:uniqueness}. For a compatible point-history $x$, if $w_t\\operatorname{diam}(S_t)\\to0$, every compatible completion $x^{[N]}$ agreeing through cut $N$ satisfies\n\\[\n d_w(x^{[N]},x)\\le\\sup_{t>N}w_t\\operatorname{diam}(S_t)\\longrightarrow0.\n\\]\nThis is prefix reconstruction, not temporal attraction. If additionally a contraction $T$ acts on a nonempty complete metric space of admitted identity candidates, with $d(Ta,Tb)\\le qd(a,b)$, $0\\le q<1$, it has a unique attracting fixed point. Identification with the channel assignment further requires that fixed candidate to belong to the same comparison channel.\n\\end{lemma}",
       "source_statement_sha256": "12fa80043dccf1e25ce165a031265a87f5255a084c9867b94198aa65591f08bd",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Type the complete ambient space, nonempty closed convex set and operator/forcing hypotheses. Prove the exact universal conclusion; distinguish anti-constant premises and compact parameter hypotheses from their derivation.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "analytic_or_logical_theorem",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNP0A2IrreducibleObservationAndBridgeIdentity",
+          "symbol": "QICNLean.P0A.FoundationsAndBridge.lem_bridge_identity_channel_unique"
+        },
+        {
+          "module": "QICNLean.QICNP0A2IrreducibleObservationAndBridgeIdentity",
+          "symbol": "QICNLean.P0A.FoundationsAndBridge.lem_bridge_identity_prefix_reconstruction"
+        },
+        {
+          "module": "QICNLean.QICNP0A2IrreducibleObservationAndBridgeIdentity",
+          "symbol": "QICNLean.P0A.FoundationsAndBridge.lem_bridge_identity_prefix_tendsto"
+        },
+        {
+          "module": "QICNLean.QICNP0A2IrreducibleObservationAndBridgeIdentity",
+          "symbol": "QICNLean.P0A.FoundationsAndBridge.lem_bridge_identity_contraction_attraction"
+        },
+        {
+          "module": "QICNLean.QICNP0A2IrreducibleObservationAndBridgeIdentity",
+          "symbol": "QICNLean.P0A.FoundationsAndBridge.lem_bridge_identity_disjoint_channel_control"
+        }
+      ],
+      "fidelity_notes": "La resistencia infinita anula cada paso y la cadena da unicidad a distancia cero. Se prueban la cota de cola, la convergencia por prefijos y la atracción bajo contracción. La conectividad importa.",
       "target_dependency_ids": [
         "paper1:theorem:thm-uniqueness"
       ],
@@ -7533,9 +7695,7 @@
       ],
       "topic": "hilbert-projection",
       "priority": 0,
-      "remaining_obligations": [
-        "Type the complete ambient space, nonempty closed convex set and operator/forcing hypotheses. Prove the exact universal conclusion; distinguish anti-constant premises and compact parameter hypotheses from their derivation."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -7663,10 +7823,23 @@
       "source_statement_tex": "\\begin{proposition}[Minimal CCR is Non-Degenerate and Rigid]\nThe example has compact stages, summable weighted diameter tails, two-point fibres at each bonding map and $2^t$ prefixes over each initial $u$. Every $p_T$ is noninjective. Its identity-support mass is $M_\\Omega=+\\infty$ in the specified internal sector.\n\\end{proposition}",
       "source_statement_sha256": "fa93914da5aba1c28cb5997e1a8a2dc862a53abc8375d4b812bec767b50d2f0b",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Define the declared weighted/sector metric, admissible transports and all infinite-tail/coercivity bounds; finite ordered inequalities alone do not establish topology, completeness or a global factorization gap.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "analytic_or_logical_theorem",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNP0B3WedgeMetricSectorAndResistanceFamily",
+          "symbol": "QICNLean.P0B.WedgeAndSectorResistance.prop_minimal_ccr_non_degenerate_and_rigid"
+        },
+        {
+          "module": "QICNLean.QICNP0B3WedgeMetricSectorAndResistanceFamily",
+          "symbol": "QICNLean.P0B.WedgeAndSectorResistance.minimalCCRBond_surjective"
+        },
+        {
+          "module": "QICNLean.QICNP0B3WedgeMetricSectorAndResistanceFamily",
+          "symbol": "QICNLean.P0B.WedgeAndSectorResistance.bitFlipStage_comm"
+        }
+      ],
+      "fidelity_notes": "La torre compacta tiene cola sumable, dos extensiones por corte y ramificación persistente. La acción interna sobre los bits preserva el soporte y da masa infinita.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [
         "paper1:definition:def-ontmass"
@@ -7678,9 +7851,7 @@
       ],
       "topic": "weighted-history",
       "priority": 0,
-      "remaining_obligations": [
-        "Define the declared weighted/sector metric, admissible transports and all infinite-tail/coercivity bounds; finite ordered inequalities alone do not establish topology, completeness or a global factorization gap."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -7697,10 +7868,19 @@
       "source_statement_tex": "\\begin{theorem}[Conditional Non-Simulability from a Finite-Cost Witness]\\label{thm:non-simulability}\nFor any candidate simulator with a declared intervention sector and common comparison metric, suppose there is an admissible finite-cost intervention producing positive Hausdorff deformation. Then $M_\\Omega<+\\infty$ in that sector. It cannot faithfully realize an infinite-resistance target if faithfulness is required to preserve the resistance class.\n\\end{theorem}",
       "source_statement_sha256": "c9e6fff129c54c0e43f54c1d68f8d3161b89d7579802ae1c87c300b8ff4b0f2f",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Define the declared weighted/sector metric, admissible transports and all infinite-tail/coercivity bounds; finite ordered inequalities alone do not establish topology, completeness or a global factorization gap.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "analytic_or_logical_theorem",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNP0B3WedgeMetricSectorAndResistanceFamily",
+          "symbol": "QICNLean.P0B.WedgeAndSectorResistance.thm_non_simulability"
+        },
+        {
+          "module": "QICNLean.QICNP0B3WedgeMetricSectorAndResistanceFamily",
+          "symbol": "QICNLean.P0B.WedgeAndSectorResistance.sectorMass_lt_top_iff"
+        }
+      ],
+      "fidelity_notes": "El testigo de coste finito excluye la realización de un objetivo de resistencia infinita cuando la fidelidad preserva esta clase.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -7710,9 +7890,7 @@
       ],
       "topic": "weighted-history",
       "priority": 0,
-      "remaining_obligations": [
-        "Define the declared weighted/sector metric, admissible transports and all infinite-tail/coercivity bounds; finite ordered inequalities alone do not establish topology, completeness or a global factorization gap."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -7729,10 +7907,23 @@
       "source_statement_tex": "\\begin{theorem}[Resistance under Audited Transport]\\label{thm:non-transferability}\\leavevmode\\par\nLet an ambient bijection $A$ satisfy $c\\,d(x,y)\\leq d'(Ax,Ay)\\leq C\\,d(x,y)$ with $0<c\\leq C<\\infty$. It maps the baseline identity to the target identity. Suppose a bijection between the declared intervention sectors maps $\\delta$ to $\\delta'$ with $A(I_\\delta)=I'_{\\delta'}$ and $a E(\\delta)\\leq E'(\\delta')\\leq b E(\\delta)$ for $0<a\\leq b<\\infty$. For nonempty baseline and deformed sets at finite Hausdorff distance, the two resistance values satisfy\n\\[\n \\frac{a}{C}M_\\Omega\\leq M'_\\Omega\\leq\\frac{b}{c}M_\\Omega.\n\\]\nIn particular such a transport preserves the finite versus infinite resistance class.\n\\end{theorem}",
       "source_statement_sha256": "3729ecd0c889666164506fb2cb7be94967f3e2a122e810ddb306dd527aab0025",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Etapa 1 strengthened or typed this manuscript result and supplied/expanded its source proof. No source-equivalent Lean proof is claimed. Define the declared weighted/sector metric, admissible transports and all infinite-tail/coercivity bounds; finite ordered inequalities alone do not establish topology, completeness or a global factorization gap.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_ANALYTIC_EXPLICIT_SCOPE",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNP0B3WedgeMetricSectorAndResistanceFamily",
+          "symbol": "QICNLean.P0B.WedgeAndSectorResistance.thm_non_transferability"
+        },
+        {
+          "module": "QICNLean.QICNP0B3WedgeMetricSectorAndResistanceFamily",
+          "symbol": "QICNLean.P0B.WedgeAndSectorResistance.hausdorffEDist_biLipschitz"
+        },
+        {
+          "module": "QICNLean.QICNP0B3WedgeMetricSectorAndResistanceFamily",
+          "symbol": "QICNLean.P0B.WedgeAndSectorResistance.infEDist_image_biLipschitz"
+        }
+      ],
+      "fidelity_notes": "Las cotas bilipschitz controlan las distancias de Hausdorff de las imágenes. Las cotas de coste y la biyección de sectores transportan los cocientes y sus ínfimos.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -7742,9 +7933,7 @@
       ],
       "topic": "weighted-history",
       "priority": 0,
-      "remaining_obligations": [
-        "Define the declared weighted/sector metric, admissible transports and all infinite-tail/coercivity bounds; finite ordered inequalities alone do not establish topology, completeness or a global factorization gap."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -7827,10 +8016,27 @@
       "source_statement_tex": "\\begin{proposition}[Weighted Polynomial Decay Condition]\nLet $w_n\\le K n^p$ and $\\|\\epsilon_n\\|_{\\rm op}\\le C n^{-\\alpha}$ for $n\\ge1$, with $K,C>0$, $p\\ge0$, and a finite term at zero. If $\\alpha>p+1$, then $\\sum_n w_n\\|\\epsilon_n\\|_{\\rm op}<\\infty$.\n\\end{proposition}",
       "source_statement_sha256": "0353191901a3eae5c5085938b7cf36415209cec7f9de8783c7b02f8dc728a6b6",
       "source_epistemic_status": "conditional",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Define the declared weighted/sector metric, admissible transports and all infinite-tail/coercivity bounds; finite ordered inequalities alone do not establish topology, completeness or a global factorization gap.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_ANALYTIC_EXPLICIT_SCOPE",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNP0B1WeightedHistoryAndTopology",
+          "symbol": "QICNLean.P0B.WeightedHistoryAndTopology.prop_spectral_decay_condition"
+        },
+        {
+          "module": "QICNLean.QICNP0B1WeightedHistoryAndTopology",
+          "symbol": "QICNLean.P0B.WeightedHistoryAndTopology.summable_rpow_neg_of_gt_one"
+        },
+        {
+          "module": "QICNLean.QICNP0B1WeightedHistoryAndTopology",
+          "symbol": "QICNLean.P0B.WeightedHistoryAndTopology.harmonic_dyadic_block_ge_half"
+        },
+        {
+          "module": "QICNLean.QICNP0B1WeightedHistoryAndTopology",
+          "symbol": "QICNLean.P0B.WeightedHistoryAndTopology.not_summable_harmonic"
+        }
+      ],
+      "fidelity_notes": "Para las sucesiones no negativas de pesos y normas se separa el término inicial y se compara con una serie de exponente mayor que uno. Los bloques diádicos detectan el borde armónico.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -7840,9 +8046,7 @@
       ],
       "topic": "weighted-history",
       "priority": 0,
-      "remaining_obligations": [
-        "Define the declared weighted/sector metric, admissible transports and all infinite-tail/coercivity bounds; finite ordered inequalities alone do not establish topology, completeness or a global factorization gap."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -7975,10 +8179,15 @@
       "source_statement_tex": "\\begin{proposition}[Invariance in the Declared Finite-Cost Sector]\nSuppose a structural model associates to each intervention an identity object in a common metric comparison space and a cost in the sector of Definition~\\ref{def:ontmass}. If $M_\\Omega=+\\infty$, each intervention in that sector of finite cost has zero Hausdorff deformation. If the compared objects are closed, they are equal as subsets of the comparison space.\n\\end{proposition}",
       "source_statement_sha256": "cd7ca2bf1ff113c9eccc6cfa554c00e0007a42e3039abb7724d8201d044c82f1",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Define the declared weighted/sector metric, admissible transports and all infinite-tail/coercivity bounds; finite ordered inequalities alone do not establish topology, completeness or a global factorization gap.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "analytic_or_logical_theorem",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNP0B3WedgeMetricSectorAndResistanceFamily",
+          "symbol": "QICNLean.P0B.WedgeAndSectorResistance.prop_causal_interventional_invariance"
+        }
+      ],
+      "fidelity_notes": "Dentro del sector declarado, masa infinita y coste finito fuerzan deformación nula. La igualdad de conjuntos se concluye cuando ambos son cerrados.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [
         "paper1:definition:def-ontmass"
@@ -7990,9 +8199,7 @@
       ],
       "topic": "weighted-history",
       "priority": 0,
-      "remaining_obligations": [
-        "Define the declared weighted/sector metric, admissible transports and all infinite-tail/coercivity bounds; finite ordered inequalities alone do not establish topology, completeness or a global factorization gap."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -19028,5 +19235,5 @@
   "baseline_target_count": 419,
   "target_count": 462,
   "source_base_revision": "5aa5da2b64fc30265f88b8aeaa4c5b443c221df9",
-  "note": "Frente B Mini-oleada B1c (75 Lean 4.31.0 sources including QICNLean.lean; 925 public theorems/lemmas and 2406 public declarations audited under {propext, Classical.choice, Quot.sound}). Conservative 1:1 semantic review closes the final 2 Frente A P0 targets (18/18 Frente A P0 EXACT_MATCH) across 462 active targets (41 EXACT_MATCH, 62 FINITE_OR_PARTIAL_KERNEL, 343 PENDING_MATHLIB, 16 EMPIRICAL_OR_PROTOCOL_BOUNDED); external_support_certified=false."
+  "note": "P0-A y P0-B. QICNLean contiene 81 archivos y 1079 teoremas y lemas públicos. Entre 462 objetivos hay 76 EXACT_MATCH, 52 FINITE_OR_PARTIAL_KERNEL, 318 PENDING_MATHLIB y 16 EMPIRICAL_OR_PROTOCOL_BOUNDED. La auditoría de Lean verifica pruebas bajo los supuestos formales. La correspondencia con los textos requiere revisión matemática independiente. external_support_certified=false, external_holdout_used=false, human_review_signed=false."
 }

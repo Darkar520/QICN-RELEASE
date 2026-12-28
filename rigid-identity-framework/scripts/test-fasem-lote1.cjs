@@ -24,7 +24,7 @@ const code = file => read(file).replace(/\/-[\s\S]*?-\/|--[^\n]*/gu, "");
 const proofs = new Set(Array.from(code("lean/QICNLean/QICNM5ExactMatchBridge.lean")
   .matchAll(/^theorem (\w+)/gmu), m => ns + m[1]));
 const counts = {
-  EXACT_MATCH: 47, FINITE_OR_PARTIAL_KERNEL: 56, PENDING_MATHLIB: 343, EMPIRICAL_OR_PROTOCOL_BOUNDED: 16
+  EXACT_MATCH: 76, FINITE_OR_PARTIAL_KERNEL: 52, PENDING_MATHLIB: 318, EMPIRICAL_OR_PROTOCOL_BOUNDED: 16
 };
 
 function coverage(matrix) {
@@ -102,12 +102,21 @@ function conservationControls(root) {
     fs.mkdirSync(path.dirname(dest), { recursive: true });
     fs.copyFileSync(path.join(REPO, file), dest);
   }
-  const upgrades = Object.keys(pins.authorized_phaseM_lote1_upgrades);
+  assert.equal(pins.schema, "qicn.phase1b.conservation-pins.v4");
+  assert.equal(pins.phaseM_revision, "2f56ac7adcfb9f2a51c43e1393ea3510e71d1ef6");
+  const upgrades = Object.keys(pins.authorized_p0ab_upgrades);
+  assert.deepEqual(upgrades.slice().sort(), Object.keys(pins.authorized_phaseM_lote1_upgrades).sort());
+  for (const file of upgrades) {
+    const latest = pins.authorized_p0ab_upgrades[file];
+    const previous = pins.authorized_phaseM_lote1_upgrades[file];
+    assert.equal(latest.previous_git_sha256, previous.approved_git_sha256);
+    assert.equal(latest.previous_disk_sha256, previous.approved_disk_sha256);
+  }
   assert.equal(upgrades.length, 3);
   const frozen = "rigid-identity-framework/lean/QICNLean/QICNTypedBanachWitness.lean";
   assert.ok(files.includes(frozen));
   for (const stage of [pins.authorized_phase1_upgrades, pins.authorized_phase2_upgrades,
-    pins.authorized_phaseM_lote1_upgrades]) assert.ok(!Object.hasOwn(stage, frozen));
+    pins.authorized_phaseM_lote1_upgrades, pins.authorized_p0ab_upgrades]) assert.ok(!Object.hasOwn(stage, frozen));
   let rejected = 0;
   for (const eol of ["\n", "\r\n"]) {
     for (const file of upgrades) {
@@ -117,6 +126,11 @@ function conservationControls(root) {
     const clean = evaluate(root, true);
     assert.equal(clean.verdict, "POSTMERGE_CONSERVATION_PASS");
     assert.deepEqual([clean.tracked_immutable, clean.authorized_upgrades], [421, 12]);
+    assert.equal(clean.authorized_p0ab_upgrades.length, 3);
+    for (const { path: file, status, ...pin } of clean.authorized_p0ab_upgrades) {
+      assert.deepEqual(pin, pins.authorized_p0ab_upgrades[file]);
+      assert.equal(status, eol === "\n" ? "EXACT_DISK_MATCH" : "LF_NORMALIZED_MATCH");
+    }
     assert.equal(clean.authorized_phaseM_lote1_upgrades.length, 3);
     assert.ok(clean.authorized_phaseM_lote1_upgrades.every(row =>
       row.status === (eol === "\n" ? "EXACT_DISK_MATCH" : "LF_NORMALIZED_MATCH")));

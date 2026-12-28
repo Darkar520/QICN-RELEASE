@@ -56,6 +56,7 @@ jobs:
           npm run test:fasem:lote2
           npm run test:fasem:lote3
           npm run test:fasem:lote4
+          npm run test:p0ab
           policy_exit=0
           npm run --silent verify:policy:strict > "$receipts/node-policy-input.json" || policy_exit=$?
           cat "$receipts/node-policy-input.json"
@@ -166,7 +167,7 @@ jobs:
           python3 -B scripts/verify-math-regressions.py
           python3 -B scripts/verify-prose-sync.py
           python3 -B scripts/verify-lean-coverage.py
-          for program in verify_ruta_a_controls.py verify_closed_loop_hysteresis_controls.py verify_camino_a2.py; do
+          for program in verify_ruta_a_controls.py verify_closed_loop_hysteresis_controls.py verify_camino_a2.py test_p0_ab_foundations.py; do
             code=0
             python3 -S -B "scripts/paso4b/$program" > "$RUNNER_TEMP/f10.out" 2> "$RUNNER_TEMP/f10.err" || code=$?
             test "$code" -eq 2
@@ -187,6 +188,7 @@ jobs:
           "$venv_python" -B scripts/paso4b/test_multivariable_stop_m1.py
           "$venv_python" -B scripts/paso4b/test_interpretability_m2.py
           "$venv_python" -B scripts/paso4b/test_wiping_out_identifiability_m4.py
+          "$venv_python" -B scripts/paso4b/test_p0_ab_foundations.py
           "$venv_python" -B scripts/paso4b/verify_ruta_a_controls.py --profile public \
             --output "$RUNNER_TEMP/ruta-a-public" --python-without-deps "$(command -v python3)"
           expect_data_block() {

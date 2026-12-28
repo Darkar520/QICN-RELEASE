@@ -118,11 +118,22 @@ function conservation(dir) {
   assert.equal(local.ancestry, "VERIFIED_ANCESTORS");
   assert.deepEqual([local.tracked_immutable, local.authorized_upgrades], [421, 12]);
   const pins = require("./lib/phase1b-conservation-pins.json");
+  assert.equal(pins.schema, "qicn.phase1b.conservation-pins.v4");
+  assert.equal(pins.phaseM_revision, "2f56ac7adcfb9f2a51c43e1393ea3510e71d1ef6");
   assert.equal(pins.phase1_revision, "7e0e104232fc4406837cee32f64df6e7e5e060db");
   assert.equal(local.authorized_phase1_upgrades.length, 5);
   assert.equal(local.authorized_phase2_upgrades.length, 5);
   assert.equal(pins.phase2a_revision, "8a85b5fd57b265350ab72d9481b11214282b147c");
   assert.equal(local.authorized_phaseM_lote1_upgrades.length, 3);
+  assert.equal(local.authorized_p0ab_upgrades.length, 3);
+  for (const { path: file, status, ...pin } of local.authorized_p0ab_upgrades) {
+    assert.deepEqual(pin, pins.authorized_p0ab_upgrades[file]);
+    const previous = pins.authorized_phaseM_lote1_upgrades[file];
+    assert.equal(pin.previous_disk_sha256, previous.approved_disk_sha256);
+    assert.equal(pin.previous_git_sha256, previous.approved_git_sha256);
+    assert.equal(pin.approved_disk_sha256, pin.approved_git_sha256);
+    assert.ok(["EXACT_DISK_MATCH", "LF_NORMALIZED_MATCH"].includes(status));
+  }
   for (const { path: file, status, ...pin } of local.authorized_phaseM_lote1_upgrades) {
     assert.deepEqual(pin, pins.authorized_phaseM_lote1_upgrades[file]);
     assert.ok(["EXACT_DISK_MATCH", "LF_NORMALIZED_MATCH"].includes(status));
@@ -161,6 +172,11 @@ function conservation(dir) {
   assert.equal(detached.ancestry, "DETACHED_ARCHIVE_HASHES_ONLY");
   assert.deepEqual([detached.tracked_immutable, detached.authorized_upgrades, detached.untracked_monolithic_verified,
     detached.untracked_monolithic_not_present], [421, 12, 0, 12]);
+  assert.equal(detached.authorized_p0ab_upgrades.length, 3);
+  for (const { path: file, status, ...pin } of detached.authorized_p0ab_upgrades) {
+    assert.equal(status, "EXACT_DISK_MATCH");
+    assert.deepEqual(pin, pins.authorized_p0ab_upgrades[file]);
+  }
   assert.equal(detached.authorized_phaseM_lote1_upgrades.length, 3);
   assert.ok(detached.authorized_phaseM_lote1_upgrades.every(row => row.status === "EXACT_DISK_MATCH"));
   assert.equal(detached.authorized_phase2_upgrades.length, 5);
@@ -182,6 +198,8 @@ function conservation(dir) {
     ["immutable_byte_change", "rigid-identity-framework/scripts/external-session-zero-adjudicator-v31.js"],
     ["approved_upgrade_byte_change", "rigid-identity-framework/scripts/verify-human-veto-signature-v28.js"],
     ["phase2_upgrade_byte_change", "rigid-identity-framework/registry/theorems.jsonl"],
+    ["p0ab_umbrella_byte_change", "rigid-identity-framework/lean/QICNLean.lean"],
+    ["p0ab_readme_byte_change", "rigid-identity-framework/lean/README.md"],
     ["chained_upgrade_byte_change", "rigid-identity-framework/scripts/verify-repo-hygiene.js"]
   ]) {
     const target = path.join(checkout, file);

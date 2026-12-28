@@ -13,7 +13,8 @@ const HISTORICAL_BINARY = /\.(?:pdf|zip)$/iu;
 const DIGEST = /^[a-f0-9]{64}$/u;
 const PHASE2 = pins.authorized_phase2_upgrades;
 const PHASE_M = pins.authorized_phaseM_lote1_upgrades;
-const UPGRADE_PINS = { ...pins.authorized_phase1_upgrades, ...PHASE2, ...PHASE_M };
+const PHASE_P0AB = pins.authorized_p0ab_upgrades;
+const UPGRADE_PINS = { ...pins.authorized_phase1_upgrades, ...PHASE2, ...PHASE_M, ...PHASE_P0AB };
 const PHASE_M_FILES = [
   "rigid-identity-framework/lean/QICNLean.lean",
   "rigid-identity-framework/lean/README.md",
@@ -40,7 +41,7 @@ function verifyGit(root, expectedTracked, generated, allowDetachedArchive, failu
     return "UNVERIFIED";
   }
 
-  for (const sha of [pins.historical_merge_base, pins.ruta_a_revision, pins.phase1_revision, pins.phase2a_revision]) {
+  for (const sha of [pins.historical_merge_base, pins.ruta_a_revision, pins.phase1_revision, pins.phase2a_revision, pins.phaseM_revision]) {
     const ancestor = run("git", ["merge-base", "--is-ancestor", sha, "HEAD"], root);
     if (ancestor.status !== 0) failures.push({ reason: "REQUIRED_ANCESTOR_MISSING", commit: sha });
   }
@@ -71,14 +72,18 @@ function verifyGit(root, expectedTracked, generated, allowDetachedArchive, failu
     }
   }
   for (const [file, pin] of Object.entries(UPGRADE_PINS)) {
-    const first = PHASE2[file] ?? pin;
+    const first = PHASE2[file] ?? PHASE_M[file] ?? pin;
     checkBlob(file, pins.ruta_a_revision, first.previous_git_sha256, "AUTHORIZED_BASELINE_BLOB");
     if (Object.hasOwn(PHASE2, file)) {
       checkBlob(file, pins.phase1_revision, first.previous_git_sha256, "AUTHORIZED_BASELINE_BLOB");
       checkBlob(file, pins.phase2a_revision, first.approved_git_sha256, "AUTHORIZED_APPROVED_BLOB");
     }
     if (Object.hasOwn(PHASE_M, file)) {
-      checkBlob(file, pins.phase2a_revision, pin.previous_git_sha256, "AUTHORIZED_BASELINE_BLOB");
+      checkBlob(file, pins.phase2a_revision, PHASE_M[file].previous_git_sha256, "AUTHORIZED_BASELINE_BLOB");
+      checkBlob(file, pins.phaseM_revision, PHASE_M[file].approved_git_sha256, "AUTHORIZED_APPROVED_BLOB");
+    }
+    if (Object.hasOwn(PHASE_P0AB, file)) {
+      checkBlob(file, pins.phaseM_revision, PHASE_P0AB[file].previous_git_sha256, "AUTHORIZED_BASELINE_BLOB");
     }
     checkBlob(file, "HEAD", pin.approved_git_sha256, "AUTHORIZED_APPROVED_BLOB");
   }
@@ -99,12 +104,14 @@ function evaluate(root, allowDetachedArchive) {
   const tracked = files.filter((file) => !GENERATED.test(file));
   const upgrades = tracked.filter((file) => Object.hasOwn(UPGRADE_PINS, file));
   const immutable = tracked.filter((file) => !Object.hasOwn(UPGRADE_PINS, file));
-  if (pins.schema !== "qicn.phase1b.conservation-pins.v3"
+  if (pins.schema !== "qicn.phase1b.conservation-pins.v4"
+      || pins.phaseM_revision !== "2f56ac7adcfb9f2a51c43e1393ea3510e71d1ef6"
       || pins.phase2a_revision !== "8a85b5fd57b265350ab72d9481b11214282b147c"
       || pins.phase1_revision !== "7e0e104232fc4406837cee32f64df6e7e5e060db"
       || Object.keys(pins.authorized_phase1_upgrades).length !== 5
       || Object.keys(PHASE2).length !== 5 || !PHASE2_FILES.every(file => Object.hasOwn(PHASE2, file))
       || Object.keys(PHASE_M).length !== 3 || !PHASE_M_FILES.every(file => Object.hasOwn(PHASE_M, file))
+      || Object.keys(PHASE_P0AB).length !== 3 || !PHASE_M_FILES.every(file => Object.hasOwn(PHASE_P0AB, file))
       || files.length !== 445 || generated.length !== 12 || upgrades.length !== 12 || immutable.length !== 421
       || Object.keys(UPGRADE_PINS).length !== 12
       || !files.every((file) => !path.isAbsolute(file) && !file.includes("\\") && !file.split("/").includes("..")
@@ -122,16 +129,17 @@ function evaluate(root, allowDetachedArchive) {
   const authorized_phase1_upgrades = [];
   const authorized_phase2_upgrades = [];
   const authorized_phaseM_lote1_upgrades = [];
+  const authorized_p0ab_upgrades = [];
   const generated_sections = [];
   for (const file of tracked) {
     const pin = UPGRADE_PINS[file];
-    const first = PHASE2[file] ?? pin;
+    const first = PHASE2[file] ?? PHASE_M[file] ?? pin;
     if (first && first.previous_disk_sha256 !== inventory.files[file]) {
       failures.push({ path: file, reason: "AUTHORIZED_BASELINE_INVENTORY_MISMATCH" });
     }
     let disk = inventory.files[file];
     let git = pins.historical_lf_variants[file] ?? disk;
-    for (const [stage, entry] of [["PHASE2", PHASE2[file]], ["PHASE_M", PHASE_M[file]]]) {
+    for (const [stage, entry] of [["PHASE2", PHASE2[file]], ["PHASE_M", PHASE_M[file]], ["PHASE_P0AB", PHASE_P0AB[file]]]) {
       if (!entry) continue;
       if (entry.previous_disk_sha256 !== disk || entry.previous_git_sha256 !== git
           || !DIGEST.test(entry.approved_git_sha256) || entry.approved_disk_sha256 !== entry.approved_git_sha256
@@ -157,9 +165,10 @@ function evaluate(root, allowDetachedArchive) {
         failures.push({ path: file, reason: status, actual_sha256: actual, expected_disk_sha256: diskExpected, expected_lf_sha256: lfExpected });
       }
       // Each stage keeps its historical digests. Status describes the current checkout at the end of the chain.
-      if (pins.authorized_phase1_upgrades[file]) authorized_phase1_upgrades.push({ path: file, status, ...pin });
+      if (pins.authorized_phase1_upgrades[file]) authorized_phase1_upgrades.push({ path: file, status, ...pins.authorized_phase1_upgrades[file] });
       if (PHASE2[file]) authorized_phase2_upgrades.push({ path: file, status, ...PHASE2[file] });
       if (PHASE_M[file]) authorized_phaseM_lote1_upgrades.push({ path: file, status, ...PHASE_M[file] });
+      if (PHASE_P0AB[file]) authorized_p0ab_upgrades.push({ path: file, status, ...PHASE_P0AB[file] });
     } catch (error) {
       failures.push({ path: file, reason: error.code === "ENOENT" ? "PROTECTED_FILE_MISSING" : "PROTECTED_FILE_UNREADABLE" });
     }
@@ -193,7 +202,7 @@ function evaluate(root, allowDetachedArchive) {
   return {
     verdict: failures.length ? "POSTMERGE_CONSERVATION_FAIL" : "POSTMERGE_CONSERVATION_PASS",
     ancestry, ...counts, authorized_phase1_upgrades, authorized_phase2_upgrades, authorized_phaseM_lote1_upgrades,
-    generated_sections, failures, ...BOUNDARY
+    authorized_p0ab_upgrades, generated_sections, failures, ...BOUNDARY
   };
 }
 

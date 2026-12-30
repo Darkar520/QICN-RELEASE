@@ -2,14 +2,14 @@
   "schema_version": 1,
   "scope": "462 active source targets after Frente A.",
   "registry_sha256": "32939c2202316b099f50ff6534d5ed9af203c63e2fbed6789dcb31338ce3d032",
-  "source_revision": "P0-A y P0-B. Se conservan los identificadores de los 462 objetivos y se actualizan 29 de BaseCore y el artículo I.",
+  "source_revision": "P0-C y P0-D. Se actualizan 33 objetivos de BaseCore y de los artículos I y III. Los 103 objetivos P0 tienen testigos exactos.",
   "lean_package_path": "rigid-identity-framework/lean",
   "lean_version": "4.31.0",
   "classification_method": "Registry dependencies and typed topic obligations, plus explicit reviewed Lean links. Only adjudicated full source-equivalence annotations receive EXACT_MATCH. A link to a module proves component availability, not full manuscript coverage.",
   "counts": {
-    "EXACT_MATCH": 76,
-    "FINITE_OR_PARTIAL_KERNEL": 52,
-    "PENDING_MATHLIB": 318,
+    "EXACT_MATCH": 109,
+    "FINITE_OR_PARTIAL_KERNEL": 40,
+    "PENDING_MATHLIB": 297,
     "EMPIRICAL_OR_PROTOCOL_BOUNDED": 16
   },
   "rows": [
@@ -1367,10 +1367,15 @@
       "source_statement_tex": "\\begin{proposition}[No Canonical Progressive Recovery under NFD]\\label{thm:noprogressive}\nAssume Hypothesis~\\ref{hyp:nfd}. No finite canonical prefix map determines the inverse-limit identity object.\n\\end{proposition}",
       "source_statement_sha256": "1b08a05799146aa63d2c3bf4a4f8b2d820434e88e5ecf3a7b43b37c10d971a9b",
       "source_epistemic_status": "conditional",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Encode the entire inverse system and product-subspace topology; prove compatibility, all-stage quantifiers and the claimed continuity/separation. A finite prefix, chosen lift or algebraic square is not the general topological statement.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "analytic_or_logical_theorem",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNP0D1BudgetPrefixAndForwardObstructions",
+          "symbol": "QICNLean.P0D.BudgetPrefixAndForwardObstructions.prop_basecore_noprogressive"
+        }
+      ],
+      "fidelity_notes": "Para cada corte, dos historias distintas comparten la evaluación. Ningún decodificador del prefijo canónico recupera ambas.",
       "target_dependency_ids": [
         "basecore:theorem:prop-nonlocality"
       ],
@@ -1384,9 +1389,7 @@
       ],
       "topic": "projective-topology",
       "priority": 0,
-      "remaining_obligations": [
-        "Encode the entire inverse system and product-subspace topology; prove compatibility, all-stage quantifiers and the claimed continuity/separation. A finite prefix, chosen lift or algebraic square is not the general topological statement."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -1462,23 +1465,31 @@
       "source_statement_tex": "\\begin{theorem}[Conditional Stability of Inverse-Limit Identity]\\label{thm:rigidity}\nUnder RIG-1 through RIG-5 the two limits $I=\\Id$ and $\\widetilde I=\\widetilde{\\Id}$ are nonempty. Every history in either limit has a compatible history in the other within distance $C E_w$. Thus $d_H(I,\\widetilde I)\\leq C E_w$.\n\\end{theorem}",
       "source_statement_sha256": "4380632b6d50dd11915f102f42699ca6dcea2cf80edee79a561f1184c8a4b8b4",
       "source_epistemic_status": "proved",
-      "classification": "FINITE_OR_PARTIAL_KERNEL",
-      "kernel_kind": "analytic_or_algebraic_components",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_ANALYTIC_EXPLICIT_SCOPE",
       "lean_witnesses": [
         {
-          "module": "QICNLean.QICNProjectiveTransport",
-          "symbol": "QICNLean.inverse_projective_square"
+          "module": "QICNLean.QICNP0C1RigidityStabilityAndPolish",
+          "symbol": "QICNLean.P0C.RigidityStabilityAndPolish.thm_rigidity"
         },
         {
-          "module": "QICNLean.QICNProjectiveTransport",
-          "symbol": "QICNLean.projectiveTransport_leftInverse"
+          "module": "QICNLean.QICNP0C1RigidityStabilityAndPolish",
+          "symbol": "QICNLean.P0C.RigidityStabilityAndPolish.rigidity_directed_lift"
         },
         {
-          "module": "QICNLean.QICNProjectiveTransport",
-          "symbol": "QICNLean.projective_exact_lift"
+          "module": "QICNLean.QICNP0C1RigidityStabilityAndPolish",
+          "symbol": "QICNLean.P0C.RigidityStabilityAndPolish.rigidity_recurrence_bound"
+        },
+        {
+          "module": "QICNLean.QICNP0C1RigidityStabilityAndPolish",
+          "symbol": "QICNLean.P0C.RigidityStabilityAndPolish.fiber_lift_implies_surjective"
+        },
+        {
+          "module": "QICNLean.QICNP0C1RigidityStabilityAndPolish",
+          "symbol": "QICNLean.P0C.RigidityStabilityAndPolish.rigidity_rig2_blowup_control"
         }
       ],
-      "fidelity_notes": "Encode the entire inverse system and product-subspace topology; prove compatibility, all-stage quantifiers and the claimed continuity/separation. A finite prefix, chosen lift or algebraic square is not the general topological statement.",
+      "fidelity_notes": "Un levantamiento recursivo en cada sentido controla el error ponderado por C E_w mediante productos de ganancias. Se incluye el caso de crecimiento sin cota uniforme.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -1488,9 +1499,7 @@
       ],
       "topic": "projective-topology",
       "priority": 0,
-      "remaining_obligations": [
-        "Encode the entire inverse system and product-subspace topology; prove compatibility, all-stage quantifiers and the claimed continuity/separation. A finite prefix, chosen lift or algebraic square is not the general topological statement."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -1632,23 +1641,31 @@
       "source_statement_tex": "\\begin{theorem}[Approximation Barrier]\\label{thm:finite-budget-approximation}\nOn the binary prefix tower $S_t=\\{0,1\\}^{t}$ with weights $w_t=2^{-t}$ and discrete stage metrics, use $Y=X=\\{0,1\\}^{\\mathbb N}$ as the decoded history space, with $d_w(x,y)=2^{-m}$ at the first differing bit $m\\geq1$. Among all encoders with at most $2^B$ states and decoders into $X$, the minimum worst-case $d_w$ error is $2^{-(B+1)}$. Exact recovery of all finite prefix responses requires unbounded $B$ as the query horizon increases.\n\\end{theorem}",
       "source_statement_sha256": "9706b1dc78eacff79d62647da8a7c003fe793d694ef744cf73b960e93fe6623c",
       "source_epistemic_status": "proved",
-      "classification": "FINITE_OR_PARTIAL_KERNEL",
-      "kernel_kind": "analytic_or_algebraic_components",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_ANALYTIC_EXPLICIT_SCOPE",
       "lean_witnesses": [
         {
-          "module": "QICNLean.QICNObservationBudget",
-          "symbol": "QICNLean.code_collision_of_binary_budget"
+          "module": "QICNLean.QICNP0D1BudgetPrefixAndForwardObstructions",
+          "symbol": "QICNLean.P0D.BudgetPrefixAndForwardObstructions.thm_approximation_barrier"
         },
         {
-          "module": "QICNLean.QICNObservationBudget",
-          "symbol": "QICNLean.exact_response_obstruction"
+          "module": "QICNLean.QICNP0D1BudgetPrefixAndForwardObstructions",
+          "symbol": "QICNLean.P0D.BudgetPrefixAndForwardObstructions.binPrefixDist_eq_weighted_sup"
         },
         {
-          "module": "QICNLean.QICNObservationBudget",
-          "symbol": "QICNLean.no_injective_fin_successor_code"
+          "module": "QICNLean.QICNP0D1BudgetPrefixAndForwardObstructions",
+          "symbol": "QICNLean.P0D.BudgetPrefixAndForwardObstructions.binary_prefix_code_lower_bound"
+        },
+        {
+          "module": "QICNLean.QICNP0D1BudgetPrefixAndForwardObstructions",
+          "symbol": "QICNLean.P0D.BudgetPrefixAndForwardObstructions.binary_prefix_code_upper_bound"
+        },
+        {
+          "module": "QICNLean.QICNP0D1BudgetPrefixAndForwardObstructions",
+          "symbol": "QICNLean.P0D.BudgetPrefixAndForwardObstructions.binary_horizon_exact_recovery_iff"
         }
       ],
-      "fidelity_notes": "Encode the entire inverse system and product-subspace topology; prove compatibility, all-stage quantifiers and the claimed continuity/separation. A finite prefix, chosen lift or algebraic square is not the general topological statement.",
+      "fidelity_notes": "El primer desacuerdo da el supremo ponderado. La colisión de códigos y la extensión por ceros prueban el óptimo 2^−(B+1) y el umbral exacto de recuperación.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -1658,9 +1675,7 @@
       ],
       "topic": "projective-topology",
       "priority": 0,
-      "remaining_obligations": [
-        "Encode the entire inverse system and product-subspace topology; prove compatibility, all-stage quantifiers and the claimed continuity/separation. A finite prefix, chosen lift or algebraic square is not the general topological statement."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -1831,10 +1846,23 @@
       "source_statement_tex": "\\begin{theorem}[Controlled Compatibility Is Sufficient]\\label{thm:e1-necessary}\nE1 guarantees existence of the limit with the error bound in Proposition~\\ref{prop:unique-phi}. Absolute summability is sufficient, not necessary for an arbitrary convergent family.\n\\end{theorem}",
       "source_statement_sha256": "307b51e7da459a4ff849f3c85c502bdad16866901353abc170de74602f59d697",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Encode the entire inverse system and product-subspace topology; prove compatibility, all-stage quantifiers and the claimed continuity/separation. A finite prefix, chosen lift or algebraic square is not the general topological statement.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_ANALYTIC_EXPLICIT_SCOPE",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNP0D2RegimeNullAndWitnessClosure",
+          "symbol": "QICNLean.P0D.RegimeNullAndWitnessClosure.thm_e1_necessary"
+        },
+        {
+          "module": "QICNLean.QICNP0D2RegimeNullAndWitnessClosure",
+          "symbol": "QICNLean.P0D.RegimeNullAndWitnessClosure.e1_limit_exists_unique"
+        },
+        {
+          "module": "QICNLean.QICNP0D2RegimeNullAndWitnessClosure",
+          "symbol": "QICNLean.P0D.RegimeNullAndWitnessClosure.altHarmonic_converges_without_summable_majorant"
+        }
+      ],
+      "fidelity_notes": "La suma de las cotas de incrementos asegura el límite único y controla su cola. El ejemplo alternante converge sin mayorante sumable.",
       "target_dependency_ids": [
         "basecore:proposition:prop-unique-phi"
       ],
@@ -1846,9 +1874,7 @@
       ],
       "topic": "projective-topology",
       "priority": 0,
-      "remaining_obligations": [
-        "Encode the entire inverse system and product-subspace topology; prove compatibility, all-stage quantifiers and the claimed continuity/separation. A finite prefix, chosen lift or algebraic square is not the general topological statement."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -1865,10 +1891,15 @@
       "source_statement_tex": "\\begin{theorem}[Non-Factorization Is an Independent Requirement]\\label{thm:e2-necessary}\nE2 excludes readouts determined by a single canonical finite cut. The inverse-limit construction and E1 alone do not imply E2.\n\\end{theorem}",
       "source_statement_sha256": "633c6461d6064bc3967ac94d84172ff0f848dbbc121a428db9e7213e84ce555c",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Encode the entire inverse system and product-subspace topology; prove compatibility, all-stage quantifiers and the claimed continuity/separation. A finite prefix, chosen lift or algebraic square is not the general topological statement.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_ANALYTIC_EXPLICIT_SCOPE",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNP0D2RegimeNullAndWitnessClosure",
+          "symbol": "QICNLean.P0D.RegimeNullAndWitnessClosure.thm_e2_necessary"
+        }
+      ],
+      "fidelity_notes": "La lectura no factorizable separa historias en las fibras. Se distinguen el caso ternario y el caso en que la convergencia sola permite factorización.",
       "target_dependency_ids": [
         "basecore:theorem:thm-ternary-regime-realization"
       ],
@@ -1880,9 +1911,7 @@
       ],
       "topic": "projective-topology",
       "priority": 0,
-      "remaining_obligations": [
-        "Encode the entire inverse system and product-subspace topology; prove compatibility, all-stage quantifiers and the claimed continuity/separation. A finite prefix, chosen lift or algebraic square is not the general topological statement."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -1932,10 +1961,15 @@
       "source_statement_tex": "\\begin{proposition}[Exact Compatibility Forces Finite-Cut Factorization]\\label{prop:exact-e1-obstruction}\nOn a nonempty trajectory domain, if $\\phi_{t+1}(p_{t+1}x)=\\phi_t(p_tx)$ for every $x,t$, then the limit assignment satisfies $\\Phi=\\phi_0\\circ p_0$. It cannot satisfy E2. The controlled E1 above replaces that exact equality, rather than assuming it together with E2.\n\\end{proposition}",
       "source_statement_sha256": "98cb168485ba2b2f3db903a1f6be46bfef2ca28e78989335ba42c4e1cc928059",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Encode the entire inverse system and product-subspace topology; prove compatibility, all-stage quantifiers and the claimed continuity/separation. A finite prefix, chosen lift or algebraic square is not the general topological statement.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "analytic_or_logical_theorem",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNP0D2RegimeNullAndWitnessClosure",
+          "symbol": "QICNLean.P0D.RegimeNullAndWitnessClosure.prop_exact_e1_obstruction"
+        }
+      ],
+      "fidelity_notes": "La igualdad exacta entre cortes sucesivos fuerza la factorización de la lectura límite y excluye E2.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -1945,9 +1979,7 @@
       ],
       "topic": "projective-topology",
       "priority": 0,
-      "remaining_obligations": [
-        "Encode the entire inverse system and product-subspace topology; prove compatibility, all-stage quantifiers and the claimed continuity/separation. A finite prefix, chosen lift or algebraic square is not the general topological statement."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -2152,10 +2184,15 @@
       "source_statement_tex": "\\begin{proposition}[Setwise and Pointwise Transport Are Distinct]\\label{prop:transport-control}\nPreserving an identity domain as a set does not guarantee equal values of a common readout on transported states.\n\\end{proposition}",
       "source_statement_sha256": "a997420c5cb54665aa19544feaa28b95a03a913d6e9626c4beee896f3dea3bbd",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Encode the entire inverse system and product-subspace topology; prove compatibility, all-stage quantifiers and the claimed continuity/separation. A finite prefix, chosen lift or algebraic square is not the general topological statement.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "analytic_or_logical_theorem",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNP0D2RegimeNullAndWitnessClosure",
+          "symbol": "QICNLean.P0D.RegimeNullAndWitnessClosure.prop_transport_control"
+        }
+      ],
+      "fidelity_notes": "El intercambio booleano preserva el conjunto completo pero cambia la lectura identidad. Se prueba también la versión con una biyección y una lectura inyectiva.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -2165,9 +2202,7 @@
       ],
       "topic": "projective-topology",
       "priority": 0,
-      "remaining_obligations": [
-        "Encode the entire inverse system and product-subspace topology; prove compatibility, all-stage quantifiers and the claimed continuity/separation. A finite prefix, chosen lift or algebraic square is not the general topological statement."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -2543,10 +2578,19 @@
       "source_statement_tex": "\\begin{lemma}[Inheritance under Audited Fixed Transport]\nAn assignment satisfying the zero-displacement comparison branch inherits invariance under that declared intervention class. This applies to CCR realizations only after checking that branch.\n\\end{lemma}",
       "source_statement_sha256": "a76000167560d2f75979576289471c83905608d690ec095e99cbf7f89a4c4057",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Encode the entire inverse system and product-subspace topology; prove compatibility, all-stage quantifiers and the claimed continuity/separation. A finite prefix, chosen lift or algebraic square is not the general topological statement.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "analytic_or_logical_theorem",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNP0D2RegimeNullAndWitnessClosure",
+          "symbol": "QICNLean.P0D.RegimeNullAndWitnessClosure.lem_phenomenology_inherits_rigidity"
+        },
+        {
+          "module": "QICNLean.QICNP0D2RegimeNullAndWitnessClosure",
+          "symbol": "QICNLean.P0D.RegimeNullAndWitnessClosure.prop_transport_control"
+        }
+      ],
+      "fidelity_notes": "Desplazamiento nulo punto a punto fija la lectura para las intervenciones declaradas. La igualdad de imágenes de conjuntos es insuficiente.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -2556,9 +2600,7 @@
       ],
       "topic": "projective-topology",
       "priority": 0,
-      "remaining_obligations": [
-        "Encode the entire inverse system and product-subspace topology; prove compatibility, all-stage quantifiers and the claimed continuity/separation. A finite prefix, chosen lift or algebraic square is not the general topological statement."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -2641,10 +2683,15 @@
       "source_statement_tex": "\\begin{theorem}[Conditional Null Separation]\\label{thm:phenomenological-instability}\nSuppose $(z_0,z_1)\\in W$, $d_Z(z_0,z_1)=\\epsilon>0$, and the lower constant in Definition~\\ref{def:compatibility-operator} is $C>0$. Their images cannot both equal null, and\n\\[\n\\max_{i=0,1}\\dE(\\Phi(z_i),\\nullphi)\\geq C\\epsilon/2.\n\\]\nThe historical instability label denotes joint exact null exclusion here, not dynamical instability of an individual null endpoint.\n\\end{theorem}",
       "source_statement_sha256": "1f9323e6d6daca926b7ddac37c8c3abd8377b8ae00ddf3c33cedae7bd96777e8",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Encode the entire inverse system and product-subspace topology; prove compatibility, all-stage quantifiers and the claimed continuity/separation. A finite prefix, chosen lift or algebraic square is not the general topological statement.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_ANALYTIC_EXPLICIT_SCOPE",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNP0D2RegimeNullAndWitnessClosure",
+          "symbol": "QICNLean.P0D.RegimeNullAndWitnessClosure.thm_phenomenological_instability"
+        }
+      ],
+      "fidelity_notes": "Una cota inferior sobre pares testigo excluye que ambos extremos sean nulos. Se obtiene la cota de la mitad de la separación y su mejora con ancla.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [
         "basecore:definition:def-compatibility-operator"
@@ -2656,9 +2703,7 @@
       ],
       "topic": "projective-topology",
       "priority": 0,
-      "remaining_obligations": [
-        "Encode the entire inverse system and product-subspace topology; prove compatibility, all-stage quantifiers and the claimed continuity/separation. A finite prefix, chosen lift or algebraic square is not the general topological statement."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -2737,10 +2782,19 @@
       "source_statement_tex": "\\begin{theorem}[Anchored Witness Intensity Bound]\\label{thm:universal-intensity-bound}\nIf one endpoint is null, the other image $e$ is the unique positive member of $A$ and satisfies $\\iota_{A_0}(e)=r(e)\\geq C\\epsilon>0$. Without that anchor, only $\\max_i r(\\Phi(z_i))\\geq C\\epsilon/2$ follows. No universal global intensity bound is claimed.\n\\end{theorem}",
       "source_statement_sha256": "a881c964d86d2cb73b7e1d69167d4df3e024778c0857b62b910a9ff696f1191a",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Encode the entire inverse system and product-subspace topology; prove compatibility, all-stage quantifiers and the claimed continuity/separation. A finite prefix, chosen lift or algebraic square is not the general topological statement.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_ANALYTIC_EXPLICIT_SCOPE",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNP0D2RegimeNullAndWitnessClosure",
+          "symbol": "QICNLean.P0D.RegimeNullAndWitnessClosure.thm_universal_intensity_bound"
+        },
+        {
+          "module": "QICNLean.QICNP0D2RegimeNullAndWitnessClosure",
+          "symbol": "QICNLean.P0D.RegimeNullAndWitnessClosure.thm_phenomenological_instability"
+        }
+      ],
+      "fidelity_notes": "En el conjunto de contraste con extremo nulo se deduce el salto de intensidad. Se explicitan los límites del argumento sin ancla.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -2750,9 +2804,7 @@
       ],
       "topic": "projective-topology",
       "priority": 0,
-      "remaining_obligations": [
-        "Encode the entire inverse system and product-subspace topology; prove compatibility, all-stage quantifiers and the claimed continuity/separation. A finite prefix, chosen lift or algebraic square is not the general topological statement."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -2924,10 +2976,15 @@
       "source_statement_tex": "\\begin{theorem}[Finite-Prefix Simulation Bound]\\label{thm:null-simulation-lower-bound}\nLet $F(b)=\\sum_{j\\geq0}2b_j/3^{j+1}$ on the full binary-history space.\nFor a decoder $g$ observing exactly bits $0,\\ldots,N$, $N\\geq0$, the sharp\nminimax scalar error is\n\\[\n \\inf_g\\sup_b|F(b)-g(b_0,\\ldots,b_N)|=\\frac1{2\\,3^{N+1}}.\n\\]\nThis positive fixed-prefix bound tends to zero with increasing budget and\ndoes not concern finite real dimension without a precision constraint.\n\\end{theorem}",
       "source_statement_sha256": "ef3329b5b969c9129c4f219d534dbff9bc733af55e7637314a90fa09d038320a",
       "source_epistemic_status": "conditional",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Etapa 1 strengthened or typed this manuscript result and supplied/expanded its source proof. No source-equivalent Lean proof is claimed. Encode the entire inverse system and product-subspace topology; prove compatibility, all-stage quantifiers and the claimed continuity/separation. A finite prefix, chosen lift or algebraic square is not the general topological statement.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_ANALYTIC_EXPLICIT_SCOPE",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNP0D2RegimeNullAndWitnessClosure",
+          "symbol": "QICNLean.P0D.RegimeNullAndWitnessClosure.thm_null_simulation_lower_bound"
+        }
+      ],
+      "fidelity_notes": "Dos historias con prefijo común fuerzan la mitad de la separación de la cola ternaria. La lectura centrada alcanza la cota.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -2937,9 +2994,7 @@
       ],
       "topic": "projective-topology",
       "priority": 0,
-      "remaining_obligations": [
-        "Encode the entire inverse system and product-subspace topology; prove compatibility, all-stage quantifiers and the claimed continuity/separation. A finite prefix, chosen lift or algebraic square is not the general topological statement."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -2956,10 +3011,15 @@
       "source_statement_tex": "\\begin{theorem}[Conditional Closure by Non-Alternatives]\\label{thm:null-closure-by-non-alternatives}\nEvery model with a defined pair of distance $\\epsilon>0$ and readout lower\nconstant $C>0$ obeys joint null exclusion, has a nonempty finite positive\nwitness image with a minimal element, and satisfies\n$\\max_i\\dE(\\Phi(z_i),\\nullphi)\\geq C\\epsilon/2$.\nA null anchor gives a unique positive witness value with relative gap at least\n$C\\epsilon$. Additional models satisfy these same conclusions only after\nsupplying the same typed hypotheses; transport uses the preceding lower-bound\nand sector-pullback conditions. This is a conditional closure, not an existence\nor physical-admissibility theorem for arbitrary alternative models.\n\\end{theorem}",
       "source_statement_sha256": "6a80d8fdd935505b00110b268a2eb7d3d3f7baa62a92c3baa9047b74b8f5880b",
       "source_epistemic_status": "conditional",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Etapa 1 strengthened or typed this manuscript result and supplied/expanded its source proof. No source-equivalent Lean proof is claimed. Encode the entire inverse system and product-subspace topology; prove compatibility, all-stage quantifiers and the claimed continuity/separation. A finite prefix, chosen lift or algebraic square is not the general topological statement.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "analytic_or_logical_theorem",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNP0D2RegimeNullAndWitnessClosure",
+          "symbol": "QICNLean.P0D.RegimeNullAndWitnessClosure.thm_null_closure_by_non_alternatives"
+        }
+      ],
+      "fidelity_notes": "Las hipótesis sobre pares y los mapas admitidos transportan la obstrucción y la cota. El cierre es condicional al sector.",
       "target_dependency_ids": [
         "basecore:theorem:thm-minimal-positive-regime",
         "basecore:theorem:thm-phenomenological-instability",
@@ -2976,9 +3036,7 @@
       ],
       "topic": "projective-topology",
       "priority": 0,
-      "remaining_obligations": [
-        "Encode the entire inverse system and product-subspace topology; prove compatibility, all-stage quantifiers and the claimed continuity/separation. A finite prefix, chosen lift or algebraic square is not the general topological statement."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -3633,10 +3691,19 @@
       "source_statement_tex": "\\begin{proposition}[Exact grammar-transport prediction]\\label{prop:grammar-transport-prediction}\nSuppose a bijection of state spaces and inverse transport preserve the complete\ncertificate data: dynamics and time windows, admissible supports, attractors\nand collapse sets, intervention/cost classes, identity comparison metrics,\nfactorization and decoder classes, readout distances and noise domains,\nand the probability laws of the declared target/control populations.\nThen valid certificates transport in both directions and criterion membership\nis equivalent. For an approximate transport, a given certificate persists if\nthe error is smaller than all its certified radii in the same perturbation\nmetric and all remaining discrete admissibility data are preserved.\n\\end{proposition}",
       "source_statement_sha256": "ce11560d0a443ccfae6ba83b923a51b346701da218e12549217997599d06a330",
       "source_epistemic_status": "conditional",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Etapa 1 strengthened or typed this manuscript result and supplied/expanded its source proof. No source-equivalent Lean proof is claimed. Encode the entire inverse system and product-subspace topology; prove compatibility, all-stage quantifiers and the claimed continuity/separation. A finite prefix, chosen lift or algebraic square is not the general topological statement.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "analytic_or_logical_theorem",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNP0D3StoneDiracClosureAndGrammar",
+          "symbol": "QICNLean.P0D.StoneDiracClosureAndGrammar.prop_grammar_transport_prediction"
+        },
+        {
+          "module": "QICNLean.QICNP0D3StoneDiracClosureAndGrammar",
+          "symbol": "QICNLean.P0D.StoneDiracClosureAndGrammar.conjugacy_transports_cop"
+        }
+      ],
+      "fidelity_notes": "La conjugación transporta trayectorias y certificados en los dos sentidos. Los seis radios comunes garantizan la predicción dentro de la clase admisible.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [
         "basecore:definition:def-margins"
@@ -3648,9 +3715,7 @@
       ],
       "topic": "projective-topology",
       "priority": 0,
-      "remaining_obligations": [
-        "Encode the entire inverse system and product-subspace topology; prove compatibility, all-stage quantifiers and the claimed continuity/separation. A finite prefix, chosen lift or algebraic square is not the general topological statement."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -6031,10 +6096,19 @@
       "source_statement_tex": "\\begin{proposition}[Prefix Representation of a Trajectory Domain]\\label{prop:necessity}\nLet $H\\subseteq X^{\\mathbb N}$ be nonempty and let $S_n$ be its prefixes through time $n$, with deletion maps. These maps are surjective and $H$ embeds in their nonempty inverse limit. If $X$ is compact metric and $H$ is closed, the embedding is a homeomorphism onto that limit.\n\\end{proposition}",
       "source_statement_sha256": "b73b563d11febac868c5d4ae203b2221792af9e6e7d13e3001dd2d575f94318b",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Encode the entire inverse system and product-subspace topology; prove compatibility, all-stage quantifiers and the claimed continuity/separation. A finite prefix, chosen lift or algebraic square is not the general topological statement.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "analytic_or_logical_theorem",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNP0D1BudgetPrefixAndForwardObstructions",
+          "symbol": "QICNLean.P0D.BudgetPrefixAndForwardObstructions.prop_necessity"
+        },
+        {
+          "module": "QICNLean.QICNP0D1BudgetPrefixAndForwardObstructions",
+          "symbol": "QICNLean.P0D.BudgetPrefixAndForwardObstructions.prop_necessity_alternating_r0_control"
+        }
+      ],
+      "fidelity_notes": "La torre de prefijos tiene enlaces sobreyectivos. El mapa natural es continuo e inyectivo y da un homeomorfismo para historias cerradas sobre base compacta. Se comprueba el caso alternante.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -6044,9 +6118,7 @@
       ],
       "topic": "projective-topology",
       "priority": 0,
-      "remaining_obligations": [
-        "Encode the entire inverse system and product-subspace topology; prove compatibility, all-stage quantifiers and the claimed continuity/separation. A finite prefix, chosen lift or algebraic square is not the general topological statement."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -6110,10 +6182,15 @@
       "source_statement_tex": "\\begin{theorem}[No Progressive Identity Construction]\\label{thm:noprogressive}\nIf $p_0$ is noninjective, no compatible forward sections $f_t:S_t\\to S_{t+1}$ with $\\pi_{t+1\\to t}f_t=\\mathrm{id}$ generate all of $\\mathcal I$ as the orbital history space $x_{t+1}=f_t(x_t)$.\n\\end{theorem}",
       "source_statement_sha256": "beddd1a5140c363f17a5b18d493ecfe4c138ccafbb5f0f673c489eda0668761f",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Encode the entire inverse system and product-subspace topology; prove compatibility, all-stage quantifiers and the claimed continuity/separation. A finite prefix, chosen lift or algebraic square is not the general topological statement.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "analytic_or_logical_theorem",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNP0D1BudgetPrefixAndForwardObstructions",
+          "symbol": "QICNLean.P0D.BudgetPrefixAndForwardObstructions.thm_paper1_noprogressive"
+        }
+      ],
+      "fidelity_notes": "Una sección progresiva no puede generar todas las historias cuando un mismo corte inicial admite continuaciones distintas.",
       "target_dependency_ids": [
         "paper1:theorem:thm-collapse"
       ],
@@ -6125,9 +6202,7 @@
       ],
       "topic": "projective-topology",
       "priority": 0,
-      "remaining_obligations": [
-        "Encode the entire inverse system and product-subspace topology; prove compatibility, all-stage quantifiers and the claimed continuity/separation. A finite prefix, chosen lift or algebraic square is not the general topological statement."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -6183,67 +6258,19 @@
       "source_statement_tex": "\\begin{proposition}[Finiteness, Completeness and Compactness of Weighted Histories]\\label{prop:weighted-history}\nThe formula is finite on every pair in the full product exactly when the weighted diameters are bounded outside a finite set of stages. For finite-diameter stages this is equivalent to $B=\\sup_t w_t\\operatorname{diam}(S_t)<\\infty$. For any nonempty inverse limit $I$ and $b\\in I$, it is finite on all of $I$ exactly when $I\\subseteq P_b$. If the coordinate spaces are complete and the bonding maps continuous, $P_b$ and $I\\cap P_b$ are complete. If $w_t\\operatorname{diam}(S_t)\\to0$, the weighted metric induces the product topology and\n\\[\n 0\\leq d_w(x,y)-\\max_{0\\leq t\\leq N} w_t d_t(x_t,y_t)\n \\leq \\sup_{t>N} w_t\\operatorname{diam}(S_t).\n\\]\nIn this case compact coordinate spaces give a compact inverse limit. Surjective bonding maps give a compatible history through each stage point.\n\\end{proposition}",
       "source_statement_sha256": "b036f10971f2bb7f323f38eb6d37a63ce57bcc6102239acd321aebe7e695e48f",
       "source_epistemic_status": "proved",
-      "classification": "FINITE_OR_PARTIAL_KERNEL",
-      "kernel_kind": "GENERAL_OR_FINITE_COMPONENTS_EXPLICIT_SCOPE",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_ANALYTIC_EXPLICIT_SCOPE",
       "lean_witnesses": [
         {
-          "module": "QICNLean.QICNWeightedChannels",
-          "symbol": "QICNLean.WeightedChannels.supremum_prefix_tail"
+          "module": "QICNLean.QICNP0C1RigidityStabilityAndPolish",
+          "symbol": "QICNLean.P0C.RigidityStabilityAndPolish.prop_weighted_history_paper1"
         },
         {
-          "module": "QICNLean.QICNWeightedChannels",
-          "symbol": "QICNLean.WeightedChannels.capped_weighted_sup_tail"
-        },
-        {
-          "module": "QICNLean.QICNWeightedChannels",
-          "symbol": "QICNLean.WeightedChannels.bounded_metric_history_series"
-        },
-        {
-          "module": "QICNLean.QICNWeightedSupMetric",
-          "symbol": "QICNLean.WeightedSupMetric.edist_eq_rho"
-        },
-        {
-          "module": "QICNLean.QICNWeightedSupMetric",
-          "symbol": "QICNLean.WeightedSupMetric.sector_closed"
-        },
-        {
-          "module": "QICNLean.QICNWeightedSupMetric",
-          "symbol": "QICNLean.WeightedSupMetric.sector_pair_finite"
-        },
-        {
-          "module": "QICNLean.QICNWeightedSupMetric",
-          "symbol": "QICNLean.WeightedSupMetric.finite_distance_equivalence"
-        },
-        {
-          "module": "QICNLean.QICNWeightedSupMetric",
-          "symbol": "QICNLean.WeightedSupMetric.sector_dist_eq_sup"
-        },
-        {
-          "module": "QICNLean.QICNWeightedSupCompleteness",
-          "symbol": "QICNLean.WeightedSupCompleteness.coordinate_lipschitz"
-        },
-        {
-          "module": "QICNLean.QICNWeightedSupCompleteness",
-          "symbol": "QICNLean.WeightedSupCompleteness.carrier_complete"
-        },
-        {
-          "module": "QICNLean.QICNWeightedSupCompleteness",
-          "symbol": "QICNLean.WeightedSupCompleteness.sector_complete"
-        },
-        {
-          "module": "QICNLean.QICNWeightedSupCompleteness",
-          "symbol": "QICNLean.WeightedSupCompleteness.sup_tendsto_of_coordinates_and_tail"
-        },
-        {
-          "module": "QICNLean.QICNCompactInverseLimit",
-          "symbol": "QICNLean.CompactInverseLimit.inverse_limit_nonempty_without_surjectivity"
-        },
-        {
-          "module": "QICNLean.QICNCompactInverseLimit",
-          "symbol": "QICNLean.CompactInverseLimit.canonical_projection_surjective"
+          "module": "QICNLean.QICNP0C1RigidityStabilityAndPolish",
+          "symbol": "QICNLean.P0C.RigidityStabilityAndPolish.prop_weighted_history_converse_nonvanishing"
         }
       ],
-      "fidelity_notes": "Actual all-stage weighted SUP extended metric, finite-distance equivalence sectors P_b, carrier and sector completeness, coordinate Lipschitz continuity, vanishing-tail SUP convergence, compact nonemptiness without surjectivity, and surjective canonical projections are now proved. Remaining parts: full-product iff finiteness criterion, closedness/completeness of I cap P_b inside Carrier, and full product-topology homeomorphism under w_t diam(S_t) -> 0.",
+      "fidelity_notes": "Se controlan finitud, completitud, topología, compacidad y levantamientos bajo las hipótesis declaradas. Cuando falla la condición de cola, variar una sola coordenada separa las convergencias.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -6253,9 +6280,7 @@
       ],
       "topic": "weighted-history",
       "priority": 0,
-      "remaining_obligations": [
-        "Prove the full-product iff finiteness criterion (bounded outside a finite set of stages), explicit completeness of I cap P_b inside Carrier, and full topological equality with the product topology under w_t diam(S_t) -> 0."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -6272,10 +6297,19 @@
       "source_statement_tex": "\\begin{lemma}[Stability of Compatibility]\\label{lem:stability}\nUse common compact metric stages and two continuous bonding families with $w_t\\operatorname{diam}(S_t)\\to0$. Assume $D_w<\\infty$. For each $f\\in\\{\\pi_t,\\widetilde\\pi_t\\}$ and each $u\\in S_{t+1},v\\in S_t$, assume an exact lift $u'$ with $f(u')=v$ and $d_{t+1}(u,u')\\leq K_t d_t(f(u),v)$ for some common $K_t>0$. Set $q_t=w_{t+1}K_t/w_t$ and $C=\\sup_{0\\leq k\\leq t}\\prod_{j=k}^t q_j<\\infty$. The limits $I=\\mathcal I$ and $\\widetilde I=\\widetilde{\\mathcal I}$ are nonempty and $d_H(I,\\widetilde I)\\leq C D_w$ in the common history space.\n\\end{lemma}",
       "source_statement_sha256": "ba15600c8d6bc85f224364ca7fdc4fae18cc1996cd3b0d57f1e4d1a2b4307fc0",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Encode the entire inverse system and product-subspace topology; prove compatibility, all-stage quantifiers and the claimed continuity/separation. A finite prefix, chosen lift or algebraic square is not the general topological statement.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_ANALYTIC_EXPLICIT_SCOPE",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNP0C1RigidityStabilityAndPolish",
+          "symbol": "QICNLean.P0C.RigidityStabilityAndPolish.lem_stability"
+        },
+        {
+          "module": "QICNLean.QICNP0C1RigidityStabilityAndPolish",
+          "symbol": "QICNLean.P0C.RigidityStabilityAndPolish.rigidity_directed_lift"
+        }
+      ],
+      "fidelity_notes": "Las hipótesis de levantamiento y control de ganancias en niveles compactos garantizan historias compatibles y distancia de Hausdorff a lo sumo C D_w.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -6285,9 +6319,7 @@
       ],
       "topic": "projective-topology",
       "priority": 0,
-      "remaining_obligations": [
-        "Encode the entire inverse system and product-subspace topology; prove compatibility, all-stage quantifiers and the claimed continuity/separation. A finite prefix, chosen lift or algebraic square is not the general topological statement."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -6304,23 +6336,15 @@
       "source_statement_tex": "\\begin{theorem}[Rigidity of the Identity under Coherent Transport]\\label{thm:rigidity}\nSuppose the weighted metric induces the product topology and homeomorphisms $h_t:S_t\\to S_t$ satisfy $\\widetilde\\pi_t h_{t+1}=h_t\\pi_t$. Then $H(x)_t=h_t(x_t)$ maps the limits homeomorphically, with inverse $H^{-1}(y)_t=h_t^{-1}(y_t)$. Its displacement in the common history space is at most $\\sup_t w_t\\sup_{z\\in S_t}d_t(z,h_t(z))$.\n\\end{theorem}",
       "source_statement_sha256": "83257fd29ed505b862baa6d9ddcff3749e08d30126504f65cfdabd6bceb8ee39",
       "source_epistemic_status": "proved",
-      "classification": "FINITE_OR_PARTIAL_KERNEL",
-      "kernel_kind": "analytic_or_algebraic_components",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_ANALYTIC_EXPLICIT_SCOPE",
       "lean_witnesses": [
         {
-          "module": "QICNLean.QICNProjectiveTransport",
-          "symbol": "QICNLean.inverse_projective_square"
-        },
-        {
-          "module": "QICNLean.QICNProjectiveTransport",
-          "symbol": "QICNLean.projectiveTransport_leftInverse"
-        },
-        {
-          "module": "QICNLean.QICNProjectiveTransport",
-          "symbol": "QICNLean.projective_exact_lift"
+          "module": "QICNLean.QICNP0C1RigidityStabilityAndPolish",
+          "symbol": "QICNLean.P0C.RigidityStabilityAndPolish.thm_rigidity_coherent_transport"
         }
       ],
-      "fidelity_notes": "Define the declared weighted/sector metric, admissible transports and all infinite-tail/coercivity bounds; finite ordered inequalities alone do not establish topology, completeness or a global factorization gap.",
+      "fidelity_notes": "Los cambios de coordenadas que conmutan con los enlaces inducen un homeomorfismo en el límite con desplazamiento acotado por el supremo ponderado.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -6330,9 +6354,7 @@
       ],
       "topic": "weighted-history",
       "priority": 0,
-      "remaining_obligations": [
-        "Define the declared weighted/sector metric, admissible transports and all infinite-tail/coercivity bounds; finite ordered inequalities alone do not establish topology, completeness or a global factorization gap."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -6349,10 +6371,15 @@
       "source_statement_tex": "\\begin{corollary}[Small Displacement of Coherent Transports]\nFor a family of commuting coordinate homeomorphisms, if $\\sup_t w_t\\sup_{z\\in S_t}d_t(z,h_t(z))$ tends to zero, then the induced transports converge uniformly to the inclusion of $I$ in the common history space.\n\\end{corollary}",
       "source_statement_sha256": "bc88ab4e01a540e4d322ce6aea625a72df60e85d0b2bd6c456d8207d79da45bc",
       "source_epistemic_status": "conditional",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Encode the entire inverse system and product-subspace topology; prove compatibility, all-stage quantifiers and the claimed continuity/separation. A finite prefix, chosen lift or algebraic square is not the general topological statement.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_ANALYTIC_EXPLICIT_SCOPE",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNP0C1RigidityStabilityAndPolish",
+          "symbol": "QICNLean.P0C.RigidityStabilityAndPolish.cor_small_displacement_uniform_convergence"
+        }
+      ],
+      "fidelity_notes": "Si el desplazamiento ponderado tiende a cero, los transportes convergen uniformemente a la inclusión en el espacio común.",
       "target_dependency_ids": [
         "paper1:theorem:thm-rigidity"
       ],
@@ -6364,9 +6391,7 @@
       ],
       "topic": "projective-topology",
       "priority": 0,
-      "remaining_obligations": [
-        "Encode the entire inverse system and product-subspace topology; prove compatibility, all-stage quantifiers and the claimed continuity/separation. A finite prefix, chosen lift or algebraic square is not the general topological statement."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -6664,43 +6689,23 @@
       "source_statement_tex": "\\begin{proposition}[A Checkable Nonempty Product Certificate]\\label{prop:product-clamp-certificate}\nSuppose the declared product sector uses isometries from $I$ onto products with the maximum metric, with $\\operatorname{diam}(B_P)\\ge d_0>0$. Suppose each factor clamp is realized by an admissible compatible intervention of cost at most $K$. Then the projections above and $\\delta_{\\rm atom}=d_0/2$ give a certificate. For a unit square with its coordinate product, a single admissible clamp $(x,y)\\mapsto(x,0)$ of cost one gives the sharper values $\\delta_{\\rm atom}=K=1$.\n\\end{proposition}",
       "source_statement_sha256": "f8d3663f581812d2382d2d7b6778f9d6aae9a462f2bcda7ca05e79db79acea0e",
       "source_epistemic_status": "proved",
-      "classification": "FINITE_OR_PARTIAL_KERNEL",
-      "kernel_kind": "analytic_or_algebraic_components",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_ANALYTIC_EXPLICIT_SCOPE",
       "lean_witnesses": [
         {
-          "module": "QICNLean.QICNEpistemicAtomicity",
-          "symbol": "QICNLean.EpistemicAtomicity.parity_join_split"
+          "module": "QICNLean.QICNP0C2AtomicityCantorWedgeAndInfo",
+          "symbol": "QICNLean.P0C.AtomicityCantorWedgeAndInfo.prop_product_clamp_certificate"
         },
         {
-          "module": "QICNLean.QICNEpistemicAtomicity",
-          "symbol": "QICNLean.EpistemicAtomicity.parity_split_bijective"
+          "module": "QICNLean.QICNP0C2AtomicityCantorWedgeAndInfo",
+          "symbol": "QICNLean.P0C.AtomicityCantorWedgeAndInfo.clamp_slice_hausdorffEDist_eq"
         },
         {
-          "module": "QICNLean.QICNEpistemicAtomicity",
-          "symbol": "QICNLean.EpistemicAtomicity.parity_split_join"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicAtomicity",
-          "symbol": "QICNLean.EpistemicAtomicity.positive_deformation_threshold"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicAtomicity",
-          "symbol": "QICNLean.EpistemicAtomicity.resistance_threshold_excludes"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicAtomicity",
-          "symbol": "QICNLean.EpistemicAtomicity.square_equality_witness"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicAtomicity",
-          "symbol": "QICNLean.EpistemicAtomicity.xor_flip_bijective"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicAtomicity",
-          "symbol": "QICNLean.EpistemicAtomicity.xor_flip_involution"
+          "module": "QICNLean.QICNP0C2AtomicityCantorWedgeAndInfo",
+          "symbol": "QICNLean.P0C.AtomicityCantorWedgeAndInfo.unit_square_clamp_sharp"
         }
       ],
-      "fidelity_notes": "Type the complete ambient space, nonempty closed convex set and operator/forcing hypotheses. Prove the exact universal conclusion; distinguish anti-constant premises and compact parameter hypotheses from their derivation.",
+      "fidelity_notes": "En la métrica máximo, el corte del segundo factor da la distancia de Hausdorff a la sección. Se verifica la cota por diámetro y el caso óptimo del cuadrado.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -6710,9 +6715,7 @@
       ],
       "topic": "hilbert-projection",
       "priority": 0,
-      "remaining_obligations": [
-        "Type the complete ambient space, nonempty closed convex set and operator/forcing hypotheses. Prove the exact universal conclusion; distinguish anti-constant premises and compact parameter hypotheses from their derivation."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -6729,43 +6732,23 @@
       "source_statement_tex": "\\begin{lemma}[Cantor Product Obstruction to Unconditional Atomicity]\\label{lem:cantor-product-obstruction}\nLet $B=\\{0,1\\}^{\\mathbb N_{>0}}$ with its compact prefix topology and its canonical finite projections. Admit the maps $T_c(b)=b\\mathbin\\oplus c$ for $c\\in B$, with cost $\\sum_{j\\ge1}3^{-j}c_j$. Every map preserves the full inverse-limit support, so its resistance is infinite. Nevertheless,\n\\[\n b\\longmapsto((b_{2j-1})_{j\\ge1},(b_{2j})_{j\\ge1})\n\\]\nis a homeomorphism onto $B\\times B$. Both induced factor sectors also have infinite resistance. The retraction clause of Definition~\\ref{def:atomicity-certificate} fails for this flip sector.\n\\end{lemma}",
       "source_statement_sha256": "72ad1a24bc9d5dfba9371ebd6c2dcd5831cd962bcef4c075303238085c08d7ae",
       "source_epistemic_status": "proved",
-      "classification": "FINITE_OR_PARTIAL_KERNEL",
-      "kernel_kind": "analytic_or_algebraic_components",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "analytic_or_logical_theorem",
       "lean_witnesses": [
         {
-          "module": "QICNLean.QICNEpistemicAtomicity",
-          "symbol": "QICNLean.EpistemicAtomicity.parity_join_split"
+          "module": "QICNLean.QICNP0C2AtomicityCantorWedgeAndInfo",
+          "symbol": "QICNLean.P0C.AtomicityCantorWedgeAndInfo.lem_cantor_product_obstruction"
         },
         {
-          "module": "QICNLean.QICNEpistemicAtomicity",
-          "symbol": "QICNLean.EpistemicAtomicity.parity_split_bijective"
+          "module": "QICNLean.QICNP0C2AtomicityCantorWedgeAndInfo",
+          "symbol": "QICNLean.P0C.AtomicityCantorWedgeAndInfo.cantorFlip_image_univ"
         },
         {
-          "module": "QICNLean.QICNEpistemicAtomicity",
-          "symbol": "QICNLean.EpistemicAtomicity.parity_split_join"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicAtomicity",
-          "symbol": "QICNLean.EpistemicAtomicity.positive_deformation_threshold"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicAtomicity",
-          "symbol": "QICNLean.EpistemicAtomicity.resistance_threshold_excludes"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicAtomicity",
-          "symbol": "QICNLean.EpistemicAtomicity.square_equality_witness"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicAtomicity",
-          "symbol": "QICNLean.EpistemicAtomicity.xor_flip_bijective"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicAtomicity",
-          "symbol": "QICNLean.EpistemicAtomicity.xor_flip_involution"
+          "module": "QICNLean.QICNP0C2AtomicityCantorWedgeAndInfo",
+          "symbol": "QICNLean.P0C.AtomicityCantorWedgeAndInfo.cantorFlipCost_le_half"
         }
       ],
-      "fidelity_notes": "Type the complete ambient space, nonempty closed convex set and operator/forcing hypotheses. Prove the exact universal conclusion; distinguish anti-constant premises and compact parameter hypotheses from their derivation.",
+      "fidelity_notes": "Los cambios de bits conservan el espacio de Cantor y tienen coste finito. La descomposición por paridad muestra el límite de inferir atomicidad en este sector.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [
         "paper1:definition:def-atomicity-certificate"
@@ -6777,9 +6760,7 @@
       ],
       "topic": "hilbert-projection",
       "priority": 0,
-      "remaining_obligations": [
-        "Type the complete ambient space, nonempty closed convex set and operator/forcing hypotheses. Prove the exact universal conclusion; distinguish anti-constant premises and compact parameter hypotheses from their derivation."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -6898,75 +6879,23 @@
       "source_statement_tex": "\\begin{proposition}[Cartesian Corner Gap]\\label{prop:wedge-cartesian-gap}\nFor nonempty compact $A,B\\subset H$ with both diameters at least $d_0>0$,\n\\[\n d_H(W,A\\times B)\\ge\n \\delta_{\\rm cart}(d_0):=\\max\\{d_0/2,R/2\\}>0.\n\\]\nIn the fixed coordinate axes the bound $R/2$ holds even without the diameter\nassumption and is attained by $(Q/2)\\times(Q/2)$.\n\\end{proposition}",
       "source_statement_sha256": "bdf9012e446054c765b93227056cf96bb81b06d0d683ad35bf0c1935c873cf2c",
       "source_epistemic_status": "proved",
-      "classification": "FINITE_OR_PARTIAL_KERNEL",
-      "kernel_kind": "analytic_or_algebraic_components",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_ANALYTIC_EXPLICIT_SCOPE",
       "lean_witnesses": [
         {
-          "module": "QICNLean.QICNEpistemicWedgeStability",
-          "symbol": "QICNLean.EpistemicWedgeStability.chain_obstruction_gap"
+          "module": "QICNLean.QICNP0C2AtomicityCantorWedgeAndInfo",
+          "symbol": "QICNLean.P0C.AtomicityCantorWedgeAndInfo.prop_wedge_cartesian_gap"
         },
         {
-          "module": "QICNLean.QICNEpistemicWedgeStability",
-          "symbol": "QICNLean.EpistemicWedgeStability.chain_strict_gap"
+          "module": "QICNLean.QICNP0C2AtomicityCantorWedgeAndInfo",
+          "symbol": "QICNLean.P0C.AtomicityCantorWedgeAndInfo.wedge_cartesian_gap_no_diam"
         },
         {
-          "module": "QICNLean.QICNEpistemicWedgeStability",
-          "symbol": "QICNLean.EpistemicWedgeStability.cheap_clamp_incompatible"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicWedgeStability",
-          "symbol": "QICNLean.EpistemicWedgeStability.corner_norm_gap"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicWedgeStability",
-          "symbol": "QICNLean.EpistemicWedgeStability.corner_parameters"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicWedgeStability",
-          "symbol": "QICNLean.EpistemicWedgeStability.damage_ratio_control"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicWedgeStability",
-          "symbol": "QICNLean.EpistemicWedgeStability.dyadic_arbitrarily_small"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicWedgeStability",
-          "symbol": "QICNLean.EpistemicWedgeStability.dyadic_tail_step"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicWedgeStability",
-          "symbol": "QICNLean.EpistemicWedgeStability.euclidean_corner_axis_distance"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicWedgeStability",
-          "symbol": "QICNLean.EpistemicWedgeStability.max_product_square"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicWedgeStability",
-          "symbol": "QICNLean.EpistemicWedgeStability.positive_support_radius"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicWedgeStability",
-          "symbol": "QICNLean.EpistemicWedgeStability.power_two_growth"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicWedgeStability",
-          "symbol": "QICNLean.EpistemicWedgeStability.protected_ratio_minimum"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicWedgeStability",
-          "symbol": "QICNLean.EpistemicWedgeStability.protected_regime_rational_bounds"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicWedgeStability",
-          "symbol": "QICNLean.EpistemicWedgeStability.two_arm_corner_gap"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicWedgeStability",
-          "symbol": "QICNLean.EpistemicWedgeStability.wedge_gap_positive"
+          "module": "QICNLean.QICNP0C2AtomicityCantorWedgeAndInfo",
+          "symbol": "QICNLean.P0C.AtomicityCantorWedgeAndInfo.wedge_cartesian_gap_sharp_half_cube"
         }
       ],
-      "fidelity_notes": "Define the declared weighted/sector metric, admissible transports and all infinite-tail/coercivity bounds; finite ordered inequalities alone do not establish topology, completeness or a global factorization gap.",
+      "fidelity_notes": "La brecha R/2 para productos en ejes fijos se demuestra sin hipótesis de diámetro. El producto de semicubos alcanza la igualdad.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -6976,9 +6905,7 @@
       ],
       "topic": "weighted-history",
       "priority": 0,
-      "remaining_obligations": [
-        "Define the declared weighted/sector metric, admissible transports and all infinite-tail/coercivity bounds; finite ordered inequalities alone do not establish topology, completeness or a global factorization gap."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -6995,75 +6922,15 @@
       "source_statement_tex": "\\begin{theorem}[Bounded-Distortion Wedge Gap]\\label{thm:wedge-bilipschitz-gap}\nLet A and B be nonempty compact metric spaces of diameter at least $d_0>0$.\nGive $A\\times B$ the maximum metric. Suppose an embedding\n$F:A\\times B\\to H\\oplus H$ satisfies\n\\[\n c\\,d_\\infty(p,p')\\le\\|F(p)-F(p')\\|\\le C\\,d_\\infty(p,p'),\n \\qquad 0<c\\le C.\n\\]\nPut\n\\[\n d_*:=\\min\\{d_0/2,1/(4C)\\},\\qquad\n \\delta_W:=\\frac{c^2d_*}{2C+4c}.\n\\]\nThen $d_H(W,F(A\\times B))\\ge\\delta_W>0$. Consequently, if a nonempty compact\n$\\widetilde W$ satisfies $d_H(W,\\widetilde W)<r_W:=\\delta_W/2$, its distance\nfrom every product in this same $(d_0,c,C)$ sector exceeds $\\delta_W/2$.\nThe factors need not be assumed path connected.\n\\end{theorem}",
       "source_statement_sha256": "c5800c18a8785721f999e2bf6d6f73353e2f676d50d0debba8bb2e73e09efbfd",
       "source_epistemic_status": "proved",
-      "classification": "FINITE_OR_PARTIAL_KERNEL",
-      "kernel_kind": "analytic_or_algebraic_components",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_ANALYTIC_EXPLICIT_SCOPE",
       "lean_witnesses": [
         {
-          "module": "QICNLean.QICNEpistemicWedgeStability",
-          "symbol": "QICNLean.EpistemicWedgeStability.chain_obstruction_gap"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicWedgeStability",
-          "symbol": "QICNLean.EpistemicWedgeStability.chain_strict_gap"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicWedgeStability",
-          "symbol": "QICNLean.EpistemicWedgeStability.cheap_clamp_incompatible"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicWedgeStability",
-          "symbol": "QICNLean.EpistemicWedgeStability.corner_norm_gap"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicWedgeStability",
-          "symbol": "QICNLean.EpistemicWedgeStability.corner_parameters"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicWedgeStability",
-          "symbol": "QICNLean.EpistemicWedgeStability.damage_ratio_control"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicWedgeStability",
-          "symbol": "QICNLean.EpistemicWedgeStability.dyadic_arbitrarily_small"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicWedgeStability",
-          "symbol": "QICNLean.EpistemicWedgeStability.dyadic_tail_step"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicWedgeStability",
-          "symbol": "QICNLean.EpistemicWedgeStability.euclidean_corner_axis_distance"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicWedgeStability",
-          "symbol": "QICNLean.EpistemicWedgeStability.max_product_square"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicWedgeStability",
-          "symbol": "QICNLean.EpistemicWedgeStability.positive_support_radius"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicWedgeStability",
-          "symbol": "QICNLean.EpistemicWedgeStability.power_two_growth"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicWedgeStability",
-          "symbol": "QICNLean.EpistemicWedgeStability.protected_ratio_minimum"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicWedgeStability",
-          "symbol": "QICNLean.EpistemicWedgeStability.protected_regime_rational_bounds"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicWedgeStability",
-          "symbol": "QICNLean.EpistemicWedgeStability.two_arm_corner_gap"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicWedgeStability",
-          "symbol": "QICNLean.EpistemicWedgeStability.wedge_gap_positive"
+          "module": "QICNLean.QICNP0C2AtomicityCantorWedgeAndInfo",
+          "symbol": "QICNLean.P0C.AtomicityCantorWedgeAndInfo.thm_wedge_bilipschitz_gap"
         }
       ],
-      "fidelity_notes": "Define the declared weighted/sector metric, admissible transports and all infinite-tail/coercivity bounds; finite ordered inequalities alone do not establish topology, completeness or a global factorization gap.",
+      "fidelity_notes": "Con diámetros y constantes bilipschitz fijados se obtiene una brecha positiva y la cota perturbada de media brecha.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -7073,9 +6940,7 @@
       ],
       "topic": "weighted-history",
       "priority": 0,
-      "remaining_obligations": [
-        "Define the declared weighted/sector metric, admissible transports and all infinite-tail/coercivity bounds; finite ordered inequalities alone do not establish topology, completeness or a global factorization gap."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -7092,75 +6957,23 @@
       "source_statement_tex": "\\begin{proposition}[Degenerating-Factor and Unbounded-Distortion Controls]\n\\label{prop:wedge-degenerate-controls}\nThere are embedded products arbitrarily close to W in each of these two\nlarger sectors: (i) uniformly bi-Lipschitz embeddings with one factor diameter\ntending to zero; (ii) factors of uniformly positive diameter with no uniform\npositive lower Lipschitz constant. Neither control is a Cartesian product\nin the fixed axes of Proposition~\\ref{prop:wedge-cartesian-gap}.\n\\end{proposition}",
       "source_statement_sha256": "877eb37f6dae64db48c573fe3fc7181405d8b62663ba6ac37c0a1ff9dda6a09d",
       "source_epistemic_status": "proved",
-      "classification": "FINITE_OR_PARTIAL_KERNEL",
-      "kernel_kind": "analytic_or_algebraic_components",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_ANALYTIC_EXPLICIT_SCOPE",
       "lean_witnesses": [
         {
-          "module": "QICNLean.QICNEpistemicWedgeStability",
-          "symbol": "QICNLean.EpistemicWedgeStability.chain_obstruction_gap"
+          "module": "QICNLean.QICNP0C2AtomicityCantorWedgeAndInfo",
+          "symbol": "QICNLean.P0C.AtomicityCantorWedgeAndInfo.prop_wedge_degenerate_controls"
         },
         {
-          "module": "QICNLean.QICNEpistemicWedgeStability",
-          "symbol": "QICNLean.EpistemicWedgeStability.chain_strict_gap"
+          "module": "QICNLean.QICNP0C2AtomicityCantorWedgeAndInfo",
+          "symbol": "QICNLean.P0C.AtomicityCantorWedgeAndInfo.leftShiftInsert_ortho_norm_sq"
         },
         {
-          "module": "QICNLean.QICNEpistemicWedgeStability",
-          "symbol": "QICNLean.EpistemicWedgeStability.cheap_clamp_incompatible"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicWedgeStability",
-          "symbol": "QICNLean.EpistemicWedgeStability.corner_norm_gap"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicWedgeStability",
-          "symbol": "QICNLean.EpistemicWedgeStability.corner_parameters"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicWedgeStability",
-          "symbol": "QICNLean.EpistemicWedgeStability.damage_ratio_control"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicWedgeStability",
-          "symbol": "QICNLean.EpistemicWedgeStability.dyadic_arbitrarily_small"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicWedgeStability",
-          "symbol": "QICNLean.EpistemicWedgeStability.dyadic_tail_step"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicWedgeStability",
-          "symbol": "QICNLean.EpistemicWedgeStability.euclidean_corner_axis_distance"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicWedgeStability",
-          "symbol": "QICNLean.EpistemicWedgeStability.max_product_square"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicWedgeStability",
-          "symbol": "QICNLean.EpistemicWedgeStability.positive_support_radius"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicWedgeStability",
-          "symbol": "QICNLean.EpistemicWedgeStability.power_two_growth"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicWedgeStability",
-          "symbol": "QICNLean.EpistemicWedgeStability.protected_ratio_minimum"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicWedgeStability",
-          "symbol": "QICNLean.EpistemicWedgeStability.protected_regime_rational_bounds"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicWedgeStability",
-          "symbol": "QICNLean.EpistemicWedgeStability.two_arm_corner_gap"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicWedgeStability",
-          "symbol": "QICNLean.EpistemicWedgeStability.wedge_gap_positive"
+          "module": "QICNLean.QICNP0C2AtomicityCantorWedgeAndInfo",
+          "symbol": "QICNLean.P0C.AtomicityCantorWedgeAndInfo.leftShiftInsert_wedge_disp"
         }
       ],
-      "fidelity_notes": "Define the declared weighted/sector metric, admissible transports and all infinite-tail/coercivity bounds; finite ordered inequalities alone do not establish topology, completeness or a global factorization gap.",
+      "fidelity_notes": "La inserción ortogonal da controles explícitos de distorsión y proximidad a la cuña cuando degeneran parámetros del sector.",
       "target_dependency_ids": [
         "paper1:proposition:prop-wedge-cartesian-gap"
       ],
@@ -7172,9 +6985,7 @@
       ],
       "topic": "weighted-history",
       "priority": 0,
-      "remaining_obligations": [
-        "Define the declared weighted/sector metric, admissible transports and all infinite-tail/coercivity bounds; finite ordered inequalities alone do not establish topology, completeness or a global factorization gap."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -7515,10 +7326,15 @@
       "source_statement_tex": "\\begin{proposition}[Nearest-Point Selection Is an Extra Requirement]\nA selector from $\\aleph(\\Psi)$ returns a compatible history when the minimizer set is nonempty. Compatibility of the output alone allows any map into $\\mathcal I$ and does not force nearest-point selection.\n\\end{proposition}",
       "source_statement_sha256": "748322072c9c182174a862b39e3a95437a4a50036509f31923e73944dc633cf3",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Encode the entire inverse system and product-subspace topology; prove compatibility, all-stage quantifiers and the claimed continuity/separation. A finite prefix, chosen lift or algebraic square is not the general topological statement.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "analytic_or_logical_theorem",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNP0D1BudgetPrefixAndForwardObstructions",
+          "symbol": "QICNLean.P0D.BudgetPrefixAndForwardObstructions.prop_non_optionality_of_aleph"
+        }
+      ],
+      "fidelity_notes": "Se separan la exigencia de minimizar distancia y la mera pertenencia de la salida al conjunto de historias.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -7528,9 +7344,7 @@
       ],
       "topic": "projective-topology",
       "priority": 0,
-      "remaining_obligations": [
-        "Encode the entire inverse system and product-subspace topology; prove compatibility, all-stage quantifiers and the claimed continuity/separation. A finite prefix, chosen lift or algebraic square is not the general topological statement."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -7547,23 +7361,31 @@
       "source_statement_tex": "\\begin{theorem}[Finite-Prefix Recovery and Information]\\label{thm:info-isolation}\nFor a canonical projection $p_t:\\mathcal I\\to S_t$, exact recovery of every history from its prefix is possible precisely when $p_t$ is injective, with a decoder defined on its image. If $P=p_t(X)$ is a finite-valued prefix of a random history $X$ under a declared law, then $I(P;X)=H(P)$.\n\\end{theorem}",
       "source_statement_sha256": "c764f1fa9e27e573fbc9ca5e7be882ef74bc3c4ed58955aa38959f05b97adda3",
       "source_epistemic_status": "proved",
-      "classification": "FINITE_OR_PARTIAL_KERNEL",
-      "kernel_kind": "analytic_or_algebraic_components",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "analytic_or_logical_theorem",
       "lean_witnesses": [
         {
-          "module": "QICNLean.QICNObservationBudget",
-          "symbol": "QICNLean.code_collision_of_binary_budget"
+          "module": "QICNLean.QICNP0C2AtomicityCantorWedgeAndInfo",
+          "symbol": "QICNLean.P0C.AtomicityCantorWedgeAndInfo.thm_info_isolation"
         },
         {
-          "module": "QICNLean.QICNObservationBudget",
-          "symbol": "QICNLean.exact_response_obstruction"
+          "module": "QICNLean.QICNP0C2AtomicityCantorWedgeAndInfo",
+          "symbol": "QICNLean.P0C.AtomicityCantorWedgeAndInfo.thm_info_isolation_measurable"
         },
         {
-          "module": "QICNLean.QICNObservationBudget",
-          "symbol": "QICNLean.no_injective_fin_successor_code"
+          "module": "QICNLean.QICNP0C2AtomicityCantorWedgeAndInfo",
+          "symbol": "QICNLean.P0C.AtomicityCantorWedgeAndInfo.prefix_recovery_iff_injective"
+        },
+        {
+          "module": "QICNLean.QICNP0C2AtomicityCantorWedgeAndInfo",
+          "symbol": "QICNLean.P0C.AtomicityCantorWedgeAndInfo.binary_right_inverse_not_left_inverse"
+        },
+        {
+          "module": "QICNLean.QICNP0C2AtomicityCantorWedgeAndInfo",
+          "symbol": "QICNLean.P0C.AtomicityCantorWedgeAndInfo.deterministic_joint_entropy_eq"
         }
       ],
-      "fidelity_notes": "Type the complete ambient space, nonempty closed convex set and operator/forcing hypotheses. Prove the exact universal conclusion; distinguish anti-constant premises and compact parameter hypotheses from their derivation.",
+      "fidelity_notes": "La recuperación por la imagen equivale a inyectividad. Una sección no basta. Para un prefijo finito determinista, la entropía condicional se anula y la información mutua iguala a su entropía.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -7573,9 +7395,7 @@
       ],
       "topic": "hilbert-projection",
       "priority": 0,
-      "remaining_obligations": [
-        "Type the complete ambient space, nonempty closed convex set and operator/forcing hypotheses. Prove the exact universal conclusion; distinguish anti-constant premises and compact parameter hypotheses from their derivation."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -7623,10 +7443,15 @@
       "source_statement_tex": "\\begin{theorem}[No Semigroup Compatibility]\\label{thm:nosemigroup}\nIf $p_0$ is noninjective, no compatible deterministic forward family generates all projective histories as its orbital subsystem. Forward semigroups on spaces already storing complete histories are not excluded.\n\\end{theorem}",
       "source_statement_sha256": "99c81958c07da60a010e7687409765785bcbc0d4cba2d13695b74bd9042a5bf6",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Encode the entire inverse system and product-subspace topology; prove compatibility, all-stage quantifiers and the claimed continuity/separation. A finite prefix, chosen lift or algebraic square is not the general topological statement.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "analytic_or_logical_theorem",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNP0D1BudgetPrefixAndForwardObstructions",
+          "symbol": "QICNLean.P0D.BudgetPrefixAndForwardObstructions.thm_nosemigroup"
+        }
+      ],
+      "fidelity_notes": "La evolución progresiva compatible determina el futuro orbital de cada estado. Se prueba la obstrucción de exhaustividad en el sistema ramificado.",
       "target_dependency_ids": [
         "paper1:theorem:thm-collapse"
       ],
@@ -7638,9 +7463,7 @@
       ],
       "topic": "projective-topology",
       "priority": 0,
-      "remaining_obligations": [
-        "Encode the entire inverse system and product-subspace topology; prove compatibility, all-stage quantifiers and the claimed continuity/separation. A finite prefix, chosen lift or algebraic square is not the general topological statement."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -7746,23 +7569,27 @@
       "source_statement_tex": "\\begin{theorem}[Topology of Point and Law Limits]\\label{thm:stone-classification}\nThe point limit $\\mathcal I$ is nonempty, compact, metrizable, and has a clopen basis. The law limit $O$ is nonempty, compact, metrizable, and convex under coordinatewise mixing. If $O$ contains distinct points, it is path connected and is not a Stone space.\n\\end{theorem}",
       "source_statement_sha256": "4da529a484c323da4ebad445cf80946743b589e56ff5a207d7b3831d5c900d88",
       "source_epistemic_status": "proved",
-      "classification": "FINITE_OR_PARTIAL_KERNEL",
-      "kernel_kind": "INFINITE_TOPOLOGICAL_COMPONENT",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_ANALYTIC_EXPLICIT_SCOPE",
       "lean_witnesses": [
         {
-          "module": "QICNLean.QICNInverseLimitTopology",
-          "symbol": "QICNLean.InverseLimitTopology.coherent_set_closed"
+          "module": "QICNLean.QICNP0D3StoneDiracClosureAndGrammar",
+          "symbol": "QICNLean.P0D.StoneDiracClosureAndGrammar.thm_stone_classification"
         },
         {
-          "module": "QICNLean.QICNInverseLimitTopology",
-          "symbol": "QICNLean.InverseLimitTopology.coherent_set_compact"
+          "module": "QICNLean.QICNP0D3StoneDiracClosureAndGrammar",
+          "symbol": "QICNLean.P0D.StoneDiracClosureAndGrammar.discreteFinStage_discreteTopology"
         },
         {
-          "module": "QICNLean.QICNInverseLimitTopology",
-          "symbol": "QICNLean.InverseLimitTopology.inverse_limit_nonempty"
+          "module": "QICNLean.QICNP0D3StoneDiracClosureAndGrammar",
+          "symbol": "QICNLean.P0D.StoneDiracClosureAndGrammar.probSimplex_isCompact"
+        },
+        {
+          "module": "QICNLean.QICNP0D3StoneDiracClosureAndGrammar",
+          "symbol": "QICNLean.P0D.StoneDiracClosureAndGrammar.pushforwardBond_mix"
         }
       ],
-      "fidelity_notes": "General infinite components proved: the coherent-history set is closed for continuous bonds and Hausdorff coordinates; compact if all coordinates are compact; nonempty from a nonempty stage zero and surjective bonds. The complete manuscript theorem ALSO requires metrizability/clopen basis for the point limit and the compact convex/path-connected law limit. These conclusions remain unformalized, not inferred from this component.",
+      "fidelity_notes": "Los cortes discretos dan una base de abiertos y cerrados del límite puntual compacto metrizable. En el límite de leyes, las mezclas compatibles dan caminos y excluyen la separación por abiertos y cerrados.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -7772,9 +7599,7 @@
       ],
       "topic": "projective-topology",
       "priority": 0,
-      "remaining_obligations": [
-        "Encode the entire inverse system and product-subspace topology; prove compatibility, all-stage quantifiers and the claimed continuity/separation. A finite prefix, chosen lift or algebraic square is not the general topological statement."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -7791,10 +7616,23 @@
       "source_statement_tex": "\\begin{corollary}[Embedding by Compatible Dirac Measures]\\label{cor:obs-morphism}\nThe map $x\\mapsto(\\delta_{x_t})_t$ embeds $\\mathcal I$ homeomorphically as a closed subspace of $O$.\n\\end{corollary}",
       "source_statement_sha256": "82d11f52a37e4928842e0a7955dc7596156f57c6ad9d40595c73bfe32c150292",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Encode the entire inverse system and product-subspace topology; prove compatibility, all-stage quantifiers and the claimed continuity/separation. A finite prefix, chosen lift or algebraic square is not the general topological statement.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "analytic_or_logical_theorem",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNP0D3StoneDiracClosureAndGrammar",
+          "symbol": "QICNLean.P0D.StoneDiracClosureAndGrammar.cor_obs_morphism"
+        },
+        {
+          "module": "QICNLean.QICNP0D3StoneDiracClosureAndGrammar",
+          "symbol": "QICNLean.P0D.StoneDiracClosureAndGrammar.diracSimplex_injective"
+        },
+        {
+          "module": "QICNLean.QICNP0D3StoneDiracClosureAndGrammar",
+          "symbol": "QICNLean.P0D.StoneDiracClosureAndGrammar.pushforwardBond_dirac"
+        }
+      ],
+      "fidelity_notes": "La masa puntual conmuta con la proyección. El mapa continuo e inyectivo desde el compacto al límite separado es un homeomorfismo sobre una imagen cerrada.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -7804,9 +7642,7 @@
       ],
       "topic": "projective-topology",
       "priority": 0,
-      "remaining_obligations": [
-        "Encode the entire inverse system and product-subspace topology; prove compatibility, all-stage quantifiers and the claimed continuity/separation. A finite prefix, chosen lift or algebraic square is not the general topological statement."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -7950,10 +7786,15 @@
       "source_statement_tex": "\\begin{lemma}[Closure under Composed Sector Comparisons]\\label{lem:canonical-closure}\nTwo consecutive transports satisfying Theorem~\\ref{thm:non-transferability} compose to a transport of the same kind. If both also intertwine the specified readouts exactly, their composition does so.\n\\end{lemma}",
       "source_statement_sha256": "10b22c8f8aab13a8948eb9ac4eeeb145cf3b63567e80e82dc809c89ef59637d7",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Encode the entire inverse system and product-subspace topology; prove compatibility, all-stage quantifiers and the claimed continuity/separation. A finite prefix, chosen lift or algebraic square is not the general topological statement.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "analytic_or_logical_theorem",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNP0D3StoneDiracClosureAndGrammar",
+          "symbol": "QICNLean.P0D.StoneDiracClosureAndGrammar.lem_canonical_closure"
+        }
+      ],
+      "fidelity_notes": "Se verifica la estabilidad por composición de los transportes de sectores y de la igualdad exacta de lecturas cuando ambas etapas la preservan.",
       "target_dependency_ids": [
         "paper1:theorem:thm-non-transferability"
       ],
@@ -7965,9 +7806,7 @@
       ],
       "topic": "projective-topology",
       "priority": 0,
-      "remaining_obligations": [
-        "Encode the entire inverse system and product-subspace topology; prove compatibility, all-stage quantifiers and the claimed continuity/separation. A finite prefix, chosen lift or algebraic square is not the general topological statement."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -8216,10 +8055,19 @@
       "source_statement_tex": "\\begin{theorem}[Complexity Lower Bound for CCR Simulation]\nSuppose a deterministic code of $B$ bits must recover any requested prefix of a binary history through horizon $t$. Exact prefix recovery requires $B\\geq t$. For complete decoded histories in the prefix metric $d(x,y)=2^{-m}$ at first differing position $m\\geq1$, the optimal uniform error is $2^{-(B+1)}$.\n\\end{theorem}",
       "source_statement_sha256": "d75e9b9c50a5f390dead8900c439e82f57b879798e8c14ec3715f1dcdbe2dc06",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Encode the entire inverse system and product-subspace topology; prove compatibility, all-stage quantifiers and the claimed continuity/separation. A finite prefix, chosen lift or algebraic square is not the general topological statement.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_ANALYTIC_EXPLICIT_SCOPE",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNP0D1BudgetPrefixAndForwardObstructions",
+          "symbol": "QICNLean.P0D.BudgetPrefixAndForwardObstructions.thm_complexity_lower_bound_ccr"
+        },
+        {
+          "module": "QICNLean.QICNP0D1BudgetPrefixAndForwardObstructions",
+          "symbol": "QICNLean.P0D.BudgetPrefixAndForwardObstructions.binary_horizon_exact_recovery_iff"
+        }
+      ],
+      "fidelity_notes": "Sobre prefijos binarios de horizonte t, la recuperación exacta equivale a B ≥ t. Se incluyen la cota inferior uniforme y un codificador que la alcanza.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -8229,9 +8077,7 @@
       ],
       "topic": "projective-topology",
       "priority": 0,
-      "remaining_obligations": [
-        "Encode the entire inverse system and product-subspace topology; prove compatibility, all-stage quantifiers and the claimed continuity/separation. A finite prefix, chosen lift or algebraic square is not the general topological statement."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -8248,10 +8094,19 @@
       "source_statement_tex": "\\begin{corollary}[Impossibility of Perfect Simulation]\nA fixed finite binary budget cannot recover every prefix on the binary-prefix target.\n\\end{corollary}",
       "source_statement_sha256": "169309859de14aa866909f2ab52ac0ee13b22b985992cfe998db8ae9079e06f2",
       "source_epistemic_status": "conditional",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Encode the entire inverse system and product-subspace topology; prove compatibility, all-stage quantifiers and the claimed continuity/separation. A finite prefix, chosen lift or algebraic square is not the general topological statement.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "analytic_or_logical_theorem",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNP0D1BudgetPrefixAndForwardObstructions",
+          "symbol": "QICNLean.P0D.BudgetPrefixAndForwardObstructions.cor_impossibility_of_perfect_simulation"
+        },
+        {
+          "module": "QICNLean.QICNP0D1BudgetPrefixAndForwardObstructions",
+          "symbol": "QICNLean.P0D.BudgetPrefixAndForwardObstructions.binary_horizon_exact_recovery_iff"
+        }
+      ],
+      "fidelity_notes": "El horizonte B + 1 refuta cualquier presupuesto binario fijo. La inyectividad de la codificación real ternaria delimita la hipótesis de precisión.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -8261,9 +8116,7 @@
       ],
       "topic": "projective-topology",
       "priority": 0,
-      "remaining_obligations": [
-        "Encode the entire inverse system and product-subspace topology; prove compatibility, all-stage quantifiers and the claimed continuity/separation. A finite prefix, chosen lift or algebraic square is not the general topological statement."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -10035,43 +9888,31 @@
       "source_statement_tex": "\\begin{theorem}[Countable Metric--Polish Consistency]\\label{thm:compact-polish-consistency}\nLet $(S_n,d_n)_{n\\geq0}$ be nonempty complete separable metric spaces with\ncontinuous bonding maps. Put $b_n=\\min\\{1,d_n\\}$ and choose $w_n>0$ with\n$\\sum_nw_n<\\infty$. On the full coordinate product define\n\\[\n \\bar d_w(x,y)=\\sup_n w_n b_n(x_n,y_n).\n\\]\nThis is a finite complete separable metric inducing exactly the product\ntopology. The inverse limit is closed, hence is Polish whenever nonempty.\nIf the stages are compact metric, the inverse limit is compact metric and\nnonempty, even without surjectivity of the bonding maps. Surjectivity also\nmakes every canonical projection onto its stage surjective.\n\nFor the normalized metrics already declared above, $b_n=d_n$ and\n$\\bar d_w=\\dw$. For unnormalized compact coordinate metrics, the raw formula\n$\\sup_n w_nd_n(x_n,y_n)$ has the same topology and compactness conclusions\nunder the explicit tail condition $w_n\\operatorname{diam}(S_n)\\to0$.\nSummability of weights alone is not that condition.\n\\end{theorem}",
       "source_statement_sha256": "ccbe6082d60d3a1e23246c73ac232f8901c2e4662500487ba39768921f6ce5f5",
       "source_epistemic_status": "conditional",
-      "classification": "FINITE_OR_PARTIAL_KERNEL",
-      "kernel_kind": "INFINITE_TOPOLOGICAL_COMPONENT",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_ANALYTIC_EXPLICIT_SCOPE",
       "lean_witnesses": [
         {
-          "module": "QICNLean.QICNInverseLimitTopology",
-          "symbol": "QICNLean.InverseLimitTopology.coherent_set_closed"
+          "module": "QICNLean.QICNP0C1RigidityStabilityAndPolish",
+          "symbol": "QICNLean.P0C.RigidityStabilityAndPolish.thm_compact_polish_consistency"
         },
         {
-          "module": "QICNLean.QICNInverseLimitTopology",
-          "symbol": "QICNLean.InverseLimitTopology.coherent_set_compact"
+          "module": "QICNLean.QICNP0C1RigidityStabilityAndPolish",
+          "symbol": "QICNLean.P0C.RigidityStabilityAndPolish.capped_product_metric_polish"
         },
         {
-          "module": "QICNLean.QICNInverseLimitTopology",
-          "symbol": "QICNLean.InverseLimitTopology.inverse_limit_nonempty"
+          "module": "QICNLean.QICNP0C1RigidityStabilityAndPolish",
+          "symbol": "QICNLean.P0C.RigidityStabilityAndPolish.cappedStage_completeSpace"
         },
         {
-          "module": "QICNLean.QICNCompactInverseLimit",
-          "symbol": "QICNLean.CompactInverseLimit.inverse_limit_nonempty_without_surjectivity"
+          "module": "QICNLean.QICNP0C1RigidityStabilityAndPolish",
+          "symbol": "QICNLean.P0C.RigidityStabilityAndPolish.capped_tail_tendsto_zero"
         },
         {
-          "module": "QICNLean.QICNCompactInverseLimit",
-          "symbol": "QICNLean.CompactInverseLimit.canonical_projection_surjective"
-        },
-        {
-          "module": "QICNLean.QICNWeightedSupMetric",
-          "symbol": "QICNLean.WeightedSupMetric.sector_dist_eq_sup"
-        },
-        {
-          "module": "QICNLean.QICNWeightedSupCompleteness",
-          "symbol": "QICNLean.WeightedSupCompleteness.carrier_complete"
-        },
-        {
-          "module": "QICNLean.QICNWeightedSupCompleteness",
-          "symbol": "QICNLean.WeightedSupCompleteness.sup_tendsto_of_coordinates_and_tail"
+          "module": "QICNLean.QICNP0C1RigidityStabilityAndPolish",
+          "symbol": "QICNLean.P0C.RigidityStabilityAndPolish.polish_noncompact_empty_limit_control"
         }
       ],
-      "fidelity_notes": "Product-subspace closedness/compactness, compact FIP nonemptiness WITHOUT surjectivity, surjective canonical projections under surjective bonds, weighted SUP carrier completeness, and vanishing-tail SUP convergence are now proved. Remaining: separability/Polishness of the capped weighted SUP metric and exact homeomorphism with the product topology.",
+      "fidelity_notes": "Los factores con distancia truncada dan un producto completo y separable de topología producto. Se distinguen la existencia compacta y el caso no compacto con límite vacío.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -10082,9 +9923,7 @@
       ],
       "topic": "etapa1-foundations",
       "priority": 0,
-      "remaining_obligations": [
-        "Prove separability/PolishSpace of the normalized weighted SUP metric d_bar_w = sup_n w_n min(1, d_n) with summable w_n and exact homeomorphism with the product topology."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": [
         "Physical measurement identification, admissibility/calibration and independent review remain separate."
       ]
@@ -19235,5 +19074,5 @@
   "baseline_target_count": 419,
   "target_count": 462,
   "source_base_revision": "5aa5da2b64fc30265f88b8aeaa4c5b443c221df9",
-  "note": "P0-A y P0-B. QICNLean contiene 81 archivos y 1079 teoremas y lemas públicos. Entre 462 objetivos hay 76 EXACT_MATCH, 52 FINITE_OR_PARTIAL_KERNEL, 318 PENDING_MATHLIB y 16 EMPIRICAL_OR_PROTOCOL_BOUNDED. La auditoría de Lean verifica pruebas bajo los supuestos formales. La correspondencia con los textos requiere revisión matemática independiente. external_support_certified=false, external_holdout_used=false, human_review_signed=false."
+  "note": "P0-C y P0-D. Los 103 objetivos P0 tienen testigos formales. Entre 462 objetivos hay 109 EXACT_MATCH, 40 FINITE_OR_PARTIAL_KERNEL, 297 PENDING_MATHLIB y 16 EMPIRICAL_OR_PROTOCOL_BOUNDED. La correspondencia con los textos requiere revisión matemática independiente. external_support_certified=false, external_holdout_used=false, human_review_signed=false."
 }

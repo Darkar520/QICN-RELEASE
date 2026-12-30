@@ -323,4 +323,12 @@ Cierre exacto de los dos P0 restantes y predicados operacionales de Paper V dent
 - [QICNP0B2CircleTowersTernaryAndHilbertDissipation](QICNLean/QICNP0B2CircleTowersTernaryAndHilbertDissipation.lean) estudia la lectura ternaria, las torres circulares y la disipación proyectiva. Acota el desplazamiento en el espacio de Hilbert para entradas generales.
 - [QICNP0B3WedgeMetricSectorAndResistanceFamily](QICNLean/QICNP0B3WedgeMetricSectorAndResistanceFamily.lean) separa la cuña de los productos bilipschitz y formaliza los testigos de resistencia y su transporte entre sectores.
 
-La matriz contiene 76 coincidencias exactas, 52 resultados parciales, 318 pendientes y 16 objetivos empíricos o de protocolo. Los testigos son pruebas internas sobre los modelos indicados. Se mantienen `external_support_certified=false`, `external_holdout_used=false` y `human_review_signed=false`.
+### P0-C y P0-D · BaseCore y artículos I y III
+
+- [QICNP0C1RigidityStabilityAndPolish](QICNLean/QICNP0C1RigidityStabilityAndPolish.lean) prueba la estabilidad y la rigidez condicionales de historias ponderadas, el transporte coherente y la consistencia en espacios polacos.
+- [QICNP0C2AtomicityCantorWedgeAndInfo](QICNLean/QICNP0C2AtomicityCantorWedgeAndInfo.lean) estudia la obstrucción de Cantor, las cotas de separación de la cuña, los casos degenerados y el aislamiento de información.
+- [QICNP0D1BudgetPrefixAndForwardObstructions](QICNLean/QICNP0D1BudgetPrefixAndForwardObstructions.lean) acota el error de codificación de prefijos con memoria finita y demuestra las obstrucciones a la recuperación y a la generación progresiva.
+- [QICNP0D2RegimeNullAndWitnessClosure](QICNLean/QICNP0D2RegimeNullAndWitnessClosure.lean) separa los regímenes de lectura y transporte y estudia los límites de simulación y el cierre por testigos.
+- [QICNP0D3StoneDiracClosureAndGrammar](QICNLean/QICNP0D3StoneDiracClosureAndGrammar.lean) formaliza la clasificación de Stone, la inclusión de Dirac y el transporte de observaciones, predicciones y gramáticas.
+
+La matriz registra 103/103 objetivos P0 como coincidencias exactas. Sobre los 462 objetivos hay 109 coincidencias exactas, 40 resultados parciales, 297 pendientes y 16 objetivos empíricos o de protocolo. El kernel verifica los enunciados formales. Su correspondencia con los textos requiere revisión matemática. Se mantienen `external_support_certified=false`, `external_holdout_used=false` y `human_review_signed=false`.

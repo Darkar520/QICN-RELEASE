@@ -24,7 +24,7 @@ const code = file => read(file).replace(/\/-[\s\S]*?-\/|--[^\n]*/gu, "");
 const proofs = new Set(Array.from(code("lean/QICNLean/QICNM5ExactMatchBridge.lean")
   .matchAll(/^theorem (\w+)/gmu), m => ns + m[1]));
 const counts = {
-  EXACT_MATCH: 165, FINITE_OR_PARTIAL_KERNEL: 36, PENDING_MATHLIB: 245, EMPIRICAL_OR_PROTOCOL_BOUNDED: 16
+  EXACT_MATCH: 171, FINITE_OR_PARTIAL_KERNEL: 34, PENDING_MATHLIB: 241, EMPIRICAL_OR_PROTOCOL_BOUNDED: 16
 };
 
 function coverage(matrix) {
@@ -76,11 +76,11 @@ function auditControls() {
   }
   expected.sort();
   const later = ["MultivariableStopPassivity", "ProbingObstructions", "PassiveOpacityAndHomotopy",
-    "WipingOutAndSynchronization", "GlobalIdentifiabilityAndZonotopes"];
+    "WipingOutAndSynchronization", "GlobalIdentifiabilityAndZonotopes", "InfimumCoverage", "QICNBridgeCoverage"];
   const historical = expected.filter(name =>
     !later.some(moduleName => name.startsWith("QICNLeanV2." + moduleName + ".")));
   assert.equal(historical.length, 178);
-  assert.equal(expected.length, 373);
+  assert.equal(expected.length, 432);
   assert.equal(new Set(expected).size, expected.length);
   const added = expected.filter(name => name.startsWith("QICNLeanV2.PureIntegratorStopPassivity."));
   assert.equal(added.length, 47);
@@ -102,17 +102,19 @@ function conservationControls(root) {
     fs.mkdirSync(path.dirname(dest), { recursive: true });
     fs.copyFileSync(path.join(REPO, file), dest);
   }
-  assert.equal(pins.schema, "qicn.phase1b.conservation-pins.v6");
+  assert.equal(pins.schema, "qicn.phase1b.conservation-pins.v7");
+  assert.equal(pins.p1_paper1_basecore_revision, "2552a8cab82ed63f2c6330b440082add591f85bd");
   assert.equal(pins.p0cd_revision, "2769f0f07b7279425512421032f417e0b26dcbf2");
   assert.equal(pins.p0ab_revision, "0a13d17daca27bcc69b551c94de80d35526bf5d5");
   assert.equal(pins.phaseM_revision, "2f56ac7adcfb9f2a51c43e1393ea3510e71d1ef6");
-  const upgrades = Object.keys(pins.authorized_p1_paper1_basecore_upgrades);
+  const upgrades = Object.keys(pins.authorized_lote_ab_upgrades);
+  assert.deepEqual(upgrades.slice().sort(), Object.keys(pins.authorized_p1_paper1_basecore_upgrades).sort());
   assert.deepEqual(upgrades.slice().sort(), Object.keys(pins.authorized_p0cd_upgrades).sort());
   assert.deepEqual(upgrades.slice().sort(), Object.keys(pins.authorized_p0ab_upgrades).sort());
   assert.deepEqual(upgrades.slice().sort(), Object.keys(pins.authorized_phaseM_lote1_upgrades).sort());
   for (const file of upgrades) {
     const chain = [pins.authorized_phaseM_lote1_upgrades, pins.authorized_p0ab_upgrades,
-      pins.authorized_p0cd_upgrades, pins.authorized_p1_paper1_basecore_upgrades];
+      pins.authorized_p0cd_upgrades, pins.authorized_p1_paper1_basecore_upgrades, pins.authorized_lote_ab_upgrades];
     for (let i = 1; i < chain.length; i++) {
       assert.equal(chain[i][file].previous_git_sha256, chain[i - 1][file].approved_git_sha256);
       assert.equal(chain[i][file].previous_disk_sha256, chain[i - 1][file].approved_disk_sha256);
@@ -123,7 +125,7 @@ function conservationControls(root) {
   assert.ok(files.includes(frozen));
   for (const stage of [pins.authorized_phase1_upgrades, pins.authorized_phase2_upgrades,
     pins.authorized_phaseM_lote1_upgrades, pins.authorized_p0ab_upgrades,
-      pins.authorized_p0cd_upgrades, pins.authorized_p1_paper1_basecore_upgrades]) assert.ok(!Object.hasOwn(stage, frozen));
+      pins.authorized_p0cd_upgrades, pins.authorized_p1_paper1_basecore_upgrades, pins.authorized_lote_ab_upgrades]) assert.ok(!Object.hasOwn(stage, frozen));
   let rejected = 0;
   for (const eol of ["\n", "\r\n"]) {
     for (const file of upgrades) {
@@ -146,6 +148,11 @@ function conservationControls(root) {
     assert.equal(clean.authorized_p1_paper1_basecore_upgrades.length, 3);
     for (const { path: file, status, ...pin } of clean.authorized_p1_paper1_basecore_upgrades) {
       assert.deepEqual(pin, pins.authorized_p1_paper1_basecore_upgrades[file]);
+      assert.equal(status, eol === "\n" ? "EXACT_DISK_MATCH" : "LF_NORMALIZED_MATCH");
+    }
+    assert.equal(clean.authorized_lote_ab_upgrades.length, 3);
+    for (const { path: file, status, ...pin } of clean.authorized_lote_ab_upgrades) {
+      assert.deepEqual(pin, pins.authorized_lote_ab_upgrades[file]);
       assert.equal(status, eol === "\n" ? "EXACT_DISK_MATCH" : "LF_NORMALIZED_MATCH");
     }
     assert.equal(clean.authorized_phaseM_lote1_upgrades.length, 3);

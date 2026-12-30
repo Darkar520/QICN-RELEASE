@@ -132,9 +132,9 @@ function checkAudit(text) {
   const lines = code(text).split("\n").map(s => s.trim()).filter(s => s.startsWith("#print"));
   assert.deepEqual(lines.sort(), expected.map(name => "#print axioms " + name));
 }
-assert.equal(sources.length, 104);
-assert.equal(expected.length, 373);
-assert.equal(new Set(expected).size, 373);
+assert.equal(sources.length, 107);
+assert.equal(expected.length, 432);
+assert.equal(new Set(expected).size, 432);
 
 const reject = fn => assert.throws(fn, assert.AssertionError);
 for (const [name, keys, count, theorems, fragment] of [

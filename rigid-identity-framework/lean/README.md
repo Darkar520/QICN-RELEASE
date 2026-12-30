@@ -343,4 +343,12 @@ Cierre exacto de los dos P0 restantes y predicados operacionales de Paper V dent
 - [QICNP1BaseCoreReadoutsAndStability](QICNLean/QICNP1BaseCoreReadoutsAndStability.lean) estudia los módulos de continuidad, la estabilidad de la pérdida, las ramas de rigidez y las hipótesis necesarias.
 - [QICNP1BaseCoreOperationalCertificates](QICNLean/QICNP1BaseCoreOperationalCertificates.lean) prueba las reglas de soporte común, legibilidad, ruptura, compresión y estabilidad de los márgenes.
 
-La matriz registra 103/103 objetivos P0 como coincidencias exactas. Sobre los 462 objetivos hay 165 coincidencias exactas, 36 resultados parciales, 245 pendientes y 16 objetivos empíricos o de protocolo. P1. Paper 1 alcanza 49/49 con precisiones de alcance sobre la cuña y R0. BaseCore alcanza 104/104 formalizables y conserva tres objetivos de carácter empírico o de protocolo. El kernel verifica los enunciados formales. Su correspondencia con los textos requiere revisión matemática. Se mantienen `external_support_certified=false`, `external_holdout_used=false` y `human_review_signed=false`.
+La matriz registra 103/103 objetivos P0 como coincidencias exactas. Sobre los 462 objetivos hay 171 coincidencias exactas, 34 resultados parciales, 241 pendientes y 16 objetivos empíricos o de protocolo. P1. Paper 1 alcanza 49/49 con precisiones de alcance sobre la cuña y R0. BaseCore alcanza 104/104 formalizables y conserva tres objetivos de carácter empírico o de protocolo. El kernel verifica los enunciados formales. Su correspondencia con los textos requiere revisión matemática. Se mantienen `external_support_certified=false`, `external_holdout_used=false` y `human_review_signed=false`.
+
+### Cobertura del ínfimo y emergencia de Σ1
+
+- [InfimumCoverage](QICNLeanV2/InfimumCoverage.lean) transporta cotas simultáneas del panel al soporte mediante un módulo y un radio de cobertura. El mínimo de legibilidad tiene sensibilidad uno en la carta congelada.
+- [QICNBridgeCoverage](QICNLeanV2/QICNBridgeCoverage.lean) estudia las fibras engrosadas, la estabilidad de decisiones y la masa de sectores con deformación positiva.
+- [QICNSigma1Emergence](QICNLean/QICNSigma1Emergence.lean) separa los grados de automodelo y prueba la convergencia de la calibración bajo ganancia pequeña y β < 1. La equivariancia condicionada por el control no garantiza conmutación autónoma.
+
+La auditoría abarca 93 archivos de QICNLean y 14 de QICNLeanV2. Los controles sintéticos se reproducen con `npm run test:lote-ab:validation-sigma1` desde el directorio del marco. La correspondencia con el manuscrito sigue sujeta a revisión matemática independiente.

@@ -132,8 +132,10 @@ function audits() {
   const matrix = json(`${coverage}/COVERAGE_MATRIX_419.json`);
   if (matrix.registry_sha256 !== digest || !read(`${coverage}/COVERAGE_MATRIX_419.md`).includes(digest)) errors.push("coverage FCR digest mismatch");
   const modules = ["QICNLean.lean", ...list(`${inner}/lean/QICNLean`, file => /\.lean$/.test(file)).map(file => file.slice(`${inner}/lean/`.length))];
-  if (modules.length !== 92) errors.push(`expected 92 Lean sources, found ${modules.length}`);
+  if (modules.length !== 93) errors.push(`expected 93 Lean sources, found ${modules.length}`);
   for (const file of undocumented(read(`${inner}/lean/README.md`), modules)) errors.push(`undocumented Lean source ${file}`);
+  const v2 = ["QICNLeanV2.lean", ...list(`${inner}/lean/QICNLeanV2`, file => /\.lean$/.test(file))];
+  if (v2.length !== 14) errors.push(`expected 14 Lean V2 sources, found ${v2.length}`);
   return { pass: errors.length === 0, errors, totals: { portable_files: portable.length, link_documents: docs.length, fcr: total, theorems, proved, lean: modules.length } };
 }
 

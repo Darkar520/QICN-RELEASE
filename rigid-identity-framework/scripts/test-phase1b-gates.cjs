@@ -118,7 +118,8 @@ function conservation(dir) {
   assert.equal(local.ancestry, "VERIFIED_ANCESTORS");
   assert.deepEqual([local.tracked_immutable, local.authorized_upgrades], [421, 12]);
   const pins = require("./lib/phase1b-conservation-pins.json");
-  assert.equal(pins.schema, "qicn.phase1b.conservation-pins.v6");
+  assert.equal(pins.schema, "qicn.phase1b.conservation-pins.v7");
+  assert.equal(pins.p1_paper1_basecore_revision, "2552a8cab82ed63f2c6330b440082add591f85bd");
   assert.equal(pins.p0cd_revision, "2769f0f07b7279425512421032f417e0b26dcbf2");
   assert.equal(pins.p0ab_revision, "0a13d17daca27bcc69b551c94de80d35526bf5d5");
   assert.equal(pins.phaseM_revision, "2f56ac7adcfb9f2a51c43e1393ea3510e71d1ef6");
@@ -149,6 +150,15 @@ function conservation(dir) {
   for (const { path: file, status, ...pin } of local.authorized_p1_paper1_basecore_upgrades) {
     assert.deepEqual(pin, pins.authorized_p1_paper1_basecore_upgrades[file]);
     const previous = pins.authorized_p0cd_upgrades[file];
+    assert.equal(pin.previous_disk_sha256, previous.approved_disk_sha256);
+    assert.equal(pin.previous_git_sha256, previous.approved_git_sha256);
+    assert.equal(pin.approved_disk_sha256, pin.approved_git_sha256);
+    assert.ok(["EXACT_DISK_MATCH", "LF_NORMALIZED_MATCH"].includes(status));
+  }
+  assert.equal(local.authorized_lote_ab_upgrades.length, 3);
+  for (const { path: file, status, ...pin } of local.authorized_lote_ab_upgrades) {
+    assert.deepEqual(pin, pins.authorized_lote_ab_upgrades[file]);
+    const previous = pins.authorized_p1_paper1_basecore_upgrades[file];
     assert.equal(pin.previous_disk_sha256, previous.approved_disk_sha256);
     assert.equal(pin.previous_git_sha256, previous.approved_git_sha256);
     assert.equal(pin.approved_disk_sha256, pin.approved_git_sha256);
@@ -206,6 +216,11 @@ function conservation(dir) {
   for (const { path: file, status, ...pin } of detached.authorized_p1_paper1_basecore_upgrades) {
     assert.equal(status, "EXACT_DISK_MATCH");
     assert.deepEqual(pin, pins.authorized_p1_paper1_basecore_upgrades[file]);
+  }
+  assert.equal(detached.authorized_lote_ab_upgrades.length, 3);
+  for (const { path: file, status, ...pin } of detached.authorized_lote_ab_upgrades) {
+    assert.equal(status, "EXACT_DISK_MATCH");
+    assert.deepEqual(pin, pins.authorized_lote_ab_upgrades[file]);
   }
   assert.equal(detached.authorized_phaseM_lote1_upgrades.length, 3);
   assert.ok(detached.authorized_phaseM_lote1_upgrades.every(row => row.status === "EXACT_DISK_MATCH"));

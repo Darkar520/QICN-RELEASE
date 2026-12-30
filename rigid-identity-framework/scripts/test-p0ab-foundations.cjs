@@ -124,7 +124,7 @@ const targets = [
   ]],
 ];
 const counts = {
-  EXACT_MATCH: 109, FINITE_OR_PARTIAL_KERNEL: 40, PENDING_MATHLIB: 297, EMPIRICAL_OR_PROTOCOL_BOUNDED: 16
+  EXACT_MATCH: 165, FINITE_OR_PARTIAL_KERNEL: 36, PENDING_MATHLIB: 245, EMPIRICAL_OR_PROTOCOL_BOUNDED: 16
 };
 const stopSHA = "8c2194a3a7440a68c8733b5fe318499eda52cf8fdd1586a4f2ff1b74757d53f2";
 const importsSHA = "275abda62fb9403544bacfdd4d99011bcf3b6b722c45cd73082b6016a0cf47a2";
@@ -178,7 +178,7 @@ function checkModule(text, ns) {
 
 function checkImports(root) {
   const direct = new Set();
-  for (const [lib, count] of [["QICNLean", 86], ["QICNLeanV2", 12]]) {
+  for (const [lib, count] of [["QICNLean", 92], ["QICNLeanV2", 12]]) {
     const dir = path.join(root, "lean", lib);
     const files = fs.readdirSync(dir, { recursive: true }).filter(f => f.endsWith(".lean"));
     const sources = [read(dir + ".lean"), ...files.map(f => read(path.join(dir, f)))];
@@ -220,7 +220,7 @@ function coverage(root, suite) {
   const p0 = data.rows.filter(row => row.priority === 0);
   assert.equal(p0.length, 103);
   assert.ok(p0.every(row => row.classification === "EXACT_MATCH"));
-  assert.equal(modules.length, 5);
+  assert.equal(modules.length, suite.moduleCount);
   assert.deepEqual(data.counts, counts);
   for (const [key, value] of Object.entries(counts)) {
     assert.equal(data.rows.filter(row => row.classification === key).length, value);
@@ -240,7 +240,8 @@ function coverage(root, suite) {
     assert.equal(row?.classification, "EXACT_MATCH", id);
     assert.deepEqual(row.remaining_obligations, []);
     assert.ok(["analytic_or_logical_theorem", "GENERAL_ANALYTIC_EXPLICIT_SCOPE"].includes(row.kernel_kind));
-    assert.equal(row.priority, id === "basecore:theorem:thm-basecore-irreducible-observation" ? 1 : 0);
+    const priority = id === "basecore:theorem:thm-basecore-irreducible-observation" ? 1 : suite.priority;
+    assert.equal(row.priority, priority);
     const expected = names.map(name => {
       assert.ok(proofs[index].has(name), name);
       return { module: "QICNLean." + file, symbol: ns + "." + name };
@@ -252,6 +253,7 @@ function coverage(root, suite) {
     assert.ok(row.fidelity_notes.trim() && lines[0].endsWith(
       " | EXACT_MATCH | P" + row.priority + " | " + symbols + " — " + row.fidelity_notes + " |"), id);
   }
+  if (suite.checkScope) suite.checkScope(data.rows, md);
   return proofs.reduce((total, group) => total + group.size, 0);
 }
 
@@ -263,11 +265,13 @@ function controls(temp, suite) {
     fs.mkdirSync(path.dirname(path.join(temp, file)), { recursive: true });
     fs.copyFileSync(path.join(REPO, file), path.join(temp, file));
   }
-  assert.equal(pins.schema, "qicn.phase1b.conservation-pins.v5");
+  assert.equal(pins.schema, "qicn.phase1b.conservation-pins.v6");
+  assert.equal(pins.p0cd_revision, "2769f0f07b7279425512421032f417e0b26dcbf2");
   const clean = evaluate(temp, true);
   assert.equal(clean.verdict, "POSTMERGE_CONSERVATION_PASS");
   assert.equal(clean.authorized_p0ab_upgrades.length, 3);
   assert.equal(clean.authorized_p0cd_upgrades.length, 3);
+  assert.equal(clean.authorized_p1_paper1_basecore_upgrades.length, 3);
   for (const { path: file, status, ...pin } of clean.authorized_p0ab_upgrades) {
     assert.deepEqual(pin, pins.authorized_p0ab_upgrades[file]);
     assert.equal(pin.approved_git_sha256, pins.authorized_p0cd_upgrades[file].previous_git_sha256);
@@ -287,6 +291,10 @@ function controls(temp, suite) {
   }
   for (const { path: file, status, ...pin } of clean.authorized_p0cd_upgrades) {
     assert.deepEqual(pin, pins.authorized_p0cd_upgrades[file]);
+    assert.equal(pin.approved_git_sha256, pins.authorized_p1_paper1_basecore_upgrades[file].previous_git_sha256);
+  }
+  for (const { path: file, status, ...pin } of clean.authorized_p1_paper1_basecore_upgrades) {
+    assert.deepEqual(pin, pins.authorized_p1_paper1_basecore_upgrades[file]);
     mutate(path.join(temp, file), b => { b[0] ^= 1; return b; }, () => {
       const result = evaluate(temp, true);
       assert.equal(result.verdict, "POSTMERGE_CONSERVATION_FAIL");
@@ -330,6 +338,13 @@ function controls(temp, suite) {
   mutate(file, b => b + "namespace Extra\nend Extra\n", rejectCoverage);
   mutate(file, b => b.toString().replace("human_review_signed=false", "human_review_signed=true"), rejectCoverage);
   mutate(file, b => "import Mathlib.Outside\n" + b, () => assert.throws(() => checkImports(root), assert.AssertionError));
+  if (suite.scopeControls) {
+    suite.scopeControls(change => mutate(path.join(root, matrix + ".json"), bytes => {
+      const data = JSON.parse(bytes);
+      change(data.rows);
+      return JSON.stringify(data);
+    }, rejectCoverage));
+  }
   return rejected;
 }
 
@@ -346,5 +361,5 @@ function runFoundationSuite(suite) {
 
 module.exports = { runFoundationSuite };
 if (require.main === module) {
-  runFoundationSuite({ modules, targets, targetCount: 29, expectedTheorems: 131, verdict: "P0_AB_FOUNDATIONS_PASS" });
+  runFoundationSuite({ modules, targets, priority: 0, moduleCount: 5, targetCount: 29, expectedTheorems: 131, verdict: "P0_AB_FOUNDATIONS_PASS" });
 }

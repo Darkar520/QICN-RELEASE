@@ -331,4 +331,9 @@ Cierre exacto de los dos P0 restantes y predicados operacionales de Paper V dent
 - [QICNP0D2RegimeNullAndWitnessClosure](QICNLean/QICNP0D2RegimeNullAndWitnessClosure.lean) separa los regímenes de lectura y transporte y estudia los límites de simulación y el cierre por testigos.
 - [QICNP0D3StoneDiracClosureAndGrammar](QICNLean/QICNP0D3StoneDiracClosureAndGrammar.lean) formaliza la clasificación de Stone, la inclusión de Dirac y el transporte de observaciones, predicciones y gramáticas.
 
-La matriz registra 103/103 objetivos P0 como coincidencias exactas. Sobre los 462 objetivos hay 109 coincidencias exactas, 40 resultados parciales, 297 pendientes y 16 objetivos empíricos o de protocolo. El kernel verifica los enunciados formales. Su correspondencia con los textos requiere revisión matemática. Se mantienen `external_support_certified=false`, `external_holdout_used=false` y `human_review_signed=false`.
+### P1 · Paper 1
+
+- [QICNP1Paper1WedgeAndEnergy](QICNLean/QICNP1Paper1WedgeAndEnergy.lean) demuestra las dos resistencias para las contracciones de coste mínimo y refuta la extensión al sector que admite el mapa constante a la punta izquierda. También prueba la obstrucción por punto de corte y la separación espectral.
+- [QICNP1Paper1SystemsAndInformation](QICNLean/QICNP1Paper1SystemsAndInformation.lean) demuestra el transporte de R0, las propiedades de la entropía condicional y las restricciones de rigidez, identidad y factorización.
+
+La matriz registra 103/103 objetivos P0 como coincidencias exactas. Sobre los 462 objetivos hay 122 coincidencias exactas, 37 resultados parciales, 287 pendientes y 16 objetivos empíricos o de protocolo. P1. Paper 1 alcanza 49/49 con precisiones de alcance sobre la cuña y R0. El kernel verifica los enunciados formales. Su correspondencia con los textos requiere revisión matemática. Se mantienen `external_support_certified=false`, `external_holdout_used=false` y `human_review_signed=false`.

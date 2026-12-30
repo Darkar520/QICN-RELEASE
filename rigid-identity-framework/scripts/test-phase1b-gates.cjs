@@ -116,9 +116,10 @@ function conservation(dir) {
   const local = JSON.parse(node(CONSERVATION_SCRIPT, [], 0));
   assert.equal(local.verdict, "POSTMERGE_CONSERVATION_PASS");
   assert.equal(local.ancestry, "VERIFIED_ANCESTORS");
-  assert.deepEqual([local.tracked_immutable, local.authorized_upgrades], [421, 12]);
+  assert.deepEqual([local.tracked_immutable, local.authorized_upgrades], [420, 13]);
   const pins = require("./lib/phase1b-conservation-pins.json");
-  assert.equal(pins.schema, "qicn.phase1b.conservation-pins.v7");
+  assert.equal(pins.schema, "qicn.phase1b.conservation-pins.v8");
+  assert.equal(pins.lote_ab_revision, "a281c480c184c0e03512e1eecd29ab8f9ddec3ac");
   assert.equal(pins.p1_paper1_basecore_revision, "2552a8cab82ed63f2c6330b440082add591f85bd");
   assert.equal(pins.p0cd_revision, "2769f0f07b7279425512421032f417e0b26dcbf2");
   assert.equal(pins.p0ab_revision, "0a13d17daca27bcc69b551c94de80d35526bf5d5");
@@ -127,6 +128,16 @@ function conservation(dir) {
   assert.equal(local.authorized_phase1_upgrades.length, 5);
   assert.equal(local.authorized_phase2_upgrades.length, 5);
   assert.equal(pins.phase2a_revision, "8a85b5fd57b265350ab72d9481b11214282b147c");
+  assert.equal(local.authorized_paper4_paper10_upgrades.length, 4);
+  const historical = readJson(path.join(REPO, INVENTORY)).files;
+  for (const { path: file, status, ...pin } of local.authorized_paper4_paper10_upgrades) {
+    assert.deepEqual(pin, pins.authorized_paper4_paper10_upgrades[file]);
+    const previous = pins.authorized_lote_ab_upgrades[file];
+    assert.equal(pin.previous_disk_sha256, previous?.approved_disk_sha256 ?? historical[file]);
+    assert.equal(pin.previous_git_sha256, previous?.approved_git_sha256 ?? pins.historical_lf_variants[file]);
+    assert.equal(pin.approved_disk_sha256, pin.approved_git_sha256);
+    assert.ok(["EXACT_DISK_MATCH", "LF_NORMALIZED_MATCH"].includes(status));
+  }
   assert.equal(local.authorized_phaseM_lote1_upgrades.length, 3);
   assert.equal(local.authorized_p0ab_upgrades.length, 3);
   for (const { path: file, status, ...pin } of local.authorized_p0ab_upgrades) {
@@ -177,13 +188,13 @@ function conservation(dir) {
     assert.ok(["EXACT_DISK_MATCH", "LF_NORMALIZED_MATCH"].includes(status));
   }
   assert.equal(local.exact_disk_matches + local.lf_normalized_matches, 433);
-  const inventory = readJson(path.join(REPO, INVENTORY)).files;
+  const inventory = historical;
   const generated = Object.keys(inventory).filter((file) => file.includes("/monolithic/build/sections/"));
   const verified = generated.filter((file) => fs.existsSync(path.join(REPO, file))).length;
   assert.equal(local.untracked_monolithic_verified, verified);
   assert.equal(local.untracked_monolithic_not_present, 12 - verified);
   record("live_conservation", 0, local.verdict, {
-    ancestry: local.ancestry, tracked_immutable: 421, authorized_upgrades: 12,
+    ancestry: local.ancestry, tracked_immutable: 420, authorized_upgrades: 13,
     exact_disk_matches: local.exact_disk_matches, lf_normalized_matches: local.lf_normalized_matches,
     untracked_monolithic_verified: verified, untracked_monolithic_not_present: 12 - verified
   });
@@ -201,7 +212,7 @@ function conservation(dir) {
   assert.equal(detached.verdict, "POSTMERGE_CONSERVATION_PASS");
   assert.equal(detached.ancestry, "DETACHED_ARCHIVE_HASHES_ONLY");
   assert.deepEqual([detached.tracked_immutable, detached.authorized_upgrades, detached.untracked_monolithic_verified,
-    detached.untracked_monolithic_not_present], [421, 12, 0, 12]);
+    detached.untracked_monolithic_not_present], [420, 13, 0, 12]);
   assert.equal(detached.authorized_p0ab_upgrades.length, 3);
   for (const { path: file, status, ...pin } of detached.authorized_p0ab_upgrades) {
     assert.equal(status, "EXACT_DISK_MATCH");
@@ -221,6 +232,11 @@ function conservation(dir) {
   for (const { path: file, status, ...pin } of detached.authorized_lote_ab_upgrades) {
     assert.equal(status, "EXACT_DISK_MATCH");
     assert.deepEqual(pin, pins.authorized_lote_ab_upgrades[file]);
+  }
+  assert.equal(detached.authorized_paper4_paper10_upgrades.length, 4);
+  for (const { path: file, status, ...pin } of detached.authorized_paper4_paper10_upgrades) {
+    assert.equal(status, "EXACT_DISK_MATCH");
+    assert.deepEqual(pin, pins.authorized_paper4_paper10_upgrades[file]);
   }
   assert.equal(detached.authorized_phaseM_lote1_upgrades.length, 3);
   assert.ok(detached.authorized_phaseM_lote1_upgrades.every(row => row.status === "EXACT_DISK_MATCH"));
@@ -251,6 +267,10 @@ function conservation(dir) {
     ["p1_umbrella_byte_change", "rigid-identity-framework/lean/QICNLean.lean", 2],
     ["p1_readme_byte_change", "rigid-identity-framework/lean/README.md", 2],
     ["p1_hygiene_byte_change", "rigid-identity-framework/scripts/verify-repo-hygiene.js", 2],
+    ["paper4_paper10_umbrella_byte_change", "rigid-identity-framework/lean/QICNLean.lean", 3],
+    ["paper4_paper10_readme_byte_change", "rigid-identity-framework/lean/README.md", 3],
+    ["paper4_paper10_hygiene_byte_change", "rigid-identity-framework/scripts/verify-repo-hygiene.js", 3],
+    ["paper4_paper10_rounding_byte_change", "rigid-identity-framework/scripts/lib/independent-block-inference.js"],
     ["chained_upgrade_byte_change", "rigid-identity-framework/scripts/verify-repo-hygiene.js"]
   ]) {
     const target = path.join(checkout, file);

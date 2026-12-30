@@ -26,7 +26,76 @@ function logBinomialLowerTail(k, n, p) {
   return Math.min(0, maxLog + Math.log(scaledSum));
 }
 
+// Nonnegative binary64 values have the same order as their unsigned bits.
+function bitsOf(x) {
+  return new BigUint64Array(new Float64Array([x]).buffer)[0];
+}
+
+function floatOf(bits) {
+  return new Float64Array(new BigUint64Array([bits]).buffer)[0];
+}
+
+// Exact numerator and denominator for binary64 in [0,1], including subnormals.
+function dyadic(x) {
+  const bits = bitsOf(x);
+  const exponent = bits >> 52n;
+  const fraction = bits & ((1n << 52n) - 1n);
+  return exponent === 0n ? [fraction, 1n << 1074n] :
+    [(1n << 52n) + fraction, 1n << (1075n - exponent)];
+}
+
+const EXACT_TRIALS = 2048;
+
+// For lower endpoints reflect using integers: rounding 1-x again is unsafe.
+// k < n. Compare P(Bin(n,p) <= k) to alpha/2, without rounding alpha/2.
+function certified(x, k, n, alpha, lower) {
+  const [m, d] = dyadic(x);
+  const p = lower ? d - m : m;
+  if (p === d) return true;
+  const [a, b] = dyadic(alpha);
+  const N = BigInt(n);
+  if (n > EXACT_TRIALS) {
+    // Hoeffding: exp(-2*(np-k)^2/n) <= exp(-s) <= 2^-s <= a/(2b).
+    // b is a power of two. This conservative fallback bounds work for huge n.
+    const s = BigInt(b.toString(2).length - a.toString(2).length + 1);
+    const gap = N * p - BigInt(k) * d;
+    return gap > 0n && 2n * gap * gap >= N * s * d * d;
+  }
+  // term_j = choose(n,j) p^j (d-p)^(n-j), with common denominator d^n.
+  const q = d - p;
+  let term = q ** N;
+  let total = term;
+  for (let j = 1n; j <= BigInt(k); j++) {
+    term = term * (N - j + 1n) * p / (j * q); // exact division
+    total += term;
+  }
+  return 2n * b * total <= a * d ** N;
+}
+
+// Search outward on the ULP lattice. Keep the certified side even when the
+// floating-point proposal is many steps away (e.g. subnormal alpha).
+function outward(x, k, n, alpha, lower) {
+  if (k === n) return lower ? 0 : 1;
+  const ok = bits => certified(floatOf(bits), k, n, alpha, lower);
+  let bad = bitsOf(x);
+  if (ok(bad)) return x;
+  const edge = bitsOf(lower ? 0 : 1);
+  let good = edge;
+  if (n <= EXACT_TRIALS) {
+    const next = bad + (lower ? -1n : 1n);
+    if (ok(next)) return floatOf(next);
+    bad = next;
+  }
+  while ((lower ? bad - good : good - bad) > 1n) {
+    const mid = (bad + good) >> 1n;
+    if (ok(mid)) good = mid;
+    else bad = mid;
+  }
+  return floatOf(good);
+}
+
 function upperBinomialLimit(k, n, logTail) {
+  if (n > EXACT_TRIALS) return k / n;
   if (k === n) return 1;
   let low = 0;
   let high = 1;
@@ -47,8 +116,9 @@ function clopperPearson(successes, trials, alpha) {
   }
   const logTail = Math.log(alpha) - Math.LN2;
   return {
-    lower: 1 - upperBinomialLimit(trials - successes, trials, logTail),
-    upper: upperBinomialLimit(successes, trials, logTail),
+    lower: outward(1 - upperBinomialLimit(trials - successes, trials, logTail),
+      trials - successes, trials, alpha, true),
+    upper: outward(upperBinomialLimit(successes, trials, logTail), successes, trials, alpha, false),
   };
 }
 

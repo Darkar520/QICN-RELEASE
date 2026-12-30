@@ -124,7 +124,7 @@ const targets = [
   ]],
 ];
 const counts = {
-  EXACT_MATCH: 171, FINITE_OR_PARTIAL_KERNEL: 34, PENDING_MATHLIB: 241, EMPIRICAL_OR_PROTOCOL_BOUNDED: 16
+  EXACT_MATCH: 183, FINITE_OR_PARTIAL_KERNEL: 32, PENDING_MATHLIB: 231, EMPIRICAL_OR_PROTOCOL_BOUNDED: 16
 };
 const stopSHA = "8c2194a3a7440a68c8733b5fe318499eda52cf8fdd1586a4f2ff1b74757d53f2";
 const importsSHA = "275abda62fb9403544bacfdd4d99011bcf3b6b722c45cd73082b6016a0cf47a2";
@@ -178,7 +178,7 @@ function checkModule(text, ns) {
 
 function checkImports(root) {
   const direct = new Set();
-  for (const [lib, count] of [["QICNLean", 93], ["QICNLeanV2", 14]]) {
+  for (const [lib, count] of [["QICNLean", 100], ["QICNLeanV2", 14]]) {
     const dir = path.join(root, "lean", lib);
     const files = fs.readdirSync(dir, { recursive: true }).filter(f => f.endsWith(".lean"));
     const sources = [read(dir + ".lean"), ...files.map(f => read(path.join(dir, f)))];
@@ -265,7 +265,8 @@ function controls(temp, suite) {
     fs.mkdirSync(path.dirname(path.join(temp, file)), { recursive: true });
     fs.copyFileSync(path.join(REPO, file), path.join(temp, file));
   }
-  assert.equal(pins.schema, "qicn.phase1b.conservation-pins.v7");
+  assert.equal(pins.schema, "qicn.phase1b.conservation-pins.v8");
+  assert.equal(pins.lote_ab_revision, "a281c480c184c0e03512e1eecd29ab8f9ddec3ac");
   assert.equal(pins.p1_paper1_basecore_revision, "2552a8cab82ed63f2c6330b440082add591f85bd");
   assert.equal(pins.p0cd_revision, "2769f0f07b7279425512421032f417e0b26dcbf2");
   const clean = evaluate(temp, true);
@@ -302,6 +303,13 @@ function controls(temp, suite) {
   for (const { path: file, ...entry } of clean.authorized_lote_ab_upgrades) {
     const { status, ...pin } = entry;
     assert.deepEqual(pin, pins.authorized_lote_ab_upgrades[file]);
+    assert.ok(["EXACT_DISK_MATCH", "LF_NORMALIZED_MATCH"].includes(status));
+    assert.equal(pin.approved_git_sha256, pins.authorized_paper4_paper10_upgrades[file].previous_git_sha256);
+  }
+  assert.deepEqual([clean.tracked_immutable, clean.authorized_upgrades], [420, 13]);
+  assert.equal(clean.authorized_paper4_paper10_upgrades.length, 4);
+  for (const { path: file, status, ...pin } of clean.authorized_paper4_paper10_upgrades) {
+    assert.deepEqual(pin, pins.authorized_paper4_paper10_upgrades[file]);
     assert.ok(["EXACT_DISK_MATCH", "LF_NORMALIZED_MATCH"].includes(status));
     mutate(path.join(temp, file), b => { b[0] ^= 1; return b; }, () => {
       const result = evaluate(temp, true);

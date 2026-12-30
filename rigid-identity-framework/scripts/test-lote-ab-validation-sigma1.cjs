@@ -46,7 +46,7 @@ function validate(i, raw) {
 
 function imports(extra = "") {
   const direct = new Set();
-  for (const [lib, count] of [["QICNLean", 93], ["QICNLeanV2", 14]]) {
+  for (const [lib, count] of [["QICNLean", 100], ["QICNLeanV2", 14]]) {
     const dir = "lean/" + lib;
     const files = fs.readdirSync(path.join(FRAMEWORK, dir), { recursive: true })
       .filter(f => f.endsWith(".lean")).map(f => dir + "/" + f);
@@ -67,8 +67,8 @@ function imports(extra = "") {
 
 function coverage(data, md) {
   assert.equal(data.rows.length, 462);
-  assert.deepEqual(data.counts, { EXACT_MATCH: 171, FINITE_OR_PARTIAL_KERNEL: 34,
-    PENDING_MATHLIB: 241, EMPIRICAL_OR_PROTOCOL_BOUNDED: 16 });
+  assert.deepEqual(data.counts, { EXACT_MATCH: 183, FINITE_OR_PARTIAL_KERNEL: 32,
+    PENDING_MATHLIB: 231, EMPIRICAL_OR_PROTOCOL_BOUNDED: 16 });
   for (const [state, n] of Object.entries(data.counts)) {
     assert.equal(data.rows.filter(row => row.classification === state).length, n);
   }

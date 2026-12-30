@@ -2,14 +2,14 @@
   "schema_version": 1,
   "scope": "462 active source targets after Frente A.",
   "registry_sha256": "32939c2202316b099f50ff6534d5ed9af203c63e2fbed6789dcb31338ce3d032",
-  "source_revision": "P1. Paper 1 alcanza 49/49 con precisiones de alcance sobre la cuña y R0. BaseCore alcanza 104/104 formalizables y conserva tres objetivos de carácter empírico o de protocolo.",
+  "source_revision": "Lote B. Seis resultados de Bridge sobre modelos autónomos y condicionados por el control.",
   "lean_package_path": "rigid-identity-framework/lean",
   "lean_version": "4.31.0",
   "classification_method": "Registry dependencies and typed topic obligations, plus explicit reviewed Lean links. Only adjudicated full source-equivalence annotations receive EXACT_MATCH. A link to a module proves component availability, not full manuscript coverage.",
   "counts": {
-    "EXACT_MATCH": 165,
-    "FINITE_OR_PARTIAL_KERNEL": 36,
-    "PENDING_MATHLIB": 245,
+    "EXACT_MATCH": 171,
+    "FINITE_OR_PARTIAL_KERNEL": 34,
+    "PENDING_MATHLIB": 241,
     "EMPIRICAL_OR_PROTOCOL_BOUNDED": 16
   },
   "rows": [
@@ -4705,15 +4705,19 @@
       "source_statement_tex": "\\begin{theorem}[Exact Commutation Requires a Common Fixed Point]\\label{thm:sigma-common-fixed-point}\nLet $\\Aset$ be a nonempty complete metric space. If a strict contraction $\\Sigma:\\Aset\\to\\Aset$ commutes with each admissible self-map $\\Phi_u$, then its unique fixed point is fixed by every $\\Phi_u$. On the common tower support of Paper V, the two neutral controls with phase commands $0$ and $1/4$ exclude such a $\\Sigma$.\n\\end{theorem}",
       "source_statement_sha256": "744c995367d4f912ea33be8168fc36a2b2bfa6cd903a1c775d0d0266698eb228",
       "source_epistemic_status": "proved",
-      "classification": "FINITE_OR_PARTIAL_KERNEL",
-      "kernel_kind": "analytic_or_algebraic_components",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "SOURCE_EQUIVALENT_GENERAL_KERNEL",
       "lean_witnesses": [
         {
-          "module": "QICNLean.QICNFiniteP4",
-          "symbol": "QICNLean.fixed_point_common_of_unique"
+          "module": "QICNLean.QICNSigma1Emergence",
+          "symbol": "QICNLean.Sigma1Emergence.sigma_comm_common_fixed_point"
+        },
+        {
+          "module": "QICNLean.QICNSigma1Emergence",
+          "symbol": "QICNLean.Sigma1Emergence.epoch_neutrals_disjoint"
         }
       ],
-      "fidelity_notes": "Type the complete ambient space, nonempty closed convex set and operator/forcing hypotheses. Prove the exact universal conclusion; distinguish anti-constant premises and compact parameter hypotheses from their derivation.",
+      "fidelity_notes": "Banach da existencia y unicidad en soporte completo no vacío. Las fases neutrales 0 y 1/4 separan las imágenes.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -4723,9 +4727,7 @@
       ],
       "topic": "hilbert-projection",
       "priority": 2,
-      "remaining_obligations": [
-        "Type the complete ambient space, nonempty closed convex set and operator/forcing hypotheses. Prove the exact universal conclusion; distinguish anti-constant premises and compact parameter hypotheses from their derivation."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": [
         "Independent identification of (e_i, phi_i), calibration K_i/omega_i/epsilon_i/Delta*, admissibility and independent review are not inferred from a proof."
       ]
@@ -4786,19 +4788,19 @@
       "source_statement_tex": "\\begin{theorem}[Fixed-Point Displacement under Approximate Commutation]\\label{thm:sigma-approximate-displacement}\nLet $\\Sigma$ be an $L$-Lipschitz self-map of a nonempty complete metric space, where $0\\le L<1$, and let $p$ be its fixed point. For each intervention self-map $\\Phi_u$ define\n\\[\n e_u(p)=d(\\Sigma\\Phi_u(p),\\Phi_u\\Sigma(p)),\\qquad\n \\varepsilon_u=\\sup_x d(\\Sigma\\Phi_u(x),\\Phi_u\\Sigma(x)).\n\\]\nThen $d(\\Phi_u(p),p)\\le e_u(p)/(1-L)\\le\\varepsilon_u/(1-L)$. In particular,\n\\[\n (1-L)d(\\Phi_u(p),\\Phi_v(p))\\le e_u(p)+e_v(p).\n\\]\nIf both uniform defects are bounded by $\\varepsilon$, the separation is at most $2\\varepsilon/(1-L)$. Both bounds are sharp, including simultaneously on rational affine models.\n\\end{theorem}",
       "source_statement_sha256": "923f95a9fa96d9de293f582b94719ef84d97db3dbf7d006e3b4216f80da83c43",
       "source_epistemic_status": "proved",
-      "classification": "FINITE_OR_PARTIAL_KERNEL",
-      "kernel_kind": "analytic_or_algebraic_components",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "SOURCE_EQUIVALENT_GENERAL_KERNEL",
       "lean_witnesses": [
         {
-          "module": "QICNLean.QICNMetricFronts",
-          "symbol": "QICNLean.approximate_commutation_displacement"
+          "module": "QICNLean.QICNSigma1Emergence",
+          "symbol": "QICNLean.Sigma1Emergence.sigma_approx_comm_displacement"
         },
         {
-          "module": "QICNLean.QICNMetricFronts",
-          "symbol": "QICNLean.approximate_commutation_pair"
+          "module": "QICNLean.QICNSigma1Emergence",
+          "symbol": "QICNLean.Sigma1Emergence.sigma_approx_comm_sharp"
         }
       ],
-      "fidelity_notes": "Type the complete ambient space, nonempty closed convex set and operator/forcing hypotheses. Prove the exact universal conclusion; distinguish anti-constant premises and compact parameter hypotheses from their derivation.",
+      "fidelity_notes": "Cotas individual, uniforme y por pares. Las intervenciones constantes en los extremos del intervalo simétrico saturan ambas cotas para todo L real admisible.",
       "target_dependency_ids": [
         "bridge:theorem:thm-sigma-common-fixed-point"
       ],
@@ -4810,9 +4812,7 @@
       ],
       "topic": "hilbert-projection",
       "priority": 2,
-      "remaining_obligations": [
-        "Type the complete ambient space, nonempty closed convex set and operator/forcing hypotheses. Prove the exact universal conclusion; distinguish anti-constant premises and compact parameter hypotheses from their derivation."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": [
         "Independent identification of (e_i, phi_i), calibration K_i/omega_i/epsilon_i/Delta*, admissibility and independent review are not inferred from a proof."
       ]
@@ -4831,10 +4831,43 @@
       "source_statement_tex": "\\begin{proposition}[Global Phase Obstruction and Fibre Accuracy on the Writable Tower]\\label{prop:sigma-tower-defect-floor}\nOn the safe writable tower of Paper V \\cite{paper5}, use the branch distance $\\max(\\rho,|c-c'|,|m-m'|/4)$ and distance one across profiles. For a global $L$-contraction the two native neutral phases $0,1/4$ force uniform defect at least $(1-L)/8$. The full neutral family of phases forces defect at least $(1-L)/2$. In fact with all phases the sharp uniform floor is $1/2$ for every $L<1$, even allowing the other writable commands, and uniform reconstruction error is at least $1/2$.\n\nIn contrast, the depth-$d$ truncation $T_d$ of Proposition~\\ref{prop:sigma-fibre-truncation}, extended to retain memory as well as phase, profile and the first $d\\ge1$ digits, is constant on each retained-data fibre. Its uniform error is at most $3^{-d}$ and its uniform commutation defect for each native command is exactly $2\\cdot3^{-(d+1)}$. For a candidate $\\Sigma$ with $\\sup_x d(\\Sigma x,T_dx)\\le\\zeta$, its defect against any native neutral control is at least $2\\cdot3^{-(d+1)}-3\\zeta/2$.\n\\end{proposition}",
       "source_statement_sha256": "96f8384a5479c75cba9f12c6eb75be1b2021c6171135bb3036cd47fe205a0c00",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Type the complete ambient space, nonempty closed convex set and operator/forcing hypotheses. Prove the exact universal conclusion; distinguish anti-constant premises and compact parameter hypotheses from their derivation.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "SOURCE_EQUIVALENT_GENERAL_KERNEL",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNSigma1Emergence",
+          "symbol": "QICNLean.Sigma1Emergence.native_pair_floor"
+        },
+        {
+          "module": "QICNLean.QICNSigma1Emergence",
+          "symbol": "QICNLean.Sigma1Emergence.phase_antipode"
+        },
+        {
+          "module": "QICNLean.QICNSigma1Emergence",
+          "symbol": "QICNLean.Sigma1Emergence.sigma_tower_defect_floor"
+        },
+        {
+          "module": "QICNLean.QICNSigma1Emergence",
+          "symbol": "QICNLean.Sigma1Emergence.constant_tower_sharp"
+        },
+        {
+          "module": "QICNLean.QICNSigma1Emergence",
+          "symbol": "QICNLean.Sigma1Emergence.native_coordinates"
+        },
+        {
+          "module": "QICNLean.QICNSigma1Emergence",
+          "symbol": "QICNLean.Sigma1Emergence.native_defect_attained"
+        },
+        {
+          "module": "QICNLean.QICNSigma1Emergence",
+          "symbol": "QICNLean.Sigma1Emergence.neutral_perturbation_floor"
+        },
+        {
+          "module": "QICNLean.QICNBridgeEquivariant",
+          "symbol": "QICNLean.BridgeEquivariant.ternaryCode_trunc_diff"
+        }
+      ],
+      "fidelity_notes": "IVT en el corte antipodal de la curva neutral, proyección de fase no expansiva y punto fijo de Banach. La cota superior admite escrituras. El defecto exacto de prefijo se refiere a mandos nativos sin escritura ni sonda.",
       "target_dependency_ids": [
         "bridge:proposition:prop-sigma-fibre-truncation",
         "bridge:theorem:thm-sigma-approximate-displacement",
@@ -4848,9 +4881,7 @@
       ],
       "topic": "hilbert-projection",
       "priority": 2,
-      "remaining_obligations": [
-        "Type the complete ambient space, nonempty closed convex set and operator/forcing hypotheses. Prove the exact universal conclusion; distinguish anti-constant premises and compact parameter hypotheses from their derivation."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": [
         "Independent identification of (e_i, phi_i), calibration K_i/omega_i/epsilon_i/Delta*, admissibility and independent review are not inferred from a proof."
       ]
@@ -4869,10 +4900,19 @@
       "source_statement_tex": "\\begin{proposition}[Conditional obstruction to self-reference within $\\Cop$]\\label{prop:sigma-not-entailed}\nIf a complete admissible support witnessing $\\Cop$ has no common fixed point of its admitted interventions, then it has no self-model of Definition~\\ref{def:sigma-op} on that support. Such a system refutes entailment on the declared support once all six upstream witnesses are supplied.\n\\end{proposition}",
       "source_statement_sha256": "c854a8fdbbf2693e7187c3d723d8881c5752cc74fd48fb4c66b83f18d1425d17",
       "source_epistemic_status": "conditional",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Type the complete ambient space, nonempty closed convex set and operator/forcing hypotheses. Prove the exact universal conclusion; distinguish anti-constant premises and compact parameter hypotheses from their derivation.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "SOURCE_EQUIVALENT_GENERAL_KERNEL",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNSigma1Emergence",
+          "symbol": "QICNLean.Sigma1Emergence.no_common_blocks_comm"
+        },
+        {
+          "module": "QICNLean.QICNSigma1Emergence",
+          "symbol": "QICNLean.Sigma1Emergence.asymEpoch_cop_blocks_sigma1_comm"
+        }
+      ],
+      "fidelity_notes": "La obstrucción condicional se aplica al soporte compacto de la época asimétrica con sus seis predicados.",
       "target_dependency_ids": [
         "bridge:theorem:thm-sigma-common-fixed-point"
       ],
@@ -4886,9 +4926,7 @@
       ],
       "topic": "hilbert-projection",
       "priority": 2,
-      "remaining_obligations": [
-        "Type the complete ambient space, nonempty closed convex set and operator/forcing hypotheses. Prove the exact universal conclusion; distinguish anti-constant premises and compact parameter hypotheses from their derivation."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": [
         "Independent identification of (e_i, phi_i), calibration K_i/omega_i/epsilon_i/Delta*, admissibility and independent review are not inferred from a proof."
       ]
@@ -5797,10 +5835,27 @@
       "source_statement_tex": "\\begin{theorem}[Self-Model Strength Chains]\\label{thm:sigma-chain}\nAt fixed reconstruction tolerance the autonomous grades obey\n\\[\n\\Sigma1_{\\mathrm{comm}}\n\\Rightarrow\n\\Sigma1_{\\mathrm{strong}}\n\\Rightarrow\n\\Sigma1_{\\mathrm{weak}}.\n\\]\nFor the control-conditioned contract, fix the branch interface and\nadmitted model resources, and bound $L\\leq L_0<1$ and\n$L_\\rho\\leq L_{\\rho,0}>0$. Then\n\\[\n \\Sigma1_{\\mathrm{eq}}(\\varepsilon_\\Sigma,0,L_0)\n \\ \\Rightarrow\\\n \\Sigma1_{\\mathrm{eq}}(\\varepsilon_\\Sigma,\\varepsilon_{\\rm eq},L_0)\n \\ \\Rightarrow\\ \\Sigma1_{\\mathrm{weak}}\n \\qquad(\\varepsilon_{\\rm eq}>0).\n\\]\nThe converses of the control-conditioned implications fail for some\nchoices of tolerances. The weak grade alone does not imply the\nautonomous strong grade, and the latter does not imply commutation.\n\\end{theorem}",
       "source_statement_sha256": "44c5003bc21de053712d04dc7fe71f0b948cfde231a31f995471fc9e9c555341",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "SOURCE_EQUIVALENT_GENERAL_KERNEL",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNSigma1Emergence",
+          "symbol": "QICNLean.Sigma1Emergence.sigma_chain"
+        },
+        {
+          "module": "QICNLean.QICNSigma1Emergence",
+          "symbol": "QICNLean.Sigma1Emergence.sigma_chain_strictness"
+        },
+        {
+          "module": "QICNLean.QICNSigma1Emergence",
+          "symbol": "QICNLean.Sigma1Emergence.single_branch_floor"
+        },
+        {
+          "module": "QICNLean.QICNSigma1Emergence",
+          "symbol": "QICNLean.Sigma1Emergence.sigma_strong_not_implies_comm_with_common_fixed_point"
+        }
+      ],
+      "fidelity_notes": "Proyecciones de contratos y separaciones a presupuesto fijo. halfModel alcanza el suelo 1/2, relaxEquivariance amplía el presupuesto y la reconstrucción medible da el grado débil.",
       "target_dependency_ids": [
         "bridge:theorem:thm-sigma-common-fixed-point"
       ],
@@ -5811,9 +5866,7 @@
       ],
       "topic": "logical-structural",
       "priority": 2,
-      "remaining_obligations": [
-        "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": [
         "Independent identification of (e_i, phi_i), calibration K_i/omega_i/epsilon_i/Delta*, admissibility and independent review are not inferred from a proof."
       ]
@@ -6299,10 +6352,31 @@
       "source_statement_tex": "\\begin{corollary}[Global Self-Reference and Indexed Valuation Are Not Forced]\\label{cor:infinite-cop-nonentailed}\nThe global Hilbert--prefix system of Paper V satisfies the complete six-predicate criterion in its declared model universe. Nevertheless it admits no global strict contraction $\\Sigma:A\\to A$ commuting exactly with every admitted intervention, and its matched exchange protocol gives zero valuation asymmetry as in Paper VIII. Thus neither that global self-reference requirement nor the seven-coordinate indexed class follows from $\\Cop$ alone.\n\\end{corollary}",
       "source_statement_sha256": "ecc21943f385f444fbdc13b0949a87eec70dd20a6212d9a983b2b37e66853dc1",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Type the complete ambient space, nonempty closed convex set and operator/forcing hypotheses. Prove the exact universal conclusion; distinguish anti-constant premises and compact parameter hypotheses from their derivation.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "SOURCE_EQUIVALENT_GENERAL_KERNEL",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNSigma1Emergence",
+          "symbol": "QICNLean.Sigma1Emergence.asymEpoch_cop_blocks_sigma1_comm"
+        },
+        {
+          "module": "QICNLean.QICNSigma1Emergence",
+          "symbol": "QICNLean.Sigma1Emergence.feedback_neutral_obstruction"
+        },
+        {
+          "module": "QICNLean.QICNSigma1Emergence",
+          "symbol": "QICNLean.Sigma1Emergence.no_common_blocks_comm"
+        },
+        {
+          "module": "QICNLean.QICNSigma1Emergence",
+          "symbol": "QICNLean.Sigma1Emergence.exchange_step"
+        },
+        {
+          "module": "QICNLean.QICNSigma1Emergence",
+          "symbol": "QICNLean.Sigma1Emergence.matched_exchange_zero"
+        }
+      ],
+      "fidelity_notes": "En la planta simétrica de Paper V se usa la pertenencia global anterior como premisa del corolario. La fase excluye un punto común y el intercambio preserva respuestas emparejadas en todo horizonte. El certificado explícito asimétrico se usa por separado para la obstrucción autónoma.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -6312,9 +6386,7 @@
       ],
       "topic": "hilbert-projection",
       "priority": 2,
-      "remaining_obligations": [
-        "Type the complete ambient space, nonempty closed convex set and operator/forcing hypotheses. Prove the exact universal conclusion; distinguish anti-constant premises and compact parameter hypotheses from their derivation."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": [
         "Independent identification of (e_i, phi_i), calibration K_i/omega_i/epsilon_i/Delta*, admissibility and independent review are not inferred from a proof."
       ]
@@ -19414,5 +19486,5 @@
   "baseline_target_count": 419,
   "target_count": 462,
   "source_base_revision": "5aa5da2b64fc30265f88b8aeaa4c5b443c221df9",
-  "note": "P1. Paper 1 alcanza 49/49 con precisiones de alcance sobre la cuña y R0. BaseCore alcanza 104/104 formalizables y conserva tres objetivos de carácter empírico o de protocolo. Se mantienen los 103 testigos P0. La correspondencia con los textos requiere revisión matemática independiente."
+  "note": "Lote B. Seis resultados de Bridge sobre modelos autónomos y condicionados por el control. Se conserva el registro de 462 objetivos. La revisión de correspondencia es interna."
 }

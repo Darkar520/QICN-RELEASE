@@ -2,6 +2,7 @@
 "use strict";
 
 const assert = require("node:assert/strict");
+const { execFileSync } = require("node:child_process");
 const fs = require("node:fs");
 const path = require("node:path");
 const { FRAMEWORK, REPO, BOUNDARY, sha256, readJson, withTemporaryDirectory } = require("./lib/phase1b-runtime.cjs");
@@ -123,7 +124,7 @@ const targets = [
   ]],
 ];
 const counts = {
-  EXACT_MATCH: 76, FINITE_OR_PARTIAL_KERNEL: 52, PENDING_MATHLIB: 318, EMPIRICAL_OR_PROTOCOL_BOUNDED: 16
+  EXACT_MATCH: 109, FINITE_OR_PARTIAL_KERNEL: 40, PENDING_MATHLIB: 297, EMPIRICAL_OR_PROTOCOL_BOUNDED: 16
 };
 const stopSHA = "8c2194a3a7440a68c8733b5fe318499eda52cf8fdd1586a4f2ff1b74757d53f2";
 const importsSHA = "275abda62fb9403544bacfdd4d99011bcf3b6b722c45cd73082b6016a0cf47a2";
@@ -177,7 +178,7 @@ function checkModule(text, ns) {
 
 function checkImports(root) {
   const direct = new Set();
-  for (const [lib, count] of [["QICNLean", 81], ["QICNLeanV2", 12]]) {
+  for (const [lib, count] of [["QICNLean", 86], ["QICNLeanV2", 12]]) {
     const dir = path.join(root, "lean", lib);
     const files = fs.readdirSync(dir, { recursive: true }).filter(f => f.endsWith(".lean"));
     const sources = [read(dir + ".lean"), ...files.map(f => read(path.join(dir, f)))];
@@ -193,13 +194,33 @@ function checkImports(root) {
   assert.equal(sha256(stop.replace(/\r\n/gu, "\n")), stopSHA);
 }
 
-function coverage(root) {
+// Normalize only a Windows checkout. A versioned CR must fail even there.
+function windowsText(text, blob) {
+  if (blob) assert.ok(!blob.includes(13), "Versioned Lean source contains CR");
+  return text.replace(/\r\n/gu, "\n");
+}
+
+function moduleText(root, name) {
+  const raw = read(source(root, name));
+  if (root !== FRAMEWORK || process.platform !== "win32") return raw;
+  const ref = "HEAD:rigid-identity-framework/lean/QICNLean/" + name + ".lean";
+  const blob = fs.existsSync(path.join(REPO, ".git"))
+    ? execFileSync("git", ["cat-file", "blob", ref], { cwd: REPO }) : null;
+  return windowsText(raw, blob);
+}
+
+function coverage(root, suite) {
+  const { modules, targets, targetCount } = suite;
   const data = readJson(path.join(root, matrix + ".json"));
   const md = read(path.join(root, matrix + ".md")).split(/\r?\n/u);
   const rows = new Map(data.rows.map(row => [row.registry_id, row]));
   assert.equal(data.target_count, 462);
   assert.equal(data.rows.length, 462);
   assert.equal(rows.size, 462);
+  const p0 = data.rows.filter(row => row.priority === 0);
+  assert.equal(p0.length, 103);
+  assert.ok(p0.every(row => row.classification === "EXACT_MATCH"));
+  assert.equal(modules.length, 5);
   assert.deepEqual(data.counts, counts);
   for (const [key, value] of Object.entries(counts)) {
     assert.equal(data.rows.filter(row => row.classification === key).length, value);
@@ -208,11 +229,12 @@ function coverage(root) {
   const umbrella = code(read(path.join(root, "lean/QICNLean.lean"))).split(/\r?\n/u);
   const proofs = modules.map(([name, ns]) => {
     assert.equal(umbrella.filter(line => line === "import QICNLean." + name).length, 1);
-    return checkModule(read(source(root, name)), ns);
+    return checkModule(moduleText(root, name), ns);
   });
-  assert.equal(new Set(targets.map(([id]) => id)).size, 29);
-  assert.equal(targets.length, 29);
+  assert.equal(new Set(targets.map(([id]) => id)).size, targetCount);
+  assert.equal(targets.length, targetCount);
   for (const [id, index, names] of targets) {
+    assert.ok(names.length > 0, id);
     const [file, ns] = modules[index];
     const row = rows.get(id);
     assert.equal(row?.classification, "EXACT_MATCH", id);
@@ -233,17 +255,23 @@ function coverage(root) {
   return proofs.reduce((total, group) => total + group.size, 0);
 }
 
-function controls(temp) {
+function controls(temp, suite) {
+  const { modules, targets } = suite;
   const root = path.join(temp, "rigid-identity-framework");
   for (const file of [INVENTORY, ...Object.keys(readJson(path.join(REPO, INVENTORY)).files)]) {
     if (file.includes("/monolithic/build/sections/")) continue;
     fs.mkdirSync(path.dirname(path.join(temp, file)), { recursive: true });
     fs.copyFileSync(path.join(REPO, file), path.join(temp, file));
   }
-  assert.equal(pins.schema, "qicn.phase1b.conservation-pins.v4");
+  assert.equal(pins.schema, "qicn.phase1b.conservation-pins.v5");
   const clean = evaluate(temp, true);
   assert.equal(clean.verdict, "POSTMERGE_CONSERVATION_PASS");
   assert.equal(clean.authorized_p0ab_upgrades.length, 3);
+  assert.equal(clean.authorized_p0cd_upgrades.length, 3);
+  for (const { path: file, status, ...pin } of clean.authorized_p0ab_upgrades) {
+    assert.deepEqual(pin, pins.authorized_p0ab_upgrades[file]);
+    assert.equal(pin.approved_git_sha256, pins.authorized_p0cd_upgrades[file].previous_git_sha256);
+  }
   let rejected = 0;
   function mutate(file, change, verify) {
     const original = fs.readFileSync(file);
@@ -257,7 +285,8 @@ function controls(temp) {
       fs.writeFileSync(file, original);
     }
   }
-  for (const { path: file } of clean.authorized_p0ab_upgrades) {
+  for (const { path: file, status, ...pin } of clean.authorized_p0cd_upgrades) {
+    assert.deepEqual(pin, pins.authorized_p0cd_upgrades[file]);
     mutate(path.join(temp, file), b => { b[0] ^= 1; return b; }, () => {
       const result = evaluate(temp, true);
       assert.equal(result.verdict, "POSTMERGE_CONSERVATION_FAIL");
@@ -271,17 +300,28 @@ function controls(temp) {
   }
   fs.mkdirSync(path.dirname(path.join(root, matrix)), { recursive: true });
   for (const ext of [".md", ".json"]) fs.copyFileSync(path.join(FRAMEWORK, matrix + ext), path.join(root, matrix + ext));
+  // Temporary sources stay raw in coverage, including the deliberately invalid CRLF copy.
+  for (const [name, ns] of modules) {
+    const filename = source(root, name);
+    const lf = read(filename).replace(/\r\n/gu, "\n");
+    const crlf = lf.replace(/\n/gu, "\r\n");
+    assert.equal(windowsText(crlf, Buffer.from(lf)), lf);
+    assert.equal(windowsText(crlf, null), lf);
+    assert.throws(() => windowsText(crlf, Buffer.from(crlf)), assert.AssertionError);
+    assert.throws(() => checkModule(crlf, ns), assert.AssertionError);
+    fs.writeFileSync(filename, lf);
+  }
   checkImports(root);
-  coverage(root);
-  const rejectCoverage = () => assert.throws(() => coverage(root), assert.AssertionError);
+  coverage(root, suite);
+  const rejectCoverage = () => assert.throws(() => coverage(root, suite), assert.AssertionError);
   mutate(path.join(root, matrix + ".json"), b => {
     const data = JSON.parse(b);
     data.rows.find(row => row.registry_id === targets[0][0]).classification = "PENDING_MATHLIB";
     return JSON.stringify(data);
   }, rejectCoverage);
   mutate(path.join(root, matrix + ".md"), b => b.toString().replace(targets[0][0], "absent"), rejectCoverage);
-  const file = source(root, modules[0][0]);
-  for (const token of forbidden) mutate(file, b => b + "-- " + token + "\n", rejectCoverage);
+  const file = source(root, modules[targets[0][1]][0]);
+  for (const token of [...forbidden, "Blueprint"]) mutate(file, b => b + "-- " + token + "\n", rejectCoverage);
   mutate(file, b => b.toString().replace(/\n/gu, "\r\n"), rejectCoverage);
   mutate(file, b => b + "--" + "x".repeat(99) + "\n", rejectCoverage);
   mutate(file, b => b + "\n".repeat(1500 - (b.toString().split("\n").length - 1)), rejectCoverage);
@@ -293,11 +333,18 @@ function controls(temp) {
   return rejected;
 }
 
-checkImports(FRAMEWORK);
-const theorems = coverage(FRAMEWORK);
-assert.equal(theorems, 131);
-const rejected = withTemporaryDirectory("qicn-p0ab-", controls);
-console.log(JSON.stringify({
-  verdict: "P0_AB_FOUNDATIONS_PASS", promoted: targets.length, modules: modules.length,
-  theorems, mathlib_imports: 94, counts, rejected, ...BOUNDARY
-}));
+function runFoundationSuite(suite) {
+  checkImports(FRAMEWORK);
+  const theorems = coverage(FRAMEWORK, suite);
+  assert.equal(theorems, suite.expectedTheorems);
+  const rejected = withTemporaryDirectory("qicn-p0-", temp => controls(temp, suite));
+  console.log(JSON.stringify({
+    verdict: suite.verdict, promoted: suite.targets.length, modules: suite.modules.length,
+    theorems, mathlib_imports: 94, counts, rejected, ...BOUNDARY
+  }));
+}
+
+module.exports = { runFoundationSuite };
+if (require.main === module) {
+  runFoundationSuite({ modules, targets, targetCount: 29, expectedTheorems: 131, verdict: "P0_AB_FOUNDATIONS_PASS" });
+}

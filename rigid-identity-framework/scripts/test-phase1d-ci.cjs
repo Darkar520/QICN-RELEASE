@@ -149,7 +149,7 @@ function workflowContract(text) {
     "npm run test:phase1b", "npm run test:phase1d", "npm run test:phase2a", "npm run test:fasem:lote1",
     "npm run test:fasem:lote2",
     "npm run test:fasem:lote3",
-    "npm run test:fasem:lote4", "npm run test:p0ab",
+    "npm run test:fasem:lote4", "npm run test:p0ab", "npm run test:p0cd",
     "verify:policy:strict",
     'test "$policy_exit" -eq 2', 'git status --short', "ci-public-receipts.cjs node-canon"
   ]) assert.ok(code["node-canon"].includes(command), command);
@@ -168,7 +168,8 @@ function workflowContract(text) {
     '"$venv_python" -B scripts/paso4b/test_interpretability_m2.py',
     '"$venv_python" -B scripts/paso4b/test_wiping_out_identifiability_m4.py',
     '"$venv_python" -B scripts/paso4b/test_p0_ab_foundations.py',
-    "verify_camino_a2.py test_p0_ab_foundations.py; do",
+    '"$venv_python" -B scripts/paso4b/test_p0_cd_foundations.py',
+    "verify_camino_a2.py test_p0_ab_foundations.py test_p0_cd_foundations.py; do",
     "--profile public --control sha256", "--profile full --output", "-S -B", "BLOCKED_PYTHON_ENV",
     "verify_closed_loop_hysteresis_controls.py --help", "verify_camino_a2.py --help"
   ]) assert.ok(code["python-controls"].includes(fragment), fragment);
@@ -221,15 +222,15 @@ function receiptControls(work) {
   invoke("node-canon", 0);
   record("expected_policy_block_required");
   const coverage = {
-    passed: true, public_lean_declarations: 1079, targets: 462, ...BOUNDARY,
-    counts: { EXACT_MATCH: 76, FINITE_OR_PARTIAL_KERNEL: 52, PENDING_MATHLIB: 318, EMPIRICAL_OR_PROTOCOL_BOUNDED: 16 }
+    passed: true, public_lean_declarations: 1168, targets: 462, ...BOUNDARY,
+    counts: { EXACT_MATCH: 109, FINITE_OR_PARTIAL_KERNEL: 40, PENDING_MATHLIB: 297, EMPIRICAL_OR_PROTOCOL_BOUNDED: 16 }
   };
   put("lean-coverage.json", coverage);
   const axioms = ["Classical.choice", "Quot.sound", "propext"];
   const receipt = {
-    verdict: "PASS", mode: "lake-build", modules: Array.from({ length: 93 }, () => ({ cache_hit: false })),
+    verdict: "PASS", mode: "lake-build", modules: Array.from({ length: 98 }, () => ({ cache_hit: false })),
     libraries: {
-      QICNLean: { source_files: 81, aggregate_audited: true, public_declarations: 1980, kernel_symbols_audited: 2858, axioms },
+      QICNLean: { source_files: 86, aggregate_audited: true, public_declarations: 2167, kernel_symbols_audited: 3134, axioms },
       QICNLeanV2: { source_files: 12, aggregate_audited: true, public_declarations: 384, kernel_symbols_audited: 492, axioms }
     }, historical_v2_declarations_audited: 373, sorry: 0, extra_axioms: 0, ...BOUNDARY
   };
@@ -260,7 +261,7 @@ function receiptControls(work) {
       invoke("lean-formal", 1);
     }
     put("lean-coverage.json", { ...coverage, counts: { ...coverage.counts,
-      EXACT_MATCH: 76 + delta, FINITE_OR_PARTIAL_KERNEL: 52 - delta } });
+      EXACT_MATCH: 109 + delta, FINITE_OR_PARTIAL_KERNEL: 40 - delta } });
     invoke("lean-formal", 1);
     put("lean-coverage.json", coverage);
   }

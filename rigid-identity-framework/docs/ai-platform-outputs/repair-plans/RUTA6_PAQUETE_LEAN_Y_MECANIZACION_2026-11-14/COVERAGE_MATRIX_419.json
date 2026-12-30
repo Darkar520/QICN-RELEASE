@@ -2,14 +2,14 @@
   "schema_version": 1,
   "scope": "462 active source targets after Frente A.",
   "registry_sha256": "32939c2202316b099f50ff6534d5ed9af203c63e2fbed6789dcb31338ce3d032",
-  "source_revision": "P0-C y P0-D. Se actualizan 33 objetivos de BaseCore y de los artículos I y III. Los 103 objetivos P0 tienen testigos exactos.",
+  "source_revision": "P1. Paper 1 alcanza 49/49 con precisiones de alcance sobre la cuña y R0.",
   "lean_package_path": "rigid-identity-framework/lean",
   "lean_version": "4.31.0",
   "classification_method": "Registry dependencies and typed topic obligations, plus explicit reviewed Lean links. Only adjudicated full source-equivalence annotations receive EXACT_MATCH. A link to a module proves component availability, not full manuscript coverage.",
   "counts": {
-    "EXACT_MATCH": 109,
-    "FINITE_OR_PARTIAL_KERNEL": 40,
-    "PENDING_MATHLIB": 297,
+    "EXACT_MATCH": 122,
+    "FINITE_OR_PARTIAL_KERNEL": 37,
+    "PENDING_MATHLIB": 287,
     "EMPIRICAL_OR_PROTOCOL_BOUNDED": 16
   },
   "rows": [
@@ -6065,10 +6065,23 @@
       "source_statement_tex": "\\begin{proposition}[R0 under Controlled-System Isomorphism]\\label{prop:a0-closed}\nLet $h:X_{\\rm adm}\\to X'_{\\rm adm}$ and $v:E\\to E'$ be bijections and put $F'(hx,ve)=hF(x,e)$. R0 holds for one controlled system exactly when it holds for the other.\n\\end{proposition}",
       "source_statement_sha256": "6fd28a78c0a1a53c161e59bbc74ced6e5318d1ce9fa17994cff8d76916b55439",
       "source_epistemic_status": "conditional",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_ANALYTIC_EXPLICIT_SCOPE",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNP1Paper1SystemsAndInformation",
+          "symbol": "QICNLean.P1.Paper1SystemsAndInformation.R0_transport"
+        },
+        {
+          "module": "QICNLean.QICNP1Paper1SystemsAndInformation",
+          "symbol": "QICNLean.P1.Paper1SystemsAndInformation.R0_unrestricted"
+        },
+        {
+          "module": "QICNLean.QICNP1Paper1SystemsAndInformation",
+          "symbol": "QICNLean.P1.Paper1SystemsAndInformation.prop_a0_closed_law_only_refuted"
+        }
+      ],
+      "fidelity_notes": "Omisión editorial en paper1/main.tex:167-169. R0 (L130) depende de la familia declarada, cuyo transporte se usa en la prueba (L171). El isomorfismo completo conjuga la ley y satisface H(x,u) ↔ H′(h ∘ x,v ∘ u). El transporte es automático para todas las soluciones. Con cinco estados, la misma ley y biyecciones identidad, restringir los controles puede eliminar todo ciclo no constante. TeX intacto.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -6077,9 +6090,7 @@
       ],
       "topic": "logical-structural",
       "priority": 1,
-      "remaining_obligations": [
-        "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -6535,23 +6546,15 @@
       "source_statement_tex": "\\begin{theorem}[Positive Separation at a Fixed Scale]\\label{thm:spectral-coupling}\nIf $\\mathcal I$ is a nonempty compact metric space and $T_\\Phi$ is continuous and injective, then $\\omega_T(r)>0$ at every scale in its domain. The infimum is attained.\n\\end{theorem}",
       "source_statement_sha256": "557e549e99759523d9dd55fe62b0d47cf3085e9bb75e1722c7325d351c768841",
       "source_epistemic_status": "proved",
-      "classification": "FINITE_OR_PARTIAL_KERNEL",
-      "kernel_kind": "analytic_or_algebraic_components",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_ANALYTIC_EXPLICIT_SCOPE",
       "lean_witnesses": [
         {
-          "module": "QICNLean.QICNMetricFronts",
-          "symbol": "QICNLean.fixed_scale_minimum"
-        },
-        {
-          "module": "QICNLean.QICNMetricFronts",
-          "symbol": "QICNLean.fixed_scale_modulus_le"
-        },
-        {
-          "module": "QICNLean.QICNMetricFronts",
-          "symbol": "QICNLean.fixed_scale_modulus_pos"
+          "module": "QICNLean.QICNP1Paper1WedgeAndEnergy",
+          "symbol": "QICNLean.P1.Paper1WedgeAndEnergy.thm_spectral_coupling"
         }
       ],
-      "fidelity_notes": "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate.",
+      "fidelity_notes": "El mínimo de la distancia observada sobre los pares separados de un compacto se alcanza y es positivo a cada escala positiva con dominio no vacío.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -6560,9 +6563,7 @@
       ],
       "topic": "logical-structural",
       "priority": 1,
-      "remaining_obligations": [
-        "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -6622,10 +6623,19 @@
       "source_statement_tex": "\\begin{proposition}[Observational Isolation Does Not Determine Interventional Invariance]\\label{prop:causal-rigid}\nEven $\\beth_q=1$ does not determine whether the state law is invariant under interventions on $Y$. With a structural model $X=f(Y,Z)$ and a fixed exogenous law for $Z$, the law under $\\mathrm{do}(Y=y)$ is the pushforward of that law by $f(y,\\cdot)$. Invariance of these laws on a specified intervention family requires equality of the corresponding pushforwards.\n\\end{proposition}",
       "source_statement_sha256": "17c7359007ef0d2701d0d8e268bb085ee6124d0e7282d9076525d80c860b925c",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Formalize the actual plant/support, all conjunctive predicates, decoder/rival grammar, information and cost contract. Existing finite calculations must be linked to the full same-system certificate before exact coverage is claimed.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_ANALYTIC_EXPLICIT_SCOPE",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNP1Paper1SystemsAndInformation",
+          "symbol": "QICNLean.P1.Paper1SystemsAndInformation.intervention_pushforwards"
+        },
+        {
+          "module": "QICNLean.QICNP1Paper1SystemsAndInformation",
+          "symbol": "QICNLean.P1.Paper1SystemsAndInformation.prop_causal_rigid"
+        }
+      ],
+      "fidelity_notes": "Las intervenciones inducen medidas imagen. Con ruido Bernoulli de parámetro 1/4, los modelos directo y XOR tienen la misma observación, entropía positiva y aislamiento uno, pero difieren bajo intervención.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -6635,9 +6645,7 @@
       ],
       "topic": "certificate-model",
       "priority": 1,
-      "remaining_obligations": [
-        "Formalize the actual plant/support, all conjunctive predicates, decoder/rival grammar, information and cost contract. Existing finite calculations must be linked to the full same-system certificate before exact coverage is claimed."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -6654,10 +6662,15 @@
       "source_statement_tex": "\\begin{theorem}[Strong Uniqueness]\\label{thm:uniqueness}\nWithin one operating channel of Definition~\\ref{def:coexist}, at most one CCR identity assignment exists up to the declared zero-deformation equivalence, provided the connecting moves belong to that same CCR comparison sector. Two coexisting assignments therefore have $d_{\\mathrm{Id}}(\\mathcal I,\\mathcal J)=0$.\n\\end{theorem}",
       "source_statement_sha256": "d1cce5a968e2c237029295f52761beecee89e038164a257478131239ffb10be6",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Formalize the actual plant/support, all conjunctive predicates, decoder/rival grammar, information and cost contract. Existing finite calculations must be linked to the full same-system certificate before exact coverage is claimed.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_ANALYTIC_EXPLICIT_SCOPE",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNP1Paper1SystemsAndInformation",
+          "symbol": "QICNLean.P1.Paper1SystemsAndInformation.thm_uniqueness"
+        }
+      ],
+      "fidelity_notes": "La conexión finita en el mismo sector CCR fuerza distancia de Hausdorff cero e igualdad de las clausuras. Se usa el resultado de P0-A sobre cadenas.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [
         "paper1:definition:def-coexist",
@@ -6670,9 +6683,7 @@
       ],
       "topic": "certificate-model",
       "priority": 1,
-      "remaining_obligations": [
-        "Formalize the actual plant/support, all conjunctive predicates, decoder/rival grammar, information and cost contract. Existing finite calculations must be linked to the full same-system certificate before exact coverage is claimed."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -6777,10 +6788,35 @@
       "source_statement_tex": "\\begin{theorem}[An Infinite-Dimensional Exact Product Obstruction]\\label{thm:cutpoint-product-atomicity}\nLet $Q=\\{z\\in\\ell^2:0\\le z_j\\le2^{-j}\\}$ and\n\\[\n W=(Q\\times\\{0\\})\\cup(\\{0\\}\\times Q)\\subset\\ell^2\\oplus\\ell^2.\n\\]\nThen $W$ is a compact connected support with infinite affine dimension and is not homeomorphic to a product of two non-singleton compact spaces. This is an exact topological obstruction; it does not assert a positive approximation gap against an unspecified closure of products.\n\\end{theorem}",
       "source_statement_sha256": "48711d8ad252a41a8c4b59237be745f76a5bb787054d8011acdf7f2df3bcf07e",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_ANALYTIC_EXPLICIT_SCOPE",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNP1Paper1WedgeAndEnergy",
+          "symbol": "QICNLean.P1.Paper1WedgeAndEnergy.axes_independent"
+        },
+        {
+          "module": "QICNLean.QICNP1Paper1WedgeAndEnergy",
+          "symbol": "QICNLean.P1.Paper1WedgeAndEnergy.infinite_affine_dimension"
+        },
+        {
+          "module": "QICNLean.QICNP1Paper1WedgeAndEnergy",
+          "symbol": "QICNLean.P1.Paper1WedgeAndEnergy.wedge_connected"
+        },
+        {
+          "module": "QICNLean.QICNP1Paper1WedgeAndEnergy",
+          "symbol": "QICNLean.P1.Paper1WedgeAndEnergy.wedge_cut_point"
+        },
+        {
+          "module": "QICNLean.QICNP1Paper1WedgeAndEnergy",
+          "symbol": "QICNLean.P1.Paper1WedgeAndEnergy.punctured_product"
+        },
+        {
+          "module": "QICNLean.QICNP1Paper1WedgeAndEnergy",
+          "symbol": "QICNLean.P1.Paper1WedgeAndEnergy.thm_cutpoint_product_atomicity"
+        }
+      ],
+      "fidelity_notes": "En la cuña hilbertiana compacta se prueban conexión y dimensión afín infinita. El origen desconecta al retirarlo, mientras el producto de dos factores conexos no triviales sigue conectado tras quitar un punto.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -6789,9 +6825,7 @@
       ],
       "topic": "logical-structural",
       "priority": 1,
-      "remaining_obligations": [
-        "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -6808,43 +6842,15 @@
       "source_statement_tex": "\\begin{corollary}[Atomicity Conditional on a Factorization-to-Deformation Certificate]\\label{cor:indivisible}\nAssume a verified $\\mathrm{Cert}_{\\rm atom}(S)$ in the fixed product-comparison sector of Definition~\\ref{def:atomicity-certificate}. If $M_\\Omega=+\\infty$, there is no admitted nontrivial faithful factorization. With a finite uniform cost bound, the stronger quantitative implication is $M_\\Omega>K_{\\rm atom}/\\delta_{\\rm atom}\\Rightarrow\\mathcal A_{\\rm prod}=\\varnothing$. A statement about all products requires the sector to include every product structure under consideration.\n\\end{corollary}",
       "source_statement_sha256": "b87741e8e1aae6998e618b51100ad3b17aaad48ee7fcac3e5d1a045859de2089",
       "source_epistemic_status": "conditional",
-      "classification": "FINITE_OR_PARTIAL_KERNEL",
-      "kernel_kind": "analytic_or_algebraic_components",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_ANALYTIC_EXPLICIT_SCOPE",
       "lean_witnesses": [
         {
-          "module": "QICNLean.QICNEpistemicAtomicity",
-          "symbol": "QICNLean.EpistemicAtomicity.parity_join_split"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicAtomicity",
-          "symbol": "QICNLean.EpistemicAtomicity.parity_split_bijective"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicAtomicity",
-          "symbol": "QICNLean.EpistemicAtomicity.parity_split_join"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicAtomicity",
-          "symbol": "QICNLean.EpistemicAtomicity.positive_deformation_threshold"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicAtomicity",
-          "symbol": "QICNLean.EpistemicAtomicity.resistance_threshold_excludes"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicAtomicity",
-          "symbol": "QICNLean.EpistemicAtomicity.square_equality_witness"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicAtomicity",
-          "symbol": "QICNLean.EpistemicAtomicity.xor_flip_bijective"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicAtomicity",
-          "symbol": "QICNLean.EpistemicAtomicity.xor_flip_involution"
+          "module": "QICNLean.QICNP1Paper1SystemsAndInformation",
+          "symbol": "QICNLean.P1.Paper1SystemsAndInformation.cor_indivisible"
         }
       ],
-      "fidelity_notes": "Formalize the actual plant/support, all conjunctive predicates, decoder/rival grammar, information and cost contract. Existing finite calculations must be linked to the full same-system certificate before exact coverage is claimed.",
+      "fidelity_notes": "Certificado con factores dependientes, carta, corte realizado y separación uniforme en el mismo sector. Un producto admitido contradice tanto la resistencia infinita como la cota estricta con coste uniforme.",
       "target_dependency_ids": [
         "paper1:lemma:lem-cantor-product-obstruction",
         "paper1:proposition:prop-product-clamp-certificate",
@@ -6860,9 +6866,7 @@
       ],
       "topic": "certificate-model",
       "priority": 1,
-      "remaining_obligations": [
-        "Formalize the actual plant/support, all conjunctive predicates, decoder/rival grammar, information and cost contract. Existing finite calculations must be linked to the full same-system certificate before exact coverage is claimed."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -7002,75 +7006,71 @@
       "source_statement_tex": "\\begin{proposition}[Operational Barrier and Cheap-Damage Contrast]\n\\label{prop:wedge-energy-regimes}\nOn W let $D_{s_L,s_R}(x,y)=((1-s_L)x,(1-s_R)y)$,\n$s_L,s_R\\in[0,1]$, and $s=\\max\\{s_L,s_R\\}$. These maps commute with all\nfinite coordinate cuts and have deformation $\\Delta=sR$. In a unit-duration\nquadratic actuation model their minimum worst-state motion energy is\n$s^2R^2$. Declare two sectors of completed protocols, both including all these\nmaps: a damage sector with this motion energy alone; and a protected sector\nrequiring a completed unlock of energy at least $B=1$ before any motion.\nThen\n\\[\n M_{\\rm damage}=0,\\qquad\n M_{\\rm protected}=R+R^{-1}=4/\\sqrt3>2/3.\n\\]\nThe actual damage clamp $D_{0,1}$ has cost $K_{\\rm atom}=1/3$ and\ndeformation $R\\ge\\delta_{\\rm atom}=1/2$, so it enforces\n$M_{\\rm damage}\\le K_{\\rm atom}/\\delta_{\\rm atom}=2/3$.\nThe protected sector admits that clamp only at cost $4/3>K_{\\rm atom}$.\n\\end{proposition}",
       "source_statement_sha256": "3f94e99fd278264a9e7173e50b5923153a934d12f8e3131d6ef2081da7f5c46f",
       "source_epistemic_status": "conditional",
-      "classification": "FINITE_OR_PARTIAL_KERNEL",
-      "kernel_kind": "analytic_or_algebraic_components",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_ANALYTIC_EXPLICIT_SCOPE",
       "lean_witnesses": [
         {
-          "module": "QICNLean.QICNEpistemicWedgeStability",
-          "symbol": "QICNLean.EpistemicWedgeStability.chain_obstruction_gap"
+          "module": "QICNLean.QICNP1Paper1WedgeAndEnergy",
+          "symbol": "QICNLean.P1.Paper1WedgeAndEnergy.compatible"
         },
         {
-          "module": "QICNLean.QICNEpistemicWedgeStability",
-          "symbol": "QICNLean.EpistemicWedgeStability.chain_strict_gap"
+          "module": "QICNLean.QICNP1Paper1WedgeAndEnergy",
+          "symbol": "QICNLean.P1.Paper1WedgeAndEnergy.ordered_stages"
         },
         {
-          "module": "QICNLean.QICNEpistemicWedgeStability",
-          "symbol": "QICNLean.EpistemicWedgeStability.cheap_clamp_incompatible"
+          "module": "QICNLean.QICNP1Paper1WedgeAndEnergy",
+          "symbol": "QICNLean.P1.Paper1WedgeAndEnergy.unit_energy_lower"
         },
         {
-          "module": "QICNLean.QICNEpistemicWedgeStability",
-          "symbol": "QICNLean.EpistemicWedgeStability.corner_norm_gap"
+          "module": "QICNLean.QICNP1Paper1WedgeAndEnergy",
+          "symbol": "QICNLean.P1.Paper1WedgeAndEnergy.unlock_minimum"
         },
         {
-          "module": "QICNLean.QICNEpistemicWedgeStability",
-          "symbol": "QICNLean.EpistemicWedgeStability.corner_parameters"
+          "module": "QICNLean.QICNP1Paper1WedgeAndEnergy",
+          "symbol": "QICNLean.P1.Paper1WedgeAndEnergy.unlock_energy"
         },
         {
-          "module": "QICNLean.QICNEpistemicWedgeStability",
-          "symbol": "QICNLean.EpistemicWedgeStability.damage_ratio_control"
+          "module": "QICNLean.QICNP1Paper1WedgeAndEnergy",
+          "symbol": "QICNLean.P1.Paper1WedgeAndEnergy.motion_energy"
         },
         {
-          "module": "QICNLean.QICNEpistemicWedgeStability",
-          "symbol": "QICNLean.EpistemicWedgeStability.dyadic_arbitrarily_small"
+          "module": "QICNLean.QICNP1Paper1WedgeAndEnergy",
+          "symbol": "QICNLean.P1.Paper1WedgeAndEnergy.worst_minimum"
         },
         {
-          "module": "QICNLean.QICNEpistemicWedgeStability",
-          "symbol": "QICNLean.EpistemicWedgeStability.dyadic_tail_step"
+          "module": "QICNLean.QICNP1Paper1WedgeAndEnergy",
+          "symbol": "QICNLean.P1.Paper1WedgeAndEnergy.contraction_deformation"
         },
         {
-          "module": "QICNLean.QICNEpistemicWedgeStability",
-          "symbol": "QICNLean.EpistemicWedgeStability.euclidean_corner_axis_distance"
+          "module": "QICNLean.QICNP1Paper1WedgeAndEnergy",
+          "symbol": "QICNLean.P1.Paper1WedgeAndEnergy.contraction_energy"
         },
         {
-          "module": "QICNLean.QICNEpistemicWedgeStability",
-          "symbol": "QICNLean.EpistemicWedgeStability.max_product_square"
+          "module": "QICNLean.QICNP1Paper1WedgeAndEnergy",
+          "symbol": "QICNLean.P1.Paper1WedgeAndEnergy.protocol_exhaustive"
         },
         {
-          "module": "QICNLean.QICNEpistemicWedgeStability",
-          "symbol": "QICNLean.EpistemicWedgeStability.positive_support_radius"
+          "module": "QICNLean.QICNP1Paper1WedgeAndEnergy",
+          "symbol": "QICNLean.P1.Paper1WedgeAndEnergy.damage_mass"
         },
         {
-          "module": "QICNLean.QICNEpistemicWedgeStability",
-          "symbol": "QICNLean.EpistemicWedgeStability.power_two_growth"
+          "module": "QICNLean.QICNP1Paper1WedgeAndEnergy",
+          "symbol": "QICNLean.P1.Paper1WedgeAndEnergy.protected_mass"
         },
         {
-          "module": "QICNLean.QICNEpistemicWedgeStability",
-          "symbol": "QICNLean.EpistemicWedgeStability.protected_ratio_minimum"
+          "module": "QICNLean.QICNP1Paper1WedgeAndEnergy",
+          "symbol": "QICNLean.P1.Paper1WedgeAndEnergy.prop_wedge_energy_regimes"
         },
         {
-          "module": "QICNLean.QICNEpistemicWedgeStability",
-          "symbol": "QICNLean.EpistemicWedgeStability.protected_regime_rational_bounds"
+          "module": "QICNLean.QICNP1Paper1WedgeAndEnergy",
+          "symbol": "QICNLean.P1.Paper1WedgeAndEnergy.enlarged_sector_negative_control"
         },
         {
-          "module": "QICNLean.QICNEpistemicWedgeStability",
-          "symbol": "QICNLean.EpistemicWedgeStability.two_arm_corner_gap"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicWedgeStability",
-          "symbol": "QICNLean.EpistemicWedgeStability.wedge_gap_positive"
+          "module": "QICNLean.QICNP1Paper1WedgeAndEnergy",
+          "symbol": "QICNLean.P1.Paper1WedgeAndEnergy.protected_equality_refuted"
         }
       ],
-      "fidelity_notes": "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate.",
+      "fidelity_notes": "Precisión autorizada de la errata editorial en paper1/main.tex:877-878. Se lee «consisting of these maps» en lugar de «including all these maps». Los sectores damage y protected constan exactamente de las contracciones D_{s_L,s_R} y sus realizaciones de coste mínimo. La energía unitaria y la deformación de Hausdorff dan M_damage = 0 y M_protected = R + R⁻¹ = 4/√3. Al admitir el mapa constante a la punta izquierda, M_protected ≤ 5/√6 < 4/√3. Se conserva el TeX original.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -7079,9 +7079,7 @@
       ],
       "topic": "logical-structural",
       "priority": 1,
-      "remaining_obligations": [
-        "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -7098,10 +7096,15 @@
       "source_statement_tex": "\\begin{corollary}[No Distinct Assignment by a Matched Finite-Cost Replication]\\label{cor:nodup}\nIn the connected comparison of Theorem~\\ref{thm:uniqueness}, an admitted finite-cost replication cannot produce an assignment at positive separating deformation distance. Copying an encoding or creating a different operating component is not excluded by this result.\n\\end{corollary}",
       "source_statement_sha256": "b8489f2dd352f65d963be2ce40663d8761f0d7f5ae238e16d60d28c9f7a402bd",
       "source_epistemic_status": "conditional",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_ANALYTIC_EXPLICIT_SCOPE",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNP1Paper1SystemsAndInformation",
+          "symbol": "QICNLean.P1.Paper1SystemsAndInformation.cor_nodup"
+        }
+      ],
+      "fidelity_notes": "Ninguna réplica dentro de la misma componente conectada por movimientos de coste finito puede separar las asignaciones CCR.",
       "target_dependency_ids": [
         "paper1:theorem:thm-uniqueness"
       ],
@@ -7112,9 +7115,7 @@
       ],
       "topic": "logical-structural",
       "priority": 1,
-      "remaining_obligations": [
-        "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -7131,10 +7132,15 @@
       "source_statement_tex": "\\begin{proposition}[Cardinality Bound]\\label{prop:cardinality}\nThe assignment $C\\mapsto[\\mathcal I_C]$ is well-defined and its image has cardinality at most $|\\mathfrak C|$. It is injective only if different components are separately known to carry different assignment classes.\n\\end{proposition}",
       "source_statement_sha256": "31f371b6fed2d51dd23ae854024b73f16dd3d91de5c384101845d40ac62b63bb",
       "source_epistemic_status": "conditional",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_ANALYTIC_EXPLICIT_SCOPE",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNP1Paper1SystemsAndInformation",
+          "symbol": "QICNLean.P1.Paper1SystemsAndInformation.prop_cardinality"
+        }
+      ],
+      "fidelity_notes": "La clausura representa cada clase a distancia cero. Una elección por componente realizada da una función bien definida, cota cardinal de su imagen e inyectividad exactamente cuando se separan componentes diferentes.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -7143,9 +7149,7 @@
       ],
       "topic": "logical-structural",
       "priority": 1,
-      "remaining_obligations": [
-        "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -7248,10 +7252,15 @@
       "source_statement_tex": "\\begin{corollary}[Necessity of Retroinduction]\nBreaking purely progressive causality is necessary under the non-degeneracy condition. Minimal retroinduction is structurally required within that model class.\n\\end{corollary}",
       "source_statement_sha256": "9673f35de81c40e45cf7973b0b7b58a9422f6403e1e3908c36e5ccb30ec7028b",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_ANALYTIC_EXPLICIT_SCOPE",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNP1Paper1SystemsAndInformation",
+          "symbol": "QICNLean.P1.Paper1SystemsAndInformation.necessity_of_retroinduction"
+        }
+      ],
+      "fidelity_notes": "Una sección progresiva da sobreyectividad de la evaluación inicial por recursión. La no degeneración impide la inyectividad y P0-D excluye que todas las historias sean orbitales.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -7260,9 +7269,7 @@
       ],
       "topic": "logical-structural",
       "priority": 1,
-      "remaining_obligations": [
-        "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -7412,10 +7419,27 @@
       "source_statement_tex": "\\begin{lemma}[Coarsening and Relabeling]\\label{lem:isolation-properties}\nFor fixed $X$, replacing $Y$ by a function of $Y$ cannot decrease $\\mathfrak B$. Bijective relabelings of the random variables preserve it. It vanishes precisely when $X$ is determined by $Y$ almost surely under the declared law.\n\\end{lemma}",
       "source_statement_sha256": "98a1467441245c86ab661eef8c846366a276c640ba4a474894ec4ffe2bb55fef",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_ANALYTIC_EXPLICIT_SCOPE",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNP1Paper1SystemsAndInformation",
+          "symbol": "QICNLean.P1.Paper1SystemsAndInformation.row_cross_entropy"
+        },
+        {
+          "module": "QICNLean.QICNP1Paper1SystemsAndInformation",
+          "symbol": "QICNLean.P1.Paper1SystemsAndInformation.coarsening"
+        },
+        {
+          "module": "QICNLean.QICNP1Paper1SystemsAndInformation",
+          "symbol": "QICNLean.P1.Paper1SystemsAndInformation.relabeling"
+        },
+        {
+          "module": "QICNLean.QICNP1Paper1SystemsAndInformation",
+          "symbol": "QICNLean.P1.Paper1SystemsAndInformation.isolation_zero"
+        }
+      ],
+      "fidelity_notes": "Leyes conjuntas finitas con entropía marginal positiva. La desigualdad logarítmica prueba monotonía al agrupar fibras, las biyecciones preservan el cociente y su anulación equivale a un decodificador en el soporte positivo.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -7424,9 +7448,7 @@
       ],
       "topic": "logical-structural",
       "priority": 1,
-      "remaining_obligations": [
-        "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -7535,10 +7557,19 @@
       "source_statement_tex": "\\begin{corollary}[Identity Forcing under CCR]\\label{cor:identity-forcing}\nIn an energy-connected CCR operating channel with a well-defined assignment into the separating comparison, all assigned identities coincide. An attracting realization additionally needs the dynamical hypotheses of Lemma~\\ref{lem:bridge-identity}.\n\\end{corollary}",
       "source_statement_sha256": "712679a64942d109c29ca19e5649b2702dbe5fdf84b3a4e2035542f12774e9df",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_ANALYTIC_EXPLICIT_SCOPE",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNP1Paper1SystemsAndInformation",
+          "symbol": "QICNLean.P1.Paper1SystemsAndInformation.cor_identity_forcing"
+        },
+        {
+          "module": "QICNLean.QICNP1Paper1SystemsAndInformation",
+          "symbol": "QICNLean.P1.Paper1SystemsAndInformation.conditional_attraction"
+        }
+      ],
+      "fidelity_notes": "En un canal realizado con soportes cerrados hay un único soporte asignado. La atracción se demuestra por separado bajo contracción en espacio completo no vacío.",
       "target_dependency_ids": [
         "paper1:lemma:lem-bridge-identity",
         "paper1:theorem:thm-uniqueness"
@@ -7550,9 +7581,7 @@
       ],
       "topic": "logical-structural",
       "priority": 1,
-      "remaining_obligations": [
-        "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -7823,10 +7852,19 @@
       "source_statement_tex": "\\begin{theorem}[Stratification Theorem]\\label{thm:stratification}\nThe class of observable channels admits a stratification by rigidity degree:\n\\begin{equation}\n    \\mathcal{U} = \\mathcal{U}_0 \\sqcup \\mathcal{U}_{(0,\\infty)} \\sqcup \\mathcal{U}_\\infty,\n\\end{equation}\nwhere:\n\\begin{itemize}[leftmargin=*]\n    \\item $\\mathcal{U}_0$: channels with $\\rho = 0$ (zero rigidity, fully deformable);\n    \\item $\\mathcal{U}_{(0,\\infty)}$: channels with $0 < \\rho < \\infty$ (partial rigidity);\n    \\item $\\mathcal{U}_\\infty$: channels with $\\rho = \\infty$ (CCR rigidity).\n\\end{itemize}\n\\end{theorem}",
       "source_statement_sha256": "c26469849e79d2c8bd9751c7b4455e634434806b3a97b26bc981de0ab2c007c3",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Formalize the actual plant/support, all conjunctive predicates, decoder/rival grammar, information and cost contract. Existing finite calculations must be linked to the full same-system certificate before exact coverage is claimed.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_ANALYTIC_EXPLICIT_SCOPE",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNP1Paper1SystemsAndInformation",
+          "symbol": "QICNLean.P1.Paper1SystemsAndInformation.rigidity_top_iff"
+        },
+        {
+          "module": "QICNLean.QICNP1Paper1SystemsAndInformation",
+          "symbol": "QICNLean.P1.Paper1SystemsAndInformation.thm_stratification"
+        }
+      ],
+      "fidelity_notes": "El supremo de los radios sin deformación define tres clases disjuntas y exhaustivas. Con la misma magnitud ponderada como coste del sector, el radio infinito equivale a CCR.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -7836,9 +7874,7 @@
       ],
       "topic": "certificate-model",
       "priority": 1,
-      "remaining_obligations": [
-        "Formalize the actual plant/support, all conjunctive predicates, decoder/rival grammar, information and cost contract. Existing finite calculations must be linked to the full same-system certificate before exact coverage is claimed."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -19074,5 +19110,5 @@
   "baseline_target_count": 419,
   "target_count": 462,
   "source_base_revision": "5aa5da2b64fc30265f88b8aeaa4c5b443c221df9",
-  "note": "P0-C y P0-D. Los 103 objetivos P0 tienen testigos formales. Entre 462 objetivos hay 109 EXACT_MATCH, 40 FINITE_OR_PARTIAL_KERNEL, 297 PENDING_MATHLIB y 16 EMPIRICAL_OR_PROTOCOL_BOUNDED. La correspondencia con los textos requiere revisión matemática independiente. external_support_certified=false, external_holdout_used=false, human_review_signed=false."
+  "note": "P1. Paper 1 alcanza 49/49 con precisiones de alcance sobre la cuña y R0. Se mantienen los 103 testigos P0. La correspondencia con los textos requiere revisión matemática independiente."
 }

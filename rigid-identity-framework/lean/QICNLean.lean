@@ -84,3 +84,5 @@ import QICNLean.QICNP0C2AtomicityCantorWedgeAndInfo
 import QICNLean.QICNP0D1BudgetPrefixAndForwardObstructions
 import QICNLean.QICNP0D2RegimeNullAndWitnessClosure
 import QICNLean.QICNP0D3StoneDiracClosureAndGrammar
+import QICNLean.QICNP1Paper1WedgeAndEnergy
+import QICNLean.QICNP1Paper1SystemsAndInformation

@@ -2,14 +2,14 @@
   "schema_version": 1,
   "scope": "462 active source targets after Frente A.",
   "registry_sha256": "32939c2202316b099f50ff6534d5ed9af203c63e2fbed6789dcb31338ce3d032",
-  "source_revision": "Lote B. Seis resultados de Bridge sobre modelos autónomos y condicionados por el control.",
+  "source_revision": "Papers IV y X. Doce coincidencias exactas adicionales y dos implicaciones parciales.",
   "lean_package_path": "rigid-identity-framework/lean",
   "lean_version": "4.31.0",
   "classification_method": "Registry dependencies and typed topic obligations, plus explicit reviewed Lean links. Only adjudicated full source-equivalence annotations receive EXACT_MATCH. A link to a module proves component availability, not full manuscript coverage.",
   "counts": {
-    "EXACT_MATCH": 171,
-    "FINITE_OR_PARTIAL_KERNEL": 34,
-    "PENDING_MATHLIB": 241,
+    "EXACT_MATCH": 183,
+    "FINITE_OR_PARTIAL_KERNEL": 32,
+    "PENDING_MATHLIB": 231,
     "EMPIRICAL_OR_PROTOCOL_BOUNDED": 16
   },
   "rows": [
@@ -8613,10 +8613,15 @@
       "source_statement_tex": "\\begin{theorem}[Hash-anchored non-alterability]\nAssume the hash function $H$ is collision resistant over the canonical\nserialization domain. If a post-execution preregistration configuration $p'$\nhas the same published digest as the frozen pre-execution configuration $p$,\nthen either $p'=p$ byte-for-byte under canonical serialization or a collision\nfor $H$ has been found.\n\\end{theorem}",
       "source_statement_sha256": "269224a63d360c04d2f8895db4c9ab1048821c740a84922f0e2a4788e3f619af",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "SOURCE_EQUIVALENT_GENERAL_KERNEL",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNPaper10Adjudication",
+          "symbol": "QICNLean.Paper10.frozen_record"
+        }
+      ],
+      "fidelity_notes": "Con bytes canónicos y referencia publicada fija, la disyunción se sigue de comparar ambos resultados con esa referencia. Es una implicación lógica condicional sin garantía sobre un algoritmo o serializador.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -8625,9 +8630,7 @@
       ],
       "topic": "logical-structural",
       "priority": 2,
-      "remaining_obligations": [
-        "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": [
         "Independent identification of (e_i, phi_i), calibration K_i/omega_i/epsilon_i/Delta*, admissibility and independent review are not inferred from a proof."
       ]
@@ -8680,31 +8683,27 @@
       "source_statement_tex": "\\begin{theorem}[Null error lower bound]\\label{thm:null-forced}\nLet $E$ denote leakage and $p=\\Pr(E)$. If in the clean stratum $\\ell$ is balanced conditional on $Y,E^c$, then\n\\[\n R_\\gamma(a)\\ge(1-p)/2.\n\\]\nAlternatively, suppose $Y$ is coupled to a clean bundle $Y_0$ for which $\\ell$ is balanced conditional on $Y_0$, and $Y=Y_0$ outside an event of probability at most $p$. Then\n\\[\n R_\\gamma(a)\\ge\\max\\{0,1/2-p\\}.\n\\]\nThe assumptions are distinct. Under the first, revealing the label on a leak event independent of the balanced label can attain the bound with forced choice.\n\\end{theorem}",
       "source_statement_sha256": "3064845fdd9022ac793370a0fe820967d43842998212c5f27b3669b6d91537fa",
       "source_epistemic_status": "conditional",
-      "classification": "FINITE_OR_PARTIAL_KERNEL",
-      "kernel_kind": "GENERAL_OR_FINITE_COMPONENTS_EXPLICIT_SCOPE",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "SOURCE_EQUIVALENT_GENERAL_KERNEL",
       "lean_witnesses": [
         {
-          "module": "QICNLean.QICNFiniteAdjudication",
-          "symbol": "QICNLean.FiniteAdjudication.finite_clean_stratum_null"
+          "module": "QICNLean.QICNPaper10Leakage",
+          "symbol": "QICNLean.Paper10.Rule.clean_null"
         },
         {
-          "module": "QICNLean.QICNFiniteAdjudication",
-          "symbol": "QICNLean.FiniteAdjudication.finite_coupling_null"
+          "module": "QICNLean.QICNPaper10Leakage",
+          "symbol": "QICNLean.Paper10.Rule.coupling_null"
         },
         {
-          "module": "QICNLean.QICNFiniteAdjudication",
-          "symbol": "QICNLean.FiniteAdjudication.always_abstain_not_zero"
+          "module": "QICNLean.QICNPaper10Leakage",
+          "symbol": "QICNLean.Paper10.independent_seed"
         },
         {
-          "module": "QICNLean.QICNFiniteAdjudication",
-          "symbol": "QICNLean.FiniteAdjudication.free_abstention_negative"
-        },
-        {
-          "module": "QICNLean.QICNFiniteAdjudication",
-          "symbol": "QICNLean.FiniteAdjudication.selective_leak_separates_nulls"
+          "module": "QICNLean.QICNPaper10Adjudication",
+          "symbol": "QICNLean.Paper10.forced_minimum"
         }
       ],
-      "fidelity_notes": "Actual finite joint masses and the three-valued decision loss prove the clean-stratum (1-p)/2 bound and the separate coupling max(0,1/2-p) bound. The coupling reference risk premise is declared separately; clean-stratum balance is not silently transferred through label-selective leakage. Controls include free abstention and a balanced four-atom countermodel.",
+      "fidelity_notes": "Para etiquetas ±1 y penalización de abstención entre 1/2 y 1, el balance en limpio y el acoplamiento con semilla común dan cotas distintas. Se integra la pérdida de la regla y se minimiza sobre la cobertura.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -8714,9 +8713,7 @@
       ],
       "topic": "statistical-identification",
       "priority": 2,
-      "remaining_obligations": [
-        "Extend finite expectations to the full probability/conditional-label model and general randomized decisions; formalize the source sharpness claim for every p and measurement admissibility separately."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": [
         "Independent identification of (e_i, phi_i), calibration K_i/omega_i/epsilon_i/Delta*, admissibility and independent review are not inferred from a proof."
       ]
@@ -8735,10 +8732,35 @@
       "source_statement_tex": "\\begin{proposition}[Alternative detectability criterion]\nEvidence for distinguishability under $H_1$ requires a preregistered rule $a^\\star$, minimum coverage $C_{\\min}>0$, a justified null bound $B_0$ accounting for the leakage budget, and margin $\\eta>0$. On admissible held-out bundles require $C\\ge C_{\\min}$ and $R_\\gamma(a^\\star)\\le B_0-\\eta$ after sampling uncertainty and multiple-comparison corrections. Forced-choice, balanced label permutations, always abstaining and known-leak controls are evaluated under the same loss and coverage protocol. The manuscript reports no campaign satisfying this criterion.\n\\end{proposition}",
       "source_statement_sha256": "099d6f31f513300ee59c1d2179bb97c3a01eaef7d265dd1731e079fee9a85039",
       "source_epistemic_status": "conditional",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Declare the probability/model and independent unit, loss, conditioning/coupling, leakage and coverage assumptions. Mechanize the conditional bound; dataset admissibility, calibration and external replication remain separate.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "SOURCE_EQUIVALENT_GENERAL_KERNEL",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNPaper10Adjudication",
+          "symbol": "QICNLean.Paper10.detectability"
+        },
+        {
+          "module": "QICNLean.QICNPaper10Adjudication",
+          "symbol": "QICNLean.Paper10.zero_margin_failure"
+        },
+        {
+          "module": "QICNLean.QICNPaper10Certification",
+          "symbol": "QICNLean.Paper10.certification_union"
+        },
+        {
+          "module": "QICNLean.QICNPaper10Certification",
+          "symbol": "QICNLean.Paper10.rectangle_certification"
+        },
+        {
+          "module": "QICNLean.QICNPaper10Certification",
+          "symbol": "QICNLean.Paper10.projected_certification"
+        },
+        {
+          "module": "QICNLean.QICNPaper10Certification",
+          "symbol": "QICNLean.Paper10.family_error"
+        }
+      ],
+      "fidelity_notes": "Una regla congelada exige cobertura mínima positiva, margen positivo, tope de fuga justificado y cobertura simultánea. El margen cero admite igualdad. Los controles documentales y el prerregistro siguen siendo premisas.",
       "target_dependency_ids": [
         "paper10:theorem:thm-coverage-sensitive-leakage",
         "paper10:theorem:thm-independent-block-risk-intervals"
@@ -8751,9 +8773,7 @@
       ],
       "topic": "statistical-identification",
       "priority": 2,
-      "remaining_obligations": [
-        "Declare the probability/model and independent unit, loss, conditioning/coupling, leakage and coverage assumptions. Mechanize the conditional bound; dataset admissibility, calibration and external replication remain separate."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": [
         "Independent identification of (e_i, phi_i), calibration K_i/omega_i/epsilon_i/Delta*, admissibility and independent review are not inferred from a proof."
       ]
@@ -8772,23 +8792,35 @@
       "source_statement_tex": "\\begin{theorem}[Sharp Leakage Bounds at Fixed Coverage]\\label{thm:coverage-sensitive-leakage}\nWriting $z_+=\\max\\{0,z\\}$, the clean-stratum and coupling nulls of Theorem~\\ref{thm:null-forced} respectively give\n\\[\n B_{\\rm clean}(C,p)=\\gamma(1-C)+\\tfrac12(C-p)_+,\\qquad\n B_{\\rm coup}(C,p)=\\gamma(1-C)+(C/2-p)_+ .\n\\]\nBoth are sharp for each $C,p\\in[0,1]$, with balanced marginal labels and leak probability at most $p$, including selective abstention. Minimizing over coverage gives the bounds of Theorem~\\ref{thm:null-forced}.\n\\end{theorem}",
       "source_statement_sha256": "0f3269c7f02c4b3ab13c3c316b8cd1b5e444c71a57b63fb74210796168d6410b",
       "source_epistemic_status": "proved",
-      "classification": "FINITE_OR_PARTIAL_KERNEL",
-      "kernel_kind": "GENERAL_OR_FINITE_COMPONENTS_EXPLICIT_SCOPE",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "SOURCE_EQUIVALENT_GENERAL_KERNEL",
       "lean_witnesses": [
         {
-          "module": "QICNLean.QICNFiniteAdjudication",
-          "symbol": "QICNLean.FiniteAdjudication.loss_coverage_decomposition"
+          "module": "QICNLean.QICNPaper10Leakage",
+          "symbol": "QICNLean.Paper10.Rule.clean_null"
         },
         {
-          "module": "QICNLean.QICNFiniteAdjudication",
-          "symbol": "QICNLean.FiniteAdjudication.finite_clean_coverage"
+          "module": "QICNLean.QICNPaper10Leakage",
+          "symbol": "QICNLean.Paper10.Rule.coupling_null"
         },
         {
-          "module": "QICNLean.QICNFiniteAdjudication",
-          "symbol": "QICNLean.FiniteAdjudication.finite_coupling_coverage"
+          "module": "QICNLean.QICNPaper10Leakage",
+          "symbol": "QICNLean.Paper10.Atom.realize_clean"
+        },
+        {
+          "module": "QICNLean.QICNPaper10Leakage",
+          "symbol": "QICNLean.Paper10.Atom.realize_coupled"
+        },
+        {
+          "module": "QICNLean.QICNPaper10Adjudication",
+          "symbol": "QICNLean.Paper10.antitone_bound"
+        },
+        {
+          "module": "QICNLean.QICNPaper10Adjudication",
+          "symbol": "QICNLean.Paper10.forced_minimum"
         }
       ],
-      "fidelity_notes": "Finite distributions prove risk=wrong mass+gamma*(1-coverage), and both clipped coverage floors using actual decisions. The clean-null is a label-balanced joint distribution; the coupling uses its distinct centered-reference identity. No assertion of arbitrary-measure sharpness follows from these finite inequalities.",
+      "fidelity_notes": "Se admite abstención selectiva. Las leyes atómicas alcanzan las cotas a cobertura fija para balance en limpio y acoplamiento con la misma semilla, con descuentos respectivos de p/2 y p.",
       "target_dependency_ids": [
         "paper10:theorem:thm-null-forced"
       ],
@@ -8800,9 +8832,7 @@
       ],
       "topic": "statistical-identification",
       "priority": 2,
-      "remaining_obligations": [
-        "Prove arbitrary-measure and independent-randomization versions; construct sharp witnesses for every real C,p, prove minimization over coverage, and retain separate calibration/data obligations."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": [
         "Independent identification of (e_i, phi_i), calibration K_i/omega_i/epsilon_i/Delta*, admissibility and independent review are not inferred from a proof."
       ]
@@ -8821,10 +8851,67 @@
       "source_statement_tex": "\\begin{theorem}[Independent-Block Risk and Coverage Inference]\\label{thm:independent-block-risk-intervals}\nLet $M$ count covered decisions and $K$ count wrong covered decisions among $n$ independent blocks. Then\n\\[\n M\\sim\\operatorname{Bin}(n,C),\\qquad K\\mid M\\sim\\operatorname{Bin}(M,e),\n \\qquad e=\\Pr(W=1\\mid B=1)\\quad(C>0).\n\\]\nWith $I_C=I_{\\alpha_C}(M,n)$ and $I_e=I_{\\alpha_e}(K,M)$, simultaneous coverage is at least $1-\\alpha_C-\\alpha_e$. When $M=0$ retain $I_e=[0,1]$ and leave sample conditional error unreported. The minimum and maximum of $\\gamma(1-c)+cx$ over the corners of $I_C\\times I_e$ give risk bounds simultaneous with $I_C$.\n\nA direct joint alternative uses counts $N=(K,M-K,n-M)$ and probabilities $\\theta=(Ce,C(1-e),1-C)$. Let $f_\\theta$ be their multinomial mass and define\n\\[\n p_\\theta(N)=\\sum_{\\substack{m_1+m_2+m_3=n\\\\f_\\theta(m)\\le f_\\theta(N)}} f_\\theta(m),\n \\qquad \\mathcal Q_\\alpha(N)=\\{\\theta:p_\\theta(N)>\\alpha\\}.\n\\]\nProjecting $\\mathcal Q_\\alpha$ onto $C=\\theta_1+\\theta_2$ and $R_\\gamma=\\theta_1+\\gamma\\theta_3$, using infima and suprema, yields a simultaneous exact confidence region with coverage at least $1-\\alpha$.\n\nSuppose a justified leak cap is $p_U$. For a stochastic audit, let an audit flag $D$ satisfy $\\mathbf1_E\\le D$ almost surely in the same target population. From $J$ flags in $n_D$ independent audit blocks, the upper endpoint of $I_{\\alpha_D}(J,n_D)$ can supply $p_U$. With simultaneous coverage endpoints $C_L,C_U$ and risk upper endpoint $R_U$, certify the preregistered minimum coverage and a fixed positive margin $\\eta$ against the applicable null floor only if\n\\[\n C_L\\ge C_{\\min},\\qquad R_U\\le B_\\star(C_U,p_U)-\\eta .\n\\]\nUnder that null this certification has probability at most $\\alpha_C+\\alpha_e+\\alpha_D$ for the rectangle construction, or $\\alpha+\\alpha_D$ for the joint construction. A deterministic certified cap uses $\\alpha_D=0$.\n\\end{theorem}",
       "source_statement_sha256": "7632b277c58736122939ccad54221f8fe406e038457d2140b337528780f9131a",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Declare the probability/model and independent unit, loss, conditioning/coupling, leakage and coverage assumptions. Mechanize the conditional bound; dataset admissibility, calibration and external replication remain separate.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "SOURCE_EQUIVALENT_GENERAL_KERNEL",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNPaper10Inference",
+          "symbol": "QICNLean.Paper10.conditional_law"
+        },
+        {
+          "module": "QICNLean.QICNPaper10Inference",
+          "symbol": "QICNLean.Paper10.multinomial"
+        },
+        {
+          "module": "QICNLean.QICNPaper10Inference",
+          "symbol": "QICNLean.Paper10.endpoints_exist"
+        },
+        {
+          "module": "QICNLean.QICNPaper10Inference",
+          "symbol": "QICNLean.Paper10.exact_failure"
+        },
+        {
+          "module": "QICNLean.QICNPaper10Inference",
+          "symbol": "QICNLean.Paper10.zero_trials"
+        },
+        {
+          "module": "QICNLean.QICNPaper10Inference",
+          "symbol": "QICNLean.Paper10.rectangle_failure"
+        },
+        {
+          "module": "QICNLean.QICNPaper10Inference",
+          "symbol": "QICNLean.Paper10.joint_projection"
+        },
+        {
+          "module": "QICNLean.QICNPaper10Adjudication",
+          "symbol": "QICNLean.Paper10.corners"
+        },
+        {
+          "module": "QICNLean.QICNPaper10Adjudication",
+          "symbol": "QICNLean.Paper10.audit_domination"
+        },
+        {
+          "module": "QICNLean.QICNPaper10Certification",
+          "symbol": "QICNLean.Paper10.iid_count_law"
+        },
+        {
+          "module": "QICNLean.QICNPaper10Certification",
+          "symbol": "QICNLean.Paper10.audit_cap"
+        },
+        {
+          "module": "QICNLean.QICNPaper10Certification",
+          "symbol": "QICNLean.Paper10.iid_rectangle_certification"
+        },
+        {
+          "module": "QICNLean.QICNPaper10Certification",
+          "symbol": "QICNLean.Paper10.iid_projected_certification"
+        },
+        {
+          "module": "QICNLean.QICNPaper10Certification",
+          "symbol": "QICNLean.Paper10.family_error"
+        }
+      ],
+      "fidelity_notes": "Se usa la hipótesis iid de la subsección para los bloques ternarios elegibles. La independencia sola no implica la ley multinomial. Se invierten las colas con [0,1] si M=0 y se proyecta la región conjunta. La auditoría binomial presupone muestreo iid de la misma población y una bandera dominante.",
       "target_dependency_ids": [
         "paper10:theorem:thm-coverage-sensitive-leakage"
       ],
@@ -8836,9 +8923,7 @@
       ],
       "topic": "statistical-identification",
       "priority": 2,
-      "remaining_obligations": [
-        "Declare the probability/model and independent unit, loss, conditioning/coupling, leakage and coverage assumptions. Mechanize the conditional bound; dataset admissibility, calibration and external replication remain separate."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": [
         "Independent identification of (e_i, phi_i), calibration K_i/omega_i/epsilon_i/Delta*, admissibility and independent review are not inferred from a proof."
       ]
@@ -8857,10 +8942,27 @@
       "source_statement_tex": "\\begin{proposition}[Whole-Block Label Permutation Control]\\label{prop:block-label-permutation}\nUnder conditional exchangeability of source labels across eligible independent blocks, conditional on public records and fixed label counts, fix the guesses and abstentions and permute block labels. If the design fixes exchangeability groups, permute within each group. The fraction of assignments with risk at most the observed risk is an exact lower-tail $p$-value. Coverage is fixed.\n\\end{proposition}",
       "source_statement_sha256": "0e3a88e20511e786848cf337a9471e9a7cae2ef88e434a15a05eb700485d59c6",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Declare the probability/model and independent unit, loss, conditioning/coupling, leakage and coverage assumptions. Mechanize the conditional bound; dataset admissibility, calibration and external replication remain separate.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "SOURCE_EQUIVALENT_GENERAL_KERNEL",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNPaper10Inference",
+          "symbol": "QICNLean.Paper10.single_orbit"
+        },
+        {
+          "module": "QICNLean.QICNPaper10Inference",
+          "symbol": "QICNLean.Paper10.exchangeable_test"
+        },
+        {
+          "module": "QICNLean.QICNPaper10Adjudication",
+          "symbol": "QICNLean.Paper10.coverage_fixed"
+        },
+        {
+          "module": "QICNLean.QICNPaper10Adjudication",
+          "symbol": "QICNLean.Paper10.superuniform"
+        }
+      ],
+      "fidelity_notes": "Con predicciones congeladas, estratos y conteos fijos, la intercambiabilidad condicional da uniformidad sobre la órbita de asignaciones permitidas. La cobertura se conserva y el rango inclusivo es superuniforme.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -8870,9 +8972,7 @@
       ],
       "topic": "statistical-identification",
       "priority": 2,
-      "remaining_obligations": [
-        "Declare the probability/model and independent unit, loss, conditioning/coupling, leakage and coverage assumptions. Mechanize the conditional bound; dataset admissibility, calibration and external replication remain separate."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": [
         "Independent identification of (e_i, phi_i), calibration K_i/omega_i/epsilon_i/Delta*, admissibility and independent review are not inferred from a proof."
       ]
@@ -8891,10 +8991,59 @@
       "source_statement_tex": "\\begin{theorem}[Stationary AR(1) Likelihood and GLS]\\label{thm:stationary-ar1-likelihood-gls}\nFor a block of length $n\\ge1$ let $e_t=y_t-\\mu_t$. Assume Gaussian $e_1\\sim N(0,\\sigma^2/(1-\\rho^2))$ and innovations $e_t-\\rho e_{t-1}\\sim N(0,\\sigma^2)$ independent of each other and of $e_1$, with $|\\rho|<1$ and $\\sigma^2>0$. Then\n\\[\n Q_\\rho(e)=(1-\\rho^2)e_1^2+\\sum_{t=2}^n(e_t-\\rho e_{t-1})^2,\n\\]\n\\[\n \\log f(y\\mid\\mu,\\rho,\\sigma^2)\n =-\\frac n2\\log(2\\pi\\sigma^2)+\\frac12\\log(1-\\rho^2)\n -\\frac{Q_\\rho(y-\\mu)}{2\\sigma^2}.\n\\]\nFor two frozen mean models sharing the covariance, the log-density ratio in favor of $A$ is $(Q_\\rho(e_B)-Q_\\rho(e_A))/(2\\sigma^2)$. With full-column-rank design $X$ and fixed common covariance, GLS uniquely minimizes $Q_\\rho(y-X\\beta)$ at\n\\[\n \\widehat\\beta=(X^\\top A_\\rho X)^{-1}X^\\top A_\\rho y,\\qquad\n Q_\\rho(e)=e^\\top A_\\rho e .\n\\]\n\\end{theorem}",
       "source_statement_sha256": "799aca1719f789d4d3e65d5c51e0a8662d6a8c80ea2d2e8a06eac32b35a76101",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Declare the probability/model and independent unit, loss, conditioning/coupling, leakage and coverage assumptions. Mechanize the conditional bound; dataset admissibility, calibration and external replication remain separate.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "SOURCE_EQUIVALENT_GENERAL_KERNEL",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNPaper10Adjudication",
+          "symbol": "QICNLean.Paper10.innovation_det"
+        },
+        {
+          "module": "QICNLean.QICNPaper10Adjudication",
+          "symbol": "QICNLean.Paper10.precision_det"
+        },
+        {
+          "module": "QICNLean.QICNPaper10Adjudication",
+          "symbol": "QICNLean.Paper10.precision_inverse"
+        },
+        {
+          "module": "QICNLean.QICNPaper10Adjudication",
+          "symbol": "QICNLean.Paper10.precision_positive"
+        },
+        {
+          "module": "QICNLean.QICNPaper10Adjudication",
+          "symbol": "QICNLean.Paper10.quadratic"
+        },
+        {
+          "module": "QICNLean.QICNPaper10Adjudication",
+          "symbol": "QICNLean.Paper10.stationary_likelihood"
+        },
+        {
+          "module": "QICNLean.QICNPaper10Adjudication",
+          "symbol": "QICNLean.Paper10.likelihood_ratio"
+        },
+        {
+          "module": "QICNLean.QICNPaper10Adjudication",
+          "symbol": "QICNLean.Paper10.gls_unique"
+        },
+        {
+          "module": "QICNLean.QICNPaper10Adjudication",
+          "symbol": "QICNLean.Paper10.stationary_ar1_gls_unique"
+        },
+        {
+          "module": "QICNLean.QICNPaper10Density",
+          "symbol": "QICNLean.Paper10.product_density"
+        },
+        {
+          "module": "QICNLean.QICNPaper10Density",
+          "symbol": "QICNLean.Paper10.transform_volume"
+        },
+        {
+          "module": "QICNLean.QICNPaper10Density",
+          "symbol": "QICNLean.Paper10.stationary_density"
+        }
+      ],
+      "fidelity_notes": "Para al menos una observación, inicio estacionario, valor absoluto de ρ menor que uno y varianza positiva, las innovaciones gaussianas independientes dan la densidad por cambio de variables. El cociente usa covarianza común y GLS exige rango columna completo.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -8904,9 +9053,7 @@
       ],
       "topic": "statistical-identification",
       "priority": 2,
-      "remaining_obligations": [
-        "Declare the probability/model and independent unit, loss, conditioning/coupling, leakage and coverage assumptions. Mechanize the conditional bound; dataset admissibility, calibration and external replication remain separate."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": [
         "Independent identification of (e_i, phi_i), calibration K_i/omega_i/epsilon_i/Delta*, admissibility and independent review are not inferred from a proof."
       ]
@@ -11493,10 +11640,19 @@
       "source_statement_tex": "\\begin{proposition}[Evaluator Specificity]\nA forensic evaluator is specific enough for this protocol only if it rejects every\ntamper and sham control above while still accepting a clean replay of the same\nscenario family under the frozen manifest.\n\\end{proposition}",
       "source_statement_sha256": "83e8166874848335722f4ba4021d2505ffa8acc97ecae5638b7572ec2af11cdb",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "SOURCE_EQUIVALENT_GENERAL_KERNEL",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNPaper4Validation",
+          "symbol": "QICNLean.Paper4.evaluator_specificity"
+        },
+        {
+          "module": "QICNLean.QICNPaper4Validation",
+          "symbol": "QICNLean.Paper4.quarantine_counterexample"
+        }
+      ],
+      "fidelity_notes": "Precisión editorial autorizada para el mismo manifiesto y familia de escenarios. Se entiende el rechazo como «exclusión del soporte de todos los artefactos inválidos enumerados, incluida cuarentena por semilla». El primer testigo prueba la aceptación limpia y la exclusión. El segundo refuta exigir rechazo literal en lugar de cuarentena.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -11505,9 +11661,7 @@
       ],
       "topic": "logical-structural",
       "priority": 2,
-      "remaining_obligations": [
-        "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": [
         "Independent identification of (e_i, phi_i), calibration K_i/omega_i/epsilon_i/Delta*, admissibility and independent review are not inferred from a proof."
       ]
@@ -11526,10 +11680,15 @@
       "source_statement_tex": "\\begin{proposition}[Integrity-First Inference]\nIf admissibility fails, inferential significance is non-actionable.\n\\end{proposition}",
       "source_statement_sha256": "b8f63fed1a89939deb95aeb9bcbe8d3f3b0f0acf87639d459c2fb57b6e158f57",
       "source_epistemic_status": "conditional",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate.",
+      "classification": "FINITE_OR_PARTIAL_KERNEL",
+      "kernel_kind": "GENERAL_OR_FINITE_COMPONENTS_EXPLICIT_SCOPE",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNPaper4Validation",
+          "symbol": "QICNLean.Paper4.integrity_first"
+        }
+      ],
+      "fidelity_notes": "Si falla el indicador booleano de admisibilidad, el producto de autorización es cero para cualquier significación.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -11539,7 +11698,7 @@
       "topic": "logical-structural",
       "priority": 2,
       "remaining_obligations": [
-        "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate."
+        "Derivar el indicador de admisibilidad de BaseCore a partir de cada control obligatorio del paquete y conectar el producto con la regla de autorización de soporte."
       ],
       "empirical_or_external_obligations": [
         "Independent identification of (e_i, phi_i), calibration K_i/omega_i/epsilon_i/Delta*, admissibility and independent review are not inferred from a proof."
@@ -11559,10 +11718,20 @@
       "source_statement_tex": "\\begin{corollary}\nIf QICN FULL does not reliably exceed ABLATION QICN POLICY OFF, integration-level claims are weakened and cannot be escalated.\n\\end{corollary}",
       "source_statement_sha256": "77d8d1d2ed3b0494cc6545a19f2f0ca0da5fdafd30113ed2bfed246cd39a3016",
       "source_epistemic_status": "conditional",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Formalize the actual plant/support, all conjunctive predicates, decoder/rival grammar, information and cost contract. Existing finite calculations must be linked to the full same-system certificate before exact coverage is claimed.",
+      "classification": "FINITE_OR_PARTIAL_KERNEL",
+      "kernel_kind": "GENERAL_OR_FINITE_COMPONENTS_EXPLICIT_SCOPE",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNPaper4Validation",
+          "symbol": "QICNLean.Paper4.escalate",
+          "kind": "definition"
+        },
+        {
+          "module": "QICNLean.QICNPaper4Validation",
+          "symbol": "QICNLean.Paper4.policy_off"
+        }
+      ],
+      "fidelity_notes": "escalate define la conjunción y policy_off prueba que el fallo del contraste impide escalar. Debilitamiento significa aquí perder esa vía de apoyo.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -11573,7 +11742,7 @@
       "topic": "certificate-model",
       "priority": 2,
       "remaining_obligations": [
-        "Formalize the actual plant/support, all conjunctive predicates, decoder/rival grammar, information and cost contract. Existing finite calculations must be linked to the full same-system certificate before exact coverage is claimed."
+        "Vincular FULL y POLICY OFF al certificado del mismo sistema de BaseCore con planta, soporte, decodificador, gramática rival, información y coste comunes. Derivar elegibilidad, dirección, significación y efecto con los umbrales fijados."
       ],
       "empirical_or_external_obligations": [
         "Independent identification of (e_i, phi_i), calibration K_i/omega_i/epsilon_i/Delta*, admissibility and independent review are not inferred from a proof."
@@ -11593,10 +11762,39 @@
       "source_statement_tex": "\\begin{theorem}[Exact Independent-Block Win Test and Power]\\label{thm:campaign-block-sign-test}\nSuppose $W_1,\\ldots,W_n$ are independent Bernoulli variables and $\\Pr(W_i=1)\\le1/2$ under the sign null. For a fixed $k$, the rejection probability of $\\sum_i W_i\\ge k$ is at most\n\\[\n B_{n,k}(1/2)=2^{-n}\\sum_{j=k}^n {n\\choose j}.\n\\]\nFor iid success probability $\\pi$ the power is exactly $B_{n,k}(\\pi)=\\sum_{j=k}^n{n\\choose j}\\pi^j(1-\\pi)^{n-j}$. With $n=20$, $\\alpha=1/20$ and $k=15$, the size is at most $5425/262144<\\alpha$ and the power at $\\pi=4/5$ exceeds $4/5$. The threshold $14$ fails the size requirement.\n\\end{theorem}",
       "source_statement_sha256": "8dd5fdcc605eee18016c60676819c75b4753f2c2192445a32046ae75c4297ca0",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Declare the probability/model and independent unit, loss, conditioning/coupling, leakage and coverage assumptions. Mechanize the conditional bound; dataset admissibility, calibration and external replication remain separate.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "SOURCE_EQUIVALENT_GENERAL_KERNEL",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNPaper4Validation",
+          "symbol": "QICNLean.Paper4.trials_mono"
+        },
+        {
+          "module": "QICNLean.QICNPaper4Validation",
+          "symbol": "QICNLean.Paper4.sign_domination"
+        },
+        {
+          "module": "QICNLean.QICNPaper4Validation",
+          "symbol": "QICNLean.Paper4.iid_payoff"
+        },
+        {
+          "module": "QICNLean.QICNPaper4Validation",
+          "symbol": "QICNLean.Paper4.sign_test"
+        },
+        {
+          "module": "QICNLean.QICNPaper4Validation",
+          "symbol": "QICNLean.Paper4.power"
+        },
+        {
+          "module": "QICNLean.QICNPaper4Validation",
+          "symbol": "QICNLean.Paper4.threshold_twenty"
+        },
+        {
+          "module": "QICNLean.QICNPaper4Validation",
+          "symbol": "QICNLean.Paper4.shared_bit"
+        }
+      ],
+      "fidelity_notes": "La recursión integra el pago bajo la ley producto de los signos de bloques independientes. Cada probabilidad nula es a lo sumo 1/2. Se fija el umbral antes del ensayo y se calcula la potencia iid. Un bit compartido viola la independencia.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -11606,9 +11804,7 @@
       ],
       "topic": "statistical-identification",
       "priority": 2,
-      "remaining_obligations": [
-        "Declare the probability/model and independent unit, loss, conditioning/coupling, leakage and coverage assumptions. Mechanize the conditional bound; dataset admissibility, calibration and external replication remain separate."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": [
         "Independent identification of (e_i, phi_i), calibration K_i/omega_i/epsilon_i/Delta*, admissibility and independent review are not inferred from a proof."
       ]
@@ -11627,10 +11823,27 @@
       "source_statement_tex": "\\begin{proposition}[Leakage, Pseudoreplication and Selected-Window Inflation]\\label{prop:campaign-pathology-inflation}\nThe following synthetic null traces have exact false-positive rates under their stated generation laws.\n\\begin{enumerate}\n\\item A frozen blind predictor matching five independent fair labels in all five cases passes with probability $1/32$. Copying the held-out label, including through a calibration table keyed by a reused held-out unit identifier, passes with probability one.\n\\item Three independent fair signs repeated four times each and analyzed as twelve signs pass the nominal ten-of-twelve rule with probability $1/8$. The incorrectly reported iid tail is $79/4096$. The three-block test at $\\alpha=1/20$ never rejects.\n\\item For two independent five-sign windows, declaring success if either window is all positive has probability $63/1024$. A single preselected window has probability $1/32$.\n\\end{enumerate}\n\\end{proposition}",
       "source_statement_sha256": "3be74f7254f862ba7892cae11c8bbe24b0d245682a6f821b43b26530928bad48",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Declare the probability/model and independent unit, loss, conditioning/coupling, leakage and coverage assumptions. Mechanize the conditional bound; dataset admissibility, calibration and external replication remain separate.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "SOURCE_EQUIVALENT_GENERAL_KERNEL",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNPaper4Validation",
+          "symbol": "QICNLean.Paper4.inflation"
+        },
+        {
+          "module": "QICNLean.QICNPaper4Validation",
+          "symbol": "QICNLean.Paper4.independent_test_union"
+        },
+        {
+          "module": "QICNLean.QICNPaper4Validation",
+          "symbol": "QICNLean.Paper4.test_union_bound"
+        },
+        {
+          "module": "QICNLean.QICNPaper4Validation",
+          "symbol": "QICNLean.Paper4.strict_inflation"
+        }
+      ],
+      "fidelity_notes": "La copia perfecta da éxito seguro. Repetir cada signo justo cuatro veces conserva solo tres bloques independientes. La unión exacta para ventanas independientes se distingue de la cota sin independencia.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -11640,9 +11853,7 @@
       ],
       "topic": "statistical-identification",
       "priority": 2,
-      "remaining_obligations": [
-        "Declare the probability/model and independent unit, loss, conditioning/coupling, leakage and coverage assumptions. Mechanize the conditional bound; dataset admissibility, calibration and external replication remain separate."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": [
         "Independent identification of (e_i, phi_i), calibration K_i/omega_i/epsilon_i/Delta*, admissibility and independent review are not inferred from a proof."
       ]
@@ -11661,31 +11872,47 @@
       "source_statement_tex": "\\begin{theorem}[A Calibrated Blockwise Falsation Bound]\\label{thm:external-interface-falsation-bound}\nFor a frozen family of $m\\ge1$ directional contrasts, let independent block vectors have scores $D_{ik}\\in[-1,1]$. Independence between coordinates $k$ is not required. Suppose $\\mu_k=n^{-1}\\sum_i\\mathbb E D_{ik}\\ge\\eta_k$ is a prediction of the declared realized model; identically distributed blocks are not required. Assume uniform readout calibration error at most $e$ on an event of probability at least $1-\\beta$, $0\\le\\beta\\le1$, and score Lipschitz constant $L$ for each arm, so the recorded contrast differs from its ideal score by at most $2Le$. Let $0<\\alpha<1$ and\n\\[\n t_n=\\sqrt{\\frac{2\\log(m/\\alpha)}{n}}.\n\\]\nThe rule rejecting the joint directional prediction when some recorded mean is below $\\eta_k-t_n-2Le$ has false rejection probability at most $\\min(1,\\alpha+\\beta)$. If the actual decision can be coupled to this specified blind design so that it agrees outside a failure event of probability at most $p$, the bound is at most $\\min(1,\\alpha+\\beta+p)$. An audit pass fraction alone does not establish that coupling.\n\nFor an alternative with some fixed $\\mu_k\\le\\eta_k-g$, let $0<\\zeta<1$ and $t_\\zeta=\\sqrt{2\\log(1/\\zeta)/n}$. If $g>t_n+t_\\zeta+4Le$, rejection probability is at least $\\max(0,1-\\zeta-\\beta-p)$ under the same coupling. For $g>4Le$, it suffices that\n\\[\n n>\\frac{\\bigl(\\sqrt{2\\log(m/\\alpha)}+\\sqrt{2\\log(1/\\zeta)}\\bigr)^2}{(g-4Le)^2}.\n\\]\nThese are design-conditional guarantees, not a universal biological sample size.\n\\end{theorem}",
       "source_statement_sha256": "91a2d7fd0452392cab096cd60b5d37af67180f395dfb4bbe6f1d178dbf740a89",
       "source_epistemic_status": "proved",
-      "classification": "FINITE_OR_PARTIAL_KERNEL",
-      "kernel_kind": "analytic_or_algebraic_components",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "SOURCE_EQUIVALENT_GENERAL_KERNEL",
       "lean_witnesses": [
         {
-          "module": "QICNLean.QICNEpistemicInterface",
-          "symbol": "QICNLean.EpistemicInterface.alternative_headroom"
+          "module": "QICNLean.QICNPaper4Concentration",
+          "symbol": "QICNLean.Paper4.bounded_mgf"
         },
         {
-          "module": "QICNLean.QICNEpistemicInterface",
-          "symbol": "QICNLean.EpistemicInterface.decision_laws_equal"
+          "module": "QICNLean.QICNPaper4Concentration",
+          "symbol": "QICNLean.Paper4.hoeffding_upper"
         },
         {
-          "module": "QICNLean.QICNEpistemicInterface",
-          "symbol": "QICNLean.EpistemicInterface.paired_error_transport"
+          "module": "QICNLean.QICNPaper4Concentration",
+          "symbol": "QICNLean.Paper4.hoeffding_lower"
         },
         {
-          "module": "QICNLean.QICNEpistemicInterface",
-          "symbol": "QICNLean.EpistemicInterface.rejection_measures_equal"
+          "module": "QICNLean.QICNPaper4Concentration",
+          "symbol": "QICNLean.Paper4.radius_tail"
         },
         {
-          "module": "QICNLean.QICNEpistemicInterface",
-          "symbol": "QICNLean.EpistemicInterface.sample_size_headroom"
+          "module": "QICNLean.QICNPaper4Concentration",
+          "symbol": "QICNLean.Paper4.calibrated_null"
+        },
+        {
+          "module": "QICNLean.QICNPaper4Concentration",
+          "symbol": "QICNLean.Paper4.calibrated_power"
+        },
+        {
+          "module": "QICNLean.QICNPaper4Concentration",
+          "symbol": "QICNLean.Paper4.sufficient_size"
+        },
+        {
+          "module": "QICNLean.QICNPaper4Validation",
+          "symbol": "QICNLean.Paper4.falsation"
+        },
+        {
+          "module": "QICNLean.QICNPaper4Validation",
+          "symbol": "QICNLean.Paper4.alternative_power"
         }
       ],
-      "fidelity_notes": "Declare the probability/model and independent unit, loss, conditioning/coupling, leakage and coverage assumptions. Mechanize the conditional bound; dataset admissibility, calibration and external replication remain separate.",
+      "fidelity_notes": "Para una familia fija no vacía y bloques independientes en cada coordenada, la factorización de funciones de prueba da las colas de Hoeffding en [-1,1]. Se suma el fallo de calibración y de acoplamiento, con error instrumental acotado por 2Le. Se admite heterogeneidad y dependencia entre coordenadas.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -11695,9 +11922,7 @@
       ],
       "topic": "statistical-identification",
       "priority": 2,
-      "remaining_obligations": [
-        "Declare the probability/model and independent unit, loss, conditioning/coupling, leakage and coverage assumptions. Mechanize the conditional bound; dataset admissibility, calibration and external replication remain separate."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": [
         "Independent identification of (e_i, phi_i), calibration K_i/omega_i/epsilon_i/Delta*, admissibility and independent review are not inferred from a proof."
       ]
@@ -11716,31 +11941,23 @@
       "source_statement_tex": "\\begin{proposition}[Observation Alone Cannot Identify the Mechanism]\\label{prop:external-interface-nonidentifiability}\nIf a candidate and a rival induce identical laws of all admissible recorded histories and assignments, every frozen decision rule has the same rejection probability for both. Thus no such rule can empirically separate their latent mechanisms on that interface.\n\\end{proposition}",
       "source_statement_sha256": "91e4764f475cf17040fd682bba8fc4aa7e9e7b16e780ba369188a312380e91cf",
       "source_epistemic_status": "proved",
-      "classification": "FINITE_OR_PARTIAL_KERNEL",
-      "kernel_kind": "analytic_or_algebraic_components",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "SOURCE_EQUIVALENT_GENERAL_KERNEL",
       "lean_witnesses": [
         {
-          "module": "QICNLean.QICNEpistemicInterface",
-          "symbol": "QICNLean.EpistemicInterface.alternative_headroom"
+          "module": "QICNLean.QICNPaper4Validation",
+          "symbol": "QICNLean.Paper4.randomized_nonidentifiability"
         },
         {
-          "module": "QICNLean.QICNEpistemicInterface",
-          "symbol": "QICNLean.EpistemicInterface.decision_laws_equal"
+          "module": "QICNLean.QICNPaper4Validation",
+          "symbol": "QICNLean.Paper4.seed_dependence"
         },
         {
-          "module": "QICNLean.QICNEpistemicInterface",
-          "symbol": "QICNLean.EpistemicInterface.paired_error_transport"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicInterface",
-          "symbol": "QICNLean.EpistemicInterface.rejection_measures_equal"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicInterface",
-          "symbol": "QICNLean.EpistemicInterface.sample_size_headroom"
+          "module": "QICNLean.QICNPaper10Inference",
+          "symbol": "QICNLean.Paper10.seeded_rejection"
         }
       ],
-      "fidelity_notes": "Declare the probability/model and independent unit, loss, conditioning/coupling, leakage and coverage assumptions. Mechanize the conditional bound; dataset admissibility, calibration and external replication remain separate.",
+      "fidelity_notes": "El observable reúne la historia y la asignación. Igual ley conjunta y la misma semilla independiente en distribución dan igual rechazo para una regla medible común. El contraejemplo separa igualdad marginal de independencia.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -11750,9 +11967,7 @@
       ],
       "topic": "statistical-identification",
       "priority": 2,
-      "remaining_obligations": [
-        "Declare the probability/model and independent unit, loss, conditioning/coupling, leakage and coverage assumptions. Mechanize the conditional bound; dataset admissibility, calibration and external replication remain separate."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": [
         "Independent identification of (e_i, phi_i), calibration K_i/omega_i/epsilon_i/Delta*, admissibility and independent review are not inferred from a proof."
       ]
@@ -19486,5 +19701,5 @@
   "baseline_target_count": 419,
   "target_count": 462,
   "source_base_revision": "5aa5da2b64fc30265f88b8aeaa4c5b443c221df9",
-  "note": "Lote B. Seis resultados de Bridge sobre modelos autónomos y condicionados por el control. Se conserva el registro de 462 objetivos. La revisión de correspondencia es interna."
+  "note": "Papers IV y X. Doce coincidencias exactas adicionales y dos implicaciones parciales. Se conserva el registro de 462 objetivos. La revisión de correspondencia es interna."
 }

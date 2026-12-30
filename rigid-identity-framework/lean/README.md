@@ -343,7 +343,7 @@ Cierre exacto de los dos P0 restantes y predicados operacionales de Paper V dent
 - [QICNP1BaseCoreReadoutsAndStability](QICNLean/QICNP1BaseCoreReadoutsAndStability.lean) estudia los módulos de continuidad, la estabilidad de la pérdida, las ramas de rigidez y las hipótesis necesarias.
 - [QICNP1BaseCoreOperationalCertificates](QICNLean/QICNP1BaseCoreOperationalCertificates.lean) prueba las reglas de soporte común, legibilidad, ruptura, compresión y estabilidad de los márgenes.
 
-La matriz registra 103/103 objetivos P0 como coincidencias exactas. Sobre los 462 objetivos hay 171 coincidencias exactas, 34 resultados parciales, 241 pendientes y 16 objetivos empíricos o de protocolo. P1. Paper 1 alcanza 49/49 con precisiones de alcance sobre la cuña y R0. BaseCore alcanza 104/104 formalizables y conserva tres objetivos de carácter empírico o de protocolo. El kernel verifica los enunciados formales. Su correspondencia con los textos requiere revisión matemática. Se mantienen `external_support_certified=false`, `external_holdout_used=false` y `human_review_signed=false`.
+La matriz registra 103/103 objetivos P0 como coincidencias exactas. Sobre los 462 objetivos hay 183 coincidencias exactas, 32 resultados parciales, 231 pendientes y 16 objetivos empíricos o de protocolo. P1. Paper 1 alcanza 49/49 con precisiones de alcance sobre la cuña y R0. BaseCore alcanza 104/104 formalizables y conserva tres objetivos de carácter empírico o de protocolo. El kernel verifica los enunciados formales. Su correspondencia con los textos requiere revisión matemática. Se mantienen `external_support_certified=false`, `external_holdout_used=false` y `human_review_signed=false`.
 
 ### Cobertura del ínfimo y emergencia de Σ1
 
@@ -351,4 +351,16 @@ La matriz registra 103/103 objetivos P0 como coincidencias exactas. Sobre los 46
 - [QICNBridgeCoverage](QICNLeanV2/QICNBridgeCoverage.lean) estudia las fibras engrosadas, la estabilidad de decisiones y la masa de sectores con deformación positiva.
 - [QICNSigma1Emergence](QICNLean/QICNSigma1Emergence.lean) separa los grados de automodelo y prueba la convergencia de la calibración bajo ganancia pequeña y β < 1. La equivariancia condicionada por el control no garantiza conmutación autónoma.
 
-La auditoría abarca 93 archivos de QICNLean y 14 de QICNLeanV2. Los controles sintéticos se reproducen con `npm run test:lote-ab:validation-sigma1` desde el directorio del marco. La correspondencia con el manuscrito sigue sujeta a revisión matemática independiente.
+La auditoría abarca 100 archivos de QICNLean y 14 de QICNLeanV2. Los controles sintéticos se reproducen con `npm run test:lote-ab:validation-sigma1` desde el directorio del marco. La correspondencia con el manuscrito sigue sujeta a revisión matemática independiente.
+
+### Papers IV y X · Validación e inferencia por bloques
+
+- [QICNPaper4Validation](QICNLean/QICNPaper4Validation.lean) prueba la exclusión de soporte para los defectos enumerados. La cuarentena por semilla refuta la lectura de rechazo literal. También trata signos independientes, potencia y selección de ventanas.
+- [QICNPaper4Concentration](QICNLean/QICNPaper4Concentration.lean) deriva las colas de Hoeffding y las cotas de falsación y potencia con error instrumental.
+- [QICNPaper10Adjudication](QICNLean/QICNPaper10Adjudication.lean) formaliza la comparación con una referencia fija, cotas de riesgo y el problema de mínimos cuadrados generalizados.
+- [QICNPaper10Leakage](QICNLean/QICNPaper10Leakage.lean) distingue balance en limpio y acoplamiento con semilla común, con ejemplos que alcanzan ambas cotas.
+- [QICNPaper10Inference](QICNLean/QICNPaper10Inference.lean) prueba la inversión de colas, la proyección conjunta y el control por permutación de bloques.
+- [QICNPaper10Certification](QICNLean/QICNPaper10Certification.lean) conecta bloques ternarios iid con la ley de conteos. El testigo `inward_rounding` conserva el contraejemplo racional del cálculo anterior.
+- [QICNPaper10Density](QICNLean/QICNPaper10Density.lean) deriva la densidad estacionaria AR(1) mediante la transformación de innovaciones.
+
+La integridad y el contraste FULL frente a POLICY OFF siguen parciales. Falta vincular las reglas lógicas a la admisibilidad de BaseCore y al certificado del mismo sistema. Desde el directorio del marco, `npm run test:paper4-paper10` comprueba los controles sintéticos y los intervalos de JavaScript. Las pruebas formales no certifican el muestreo real ni una campaña externa.

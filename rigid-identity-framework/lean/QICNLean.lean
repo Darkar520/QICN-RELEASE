@@ -91,3 +91,10 @@ import QICNLean.QICNP1BaseCoreFiniteCodesAndBridge
 import QICNLean.QICNP1BaseCoreReadoutsAndStability
 import QICNLean.QICNP1BaseCoreOperationalCertificates
 import QICNLean.QICNSigma1Emergence
+import QICNLean.QICNPaper4Validation
+import QICNLean.QICNPaper4Concentration
+import QICNLean.QICNPaper10Adjudication
+import QICNLean.QICNPaper10Leakage
+import QICNLean.QICNPaper10Inference
+import QICNLean.QICNPaper10Certification
+import QICNLean.QICNPaper10Density

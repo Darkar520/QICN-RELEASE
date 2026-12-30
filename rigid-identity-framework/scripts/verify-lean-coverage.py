@@ -16,22 +16,25 @@ STATES = {'EXACT_MATCH', 'FINITE_OR_PARTIAL_KERNEL', 'PENDING_MATHLIB',
           'EMPIRICAL_OR_PROTOCOL_BOUNDED'}
 
 
-def theorem_namespace(code):
-    """Permit nested type aliases only; never misattribute nested proofs."""
-    names=re.findall(r'^namespace\s+([\w.]+)',code,re.M)
-    if not names:raise ValueError('Missing namespace')
-    for name in names[1:]:
-        if name==names[0]:continue
-        pattern=r'^namespace\s+'+re.escape(name)+r'\s*\n(.*?)^end\s+'+re.escape(name)+r'\s*$'
-        block=re.search(pattern,code,re.M|re.S)
-        if block is None:raise ValueError('Unresolved secondary namespace: '+name)
-        lines=[line.strip() for line in block.group(1).splitlines() if line.strip()]
-        if not lines or not all(re.fullmatch(r'abbrev\s+\w+\s*:=\s*[^\n]+',line) for line in lines):
-            raise ValueError('Secondary namespace contains more than type aliases: '+name)
-        code=code[:block.start()]+code[block.end():]
-    if set(re.findall(r'^namespace\s+([\w.]+)',code,re.M))!={names[0]}:
-        raise ValueError('Ambiguous theorem namespace')
-    return names[0]
+def named_declarations(code):
+    """Track named namespace blocks. Sections do not qualify declarations."""
+    namespaces = []
+    commands = re.compile(
+        r'^namespace[ \t]+([\w.]+)|^end[ \t]+([\w.]+)|'
+        r'^(?:(?:@\[[^\]]*\]|protected|noncomputable)\s+)*'
+        r'(theorem|lemma|def)\s+([^\s(:{]+)', re.M)
+    for opened, closed, kind, name in commands.findall(code):
+        if opened:
+            namespaces.append(opened)
+        elif closed:
+            if namespaces and closed == namespaces[-1]:
+                namespaces.pop()
+        else:
+            if not namespaces:
+                raise ValueError('Missing namespace for ' + name)
+            yield '.'.join([*namespaces, name]), kind
+    if namespaces:
+        raise ValueError('Unclosed namespace: ' + '.'.join(namespaces))
 
 
 def check():
@@ -47,16 +50,16 @@ def check():
     assert Counter(r['classification'] for r in rows) == matrix['counts']
     assert matrix['external_support_certified'] is False
     declarations = {}
+    definitions = {}
     for file in sorted((ROOT / 'lean/QICNLean').glob('*.lean')):
         code = file.read_text(encoding='utf-8-sig')
         # These sources use non-nested doc comments. This inventory parser is not
         # the admission/axiom checker; verify-lean.py implements that contract.
         code = re.sub(r'/\-.*?\-/', '', code, flags=re.S)
         code = re.sub(r'--[^\n]*', '', code)
-        ns = theorem_namespace(code)
-        for name in re.findall(r'^(?:(?:@\[[^\]]*\]|protected|noncomputable)\s+)*'
-                               r'(?:theorem|lemma)\s+([^\s(:{]+)', code, re.M):
-            declarations[ns + '.' + name] = 'QICNLean.' + file.stem
+        for name, kind in named_declarations(code):
+            inventory = definitions if kind == 'def' else declarations
+            inventory[name] = 'QICNLean.' + file.stem
     for row in rows:
         source = targets[row['registry_id']]
         assert row['type'] == source['type'] and row['paper'] == source['paper']
@@ -66,7 +69,14 @@ def check():
         assert row['source'] == source['location']
         assert row['fidelity_notes'] and row['priority'] in {0, 1, 2}
         for witness in row['lean_witnesses']:
-            assert declarations.get(witness['symbol']) == witness['module'], witness
+            if witness.get('kind') == 'definition':
+                # An auxiliary definition can accompany a partial proof only.
+                assert row['classification'] == 'FINITE_OR_PARTIAL_KERNEL'
+                assert any(w['symbol'] in declarations for w in row['lean_witnesses'])
+                assert definitions.get(witness['symbol']) == witness['module'], witness
+            else:
+                assert 'kind' not in witness
+                assert declarations.get(witness['symbol']) == witness['module'], witness
         for dependency in row['target_dependency_ids']:
             assert dependency in targets
         if row['classification'] == 'EXACT_MATCH':

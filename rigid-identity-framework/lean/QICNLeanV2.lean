@@ -9,6 +9,8 @@ import QICNLeanV2.ProbingObstructions
 import QICNLeanV2.PassiveOpacityAndHomotopy
 import QICNLeanV2.WipingOutAndSynchronization
 import QICNLeanV2.GlobalIdentifiabilityAndZonotopes
+import QICNLeanV2.InfimumCoverage
+import QICNLeanV2.QICNBridgeCoverage
 
 /-!
 Copyright (c) 2026 QICN-FRAMEWORK. All rights reserved.

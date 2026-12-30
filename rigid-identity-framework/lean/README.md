@@ -336,4 +336,11 @@ Cierre exacto de los dos P0 restantes y predicados operacionales de Paper V dent
 - [QICNP1Paper1WedgeAndEnergy](QICNLean/QICNP1Paper1WedgeAndEnergy.lean) demuestra las dos resistencias para las contracciones de coste mínimo y refuta la extensión al sector que admite el mapa constante a la punta izquierda. También prueba la obstrucción por punto de corte y la separación espectral.
 - [QICNP1Paper1SystemsAndInformation](QICNLean/QICNP1Paper1SystemsAndInformation.lean) demuestra el transporte de R0, las propiedades de la entropía condicional y las restricciones de rigidez, identidad y factorización.
 
-La matriz registra 103/103 objetivos P0 como coincidencias exactas. Sobre los 462 objetivos hay 122 coincidencias exactas, 37 resultados parciales, 287 pendientes y 16 objetivos empíricos o de protocolo. P1. Paper 1 alcanza 49/49 con precisiones de alcance sobre la cuña y R0. El kernel verifica los enunciados formales. Su correspondencia con los textos requiere revisión matemática. Se mantienen `external_support_certified=false`, `external_holdout_used=false` y `human_review_signed=false`.
+### P1 · BaseCore
+
+- [QICNP1BaseCoreNullAndSymbolicWitnesses](QICNLean/QICNP1BaseCoreNullAndSymbolicWitnesses.lean) distingue el complemento del reinicio constante en el espacio simbólico y demuestra las cotas ancladas, la herencia y la factorización sobre la imagen.
+- [QICNP1BaseCoreFiniteCodesAndBridge](QICNLean/QICNP1BaseCoreFiniteCodesAndBridge.lean) prueba los límites de codificación, el riesgo minimax, la obstrucción al producto y el control de promedios.
+- [QICNP1BaseCoreReadoutsAndStability](QICNLean/QICNP1BaseCoreReadoutsAndStability.lean) estudia los módulos de continuidad, la estabilidad de la pérdida, las ramas de rigidez y las hipótesis necesarias.
+- [QICNP1BaseCoreOperationalCertificates](QICNLean/QICNP1BaseCoreOperationalCertificates.lean) prueba las reglas de soporte común, legibilidad, ruptura, compresión y estabilidad de los márgenes.
+
+La matriz registra 103/103 objetivos P0 como coincidencias exactas. Sobre los 462 objetivos hay 165 coincidencias exactas, 36 resultados parciales, 245 pendientes y 16 objetivos empíricos o de protocolo. P1. Paper 1 alcanza 49/49 con precisiones de alcance sobre la cuña y R0. BaseCore alcanza 104/104 formalizables y conserva tres objetivos de carácter empírico o de protocolo. El kernel verifica los enunciados formales. Su correspondencia con los textos requiere revisión matemática. Se mantienen `external_support_certified=false`, `external_holdout_used=false` y `human_review_signed=false`.

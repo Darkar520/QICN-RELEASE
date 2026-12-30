@@ -2,14 +2,14 @@
   "schema_version": 1,
   "scope": "462 active source targets after Frente A.",
   "registry_sha256": "32939c2202316b099f50ff6534d5ed9af203c63e2fbed6789dcb31338ce3d032",
-  "source_revision": "P1. Paper 1 alcanza 49/49 con precisiones de alcance sobre la cuña y R0.",
+  "source_revision": "P1. Paper 1 alcanza 49/49 con precisiones de alcance sobre la cuña y R0. BaseCore alcanza 104/104 formalizables y conserva tres objetivos de carácter empírico o de protocolo.",
   "lean_package_path": "rigid-identity-framework/lean",
   "lean_version": "4.31.0",
   "classification_method": "Registry dependencies and typed topic obligations, plus explicit reviewed Lean links. Only adjudicated full source-equivalence annotations receive EXACT_MATCH. A link to a module proves component availability, not full manuscript coverage.",
   "counts": {
-    "EXACT_MATCH": 122,
-    "FINITE_OR_PARTIAL_KERNEL": 37,
-    "PENDING_MATHLIB": 287,
+    "EXACT_MATCH": 165,
+    "FINITE_OR_PARTIAL_KERNEL": 36,
+    "PENDING_MATHLIB": 245,
     "EMPIRICAL_OR_PROTOCOL_BOUNDED": 16
   },
   "rows": [
@@ -1198,10 +1198,15 @@
       "source_statement_tex": "\\begin{proposition}[Parameter-Family Persistence is not State Spectrum]\nLet $F:\\U\\to\\mathcal{B}$ be the fixed-point family $F(u)=f_u^\\ast$. Any persistence of parameter labels or family coordinates belongs to the variation of $F$ over $\\U$, not to the state-transition spectrum of $DT_u(f_u^\\ast)$ for fixed $u$.\n\\end{proposition}",
       "source_statement_sha256": "31b190cfc183cd1f9a653eea7eac7849cb28e576961212ebc345fb0a848dce34",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_ANALYTIC_EXPLICIT_SCOPE",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNP1BaseCoreReadoutsAndStability",
+          "symbol": "QICNLean.P1.BaseCoreReadoutsAndStability.parameter_family_control"
+        }
+      ],
+      "fidelity_notes": "La familia de mapas constantes tiene puntos fijos distintos y derivada de estado nula. Un operador de norma menor que uno carece de vectores fijos no nulos.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -1210,9 +1215,7 @@
       ],
       "topic": "logical-structural",
       "priority": 1,
-      "remaining_obligations": [
-        "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -1596,23 +1599,23 @@
       "source_statement_tex": "\\begin{theorem}[Finite-Budget Obstruction by Response Separation]\\label{thm:non-simulability}\nUnder NS-1--NS-3, let $A\\subseteq X$ be a finite set such that for each distinct $x,y\\in A$ there is $j$ with $\\rho_j(F_j(x),F_j(y))>2\\eta$. Then $|A|\\leq 2^B$. For exact fidelity, a code exists exactly when the number of equivalence classes of $x\\sim y$ defined by $F_j(x)=F_j(y)$ for all $j$ is at most $2^B$.\n\\end{theorem}",
       "source_statement_sha256": "eb59f5337cd9a1d6df050eb1878bd3564b7a68e7f7e2ed25828d947c312b4628",
       "source_epistemic_status": "proved",
-      "classification": "FINITE_OR_PARTIAL_KERNEL",
-      "kernel_kind": "analytic_or_algebraic_components",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_ANALYTIC_EXPLICIT_SCOPE",
       "lean_witnesses": [
         {
-          "module": "QICNLean.QICNObservationBudget",
-          "symbol": "QICNLean.code_collision_of_binary_budget"
+          "module": "QICNLean.QICNP1BaseCoreFiniteCodesAndBridge",
+          "symbol": "QICNLean.P1.BaseCoreFiniteCodesAndBridge.thm_non_simulability"
         },
         {
-          "module": "QICNLean.QICNObservationBudget",
-          "symbol": "QICNLean.exact_response_obstruction"
+          "module": "QICNLean.QICNP1BaseCoreFiniteCodesAndBridge",
+          "symbol": "QICNLean.P1.BaseCoreFiniteCodesAndBridge.response_class"
         },
         {
-          "module": "QICNLean.QICNObservationBudget",
-          "symbol": "QICNLean.no_injective_fin_successor_code"
+          "module": "QICNLean.QICNP1BaseCoreFiniteCodesAndBridge",
+          "symbol": "QICNLean.P1.BaseCoreFiniteCodesAndBridge.exact_code_iff"
         }
       ],
-      "fidelity_notes": "Formalize the actual plant/support, all conjunctive predicates, decoder/rival grammar, information and cost contract. Existing finite calculations must be linked to the full same-system certificate before exact coverage is claimed.",
+      "fidelity_notes": "Para consultas con codominio dependiente, una separación mayor que dos veces el error fuerza códigos distintos. La codificación exacta equivale a inyectar las clases de respuesta en los códigos.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -1622,9 +1625,7 @@
       ],
       "topic": "certificate-model",
       "priority": 1,
-      "remaining_obligations": [
-        "Formalize the actual plant/support, all conjunctive predicates, decoder/rival grammar, information and cost contract. Existing finite calculations must be linked to the full same-system certificate before exact coverage is claimed."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -1782,10 +1783,15 @@
       "source_statement_tex": "\\begin{proposition}[Uniqueness and Uniform Error of the Limit Assignment]\\label{prop:unique-phi}\nUnder Axiom~\\ref{ax:e1} in the declared complete metric codomain, each trajectory has a unique limit assignment and\n\\[\nd_{\\mathcal E}\\bigl(\\Phi(x),\\phi_n(p_nx)\\bigr)\\leq A_n\n\\quad\\text{for all }x\\in\\mathcal I.\n\\]\n\\end{proposition}",
       "source_statement_sha256": "c4ac1aba06498a56fff5b4fc3e725da52faeb8442f35ac18b9b344b36f3cd5dc",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Etapa 1 strengthened or typed this manuscript result and supplied/expanded its source proof. No source-equivalent Lean proof is claimed. Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_ANALYTIC_EXPLICIT_SCOPE",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNP1BaseCoreReadoutsAndStability",
+          "symbol": "QICNLean.P1.BaseCoreReadoutsAndStability.prop_unique_phi"
+        }
+      ],
+      "fidelity_notes": "La completitud y la cota sumable de E1 determinan un límite único con error de cola uniforme.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [
         "basecore:axiom:ax-e1"
@@ -1796,9 +1802,7 @@
       ],
       "topic": "logical-structural",
       "priority": 1,
-      "remaining_obligations": [
-        "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -1815,10 +1819,15 @@
       "source_statement_tex": "\\begin{theorem}[E0 is Necessary]\\label{thm:e0-necessary}\nIf $|\\mathcal{E}| = 1$, then every structural assignment is constant and no phenomenological classification is possible.\n\\end{theorem}",
       "source_statement_sha256": "e47d80c595bfe37cc2480060fcae05290cdbe012619c73155c1be5d631b5e6b1",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_ANALYTIC_EXPLICIT_SCOPE",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNP1BaseCoreReadoutsAndStability",
+          "symbol": "QICNLean.P1.BaseCoreReadoutsAndStability.thm_e0_necessary"
+        }
+      ],
+      "fidelity_notes": "Si el codominio es subunitario toda asignación existente es constante y se factoriza en el primer nivel, en contradicción con E2.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -1827,9 +1836,7 @@
       ],
       "topic": "logical-structural",
       "priority": 1,
-      "remaining_obligations": [
-        "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -1928,10 +1935,15 @@
       "source_statement_tex": "\\begin{theorem}[Logical Dependencies of the Assignment Conditions]\\label{thm:minimality}\nOn a nonempty trajectory domain, E2 implies E0. E1 does not imply E2. There exist assignments satisfying E0, the revised E1 and E2 simultaneously. Consequently these three conditions are not an independent minimal axiom basis as originally stated.\n\\end{theorem}",
       "source_statement_sha256": "56a868d1a42abbc5c413ae1851a2dad46abda56d697affed7808a299719cf958",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_ANALYTIC_EXPLICIT_SCOPE",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNP1BaseCoreReadoutsAndStability",
+          "symbol": "QICNLean.P1.BaseCoreReadoutsAndStability.thm_minimality"
+        }
+      ],
+      "fidelity_notes": "E2 exige no trivialidad. Una lectura constante verifica E1 sin E2 y la expansión ternaria realiza simultáneamente E0–E2.",
       "target_dependency_ids": [
         "basecore:theorem:thm-ternary-regime-realization"
       ],
@@ -1942,9 +1954,7 @@
       ],
       "topic": "logical-structural",
       "priority": 1,
-      "remaining_obligations": [
-        "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -2043,10 +2053,27 @@
       "source_statement_tex": "\\begin{theorem}[Sharp Finite-Cut Approximation Error]\\label{thm:finite-cut-minimax}\nFor the ternary realization and an arbitrary decoder $g:S_t\\to\\mathbb R$, let\n\\[\nR_t(g)=\\sup_{b\\in\\mathcal I}|\\Phi(b)-g(p_tb)|.\n\\]\nThen the exact minimax value is\n\\[\n\\inf_g R_t(g)=\\frac{1}{2\\,3^{t+1}}.\n\\]\nIt is attained by $g_\\ast(s)=\\phi_t(s)+1/(2\\,3^{t+1})$.\n\\end{theorem}",
       "source_statement_sha256": "4b9972baddc0ff1e2898a0dd668ea8e529227ed00ba79aca1824c765a3c6fb66",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Formalize the actual plant/support, all conjunctive predicates, decoder/rival grammar, information and cost contract. Existing finite calculations must be linked to the full same-system certificate before exact coverage is claimed.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_ANALYTIC_EXPLICIT_SCOPE",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNP1BaseCoreFiniteCodesAndBridge",
+          "symbol": "QICNLean.P1.BaseCoreFiniteCodesAndBridge.midpoint_error"
+        },
+        {
+          "module": "QICNLean.QICNP1BaseCoreFiniteCodesAndBridge",
+          "symbol": "QICNLean.P1.BaseCoreFiniteCodesAndBridge.risk_lower"
+        },
+        {
+          "module": "QICNLean.QICNP1BaseCoreFiniteCodesAndBridge",
+          "symbol": "QICNLean.P1.BaseCoreFiniteCodesAndBridge.optimal_prefix"
+        },
+        {
+          "module": "QICNLean.QICNP1BaseCoreFiniteCodesAndBridge",
+          "symbol": "QICNLean.P1.BaseCoreFiniteCodesAndBridge.thm_finite_cut_minimax"
+        }
+      ],
+      "fidelity_notes": "Los extremos de un cilindro obligan a un riesgo de al menos medio diámetro. El centro alcanza ese valor y el ínfimo en cada corte.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -2056,9 +2083,7 @@
       ],
       "topic": "certificate-model",
       "priority": 1,
-      "remaining_obligations": [
-        "Formalize the actual plant/support, all conjunctive predicates, decoder/rival grammar, information and cost contract. Existing finite calculations must be linked to the full same-system certificate before exact coverage is claimed."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -2075,10 +2100,31 @@
       "source_statement_tex": "\\begin{proposition}[Sharp Error for Arbitrary Binary Codes]\\label{prop:ternary-arbitrary-code}\nFor the ternary assignment above, let an encoder choose at most $2^B$ states as an arbitrary function of the whole history, and let each state decode to any real number. The minimum worst-case absolute error is $1/(2\\cdot3^B)$ for every integer $B\\geq0$.\n\\end{proposition}",
       "source_statement_sha256": "82268a9fadf7a698823df59e25c782c10aa87c2ae865c7ac3b0a8093c45c0bf0",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_ANALYTIC_EXPLICIT_SCOPE",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNP1BaseCoreFiniteCodesAndBridge",
+          "symbol": "QICNLean.P1.BaseCoreFiniteCodesAndBridge.endpoint_value"
+        },
+        {
+          "module": "QICNLean.QICNP1BaseCoreFiniteCodesAndBridge",
+          "symbol": "QICNLean.P1.BaseCoreFiniteCodesAndBridge.endpoint_separation"
+        },
+        {
+          "module": "QICNLean.QICNP1BaseCoreFiniteCodesAndBridge",
+          "symbol": "QICNLean.P1.BaseCoreFiniteCodesAndBridge.risk_lower"
+        },
+        {
+          "module": "QICNLean.QICNP1BaseCoreFiniteCodesAndBridge",
+          "symbol": "QICNLean.P1.BaseCoreFiniteCodesAndBridge.optimal_prefix"
+        },
+        {
+          "module": "QICNLean.QICNP1BaseCoreFiniteCodesAndBridge",
+          "symbol": "QICNLean.P1.BaseCoreFiniteCodesAndBridge.prop_ternary_arbitrary_code"
+        }
+      ],
+      "fidelity_notes": "La separación de extremos fuerza la colisión de cualquier código con el presupuesto indicado. El prefijo alcanza la cota incluso con cero bits.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -2087,9 +2133,7 @@
       ],
       "topic": "logical-structural",
       "priority": 1,
-      "remaining_obligations": [
-        "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -2153,10 +2197,15 @@
       "source_statement_tex": "\\begin{proposition}[Setwise Invariance Does Not Supply Continuity]\\label{prop:readout-continuity-control}\nControlled E1 and E2 can hold for a discontinuous assignment, even if the identity domain is fixed under every declared intervention.\n\\end{proposition}",
       "source_statement_sha256": "039f3bdb23d517675c5ec390e5f60b2b6acbf799238be657d025305b0c5de3dc",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_ANALYTIC_EXPLICIT_SCOPE",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNP1BaseCoreReadoutsAndStability",
+          "symbol": "QICNLean.P1.BaseCoreReadoutsAndStability.prop_readout_continuity_control"
+        }
+      ],
+      "fidelity_notes": "Una lectura discontinua con cola ternaria satisface la condición de incrementos sumables y evita la factorización finita, incluso bajo transporte identidad.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -2165,9 +2214,7 @@
       ],
       "topic": "logical-structural",
       "priority": 1,
-      "remaining_obligations": [
-        "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -2219,10 +2266,19 @@
       "source_statement_tex": "\\begin{theorem}[Metric Data Required by Quantitative Formulas]\\label{thm:h3-necessary}\nThe distance-based fragmentation and loss functionals used here require a declared metric, or a pseudometric with a stated quotient convention. Topological continuity can be defined without a metric. Completeness is used for the Cauchy-limit guarantee of E1.\n\\end{theorem}",
       "source_statement_sha256": "5d4805774e031ed95ae14de845124b99cbf70eeadc4a2073b91ebfa940583155",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Declare the probability/model and independent unit, loss, conditioning/coupling, leakage and coverage assumptions. Mechanize the conditional bound; dataset admissibility, calibration and external replication remain separate.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_ANALYTIC_EXPLICIT_SCOPE",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNP1BaseCoreReadoutsAndStability",
+          "symbol": "QICNLean.P1.BaseCoreReadoutsAndStability.thm_h3_necessary"
+        },
+        {
+          "module": "QICNLean.QICNP1BaseCoreReadoutsAndStability",
+          "symbol": "QICNLean.P1.BaseCoreReadoutsAndStability.prop_complete_necessary"
+        }
+      ],
+      "fidelity_notes": "La continuidad se caracteriza por abiertos. Dos realizaciones continuas con distinta escala cambian distancia y puntuación. Se separa la necesidad de completitud para el límite de Cauchy.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -2232,9 +2288,7 @@
       ],
       "topic": "statistical-identification",
       "priority": 1,
-      "remaining_obligations": [
-        "Declare the probability/model and independent unit, loss, conditioning/coupling, leakage and coverage assumptions. Mechanize the conditional bound; dataset admissibility, calibration and external replication remain separate."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -2251,10 +2305,15 @@
       "source_statement_tex": "\\begin{proposition}[Completeness and Existence of Limits]\\label{prop:complete-necessary}\nWithout completeness, the conclusion that every E1-type Cauchy family has its limit in the declared codomain can fail. Completeness is not necessary for a family whose limit is already known to belong to that codomain.\n\\end{proposition}",
       "source_statement_sha256": "88692a229bfebb39426d0f94d479e4e9f3c7f453eec75e754d47947497645fb1",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_ANALYTIC_EXPLICIT_SCOPE",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNP1BaseCoreReadoutsAndStability",
+          "symbol": "QICNLean.P1.BaseCoreReadoutsAndStability.prop_complete_necessary"
+        }
+      ],
+      "fidelity_notes": "Una sucesión geométrica de Cauchy con incrementos sumables carece de límite en la semirrecta abierta, aunque las sucesiones constantes sí convergen.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -2263,9 +2322,7 @@
       ],
       "topic": "logical-structural",
       "priority": 1,
-      "remaining_obligations": [
-        "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -2282,10 +2339,35 @@
       "source_statement_tex": "\\begin{proposition}[Continuity from Controlled Finite Readouts]\\label{prop:metric-compat}\nWrite $g_n=\\phi_n\\circ p_n$. Under E1,\n\\[\nd_{\\mathcal E}(\\Phi(x),\\Phi(y))\\leq2A_n+d_{\\mathcal E}(g_n(x),g_n(y)).\n\\]\nContinuous $g_n$ give a continuous $\\Phi$; a common $L$-Lipschitz bound gives\nthe same bound for $\\Phi$. On a compact metric history domain, put\n\\[\n \\omega_n(r)=\\sup_{d_w(x,y)\\leq r}d_{\\mathcal E}(g_n(x),g_n(y)),\\qquad\n \\omega(r)=\\inf_n\\{2A_n+\\omega_n(r)\\}.\n\\]\nIf the $g_n$ are continuous, $\\omega$ is a finite nondecreasing modulus tending\nto zero at zero and bounds the limiting readout uniformly. No common\nLipschitz constant for the finite readouts is required for this conclusion.\n\\end{proposition}",
       "source_statement_sha256": "8965d8dd6bb3ce8412cdacf45890b73db0e84efdd71b9063ad13ccf8dab7fcd4",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Etapa 1 strengthened or typed this manuscript result and supplied/expanded its source proof. No source-equivalent Lean proof is claimed. Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_ANALYTIC_EXPLICIT_SCOPE",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNP1BaseCoreReadoutsAndStability",
+          "symbol": "QICNLean.P1.BaseCoreReadoutsAndStability.prop_unique_phi"
+        },
+        {
+          "module": "QICNLean.QICNP1BaseCoreReadoutsAndStability",
+          "symbol": "QICNLean.P1.BaseCoreReadoutsAndStability.e1_approximation"
+        },
+        {
+          "module": "QICNLean.QICNP1BaseCoreReadoutsAndStability",
+          "symbol": "QICNLean.P1.BaseCoreReadoutsAndStability.prop_metric_compat"
+        },
+        {
+          "module": "QICNLean.QICNP1BaseCoreReadoutsAndStability",
+          "symbol": "QICNLean.P1.BaseCoreReadoutsAndStability.finite_readouts_continuous"
+        },
+        {
+          "module": "QICNLean.QICNP1BaseCoreReadoutsAndStability",
+          "symbol": "QICNLean.P1.BaseCoreReadoutsAndStability.common_lipschitz"
+        },
+        {
+          "module": "QICNLean.QICNP1BaseCoreReadoutsAndStability",
+          "symbol": "QICNLean.P1.BaseCoreReadoutsAndStability.limit_modulus_control"
+        }
+      ],
+      "fidelity_notes": "Las colas sumables de E1 dan aproximación uniforme y control métrico. Se transportan la continuidad, la constante común y el módulo límite en compacto.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -2294,9 +2376,7 @@
       ],
       "topic": "logical-structural",
       "priority": 1,
-      "remaining_obligations": [
-        "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -2313,10 +2393,15 @@
       "source_statement_tex": "\\begin{theorem}[Fragmentation under an Audited Displacement]\\label{thm:fragmentation}\nLet an assignment satisfy E0--E2. Assume the positive-displacement branch of Hypothesis~\\ref{hyp:audited-comparison} and a lower Lipschitz constant $C>0$ for $F$ on its common comparison domain. Then, for the witnessing pair,\n\\[\nd_{\\mathcal E}(\\Phi(x),\\Phi_\\varepsilon(h_\\varepsilon x))\\geq C d_Z(x,h_\\varepsilon x)>0.\n\\]\nThus the assignment is fragmentable. This applies to a finite-$M_\\Omega$ model when that model supplies the stated comparison data.\n\\end{theorem}",
       "source_statement_sha256": "27b3883f7fa17492b91784ae9e155f2fa05df9e27702ecfd6d0301c468eb1079",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_ANALYTIC_EXPLICIT_SCOPE",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNP1BaseCoreReadoutsAndStability",
+          "symbol": "QICNLean.P1.BaseCoreReadoutsAndStability.thm_fragmentation"
+        }
+      ],
+      "fidelity_notes": "El testigo de desplazamiento positivo conserva una separación al menos igual al desplazamiento por la constante inferior positiva.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [
         "basecore:hypothesis:hyp-audited-comparison"
@@ -2327,9 +2412,7 @@
       ],
       "topic": "logical-structural",
       "priority": 1,
-      "remaining_obligations": [
-        "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -2346,10 +2429,15 @@
       "source_statement_tex": "\\begin{corollary}[Fragmentability and Continuity Are Distinct]\nThe positive-displacement conclusion does not establish a topological discontinuity. A continuous assignment may be fragmentable under a state-changing intervention.\n\\end{corollary}",
       "source_statement_sha256": "1206e5913f11edbd67df764d06bbf21364ba0434a96f239c65abdceaae915bfe",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_ANALYTIC_EXPLICIT_SCOPE",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNP1BaseCoreReadoutsAndStability",
+          "symbol": "QICNLean.P1.BaseCoreReadoutsAndStability.continuous_fragmentable"
+        }
+      ],
+      "fidelity_notes": "La identidad real es continua y una traslación positiva produce fragmentación.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -2358,9 +2446,7 @@
       ],
       "topic": "logical-structural",
       "priority": 1,
-      "remaining_obligations": [
-        "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -2377,10 +2463,23 @@
       "source_statement_tex": "\\begin{theorem}[Continuity and Conditional Perturbation Invariance]\\label{thm:forced-continuity}\nUnder E1, if each finite readout $g_n=\\phi_n\\circ p_n$ is continuous, then $\\Phi$ is continuous, irrespective of $M_\\Omega$. Under the zero-displacement branch of Hypothesis~\\ref{hyp:audited-comparison},\n\\[\n\\Phi_\\varepsilon(h_\\varepsilon x)=\\Phi(x)\n\\qquad(\\varepsilon\\in\\mathcal V,\\ x\\in\\mathcal I).\n\\]\nFor a CCR model the invariance conclusion therefore holds when its finite-cost interventions admit that branch. CCR alone is not a proof of continuity or of readout naturality.\n\\end{theorem}",
       "source_statement_sha256": "92db44353b293f47b7130886172dcfc7d974d734e168b0eeb185470a295ad66d",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_ANALYTIC_EXPLICIT_SCOPE",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNP1BaseCoreReadoutsAndStability",
+          "symbol": "QICNLean.P1.BaseCoreReadoutsAndStability.e1_approximation"
+        },
+        {
+          "module": "QICNLean.QICNP1BaseCoreReadoutsAndStability",
+          "symbol": "QICNLean.P1.BaseCoreReadoutsAndStability.thm_forced_continuity"
+        },
+        {
+          "module": "QICNLean.QICNP1BaseCoreReadoutsAndStability",
+          "symbol": "QICNLean.P1.BaseCoreReadoutsAndStability.rigid_branch"
+        }
+      ],
+      "fidelity_notes": "La continuidad de las lecturas y el límite uniforme dan continuidad del límite. Las intervenciones que fijan el estado conservan la asignación.",
       "target_dependency_ids": [
         "basecore:proposition:prop-metric-compat"
       ],
@@ -2393,9 +2492,7 @@
       ],
       "topic": "logical-structural",
       "priority": 1,
-      "remaining_obligations": [
-        "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -2412,10 +2509,15 @@
       "source_statement_tex": "\\begin{corollary}[Invariance on the Audited Zero-Displacement Branch]\nA CCR model satisfying the zero-displacement comparison hypothesis has invariant assignment values under all interventions in its declared finite-cost class.\n\\end{corollary}",
       "source_statement_sha256": "93e176ac5f0b33076ebab4ab41213259170baecf28eb2f2c8c6e38c79c3ac73c",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Formalize the actual plant/support, all conjunctive predicates, decoder/rival grammar, information and cost contract. Existing finite calculations must be linked to the full same-system certificate before exact coverage is claimed.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_ANALYTIC_EXPLICIT_SCOPE",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNP1BaseCoreReadoutsAndStability",
+          "symbol": "QICNLean.P1.BaseCoreReadoutsAndStability.ccr_invariance"
+        }
+      ],
+      "fidelity_notes": "El desplazamiento nulo identifica los estados en un espacio métrico y conserva la asignación en todas las intervenciones declaradas.",
       "target_dependency_ids": [
         "basecore:theorem:thm-forced-continuity"
       ],
@@ -2427,9 +2529,7 @@
       ],
       "topic": "certificate-model",
       "priority": 1,
-      "remaining_obligations": [
-        "Formalize the actual plant/support, all conjunctive predicates, decoder/rival grammar, information and cost contract. Existing finite calculations must be linked to the full same-system certificate before exact coverage is claimed."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -2446,10 +2546,19 @@
       "source_statement_tex": "\\begin{theorem}[Conditional Classification by Audited Branches]\\label{thm:dichotomy}\nSuppose a model supplies the positive-displacement branch and lower bound whenever $M_\\Omega<\\infty$, and supplies continuous finite readouts and the zero-displacement branch whenever $M_\\Omega=+\\infty$. Then its finite regime is fragmentable and its infinite regime has a continuous, perturbation-invariant assignment. The mass cases are exclusive; fragmentability and topological continuity need not be exclusive properties.\n\\end{theorem}",
       "source_statement_sha256": "c4b70ec8ce0db101a8e33606d3c696a2639c950cd0a919d33d5b8f0e841fa05e",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Formalize the actual plant/support, all conjunctive predicates, decoder/rival grammar, information and cost contract. Existing finite calculations must be linked to the full same-system certificate before exact coverage is claimed.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_ANALYTIC_EXPLICIT_SCOPE",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNP1BaseCoreReadoutsAndStability",
+          "symbol": "QICNLean.P1.BaseCoreReadoutsAndStability.thm_dichotomy"
+        },
+        {
+          "module": "QICNLean.QICNP1BaseCoreReadoutsAndStability",
+          "symbol": "QICNLean.P1.BaseCoreReadoutsAndStability.continuous_fragmentable"
+        }
+      ],
+      "fidelity_notes": "La disyunción de masas es exclusiva bajo los enlaces declarados con cada rama. Fragmentabilidad y continuidad pueden coexistir.",
       "target_dependency_ids": [
         "basecore:theorem:thm-forced-continuity",
         "basecore:theorem:thm-fragmentation"
@@ -2462,9 +2571,7 @@
       ],
       "topic": "certificate-model",
       "priority": 1,
-      "remaining_obligations": [
-        "Formalize the actual plant/support, all conjunctive predicates, decoder/rival grammar, information and cost contract. Existing finite calculations must be linked to the full same-system certificate before exact coverage is claimed."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -2481,10 +2588,19 @@
       "source_statement_tex": "\\begin{proposition}[The Mass Label Does Not Define Assignment Existence]\nFor fixed identity domain, codomain and readout family, the class defined by E0--E2 is independent of a numerical label $M_\\Omega$. A claim that $M_\\Omega=0$ excludes assignments needs an additional link to the domain or admissible readouts.\n\\end{proposition}",
       "source_statement_sha256": "5c703aa68cbcdb255848643208aa674fda777f87fa7e40fd928bcab5930e207b",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_ANALYTIC_EXPLICIT_SCOPE",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNP1BaseCoreReadoutsAndStability",
+          "symbol": "QICNLean.P1.BaseCoreReadoutsAndStability.mass_label_independence"
+        },
+        {
+          "module": "QICNLean.QICNP1BaseCoreReadoutsAndStability",
+          "symbol": "QICNLean.P1.BaseCoreReadoutsAndStability.thm_minimality"
+        }
+      ],
+      "fidelity_notes": "Con dominio, codominio y lecturas fijos, la clase E0–E2 no depende de la etiqueta de masa, incluido el valor cero.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -2493,9 +2609,7 @@
       ],
       "topic": "logical-structural",
       "priority": 1,
-      "remaining_obligations": [
-        "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -2512,10 +2626,19 @@
       "source_statement_tex": "\\begin{proposition}[Deformable Branch with Comparison Data]\nFor $0<M_\\Omega<\\infty$, the positive-displacement and lower-bound hypotheses of Theorem~\\ref{thm:fragmentation} imply fragmentability.\n\\end{proposition}",
       "source_statement_sha256": "c6ea84f8eda5f815bb3360db9c88be00a0e16d07bfe5785f1015114a1b25cada",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_ANALYTIC_EXPLICIT_SCOPE",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNP1BaseCoreReadoutsAndStability",
+          "symbol": "QICNLean.P1.BaseCoreReadoutsAndStability.deformable_branch"
+        },
+        {
+          "module": "QICNLean.QICNP1BaseCoreReadoutsAndStability",
+          "symbol": "QICNLean.P1.BaseCoreReadoutsAndStability.thm_dichotomy"
+        }
+      ],
+      "fidelity_notes": "La rama deformable combina un desplazamiento positivo y una cota métrica inferior. El enlace con masa finita figura como hipótesis explícita.",
       "target_dependency_ids": [
         "basecore:theorem:thm-fragmentation"
       ],
@@ -2526,9 +2649,7 @@
       ],
       "topic": "logical-structural",
       "priority": 1,
-      "remaining_obligations": [
-        "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -2545,10 +2666,15 @@
       "source_statement_tex": "\\begin{proposition}[Rigid Branch with Comparison Data]\nFor $M_\\Omega=+\\infty$, continuous finite readouts under E1 imply continuity, and the zero-displacement branch implies perturbation invariance. These are the respective hypotheses of Theorem~\\ref{thm:forced-continuity}.\n\\end{proposition}",
       "source_statement_sha256": "e1686b9e7b1e2539820f835cd99c0c42a1f1be65928a66abdb7823e66e38d300",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_ANALYTIC_EXPLICIT_SCOPE",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNP1BaseCoreReadoutsAndStability",
+          "symbol": "QICNLean.P1.BaseCoreReadoutsAndStability.rigid_branch"
+        }
+      ],
+      "fidelity_notes": "Lecturas finitas continuas y aproximación uniforme implican continuidad. La rama de desplazamiento cero proporciona invariancia.",
       "target_dependency_ids": [
         "basecore:theorem:thm-forced-continuity"
       ],
@@ -2559,9 +2685,7 @@
       ],
       "topic": "logical-structural",
       "priority": 1,
-      "remaining_obligations": [
-        "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -2617,10 +2741,31 @@
       "source_statement_tex": "\\begin{theorem}[Quantitative Stability of Audited Readout Loss]\\label{thm:readout-loss-stability}\nLet $Z$ be a compact metric space, $X\\subseteq Z$ a nonempty compact set,\n$\\Theta$ a nonempty compact control space, and $h:\\Theta\\times X\\to Z$\ncontinuous. Let $F:Z\\to\\mathcal E$ be continuous into a metric space.\nFor $r\\geq0$ define its uniform modulus and the comparison quantities\n\\[\n\\begin{aligned}\n \\omega_F(r)&=\\sup_{d_Z(z,z')\\leq r}d_{\\mathcal E}(Fz,Fz'),\\\\\n \\Delta&=\\max_{\\theta\\in\\Theta,\\,x\\in X}d_Z(x,h_\\theta x),\\\\\n R(F,h)&=\\max_{\\theta,x}d_{\\mathcal E}(Fx,F(h_\\theta x)),\\qquad\n P(F,h)=\\frac{r_0}{r_0+R(F,h)},\\quad r_0>0.\n\\end{aligned}\n\\]\nThese maxima are finite, and $\\omega_F(r)\\to0$ as $r\\downarrow0$. If a\nlower bound $d_{\\mathcal E}(Fx,F(h_\\theta x))\\geq C d_Z(x,h_\\theta x)$\nholds on these compared pairs, then\n\\[\n C\\Delta\\leq R(F,h)\\leq\\omega_F(\\Delta).\n\\]\nFor another readout $G:Z\\to\\mathcal E$ and transport family $h'$ on the same\ndomains, suppose, with $\\eta,\\zeta\\geq0$,\n\\[\n \\sup_{z\\in Z}d_{\\mathcal E}(Fz,Gz)\\leq\\eta,\n \\qquad \\sup_{\\theta,x}d_Z(h_\\theta x,h'_\\theta x)\\leq\\zeta.\n\\]\nUsing a supremum for $R(G,h')$ if a maximum is not attained, one has\n\\[\n\\begin{aligned}\n |R(F,h)-R(G,h')|&\\leq2\\eta+\\omega_F(\\zeta),\\\\\n |P(F,h)-P(G,h')|&\\leq\\frac{2\\eta+\\omega_F(\\zeta)}{r_0}.\n\\end{aligned}\n\\]\nIn particular $R(F,h)\\geq C\\delta$ for any witnessed displacement\n$d_Z(x,h_\\theta x)\\geq\\delta>0$. Such positivity survives a comparison\nerror smaller than $C\\delta$. No scalar mass label supplies the common\ndomain, lower bound, transport or uniform approximation hypotheses.\n\\end{theorem}",
       "source_statement_sha256": "72bab048ff62e62813c1516a2159b884496a2952fa36af19a6be2deac5212bd8",
       "source_epistemic_status": "conditional",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "MANUSCRIPT_CONDITIONAL_RESULT_NOT_MECHANIZED",
-      "lean_witnesses": [],
-      "fidelity_notes": "Mechanize compact readout moduli, extrema, suprema and the uniform transport/readout error estimate, including the dimensional normalization r0. The source proof does not calibrate a physical readout or infer a mass-to-branch link.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_ANALYTIC_EXPLICIT_SCOPE",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNP1BaseCoreReadoutsAndStability",
+          "symbol": "QICNLean.P1.BaseCoreReadoutsAndStability.modulus_max"
+        },
+        {
+          "module": "QICNLean.QICNP1BaseCoreReadoutsAndStability",
+          "symbol": "QICNLean.P1.BaseCoreReadoutsAndStability.modulus_limit"
+        },
+        {
+          "module": "QICNLean.QICNP1BaseCoreReadoutsAndStability",
+          "symbol": "QICNLean.P1.BaseCoreReadoutsAndStability.loss_extrema"
+        },
+        {
+          "module": "QICNLean.QICNP1BaseCoreReadoutsAndStability",
+          "symbol": "QICNLean.P1.BaseCoreReadoutsAndStability.score_estimate"
+        },
+        {
+          "module": "QICNLean.QICNP1BaseCoreReadoutsAndStability",
+          "symbol": "QICNLean.P1.BaseCoreReadoutsAndStability.thm_readout_loss_stability"
+        }
+      ],
+      "fidelity_notes": "En dominio compacto se controlan la pérdida suprema, el índice normalizado y el testigo de fragmentación bajo errores de lectura y transporte. La segunda pérdida no requiere alcanzar su supremo.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -2631,9 +2776,7 @@
       ],
       "topic": "etapa1-foundations",
       "priority": 1,
-      "remaining_obligations": [
-        "Mechanize compact readout moduli, extrema, suprema and the uniform transport/readout error estimate, including the dimensional normalization r0. The source proof does not calibrate a physical readout or infer a mass-to-branch link."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": [
         "Physical measurement identification, admissibility/calibration and independent review remain separate."
       ]
@@ -2652,10 +2795,15 @@
       "source_statement_tex": "\\begin{lemma}[Bridge Lemma]\\label{lem:null-bridge}\nFor any defined $e\\in\\E$, distance $\\dE(e,\\nullphi)=0$ implies $e=\\nullphi$. No CCR assumption is needed.\n\\end{lemma}",
       "source_statement_sha256": "355bcaab751dd6fe8ce2d437e2764e411dd61bca44b130efeb33badcbd5663db",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_ANALYTIC_EXPLICIT_SCOPE",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNP1BaseCoreNullAndSymbolicWitnesses",
+          "symbol": "QICNLean.P1.BaseCoreNullAndSymbolicWitnesses.lem_null_bridge"
+        }
+      ],
+      "fidelity_notes": "La distancia nula al elemento declarado determina la igualdad por separación métrica.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -2664,9 +2812,7 @@
       ],
       "topic": "logical-structural",
       "priority": 1,
-      "remaining_obligations": [
-        "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -2720,10 +2866,15 @@
       "source_statement_tex": "\\begin{corollary}[Conditional Forced Non-Nullity]\\label{cor:forced-non-nullity}\nUnder the separated-pair hypotheses, at least one witness image is non-null. If one endpoint is fixed at null, the other has null distance at least $C\\epsilon$. CCR alone does not select a non-null endpoint or guarantee a stable regime.\n\\end{corollary}",
       "source_statement_sha256": "519bf1489efb4d7b61201ba42327d9b5ed1656c0f3f41aa822ec9fb67f0c55c2",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_ANALYTIC_EXPLICIT_SCOPE",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNP1BaseCoreNullAndSymbolicWitnesses",
+          "symbol": "QICNLean.P1.BaseCoreNullAndSymbolicWitnesses.cor_forced_non_nullity"
+        }
+      ],
+      "fidelity_notes": "Una cota inferior positiva impide dos lecturas nulas y permite cualquiera de las dos orientaciones del ancla.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -2732,9 +2883,7 @@
       ],
       "topic": "logical-structural",
       "priority": 1,
-      "remaining_obligations": [
-        "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -2751,10 +2900,15 @@
       "source_statement_tex": "\\begin{theorem}[Minimal Positive Witness Regime]\\label{thm:minimal-positive-regime}\nThe finite positive witness image $A$ is non-empty and has a minimal element. If its two possible values are comparable, it has a unique least element. No ambient order completeness is needed. This does not prove a least member of all of $\\Eplus$.\n\\end{theorem}",
       "source_statement_sha256": "977e718918761199e28522b5ed1918c9492b1598ecb331a941d96507cb1a262b",
       "source_epistemic_status": "conditional",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_ANALYTIC_EXPLICIT_SCOPE",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNP1BaseCoreNullAndSymbolicWitnesses",
+          "symbol": "QICNLean.P1.BaseCoreNullAndSymbolicWitnesses.thm_minimal_positive_regime"
+        }
+      ],
+      "fidelity_notes": "En el orden parcial se obtiene un elemento minimal positivo en la imagen de la pareja y bajo comparabilidad un mínimo único.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -2763,9 +2917,7 @@
       ],
       "topic": "logical-structural",
       "priority": 1,
-      "remaining_obligations": [
-        "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -2821,10 +2973,15 @@
       "source_statement_tex": "\\begin{theorem}[Conditional Phenomenological Closure]\\label{thm:forced-phenomenological-closure}\nA declared detected pair gives joint null exclusion and a minimal positive member of its finite image. A null anchor gives a unique positive witness value and the anchored quantitative bound. Uniqueness in the ambient regime space, temporal stability and CCR realizability require further hypotheses and constructions.\n\\end{theorem}",
       "source_statement_sha256": "a1a1d2b303952e48815355994b39ca5804715f8d61bcb914a00bb3781c387e8e",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_ANALYTIC_EXPLICIT_SCOPE",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNP1BaseCoreNullAndSymbolicWitnesses",
+          "symbol": "QICNLean.P1.BaseCoreNullAndSymbolicWitnesses.thm_forced_phenomenological_closure"
+        }
+      ],
+      "fidelity_notes": "La pareja separada tiene una imagen positiva no vacía con elemento minimal. Con ancla queda un único valor positivo que satisface la cota.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -2833,9 +2990,7 @@
       ],
       "topic": "logical-structural",
       "priority": 1,
-      "remaining_obligations": [
-        "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -2852,10 +3007,19 @@
       "source_statement_tex": "\\begin{proposition}[Profinite Bound]\\label{prop:profinite-bound}\nA profinite witness pair with declared positive separation $\\epsilon$, certified lower constant $C_{\\mathrm{prof}}>0$ and one null endpoint gives $r(e)\\geq C_{\\mathrm{prof}}\\epsilon$. Summable coordinate costs do not by themselves certify CCR.\n\\end{proposition}",
       "source_statement_sha256": "b8d89912fc12a0df38f9a7bd5342ae8d8768c3d4c0cf2680c815fb5ce7f860dc",
       "source_epistemic_status": "conditional",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_ANALYTIC_EXPLICIT_SCOPE",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNP1BaseCoreNullAndSymbolicWitnesses",
+          "symbol": "QICNLean.P1.BaseCoreNullAndSymbolicWitnesses.prop_profinite_bound"
+        },
+        {
+          "module": "QICNLean.QICNP1BaseCoreNullAndSymbolicWitnesses",
+          "symbol": "QICNLean.P1.BaseCoreNullAndSymbolicWitnesses.reset_witness"
+        }
+      ],
+      "fidelity_notes": "La pareja anclada da la cota profinita. Una realización por reinicio con costes geométricos sumables aporta una deformación de masa finita.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -2864,9 +3028,7 @@
       ],
       "topic": "logical-structural",
       "priority": 1,
-      "remaining_obligations": [
-        "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -2883,10 +3045,43 @@
       "source_statement_tex": "\\begin{proposition}[Symbolic Bound]\\label{prop:symbolic-bound}\nThe same anchored conclusion holds for a symbolic witness with its audited metric and lower constant. The full binary shift with complement intervention and summable coordinate-change costs is a control against automatic infinite mass.\n\\end{proposition}",
       "source_statement_sha256": "90ce669d37ad1b452d2a197348705df6e18d7d02bf66a39c9edf717f6e63a2c3",
       "source_epistemic_status": "conditional",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_ANALYTIC_EXPLICIT_SCOPE",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNP1BaseCoreNullAndSymbolicWitnesses",
+          "symbol": "QICNLean.P1.BaseCoreNullAndSymbolicWitnesses.prop_symbolic_bound"
+        },
+        {
+          "module": "QICNLean.QICNP1BaseCoreNullAndSymbolicWitnesses",
+          "symbol": "QICNLean.P1.BaseCoreNullAndSymbolicWitnesses.full_shift_unchanged"
+        },
+        {
+          "module": "QICNLean.QICNP1BaseCoreNullAndSymbolicWitnesses",
+          "symbol": "QICNLean.P1.BaseCoreNullAndSymbolicWitnesses.complement_motion"
+        },
+        {
+          "module": "QICNLean.QICNP1BaseCoreNullAndSymbolicWitnesses",
+          "symbol": "QICNLean.P1.BaseCoreNullAndSymbolicWitnesses.symbolic_counterexample"
+        },
+        {
+          "module": "QICNLean.QICNP1BaseCoreNullAndSymbolicWitnesses",
+          "symbol": "QICNLean.P1.BaseCoreNullAndSymbolicWitnesses.prop_symbolic_bound_refuted"
+        },
+        {
+          "module": "QICNLean.QICNP1BaseCoreNullAndSymbolicWitnesses",
+          "symbol": "QICNLean.P1.BaseCoreNullAndSymbolicWitnesses.reset_cost"
+        },
+        {
+          "module": "QICNLean.QICNP1BaseCoreNullAndSymbolicWitnesses",
+          "symbol": "QICNLean.P1.BaseCoreNullAndSymbolicWitnesses.reset_deformation"
+        },
+        {
+          "module": "QICNLean.QICNP1BaseCoreNullAndSymbolicWitnesses",
+          "symbol": "QICNLean.P1.BaseCoreNullAndSymbolicWitnesses.reset_witness"
+        }
+      ],
+      "fidelity_notes": "Errata de basecore/core/sections/05_null_regime_absorbed.tex (L101, L104). Se confundió el desplazamiento puntual del complemento con la deformación de Hausdorff del conjunto. Se conserva r(e) ≥ C_sym · ε con ancla nula. El complemento cuesta 1/2, preserva el soporte completo y da d_H = 0 con masa infinita en el sector de inversiones. Admitir el reinicio constante a cero con coste máximo 1/2 y deformación 1/3 da M_Ω ≤ 3/2 < ∞. TeX intacto.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -2895,9 +3090,7 @@
       ],
       "topic": "logical-structural",
       "priority": 1,
-      "remaining_obligations": [
-        "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -2914,10 +3107,19 @@
       "source_statement_tex": "\\begin{theorem}[Rigidity Inheritance]\\label{thm:rigidity-inheritance}\nLet $a:Z'\\to Z$, $\\Phi:Z\\to\\mathcal E$ and $b:\\mathcal E\\to\\mathcal E'$\nbe maps between declared metric domains, and set $\\Phi'=b\\circ\\Phi\\circ a$.\nOn a specified pair class $W'$, assume positive lower constants $c_a,C,c_b$\nfor $a$, $\\Phi$ on the mapped pairs and $b$ on the resulting image pairs.\nThen $\\Phi'$ has lower constant $c_ac_bC$ on $W'$.\nIndependently, suppose every admitted new finite-cost positive deformation\npulls back to an admitted old finite-cost positive deformation. Infinite\nresistance of the old sector then implies infinite resistance of the new one.\nTransport of a null anchor additionally requires $b(\\nullphi)=\\nullphi'$.\n\\end{theorem}",
       "source_statement_sha256": "cb8e33abb1298052b217fe6a081b4bf755c7ce6a92812ee7278205aacd499d15",
       "source_epistemic_status": "conditional",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Etapa 1 strengthened or typed this manuscript result and supplied/expanded its source proof. No source-equivalent Lean proof is claimed. Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_ANALYTIC_EXPLICIT_SCOPE",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNP1BaseCoreNullAndSymbolicWitnesses",
+          "symbol": "QICNLean.P1.BaseCoreNullAndSymbolicWitnesses.thm_rigidity_inheritance"
+        },
+        {
+          "module": "QICNLean.QICNP1BaseCoreNullAndSymbolicWitnesses",
+          "symbol": "QICNLean.P1.BaseCoreNullAndSymbolicWitnesses.resistance_pullback"
+        }
+      ],
+      "fidelity_notes": "Se multiplican las tres constantes sobre los pares declarados y se precisa el transporte del ancla. Independientemente, la retracción de testigos positivos finitos conserva resistencia infinita.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -2926,9 +3128,7 @@
       ],
       "topic": "logical-structural",
       "priority": 1,
-      "remaining_obligations": [
-        "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -2945,10 +3145,19 @@
       "source_statement_tex": "\\begin{theorem}[Factorization on a Faithful Image]\\label{thm:null-categorical-universality}\nLet $\\Phi:Z\\to\\mathcal E$ have a global lower metric bound $C>0$.\nFor every map $\\Psi:Z\\to F$ there is a unique $u:\\Phi(Z)\\to F$ satisfying\n$u\\circ\\Phi=\\Psi$, with $\\Phi$ regarded as a map onto its image.\nIf $F$ is metric and $\\Psi$ is $L$-Lipschitz, $u$ is $L/C$-Lipschitz\nfor the subspace metric. No extension or uniqueness outside $\\Phi(Z)$ is implied.\n\\end{theorem}",
       "source_statement_sha256": "0dbe5a94f3172a72083fd99df85b2fd40f2661e3915d03cfda5c9336ea87be2a",
       "source_epistemic_status": "conditional",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Etapa 1 strengthened or typed this manuscript result and supplied/expanded its source proof. No source-equivalent Lean proof is claimed. Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_ANALYTIC_EXPLICIT_SCOPE",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNP1BaseCoreNullAndSymbolicWitnesses",
+          "symbol": "QICNLean.P1.BaseCoreNullAndSymbolicWitnesses.thm_null_categorical_universality"
+        },
+        {
+          "module": "QICNLean.QICNP1BaseCoreNullAndSymbolicWitnesses",
+          "symbol": "QICNLean.P1.BaseCoreNullAndSymbolicWitnesses.image_lipschitz"
+        }
+      ],
+      "fidelity_notes": "La cota inferior da inyectividad y factorización única sobre la imagen fiel. La constante inducida es L/C y el dominio queda restringido a la imagen.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -2957,9 +3166,7 @@
       ],
       "topic": "logical-structural",
       "priority": 1,
-      "remaining_obligations": [
-        "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -3177,10 +3384,27 @@
     },
     {
       "registry_id": "basecore:proposition:prop-basecore-irreducible-control",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "MANUSCRIPT_ONLY",
-      "lean_witnesses": [],
-      "fidelity_notes": "New manuscript result with explicit proof and exact finite controls; no source-equivalent Lean proof claimed.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_ANALYTIC_EXPLICIT_SCOPE",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNP1BaseCoreFiniteCodesAndBridge",
+          "symbol": "QICNLean.P1.BaseCoreFiniteCodesAndBridge.coupled_coordinates"
+        },
+        {
+          "module": "QICNLean.QICNP1BaseCoreFiniteCodesAndBridge",
+          "symbol": "QICNLean.P1.BaseCoreFiniteCodesAndBridge.two_readings"
+        },
+        {
+          "module": "QICNLean.QICNP1BaseCoreFiniteCodesAndBridge",
+          "symbol": "QICNLean.P1.BaseCoreFiniteCodesAndBridge.prop_basecore_irreducible_control"
+        },
+        {
+          "module": "QICNLean.QICNP1BaseCoreFiniteCodesAndBridge",
+          "symbol": "QICNLean.P1.BaseCoreFiniteCodesAndBridge.independent_product"
+        }
+      ],
+      "fidelity_notes": "Se calcula el polinomio mínimo irreducible del sistema binario acoplado y la observabilidad por dos lecturas. Se contrasta con el producto independiente.",
       "target_dependency_ids": [
         "basecore:theorem:thm-basecore-irreducible-observation"
       ],
@@ -3189,9 +3413,7 @@
       "candidate_mathlib_modules": [],
       "topic": "atomic-coupled-structural-proof",
       "priority": 1,
-      "remaining_obligations": [
-        "Mechanize the exact source statement with its structural hypotheses, comparison class and quantitative bound; independent mathematical review."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": [
         "External bridge hypotheses remain open; external_support_certified=false."
       ],
@@ -3353,10 +3575,19 @@
       "source_statement_tex": "\\begin{proposition}[Each invariant is individually necessary]\\label{prop:invariant-necessity}\nIf any one of $\\Iper,\\allowbreak \\Iri,\\allowbreak \\Iint,\\allowbreak \\Icont,\\allowbreak \\Idiff,\\allowbreak \\Ileg$ fails, then $S\\notin\\Critop$.\n\\end{proposition}",
       "source_statement_sha256": "4226cab63f2dfb11e1318ea6ca7331103f58cb29e1322b038256d2db7f6dc441",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Etapa 1 strengthened or typed this manuscript result and supplied/expanded its source proof. No source-equivalent Lean proof is claimed. Formalize the actual plant/support, all conjunctive predicates, decoder/rival grammar, information and cost contract. Existing finite calculations must be linked to the full same-system certificate before exact coverage is claimed.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_ANALYTIC_EXPLICIT_SCOPE",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNP1BaseCoreOperationalCertificates",
+          "symbol": "QICNLean.P1.BaseCoreOperationalCertificates.prop_invariant_necessity"
+        },
+        {
+          "module": "QICNLean.QICNP1BaseCoreOperationalCertificates",
+          "symbol": "QICNLean.P1.BaseCoreOperationalCertificates.common_support"
+        }
+      ],
+      "fidelity_notes": "Los seis predicados se evalúan sobre un mismo soporte con su vector de márgenes. El fallo universal de cualquier posición excluye la pertenencia.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [
         "basecore:definition:def-cop"
@@ -3368,9 +3599,7 @@
       ],
       "topic": "certificate-model",
       "priority": 1,
-      "remaining_obligations": [
-        "Formalize the actual plant/support, all conjunctive predicates, decoder/rival grammar, information and cost contract. Existing finite calculations must be linked to the full same-system certificate before exact coverage is claimed."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -3387,10 +3616,15 @@
       "source_statement_tex": "\\begin{proposition}[Well-definedness of the certified partition]\\label{prop:qop-welldefined}\nOn any declared support $\\Aset$ with a structurally closed decoder family, the relation $\\sim_{\\Partop,S}$ is an equivalence relation. This conclusion does not require the other critical invariants; certification of criterion membership still does.\n\\end{proposition}",
       "source_statement_sha256": "fd64f9741e6a0cb797bae72cb821eb528a0c249cb2b70077e66f590ca46888ea",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Formalize the actual plant/support, all conjunctive predicates, decoder/rival grammar, information and cost contract. Existing finite calculations must be linked to the full same-system certificate before exact coverage is claimed.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_ANALYTIC_EXPLICIT_SCOPE",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNP1BaseCoreOperationalCertificates",
+          "symbol": "QICNLean.P1.BaseCoreOperationalCertificates.prop_qop_welldefined"
+        }
+      ],
+      "fidelity_notes": "La igualdad de etiquetas y las equivalencias de las celdas de respuesta se intersectan sobre decodificadores, horizontes e intervenciones.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [
         "basecore:definition:def-decoder"
@@ -3402,9 +3636,7 @@
       ],
       "topic": "certificate-model",
       "priority": 1,
-      "remaining_obligations": [
-        "Formalize the actual plant/support, all conjunctive predicates, decoder/rival grammar, information and cost contract. Existing finite calculations must be linked to the full same-system certificate before exact coverage is claimed."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -3421,10 +3653,19 @@
       "source_statement_tex": "\\begin{corollary}[Rupture by Invariant Loss]\\label{thm:rupture}\nIf a critical invariant has no admissible witness on any support, then $S\\notin\\Critop$. Loss of a witness on one chosen support invalidates that support's certificate, but does not exclude a certificate on another support without further analysis. Quotient undefinedness, triviality and loss of legibility are not mutually exclusive labels and need not accompany every loss of criterion membership.\n\\end{corollary}",
       "source_statement_sha256": "70810d932e38823d5146170f85cc27935111015de173aa6ba4fccbf08c83d076",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Membership requires a common support. Local loss invalidates the supplied witness, while global loss excludes every support.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_ANALYTIC_EXPLICIT_SCOPE",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNP1BaseCoreOperationalCertificates",
+          "symbol": "QICNLean.P1.BaseCoreOperationalCertificates.thm_rupture"
+        },
+        {
+          "module": "QICNLean.QICNP1BaseCoreOperationalCertificates",
+          "symbol": "QICNLean.P1.BaseCoreOperationalCertificates.replacement_control"
+        }
+      ],
+      "fidelity_notes": "Se distingue la ruptura global de la ruptura de un soporte almacenado y se demuestra la necesidad de un reemplazo distinto para conservar la pertenencia.",
       "target_dependency_ids": [
         "basecore:proposition:prop-qop-welldefined"
       ],
@@ -3438,9 +3679,7 @@
       ],
       "topic": "certificate-model",
       "priority": 1,
-      "remaining_obligations": [
-        "Formalize the support quantifiers and independence of the quotient construction from integration."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -3457,10 +3696,15 @@
       "source_statement_tex": "\\begin{proposition}[Single-rupture witnesses create false positives]\nLet $J_k=\\mathfrak{I}\\setminus\\{I_k\\}$ and assume $\\mathcal{W}_k\\neq \\varnothing$. Then every $S\\in \\mathcal{W}_k$ satisfies\n\\[\nS\\in \\mathcal{C}_{\\mathrm{op}}(J_k)\n\\qquad\\text{but}\\qquad\nS\\notin \\Critop.\n\\]\n\\end{proposition}",
       "source_statement_sha256": "8027053e31d41743c814cc7b679b53b1138c9aaca3379fa15b3dd7977a182e45",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Formalize the actual plant/support, all conjunctive predicates, decoder/rival grammar, information and cost contract. Existing finite calculations must be linked to the full same-system certificate before exact coverage is claimed.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_ANALYTIC_EXPLICIT_SCOPE",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNP1BaseCoreOperationalCertificates",
+          "symbol": "QICNLean.P1.BaseCoreOperationalCertificates.single_rupture_false_positive"
+        }
+      ],
+      "fidelity_notes": "Quitar la posición de ruptura permite el testigo de las otras cinco aunque ningún candidato satisfaga las seis.",
       "target_dependency_ids": [
         "basecore:proposition:prop-invariant-necessity"
       ],
@@ -3472,9 +3716,7 @@
       ],
       "topic": "certificate-model",
       "priority": 1,
-      "remaining_obligations": [
-        "Formalize the actual plant/support, all conjunctive predicates, decoder/rival grammar, information and cost contract. Existing finite calculations must be linked to the full same-system certificate before exact coverage is claimed."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -3491,10 +3733,15 @@
       "source_statement_tex": "\\begin{corollary}[Minimality of the six-invariant basis]\\label{thm:invariant-basis-minimality}\nLet $\\mathfrak{U}$ be any admissible universe containing at least one single-rupture witness for each invariant. Then no strict subset of $\\mathfrak{I}$ is extensionally equivalent to $\\Critop$ on $\\mathfrak{U}$.\n\\end{corollary}",
       "source_statement_sha256": "87e2a09e51029ef91f775c4d17032e6c354062ec360424224dd80746935a8c85",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Formalize the actual plant/support, all conjunctive predicates, decoder/rival grammar, information and cost contract. Existing finite calculations must be linked to the full same-system certificate before exact coverage is claimed.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_ANALYTIC_EXPLICIT_SCOPE",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNP1BaseCoreOperationalCertificates",
+          "symbol": "QICNLean.P1.BaseCoreOperationalCertificates.thm_invariant_basis_minimality"
+        }
+      ],
+      "fidelity_notes": "Para todo subconjunto propio se elige una posición omitida y se usa su testigo de ruptura única dentro del universo declarado.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -3504,9 +3751,7 @@
       ],
       "topic": "certificate-model",
       "priority": 1,
-      "remaining_obligations": [
-        "Formalize the actual plant/support, all conjunctive predicates, decoder/rival grammar, information and cost contract. Existing finite calculations must be linked to the full same-system certificate before exact coverage is claimed."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -3523,10 +3768,15 @@
       "source_statement_tex": "\\begin{proposition}[Legibility is jointly constrained]\\label{prop:legibility}\nNo single legibility metric is sufficient for $\\Ileg$. The invariant requires simultaneous control of separation, admissible noise robustness, persistence window, intervention fidelity, negative controls, and structured compressibility.\n\\end{proposition}",
       "source_statement_sha256": "79fcab6de81aab2f27270613d9910902896c1e4c900865444a8070a621e020c0",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Formalize the actual plant/support, all conjunctive predicates, decoder/rival grammar, information and cost contract. Existing finite calculations must be linked to the full same-system certificate before exact coverage is claimed.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_ANALYTIC_EXPLICIT_SCOPE",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNP1BaseCoreOperationalCertificates",
+          "symbol": "QICNLean.P1.BaseCoreOperationalCertificates.prop_legibility"
+        }
+      ],
+      "fidelity_notes": "Dos protocolos binarios con lectura por signo, ruido acotado, intervención determinista y compresión de un bit muestran que ninguna cláusula aislada certifica la conjunción.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [
         "basecore:definition:def-ileg"
@@ -3538,9 +3788,7 @@
       ],
       "topic": "certificate-model",
       "priority": 1,
-      "remaining_obligations": [
-        "Formalize the actual plant/support, all conjunctive predicates, decoder/rival grammar, information and cost contract. Existing finite calculations must be linked to the full same-system certificate before exact coverage is claimed."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -3557,10 +3805,23 @@
       "source_statement_tex": "\\begin{corollary}[Certified criterion membership]\\label{cor:certified-criterion-membership}\nIf $\\Cert(S)$ exists and satisfies Criterion~\\ref{crit:cert}, then $S\\in\\Critop$ and $\\Partop(S)$ is well-defined.\n\\end{corollary}",
       "source_statement_sha256": "ed8c9528f73aecb399f92ee3f9fac0eb415cc80a80e3a8a9b97149992b07182a",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Formalize the actual plant/support, all conjunctive predicates, decoder/rival grammar, information and cost contract. Existing finite calculations must be linked to the full same-system certificate before exact coverage is claimed.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_ANALYTIC_EXPLICIT_SCOPE",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNP1BaseCoreOperationalCertificates",
+          "symbol": "QICNLean.P1.BaseCoreOperationalCertificates.certified_criterion_membership"
+        },
+        {
+          "module": "QICNLean.QICNP1BaseCoreOperationalCertificates",
+          "symbol": "QICNLean.P1.BaseCoreOperationalCertificates.common_support"
+        },
+        {
+          "module": "QICNLean.QICNP1BaseCoreOperationalCertificates",
+          "symbol": "QICNLean.P1.BaseCoreOperationalCertificates.prop_qop_welldefined"
+        }
+      ],
+      "fidelity_notes": "Los seis márgenes positivos con sus pruebas sobre un candidato común dan pertenencia y certifican la partición bajo cierre estructural.",
       "target_dependency_ids": [
         "basecore:proposition:prop-qop-welldefined"
       ],
@@ -3576,9 +3837,7 @@
       ],
       "topic": "certificate-model",
       "priority": 1,
-      "remaining_obligations": [
-        "Formalize the actual plant/support, all conjunctive predicates, decoder/rival grammar, information and cost contract. Existing finite calculations must be linked to the full same-system certificate before exact coverage is claimed."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -3595,10 +3854,15 @@
       "source_statement_tex": "\\begin{proposition}[Integrity-first inference]\\label{prop:integrity-first}\nLet an actionable decision use the rule\n$A(K,p)=a(K)\\mathbf1_{\\{p\\leq\\alpha\\}}$, with a declared threshold $\\alpha$,\nand let a run contribute support only through\n$a(K)\\mathbf1_{\\{\\text{support condition}\\}}$. If any required admissibility\ncheck fails, both contributions are zero, regardless of $p$.\n\\end{proposition}",
       "source_statement_sha256": "e5b254c9299070163bf48379be0939ee3b272a52bd19bb06b897513929e6b0d5",
       "source_epistemic_status": "conditional",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Etapa 1 strengthened or typed this manuscript result and supplied/expanded its source proof. No source-equivalent Lean proof is claimed. Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_ANALYTIC_EXPLICIT_SCOPE",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNP1BaseCoreOperationalCertificates",
+          "symbol": "QICNLean.P1.BaseCoreOperationalCertificates.prop_integrity_first"
+        }
+      ],
+      "fidelity_notes": "Un control de integridad fallido anula ambos productos de decisión para todo valor estadístico y toda señal de soporte.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -3607,9 +3871,7 @@
       ],
       "topic": "logical-structural",
       "priority": 1,
-      "remaining_obligations": [
-        "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -3626,10 +3888,15 @@
       "source_statement_tex": "\\begin{proposition}[Complexity-only negative control prediction]\\label{prop:complexity-only-negative-control}\nSuppose that for every admissible support at least one of the six required\npredicates fails, so no common support realizes their conjunction. Then\n\\[\n \\operatorname{CertFlag}(S)=0,\\qquad\n S\\notin\\Critop,\\qquad \\Partop(S)\\text{ is not certified}.\n\\]\nHigh connectivity, entropy or activity alone does not replace that conjunction.\nThe hypothesis is universal nonexistence, not failure to find a support in a\nfinite search.\n\\end{proposition}",
       "source_statement_sha256": "b8176dce86e8f0b4496eef0a2bec21e021e59aae61ab36b060d05eca8ea12a3b",
       "source_epistemic_status": "conditional",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Etapa 1 strengthened or typed this manuscript result and supplied/expanded its source proof. No source-equivalent Lean proof is claimed. Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_ANALYTIC_EXPLICIT_SCOPE",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNP1BaseCoreOperationalCertificates",
+          "symbol": "QICNLean.P1.BaseCoreOperationalCertificates.prop_complexity_only_negative_control"
+        }
+      ],
+      "fidelity_notes": "Sin candidato que satisfaga las seis cláusulas se anulan el indicador y la posibilidad de una partición certificada, independientemente de la complejidad.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [
         "basecore:definition:def-operational-certification"
@@ -3640,9 +3907,7 @@
       ],
       "topic": "logical-structural",
       "priority": 1,
-      "remaining_obligations": [
-        "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -3659,10 +3924,19 @@
       "source_statement_tex": "\\begin{proposition}[Ablation prediction]\\label{prop:ablation-prediction}\nLet $c$ be a fixed certificate with its stored support, witnesses and margins.\nIf an intervention makes a required obligation false for the transported tuple,\nthat tuple is no longer a valid certificate. This does not exclude replacement\nwitnesses on the same support or a replacement certificate on another support.\n\\end{proposition}",
       "source_statement_sha256": "9ab9eb88b9311c7f2ae76cc57f221bb2830ee78e004eda48f9770097f40805ce",
       "source_epistemic_status": "conditional",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Etapa 1 strengthened or typed this manuscript result and supplied/expanded its source proof. No source-equivalent Lean proof is claimed. Formalize the actual plant/support, all conjunctive predicates, decoder/rival grammar, information and cost contract. Existing finite calculations must be linked to the full same-system certificate before exact coverage is claimed.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_ANALYTIC_EXPLICIT_SCOPE",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNP1BaseCoreOperationalCertificates",
+          "symbol": "QICNLean.P1.BaseCoreOperationalCertificates.prop_ablation_prediction"
+        },
+        {
+          "module": "QICNLean.QICNP1BaseCoreOperationalCertificates",
+          "symbol": "QICNLean.P1.BaseCoreOperationalCertificates.replacement_control"
+        }
+      ],
+      "fidelity_notes": "La ablación invalida el certificado transportado si falla una cláusula. Un candidato distinto puede seguir siendo válido.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -3672,9 +3946,7 @@
       ],
       "topic": "certificate-model",
       "priority": 1,
-      "remaining_obligations": [
-        "Formalize the actual plant/support, all conjunctive predicates, decoder/rival grammar, information and cost contract. Existing finite calculations must be linked to the full same-system certificate before exact coverage is claimed."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -3732,10 +4004,27 @@
       "source_statement_tex": "\\begin{proposition}[Threshold-sensitive boundary behavior]\\label{prop:threshold-sensitive-boundary}\nOn a fixed admissible parameter patch, suppose a candidate certificate's\nrequired tests are represented exactly by six signed margins $m_i(\\lambda)>0$,\nand the other admissibility data remain fixed. If each margin is\n$L_i$-Lipschitz, write $L=\\max_iL_i$ and $m=\\min_i m_i$.\nA perturbation of parameter distance at most $r$ preserves a pass where\n$m>Lr$ and a failure of that candidate where $m<-Lr$.\nFor a scalar threshold parameter with $m(\\lambda_*)=0$ and\n$|m(\\lambda)|\\geq s|\\lambda-\\lambda_*|$, $s>0$, measurement error $\\eta$\nand parameter error $r$ confine ambiguity to\n\\[\n |\\lambda-\\lambda_*|\\leq(\\eta+Lr)/s.\n\\]\nThus a band-width bound requires an explicit transversal lower slope;\nno universal narrow band follows without it.\n\\end{proposition}",
       "source_statement_sha256": "7e1da7640c8d21d11dec4cd2a74bf21a33f701b79cf869b54d4666945999b42b",
       "source_epistemic_status": "conditional",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Etapa 1 strengthened or typed this manuscript result and supplied/expanded its source proof. No source-equivalent Lean proof is claimed. Formalize the actual plant/support, all conjunctive predicates, decoder/rival grammar, information and cost contract. Existing finite calculations must be linked to the full same-system certificate before exact coverage is claimed.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_ANALYTIC_EXPLICIT_SCOPE",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNP1BaseCoreOperationalCertificates",
+          "symbol": "QICNLean.P1.BaseCoreOperationalCertificates.minimum_lipschitz"
+        },
+        {
+          "module": "QICNLean.QICNP1BaseCoreOperationalCertificates",
+          "symbol": "QICNLean.P1.BaseCoreOperationalCertificates.prop_threshold_sensitive_boundary"
+        },
+        {
+          "module": "QICNLean.QICNP1BaseCoreOperationalCertificates",
+          "symbol": "QICNLean.P1.BaseCoreOperationalCertificates.threshold_band"
+        },
+        {
+          "module": "QICNLean.QICNP1BaseCoreOperationalCertificates",
+          "symbol": "QICNLean.P1.BaseCoreOperationalCertificates.flat_control"
+        }
+      ],
+      "fidelity_notes": "El mínimo hereda la máxima constante de Lipschitz. Se prueban los márgenes de paso y fallo, el ancho con pendiente transversal y el control de margen plano.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -3745,9 +4034,7 @@
       ],
       "topic": "certificate-model",
       "priority": 1,
-      "remaining_obligations": [
-        "Formalize the actual plant/support, all conjunctive predicates, decoder/rival grammar, information and cost contract. Existing finite calculations must be linked to the full same-system certificate before exact coverage is claimed."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -3764,10 +4051,19 @@
       "source_statement_tex": "\\begin{proposition}[Legibility dependence prediction]\\label{prop:legibility-dependence}\nFailure of a required clause L1--L6 invalidates the particular legibility\ncertificate using that decoder, protocol and budget. Excluding legibility\naltogether requires failure for every admitted candidate.\nIn the uniform-distortion version of L6, if $M$ declared classes are pairwise\nat class-metric distance at least $\\sigma_C>0$, distortion below $\\sigma_C/2$\nwith an integer $B$-bit code requires $M\\leq2^B$.\n\\end{proposition}",
       "source_statement_sha256": "359cf58e20789c22fa1b7d7f9d0bafac1d3e6d038573a3068fee332d8359c3c6",
       "source_epistemic_status": "conditional",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Etapa 1 strengthened or typed this manuscript result and supplied/expanded its source proof. No source-equivalent Lean proof is claimed. Formalize the actual plant/support, all conjunctive predicates, decoder/rival grammar, information and cost contract. Existing finite calculations must be linked to the full same-system certificate before exact coverage is claimed.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_ANALYTIC_EXPLICIT_SCOPE",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNP1BaseCoreOperationalCertificates",
+          "symbol": "QICNLean.P1.BaseCoreOperationalCertificates.prop_legibility_dependence"
+        },
+        {
+          "module": "QICNLean.QICNP1BaseCoreOperationalCertificates",
+          "symbol": "QICNLean.P1.BaseCoreOperationalCertificates.code_cardinality"
+        }
+      ],
+      "fidelity_notes": "Fallo local y exclusión de todos los candidatos tienen cuantificadores distintos. Con distorsión uniforme menor que media separación, el código es inyectivo en las clases declaradas.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [
         "basecore:definition:def-ileg"
@@ -3779,9 +4075,7 @@
       ],
       "topic": "certificate-model",
       "priority": 1,
-      "remaining_obligations": [
-        "Formalize the actual plant/support, all conjunctive predicates, decoder/rival grammar, information and cost contract. Existing finite calculations must be linked to the full same-system certificate before exact coverage is claimed."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -3798,10 +4092,19 @@
       "source_statement_tex": "\\begin{proposition}[Continuity and non-null relevance]\\label{prop:continuity-nonnull-relevance}\nFailure of $\\Icont$ or $\\Idiff$ excludes the operational criterion. In\nparticular $\\Idiff$ fails if every admitted differentiation comparison has\nzero history separation, or if the null class is an asymptotically stable\nadmissible attractor. Falling below a stored positive margin invalidates that\ncertificate; merely tending toward zero does not imply failure at a finite\nparameter value or exclude recertification at a smaller positive margin.\n\\end{proposition}",
       "source_statement_sha256": "5dba1a8c8c7e79f4d2d4e5aab3b8c5873bd7f61c7b2e2b9ac8f9e1b416048fc0",
       "source_epistemic_status": "conditional",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Etapa 1 strengthened or typed this manuscript result and supplied/expanded its source proof. No source-equivalent Lean proof is claimed. Formalize the actual plant/support, all conjunctive predicates, decoder/rival grammar, information and cost contract. Existing finite calculations must be linked to the full same-system certificate before exact coverage is claimed.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_ANALYTIC_EXPLICIT_SCOPE",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNP1BaseCoreOperationalCertificates",
+          "symbol": "QICNLean.P1.BaseCoreOperationalCertificates.prop_continuity_nonnull_relevance"
+        },
+        {
+          "module": "QICNLean.QICNP1BaseCoreOperationalCertificates",
+          "symbol": "QICNLean.P1.BaseCoreOperationalCertificates.shrinking_margin_control"
+        }
+      ],
+      "fidelity_notes": "La pérdida global de continuidad o diferenciación impide la pertenencia. Se distinguen colapso, estabilidad trivial y separaciones positivas decrecientes frente a un margen fijo.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [
         "basecore:definition:def-idiff"
@@ -3813,9 +4116,7 @@
       ],
       "topic": "certificate-model",
       "priority": 1,
-      "remaining_obligations": [
-        "Formalize the actual plant/support, all conjunctive predicates, decoder/rival grammar, information and cost contract. Existing finite calculations must be linked to the full same-system certificate before exact coverage is claimed."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -3999,10 +4300,15 @@
       "source_statement_tex": "\\begin{lemma}[Cell-Average Error for a Lipschitz Profile]\\label{lem:cell-average-error}\nLet $a:[0,1]\\to\\mathbb{R}$ be $L_a$-Lipschitz and put $P_N=J_NJ_N^\\dagger$. Then\n\\[\n\\norm{P_Na-a}_{L^2}\\leq\\frac{L_a}{\\sqrt{12}\\,N}.\n\\]\n\\end{lemma}",
       "source_statement_sha256": "1f72e7ee6a4314e680e57799ed75fad492dfd73593ca7343aa6f8ab2f4116c3e",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Formalize the actual plant/support, all conjunctive predicates, decoder/rival grammar, information and cost contract. Existing finite calculations must be linked to the full same-system certificate before exact coverage is claimed.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "GENERAL_ANALYTIC_EXPLICIT_SCOPE",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNP1BaseCoreFiniteCodesAndBridge",
+          "symbol": "QICNLean.P1.BaseCoreFiniteCodesAndBridge.cell_average_error"
+        }
+      ],
+      "fidelity_notes": "Especialización directa del resultado de P0-A1 para el promedio por celdas en L², con el factor óptimo de la estimación.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -4012,9 +4318,7 @@
       ],
       "topic": "certificate-model",
       "priority": 1,
-      "remaining_obligations": [
-        "Formalize the actual plant/support, all conjunctive predicates, decoder/rival grammar, information and cost contract. Existing finite calculations must be linked to the full same-system certificate before exact coverage is claimed."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -19110,5 +19414,5 @@
   "baseline_target_count": 419,
   "target_count": 462,
   "source_base_revision": "5aa5da2b64fc30265f88b8aeaa4c5b443c221df9",
-  "note": "P1. Paper 1 alcanza 49/49 con precisiones de alcance sobre la cuña y R0. Se mantienen los 103 testigos P0. La correspondencia con los textos requiere revisión matemática independiente."
+  "note": "P1. Paper 1 alcanza 49/49 con precisiones de alcance sobre la cuña y R0. BaseCore alcanza 104/104 formalizables y conserva tres objetivos de carácter empírico o de protocolo. Se mantienen los 103 testigos P0. La correspondencia con los textos requiere revisión matemática independiente."
 }

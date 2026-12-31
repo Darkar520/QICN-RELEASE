@@ -12020,3 +12020,33 @@ Pendientes la importación agregada, auditoría completa, matriz y pines en lote
 No publicar esta fase intermedia antes de las compuertas globales.
 
 BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO_REGISTERED_HUMAN_REVIEWER · external_support_certified=false · external_holdout_used=false · human_review_signed=false
+
+### 2026-12-30 · Codex · Lote 2 · Paper 2
+
+Cierre formal solicitado desde 256de5ad. Se consultaron paper2/main.tex,
+la matriz Ruta 6 y las dependencias Lean. Los seis módulos cubren límites inversos y continuidad, ramas y pérdida extendida,
+minimax y torres circulares. JointTowers separa de MinimaxAndTernary la equivalencia
+con todas las historias, la métrica, el coste y los presupuestos. Reutilizan
+ProjectiveHistories, P0B2, P0D2 y P1 BaseCore. La cuarentena de prop-damage-char
+sigue vigente. La no identificación se expresa como libertad de interpretación
+externa y ausencia de una etiqueta invariante bajo todas las permutaciones.
+Se añaden los archivos siguientes y esta entrada. Cada ejecución individual
+de lean -j 1 -DwarningAsError=true sobre las fuentes listadas devolvió 0
+con salida vacía después de la revisión de tipos y advertencias.
+SHA-256 locales de fuentes LF
+
+```text
+f02d395fa7ed8f07a9d10b4947dfc51f4dbd9736bc780a42ba077e05c2baaeaf  lean/QICNLean/QICNPaper2AssignmentAndContinuity.lean
+3148697812a4fa08c08f4a0f38aa094a2790ca3cb911e066b53f2a20d13aee53  lean/QICNLean/QICNPaper2BranchesAndDichotomy.lean
+be10f638508fffb2c43a2a6dcda3a19951a8ebfb60418c0aba231adb33296525  lean/QICNLean/QICNPaper2InverseSystem.lean
+ec1931b79fa2845d4179b5c62f0f2e258a83e0cc3e51921824259defbac23e6e  lean/QICNLean/QICNPaper2JointTowers.lean
+2944cbd99231b71d989bc8843b96faf4dd29fa31d3848f211c395252a453293c  lean/QICNLean/QICNPaper2LossAndStability.lean
+f7aed45800c11f9c63dd1d1ad9a61456a1174df68ac58f2baf7139e2ae988eaf  lean/QICNLean/QICNPaper2MinimaxAndTernary.lean
+```
+
+El verificador de cobertura inventarió 1600 teoremas y lemas sintácticos
+con los tres lotes presentes. La importación agregada, la correspondencia
+por ID, los recuentos del kernel, las pruebas de mutación y las compuertas
+de publicación se comprueban conjuntamente en el lote 4.
+
+BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO_REGISTERED_HUMAN_REVIEWER · external_support_certified=false · external_holdout_used=false · human_review_signed=false

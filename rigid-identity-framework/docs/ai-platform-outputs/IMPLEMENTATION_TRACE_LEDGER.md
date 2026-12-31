@@ -12306,3 +12306,26 @@ No excluye redes recurrentes arbitrarias ni certifica RPM en datos reales.
 Siguiente paso, auditoría fresca en serie y validación controlada.
 
 BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO_REGISTERED_HUMAN_REVIEWER · external_support_certified=false · external_holdout_used=false · human_review_signed=false
+
+### 2026-12-31 · Codex · Exercise M3 passivity, noisy identification and trained multi-rate rivals
+
+Tras ec98c38 se revisaron la ecuación y el observador de PureIntegratorStopPassivity,
+la lectura y compuerta de Camino 1C, la carencia de posición de Ruta A y el
+protocolo de 2ee4857. En scripts/paso4b se añaden m3_emps_integrator_models.py,
+run_veta1_experiments.py y test_veta1_research.py. Resultados en el dossier
+de research/VETA1_2026-12-31. Scripts históricos sin cambios. Python -B con
+NumPy y SciPy en entornos 3.14 y 3.11 aislados. test_veta1_research.py dio 0
+VETA1_CONTROLS_PASS en ambos con dos ejecuciones idénticas en cada entorno.
+run_veta1_experiments.py --dry-run --sma-file "$SMA_FILE" dio 0, SHA-256
+883d9bb30b6e4d3835a088c2590b974c51215a7d31c37f8d09a343ab1c79cd35.
+F10, objetivo futuro, costes y alteraciones físicas dieron 2 sin stderr.
+Adjunto máximo normalizado 2.788e−10 en referencia. 48 filas de ruido y 168
+de rivales. 21 de 24 ajustes alcanzaron el tope de iteraciones.
+synthetic_integrator_dry_run con VR M4 0.6003254912449008.
+DEFERRED_EXTERNAL_ARCHIVE_NOT_MOUNTED, BLOCKED_EMPS_IN_DISTRIBUTION,
+NO_POSITION_INTEGRATOR_CERTIFIED. Pulsos sellados. NiTi experimental de
+Zenodo con VR negativa incluso al añadir stops. retrospective_external_benchmark_uncertified.
+Sin evidencia de independencia de velocidad del material. Windows nativo y
+archivo EMPS pendientes. Siguiente fase, conservación y CI.
+
+BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO_REGISTERED_HUMAN_REVIEWER · external_support_certified=false · external_holdout_used=false · human_review_signed=false

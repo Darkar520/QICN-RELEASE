@@ -12262,3 +12262,16 @@ BLOCKED_POLICY, BLOCKED_FOUNDATION_FIRST_GATES y BLOCKED_NO_REGISTERED_HUMAN_REV
 Sin revisión externa. git status --short vacío. No se modificó el inventario histórico.
 
 BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO_REGISTERED_HUMAN_REVIEWER · external_support_certified=false · external_holdout_used=false · human_review_signed=false
+
+### 2026-12-31 · Codex · Preregister Veta 1 noise, pause, reversal and EMPS controls
+
+Para Veta 1 se verificaron AGENTS, los cinco textos de canon, INSTRUCCIONES,
+ROADMAP, las firmas de M3/M4, Camino 1C, Ruta A y los metadatos de fuentes
+citadas en research/VETA1_2026-12-31/PRERREGISTRO_ETAPA_0.md. git fetch origin
+main y git rev-parse HEAD dieron 026574caa479f7593b3b6743b3610d605bcf26c3.
+Sin skills QICN locales ni EMPS.zip. Acceso de lectura a Mendeley 403 y Dryad
+401 en descargas. Zenodo permitió verificar el MD5 de la tabla experimental
+NiTi. Sin entrenamiento previo. Se crea solo el protocolo y esta entrada.
+Queda verificar las conjeturas, la portabilidad y las compuertas del encargo.
+
+BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO_REGISTERED_HUMAN_REVIEWER · external_support_certified=false · external_holdout_used=false · human_review_signed=false

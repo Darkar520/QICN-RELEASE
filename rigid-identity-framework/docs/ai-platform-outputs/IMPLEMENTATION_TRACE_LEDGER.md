@@ -12155,3 +12155,18 @@ La lectura detectó que el umbral M4 depende de la proyección y que Bayes
 admite igualdad. Pendientes pruebas, controles y revisión de prioridad.
 
 BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO_REGISTERED_HUMAN_REVIEWER · external_support_certified=false · external_holdout_used=false · human_review_signed=false
+
+### 2026-12-30 · Codex · Prove finite erasure geometry, stadium survival and ellipsoid contraction
+
+Tras 6c593f5 se revisaron los lemas de proyección, WipingOutAndSynchronization,
+Mathlib y verify-lean. Nuevos ConvexWipingOutGeometry y EllipsoidSynchronization
+en lean/QICNLeanV2, registrados en el agregado y AuditQICNLeanV2.lean.
+Desde lean, lean -j 1 -DwarningAsError=true con opciones Lake dio 0 y salida
+vacía en ambos tras corregir elaboración y lint. La prueba usa apertura relativa
+y perturbaciones en el plano. La lente refuta suficiencia de convexidad estricta,
+el estadio impide la generalización de la cuenta a caras planas. La amplitud
+constructiva es suficiente, la prueba direccional da el criterio exacto.
+Sin cambio de firmas previas. Falta auditoría integral y sigue abierto T≥3
+del estadio. Siguiente fase de dualidad según prerregistro.
+
+BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO_REGISTERED_HUMAN_REVIEWER · external_support_certified=false · external_holdout_used=false · human_review_signed=false

@@ -442,3 +442,48 @@ import QICNLeanV2
 #print axioms QICNLeanV2.QICNBridgeCoverage.m_omega_truncated_collar_split
 #print axioms QICNLeanV2.QICNBridgeCoverage.ce4_m_omega_ccr_uncertifiable_from_finite_panel
 #print axioms QICNLeanV2.QICNBridgeCoverage.ce4_m_omega_zero_collar_evasion
+
+-- BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO_REGISTERED_HUMAN_REVIEWER · external_support_certified=false · external_holdout_used=false · human_review_signed=false
+
+#print axioms QICNLeanV2.EllipsoidSynchronization.ellipsoid
+#print axioms QICNLeanV2.EllipsoidSynchronization.Spectral
+#print axioms QICNLeanV2.EllipsoidSynchronization.ellipsoid_strict
+#print axioms QICNLeanV2.EllipsoidSynchronization.ellipsoidBody
+#print axioms QICNLeanV2.EllipsoidSynchronization.ellipsoid_normal
+#print axioms QICNLeanV2.EllipsoidSynchronization.ellipsoid_no_finite_time_wiping_out
+#print axioms QICNLeanV2.EllipsoidSynchronization.ball_no_finite_time_wiping_out
+#print axioms QICNLeanV2.EllipsoidSynchronization.ellipsoid_stop_exponential_synchronization
+
+#print axioms QICNLeanV2.ConvexWipingOutGeometry.normalCone
+#print axioms QICNLeanV2.ConvexWipingOutGeometry.Body
+#print axioms QICNLeanV2.ConvexWipingOutGeometry.project
+#print axioms QICNLeanV2.ConvexWipingOutGeometry.convexStopRollout
+#print axioms QICNLeanV2.ConvexWipingOutGeometry.project_spec
+#print axioms QICNLeanV2.ConvexWipingOutGeometry.project_eq
+#print axioms QICNLeanV2.ConvexWipingOutGeometry.wiping_impulse
+#print axioms QICNLeanV2.ConvexWipingOutGeometry.one_step_wiping_out_iff_normal_cone_nonempty_interior
+#print axioms QICNLeanV2.ConvexWipingOutGeometry.polytope_vertex_wipe
+#print axioms QICNLeanV2.ConvexWipingOutGeometry.zonotope_vertex_wipe
+#print axioms QICNLeanV2.ConvexWipingOutGeometry.one_step_exists_iff
+#print axioms QICNLeanV2.ConvexWipingOutGeometry.impulse_amplitude_iff
+#print axioms QICNLeanV2.ConvexWipingOutGeometry.line
+#print axioms QICNLeanV2.ConvexWipingOutGeometry.TwoCuts
+#print axioms QICNLeanV2.ConvexWipingOutGeometry.Smooth
+#print axioms QICNLeanV2.ConvexWipingOutGeometry.covered
+#print axioms QICNLeanV2.ConvexWipingOutGeometry.avoid_lines
+#print axioms QICNLeanV2.ConvexWipingOutGeometry.normal_boundary
+#print axioms QICNLeanV2.ConvexWipingOutGeometry.pull_line
+#print axioms QICNLeanV2.ConvexWipingOutGeometry.convex_fiber_lines
+#print axioms QICNLeanV2.ConvexWipingOutGeometry.smooth_strictly_convex_no_finite_time_wiping_out
+#print axioms QICNLeanV2.ConvexWipingOutGeometry.strict_two_cuts
+#print axioms QICNLeanV2.ConvexWipingOutGeometry.tangent_unit
+#print axioms QICNLeanV2.ConvexWipingOutGeometry.strict_ball
+#print axioms QICNLeanV2.ConvexWipingOutGeometry.lens
+#print axioms QICNLeanV2.ConvexWipingOutGeometry.lensBody
+#print axioms QICNLeanV2.ConvexWipingOutGeometry.ce_v2_lens_strictly_convex_one_step_wiping_out
+#print axioms QICNLeanV2.ConvexWipingOutGeometry.stadium
+#print axioms QICNLeanV2.ConvexWipingOutGeometry.stadiumBody
+#print axioms QICNLeanV2.ConvexWipingOutGeometry.stadium_smooth
+#print axioms QICNLeanV2.ConvexWipingOutGeometry.stadium_two_survive
+#print axioms QICNLeanV2.ConvexWipingOutGeometry.rectangle
+#print axioms QICNLeanV2.ConvexWipingOutGeometry.ce_v2_stadium_two_step_interior_collapse_vs_global_survival

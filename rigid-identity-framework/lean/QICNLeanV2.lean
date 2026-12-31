@@ -11,9 +11,13 @@ import QICNLeanV2.WipingOutAndSynchronization
 import QICNLeanV2.GlobalIdentifiabilityAndZonotopes
 import QICNLeanV2.InfimumCoverage
 import QICNLeanV2.QICNBridgeCoverage
+import QICNLeanV2.ConvexWipingOutGeometry
+import QICNLeanV2.EllipsoidSynchronization
 
 /-!
 Copyright (c) 2026 QICN-FRAMEWORK. All rights reserved.
 
 # Foundational stability and inference modules for QICN v2
+
+BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO_REGISTERED_HUMAN_REVIEWER · external_support_certified=false · external_holdout_used=false · human_review_signed=false
 -/

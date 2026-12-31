@@ -12050,3 +12050,31 @@ por ID, los recuentos del kernel, las pruebas de mutación y las compuertas
 de publicación se comprueban conjuntamente en el lote 4.
 
 BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO_REGISTERED_HUMAN_REVIEWER · external_support_certified=false · external_holdout_used=false · human_review_signed=false
+
+### 2026-12-30 · Codex · Lote 3 · Paper 3
+
+Cierre formal solicitado desde 256de5ad. Se consultaron paper3/main.tex,
+la matriz Ruta 6 y las dependencias Lean. Los cinco módulos cubren C3 y ruido, control de costes, cierre relativo,
+presupuestos y universalidad. La lectura de las secciones de testigos y apéndices
+se contrastó con P0D2, P1 BaseCore, Paper II y el certificado de IV. Los costes
+por cambios de estado no implican desplazamiento de objetos. La separación C3
+se exige para el par o la clase, sin inferirla de la sumabilidad.
+Se añaden los archivos siguientes y esta entrada. Cada ejecución individual
+de lean -j 1 -DwarningAsError=true sobre las fuentes listadas devolvió 0
+con salida vacía después de la revisión de tipos y advertencias.
+SHA-256 locales de fuentes LF
+
+```text
+db5a6ebf0adb2705be3f85a9364737c361176f796f8df0aebc3b4b6fc3186b95  lean/QICNLean/QICNPaper3C3AndObstructions.lean
+8516b5a3c4ad196d7db73d4f3f62a30f51da844924d81ebc2730cbd916a4d41e  lean/QICNLean/QICNPaper3ClosureAndMinimality.lean
+226ab611adb638b6ee8fb1268570050f1d6105f6912a090a5cf3f3bbe6177818  lean/QICNLean/QICNPaper3ProfiniteAndSymbolic.lean
+7fd98ff3af5192a2be5d3c11292cff8470c68e5d5af6eb41147a43059fe09c18  lean/QICNLean/QICNPaper3SpectralAndBudget.lean
+345ceb37245948d4df5fa1cd83d697c18a09000e223afca41a5b224b11f31db5  lean/QICNLean/QICNPaper3UniversalityAndRigidity.lean
+```
+
+El verificador de cobertura inventarió 1600 teoremas y lemas sintácticos
+con los tres lotes presentes. La importación agregada, la correspondencia
+por ID, los recuentos del kernel, las pruebas de mutación y las compuertas
+de publicación se comprueban conjuntamente en el lote 4.
+
+BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO_REGISTERED_HUMAN_REVIEWER · external_support_certified=false · external_holdout_used=false · human_review_signed=false

@@ -11994,3 +11994,29 @@ las fuentes y CI. Quedan pendientes la precisión editorial, los lotes de cierre
 la auditoría global y la publicación. Sin push ni PR en esta fase.
 
 BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO_REGISTERED_HUMAN_REVIEWER · external_support_certified=false · external_holdout_used=false · human_review_signed=false
+
+### 2026-12-30 · Codex · Lote 1 · Paper IV
+
+La cuarentena editorial afecta a prop-damage-char de II. Según la instrucción
+de detener la promoción de ese ID, los objetivos independientes continúan.
+Revisión de paper4/main.tex 113–187, 243–268, 300–323 y 378–416, BaseCore
+07 y 08, QICNPaper4Validation, QICNPaperVPredicates y P1. Se añade
+lean/QICNLean/QICNPaper4BaseCoreBridge.lean junto a esta entrada. El código
+reconstruye las seis comprobaciones de paquete y el producto de autorización.
+El contraste usa el mismo sistema y soporte, evidencia de los seis predicados,
+un decodificador explícito, gramática, información y coste comunes. El valor
+ajustado y los extremos de confianza son entradas de procedimientos congelados.
+No se afirma calibración estadística.
+
+Lean 4.31.0, lean -j 1 -DmaxSynthPendingDepth=3 -DrelaxedAutoImplicit=false
+-DwarningAsError=true -o (objeto temporal) QICNLean/QICNPaper4BaseCoreBridge.lean
+produjo el objeto sin diagnósticos tras corregir la simplificación de productos.
+SHA-256 bd3b28646abe3df6da5764abf064a7aa20c590e76171411c4d25bd2105160d86.
+La preparación en serie de dependencias de II requirió conservar
+maxSynthPendingDepth=3 de lakefile.toml para QICNTypedBanachWitness.
+Sin cambios de fuentes ancladas. Controles locales de Python, 512 casos de
+paquete y 14 de política, pasan. Su archivo se integra en el lote 4.
+Pendientes la importación agregada, auditoría completa, matriz y pines en lote 4.
+No publicar esta fase intermedia antes de las compuertas globales.
+
+BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO_REGISTERED_HUMAN_REVIEWER · external_support_certified=false · external_holdout_used=false · human_review_signed=false

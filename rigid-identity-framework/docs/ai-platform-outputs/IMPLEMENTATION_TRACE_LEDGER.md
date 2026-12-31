@@ -12184,3 +12184,20 @@ en esfera completa y permite codificador arbitrario. El riesgo Bayes usa
 ley finita. Pendientes auditoría fresca, experimento y conservación.
 
 BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO_REGISTERED_HUMAN_REVIEWER · external_support_certified=false · external_holdout_used=false · human_review_signed=false
+
+### 2026-12-30 · Codex · Train NumPy probes and record paired hysteresis controls and counterevidence
+
+Tras 1d39269 se contrastaron el prerregistro y las ecuaciones Lean de
+mimoStep, energía y reversas. En scripts/paso4b se crean run_veta2_veta3_experiments.py
+y test_veta2_veta3_research.py. La opción --dossier genera DOSSIER_VETA2_VETA3.md
+junto al prerregistro. Desde el marco, python -B en ambos dio 0,
+VETA2_VETA3_CONTROLS_PASS, 6 corridas y 96 filas. Dos JSON idénticos por cmp,
+SHA-256 929d7c646ef18ab8198717c7aa7bbc06456a6157557b583bbcc4ee9d6a72500c.
+-S -B dio BLOCKED_PYTHON_ENV, ambas fugas BLOCKED_PROBED_TARGET_LEAK,
+todos con salida 2 y stderr vacío. Primer ensayo de desarrollo con solo
+preparaciones en la lectura del inicial, seguido del registro íntegro de reversas.
+Se conservaron semillas y pasos. La predicción de exceso estricto falló para
+ridge, MSE 0.03125. Lesión 0.25 y error de peso 0. La energía final constante
+limita la lectura. Pendientes CI y auditoría integral. internal_synthetic_controlled_experiment.
+
+BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO_REGISTERED_HUMAN_REVIEWER · external_support_certified=false · external_holdout_used=false · human_review_signed=false

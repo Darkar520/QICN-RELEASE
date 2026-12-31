@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 "use strict";
 
+const POLICY_BOUNDARY = "BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO_REGISTERED_HUMAN_REVIEWER · external_support_certified=false · external_holdout_used=false · human_review_signed=false";
+
 // external_support_certified=false, external_holdout_used=false, human_review_signed=false
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -132,9 +134,9 @@ function checkAudit(text) {
   const lines = code(text).split("\n").map(s => s.trim()).filter(s => s.startsWith("#print"));
   assert.deepEqual(lines.sort(), expected.map(name => "#print axioms " + name));
 }
-assert.equal(sources.length, 127);
-assert.equal(expected.length, 432);
-assert.equal(new Set(expected).size, 432);
+assert.equal(sources.length, 130);
+assert.equal(expected.length, 504);
+assert.equal(new Set(expected).size, 504);
 
 const reject = fn => assert.throws(fn, assert.AssertionError);
 for (const [name, keys, count, theorems, fragment] of [
@@ -187,6 +189,6 @@ reject(() => checkStop(stop + "\n"));
 reject(() => checkImports([...sources, "import Mathlib.Outside"]));
 reject(() => checkImports(
   sources.map(s => s.replaceAll("Mathlib.Tactic.Abel", "Mathlib.Outside"))));
-console.log(JSON.stringify({ verdict: "FASEM_LOTE4_M4_PASS", audited: expected.length,
+console.log(JSON.stringify({ policy_boundary: POLICY_BOUNDARY, verdict: "FASEM_LOTE4_M4_PASS", audited: expected.length,
   sources: sources.length, m4a: 24, m4b: 17, theorems: [20, 14], mathlib_imports: 94,
   ...BOUNDARY }));

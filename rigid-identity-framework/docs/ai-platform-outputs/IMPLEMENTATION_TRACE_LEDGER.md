@@ -12201,3 +12201,64 @@ ridge, MSE 0.03125. Lesión 0.25 y error de peso 0. La energía final constante
 limita la lectura. Pendientes CI y auditoría integral. internal_synthetic_controlled_experiment.
 
 BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO_REGISTERED_HUMAN_REVIEWER · external_support_certified=false · external_holdout_used=false · human_review_signed=false
+
+### 2026-12-30 · Codex · Pin conservation v10 and verify serial Lean and NumPy receipts in CI
+
+Tras 74bccf9 se revisaron el inventario histórico, los blobs de referencia,
+los índices V2, los verificados por lotes, la documentación y los recibos CI.
+Se modificaron lean/README.md, package.json, el flujo qicn-ci, ci-public-receipts,
+verify-repo-hygiene, verify-conservation-postmerge y los pines de phase1b.
+Pruebas actualizadas de phase1b, phase1d, phase2a, Fase M 1–4, P0, P1, Lote AB,
+Paper 4–10 y P2–4. Nueva test-veta2-veta3-research.cjs. Ningún cambio de
+cobertura, registro, manuscrito o módulo Lean en esta fase. CI ejecuta la
+auditoría serial y separa los controles NumPy de la comprobación del kernel.
+
+Se conservaron los 445 archivos del inventario, con 12 secciones generadas.
+Los índices V2 pertenecen a authorized_instrumentation. Se comprobaron sus
+hashes CRLF originales, los blobs LF en 36e4f8d, la aprobación a281c48 y la
+igualdad en 9fa12ba. README e higiene parten de 9fa12ba. Cuatro transiciones
+v10, 420 inmutables y 15 rutas con actualizaciones. En la primera prueba
+manual de archivo se exportó solo el directorio interior y se rechazaron 76
+ausencias. git checkout-index desde la raíz y el verificador con
+--allow-detached-archive dieron POSTMERGE_CONSERVATION_PASS.
+
+python3 -B scripts/verify-lean.py --kernel-only --packages-dir "$PACKAGES"
+--receipt-dir "$RECEIPTS" con destinos externos y sin reanudación dio 0 y PASS.
+SHA-256 de summary.json de esta ejecución
+1d071250ab03d721cec4051eb05f7d6f9d42f36cf82816515242570fb2cded0b.
+130 archivos, cero reutilizados, sorry=0, extra_axioms=0, axiomas
+Classical.choice, Quot.sound y propext. QICNLean 113/3096/4466, V2 17/515/648
+(archivos, declaraciones públicas, símbolos), 504 nombres impresos.
+Nuevos módulos 33/40, 8/12 y 31/34. Los tres sin avisos. La compilación
+estricta individual de estos módulos consta en A y B.
+npm run test:veta2-veta3 devolvió VETA2_VETA3_PASS en ambos perfiles
+(42 mutaciones rechazadas con QICN_VETAS_SUMMARY, 15 sin ella, 94 imports).
+npm run test:p2-p3-p4 con QICN_P234_SUMMARY dio P234_CONTROLS_PASS, 61 rechazos.
+ci-public-receipts lean-formal dio PASS y test:phase1d PHASE_1D_CI_PASS,
+15 comprobaciones. Estado y diff revisados. Las pruebas Git de ascendencia
+requieren el commit candidato antes del único push. Quedan abiertos el estadio
+desde tres pasos, la extensión a otras normas, la prioridad y la replicación
+independiente. internal_synthetic_controlled_experiment.
+
+Pruebas del candidato antes del push, con la misma instantánea de código que
+este cierre del ledger. Las 31 invocaciones positivas dieron 0. En la raíz
+verify-canonical-integrity, verify-claim-registry, verify-canonical-release
+y audit-public-release-reproducibility (Node). En el marco npm run
+verify:release dio PASS y LEGACY_EXACT_TUPLE_REGRESSION_PASS 6/6.
+verify:conservation:postmerge dio POSTMERGE_CONSERVATION_PASS,
+VERIFIED_ANCESTORS, 202 coincidencias exactas y 233 normalizadas.
+verify:hygiene, test:hygiene, verify:lean:coverage (250/26/170/16),
+verify:math, verify:prose y test:front-d (10/10) sin regresión.
+test:phase1a, 1b, 1c y 1d dieron 77, 45, 22 y 15 controles.
+Cuatro mutaciones v10 dieron CONTENT_MISMATCH y POSTMERGE_CONSERVATION_FAIL
+con salida 1. test:phase2a, test:fasem:lote1 a lote4, test:p0ab, test:p0cd,
+test:p1:paper1-basecore, test:lote-ab:validation-sigma1, test:paper4-paper10,
+test:p2-p3-p4 y test:veta2-veta3 pasaron. Los dos últimos también con el
+recibo completo. python -B scripts/paso4b/test_veta2_veta3_research.py dio
+VETA2_VETA3_CONTROLS_PASS. Ambas guardas -S -B dieron 2 BLOCKED_PYTHON_ENV
+y las dos fugas dieron 2 BLOCKED_PROBED_TARGET_LEAK, las cuatro sin stderr.
+node scripts/verify-policy-and-regression.cjs --strict-policy dio 2
+BLOCKED_POLICY, BLOCKED_FOUNDATION_FIRST_GATES y BLOCKED_NO_REGISTERED_HUMAN_REVIEWER.
+Sin revisión externa. git status --short vacío. No se modificó el inventario histórico.
+
+BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO_REGISTERED_HUMAN_REVIEWER · external_support_certified=false · external_holdout_used=false · human_review_signed=false

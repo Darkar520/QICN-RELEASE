@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 "use strict";
 
+// BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO_REGISTERED_HUMAN_REVIEWER · external_support_certified=false · external_holdout_used=false · human_review_signed=false
+
 const fs = require("node:fs");
 const path = require("node:path");
 const { execFileSync } = require("node:child_process");
@@ -19,7 +21,13 @@ const PHASE_P1_P1B = pins.authorized_p1_paper1_basecore_upgrades;
 const LOTE_AB = pins.authorized_lote_ab_upgrades;
 const PAPER4_PAPER10 = pins.authorized_paper4_paper10_upgrades;
 const P234 = pins.authorized_p2_p3_p4_upgrades;
-const UPGRADE_PINS = { ...pins.authorized_phase1_upgrades, ...PHASE2, ...PHASE_M, ...PHASE_P0AB, ...PHASE_P0CD, ...PHASE_P1_P1B, ...LOTE_AB, ...PAPER4_PAPER10, ...P234 };
+const VETAS = pins.authorized_veta2_veta3_upgrades;
+// SHA256_PRE places these in authorized_instrumentation, outside its 445 files.
+// Bind the original CRLF digests, the approved Lote AB checkpoint and the new blobs.
+const V2_INDICES = ["rigid-identity-framework/lean/QICNLeanV2.lean",
+  "rigid-identity-framework/lean/AuditQICNLeanV2.lean"];
+const INSTRUMENTATION = pins.lote_ab_instrumentation;
+const UPGRADE_PINS = { ...pins.authorized_phase1_upgrades, ...PHASE2, ...PHASE_M, ...PHASE_P0AB, ...PHASE_P0CD, ...PHASE_P1_P1B, ...LOTE_AB, ...PAPER4_PAPER10, ...P234, ...VETAS };
 const PHASE_M_FILES = [
   "rigid-identity-framework/lean/QICNLean.lean",
   "rigid-identity-framework/lean/README.md",
@@ -48,7 +56,7 @@ function verifyGit(root, expectedTracked, generated, allowDetachedArchive, failu
     return "UNVERIFIED";
   }
 
-  for (const sha of [pins.historical_merge_base, pins.ruta_a_revision, pins.phase1_revision, pins.phase2a_revision, pins.phaseM_revision, pins.p0ab_revision, pins.p0cd_revision, pins.p1_paper1_basecore_revision, pins.lote_ab_revision, pins.paper4_paper10_revision]) {
+  for (const sha of [pins.historical_merge_base, pins.ruta_a_revision, pins.phase1_revision, pins.phase2a_revision, pins.phaseM_revision, pins.p0ab_revision, pins.p0cd_revision, pins.p1_paper1_basecore_revision, pins.lote_ab_revision, pins.paper4_paper10_revision, pins.p2_p3_p4_revision]) {
     const ancestor = run("git", ["merge-base", "--is-ancestor", sha, "HEAD"], root);
     if (ancestor.status !== 0) failures.push({ reason: "REQUIRED_ANCESTOR_MISSING", commit: sha });
   }
@@ -79,8 +87,13 @@ function verifyGit(root, expectedTracked, generated, allowDetachedArchive, failu
     }
   }
   for (const [file, pin] of Object.entries(UPGRADE_PINS)) {
-    const first = PHASE2[file] ?? PHASE_M[file] ?? pin;
-    checkBlob(file, pins.ruta_a_revision, first.previous_git_sha256, "AUTHORIZED_BASELINE_BLOB");
+    const first = PHASE2[file] ?? PHASE_M[file] ?? INSTRUMENTATION[file] ?? pin;
+    if (INSTRUMENTATION[file]) {
+      checkBlob(file, pins.historical_merge_base, first.previous_git_sha256, "INSTRUMENTATION_BASELINE");
+      checkBlob(file, pins.lote_ab_revision, first.approved_git_sha256, "INSTRUMENTATION_APPROVED");
+    } else {
+      checkBlob(file, pins.ruta_a_revision, first.previous_git_sha256, "AUTHORIZED_BASELINE_BLOB");
+    }
     if (Object.hasOwn(PHASE2, file)) {
       checkBlob(file, pins.phase1_revision, first.previous_git_sha256, "AUTHORIZED_BASELINE_BLOB");
       checkBlob(file, pins.phase2a_revision, first.approved_git_sha256, "AUTHORIZED_APPROVED_BLOB");
@@ -112,6 +125,16 @@ function verifyGit(root, expectedTracked, generated, allowDetachedArchive, failu
       checkBlob(file, pins.paper4_paper10_revision, PAPER4_PAPER10[file].approved_git_sha256, "AUTHORIZED_APPROVED_BLOB");
       checkBlob(file, pins.paper4_paper10_revision, P234[file].previous_git_sha256, "AUTHORIZED_BASELINE_BLOB");
     }
+    if (P234[file]) {
+      checkBlob(file, pins.p2_p3_p4_revision, P234[file].approved_git_sha256, "P234_APPROVED_BLOB");
+    }
+    if (VETAS[file]) {
+      const previous = INSTRUMENTATION[file] ? pins.lote_ab_revision : pins.p2_p3_p4_revision;
+      checkBlob(file, previous, VETAS[file].previous_git_sha256, "VETAS_PREVIOUS_BLOB");
+      if (INSTRUMENTATION[file]) {
+        checkBlob(file, pins.p2_p3_p4_revision, VETAS[file].previous_git_sha256, "VETAS_UNCHANGED_BLOB");
+      }
+    }
     checkBlob(file, "HEAD", pin.approved_git_sha256, "AUTHORIZED_APPROVED_BLOB");
   }
   return failures.length ? "GIT_CHECK_FAILED" : "VERIFIED_ANCESTORS";
@@ -128,10 +151,18 @@ function evaluate(root, allowDetachedArchive) {
 
   const files = Object.keys(inventory.files).sort();
   const generated = files.filter((file) => GENERATED.test(file));
-  const tracked = files.filter((file) => !GENERATED.test(file));
+  const tracked = [...files.filter((file) => !GENERATED.test(file)), ...V2_INDICES];
+  const baseline = { ...inventory.files };
+  for (const file of V2_INDICES) baseline[file] = inventory.authorized_instrumentation[file];
   const upgrades = tracked.filter((file) => Object.hasOwn(UPGRADE_PINS, file));
   const immutable = tracked.filter((file) => !Object.hasOwn(UPGRADE_PINS, file));
-  if (pins.schema !== "qicn.phase1b.conservation-pins.v9"
+  if (pins.schema !== "qicn.phase1b.conservation-pins.v10"
+      || pins.p2_p3_p4_revision !== "9fa12ba8a074f37ad3086649b7d46adec4b2c475"
+      || Object.keys(INSTRUMENTATION).length !== 2
+      || !V2_INDICES.every(file => !files.includes(file) && DIGEST.test(baseline[file])
+          && Object.hasOwn(INSTRUMENTATION, file) && DIGEST.test(INSTRUMENTATION[file].previous_git_sha256))
+      || Object.keys(VETAS).length !== 4
+      || ![...V2_INDICES, ...PHASE_M_FILES.slice(1)].every(file => Object.hasOwn(VETAS, file))
       || pins.paper4_paper10_revision !== "256de5ad7aeab5f75c2934b13ed68e52d81972ad"
       || Object.keys(P234).length !== 3 || !PHASE_M_FILES.every(file => Object.hasOwn(P234, file))
       || pins.lote_ab_revision !== "a281c480c184c0e03512e1eecd29ab8f9ddec3ac"
@@ -149,8 +180,8 @@ function evaluate(root, allowDetachedArchive) {
       || Object.keys(PHASE_P0AB).length !== 3 || !PHASE_M_FILES.every(file => Object.hasOwn(PHASE_P0AB, file))
       || Object.keys(PHASE_P0CD).length !== 3 || !PHASE_M_FILES.every(file => Object.hasOwn(PHASE_P0CD, file))
       || Object.keys(PHASE_P1_P1B).length !== 3 || !PHASE_M_FILES.every(file => Object.hasOwn(PHASE_P1_P1B, file))
-      || files.length !== 445 || generated.length !== 12 || upgrades.length !== 13 || immutable.length !== 420
-      || Object.keys(UPGRADE_PINS).length !== 13
+      || files.length !== 445 || generated.length !== 12 || upgrades.length !== 15 || immutable.length !== 420
+      || Object.keys(UPGRADE_PINS).length !== 15
       || !files.every((file) => !path.isAbsolute(file) && !file.includes("\\") && !file.split("/").includes("..")
         && DIGEST.test(inventory.files[file]))) {
     throw new Error("Historical inventory layout mismatch.");
@@ -168,6 +199,7 @@ function evaluate(root, allowDetachedArchive) {
   const authorized_phaseM_lote1_upgrades = [];
   const authorized_p0ab_upgrades = [];
   const authorized_p0cd_upgrades = [];
+  const authorized_veta2_veta3_upgrades = [];
   const authorized_p2_p3_p4_upgrades = [];
   const authorized_paper4_paper10_upgrades = [];
   const authorized_lote_ab_upgrades = [];
@@ -175,16 +207,17 @@ function evaluate(root, allowDetachedArchive) {
   const generated_sections = [];
   for (const file of tracked) {
     const pin = UPGRADE_PINS[file];
-    const first = PHASE2[file] ?? PHASE_M[file] ?? pin;
-    if (first && first.previous_disk_sha256 !== inventory.files[file]) {
+    const first = PHASE2[file] ?? PHASE_M[file] ?? INSTRUMENTATION[file] ?? pin;
+    if (first && first.previous_disk_sha256 !== baseline[file]) {
       failures.push({ path: file, reason: "AUTHORIZED_BASELINE_INVENTORY_MISMATCH" });
     }
-    let disk = inventory.files[file];
-    let git = pins.historical_lf_variants[file] ?? disk;
+    let disk = baseline[file];
+    let git = INSTRUMENTATION[file]?.previous_git_sha256 ?? pins.historical_lf_variants[file] ?? disk;
     for (const [stage, entry] of [["PHASE2", PHASE2[file]], ["PHASE_M", PHASE_M[file]],
       ["PHASE_P0AB", PHASE_P0AB[file]], ["PHASE_P0CD", PHASE_P0CD[file]],
       ["PHASE_P1_P1B", PHASE_P1_P1B[file]], ["LOTE_AB", LOTE_AB[file]],
-      ["PAPER4_PAPER10", PAPER4_PAPER10[file]], ["P234", P234[file]]]) {
+      ["PAPER4_PAPER10", PAPER4_PAPER10[file]], ["P234", P234[file]],
+      ["LOTE_AB_INSTRUMENTATION", INSTRUMENTATION[file]], ["VETA2_VETA3", VETAS[file]]]) {
       if (!entry) continue;
       if (entry.previous_disk_sha256 !== disk || entry.previous_git_sha256 !== git
           || !DIGEST.test(entry.approved_git_sha256) || entry.approved_disk_sha256 !== entry.approved_git_sha256
@@ -215,6 +248,7 @@ function evaluate(root, allowDetachedArchive) {
       if (PHASE_M[file]) authorized_phaseM_lote1_upgrades.push({ path: file, status, ...PHASE_M[file] });
       if (PHASE_P0AB[file]) authorized_p0ab_upgrades.push({ path: file, status, ...PHASE_P0AB[file] });
       if (PHASE_P0CD[file]) authorized_p0cd_upgrades.push({ path: file, status, ...PHASE_P0CD[file] });
+      if (VETAS[file]) authorized_veta2_veta3_upgrades.push({ path: file, status, ...VETAS[file] });
       if (P234[file]) authorized_p2_p3_p4_upgrades.push({ path: file, status, ...P234[file] });
       if (PAPER4_PAPER10[file]) authorized_paper4_paper10_upgrades.push({ path: file, status, ...PAPER4_PAPER10[file] });
       if (LOTE_AB[file]) authorized_lote_ab_upgrades.push({ path: file, status, ...LOTE_AB[file] });
@@ -251,6 +285,7 @@ function evaluate(root, allowDetachedArchive) {
   }
   return {
     verdict: failures.length ? "POSTMERGE_CONSERVATION_FAIL" : "POSTMERGE_CONSERVATION_PASS",
+    schema: pins.schema, policy_boundary: pins.policy_boundary, authorized_veta2_veta3_upgrades,
     ancestry, ...counts, authorized_phase1_upgrades, authorized_phase2_upgrades, authorized_phaseM_lote1_upgrades,
     authorized_p0ab_upgrades, authorized_p0cd_upgrades, authorized_p1_paper1_basecore_upgrades, authorized_lote_ab_upgrades,
     authorized_paper4_paper10_upgrades, authorized_p2_p3_p4_upgrades, generated_sections, failures, ...BOUNDARY
@@ -271,4 +306,4 @@ function main(argv) {
 
 if (require.main === module) process.exitCode = main(process.argv.slice(2));
 
-module.exports = { INVENTORY, evaluate };
+module.exports = { INVENTORY, V2_INDICES, evaluate };

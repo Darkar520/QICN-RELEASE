@@ -1,5 +1,7 @@
 "use strict";
 
+const POLICY_BOUNDARY = "BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO_REGISTERED_HUMAN_REVIEWER · external_support_certified=false · external_holdout_used=false · human_review_signed=false · internal_synthetic_controlled_experiment";
+
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
@@ -102,9 +104,7 @@ function workflowContract(text) {
   assert.deepEqual(events.push.branches, ["main", "codex/**"]);
   assert.deepEqual(events.pull_request.branches, ["main"]);
   assert.deepEqual(Object.keys(events).sort(), ["pull_request", "push", "workflow_dispatch"]);
-  const kernel = events.workflow_dispatch.inputs.lean_kernel_only;
-  assert.equal(kernel.type, "boolean");
-  assert.equal(kernel.default, false);
+  assert.deepEqual(events.workflow_dispatch, {});
   assert.equal(header.concurrency["cancel-in-progress"], true);
   assert.match(header.concurrency.group, /github\.event\.pull_request\.number.*github\.ref/u);
   assert.equal(header.defaults.run.shell, "bash");
@@ -161,7 +161,8 @@ function workflowContract(text) {
   for (const fragment of [
     '--prepare-packages-dir "$packages"', '--packages-dir "$packages"',
     'QICN_P234_SUMMARY="$RUNNER_TEMP/lean-ci-receipts/summary.json" npm run test:p2-p3-p4',
-    "--kernel-only", "npm run test:phase1c", "verify:lean:coverage", "sha256sum --check"
+    'QICN_VETAS_SUMMARY="$RUNNER_TEMP/lean-ci-receipts/summary.json" npm run --silent test:veta2-veta3 | tee "$receipts/vetas.json"',
+    '--receipt-dir "$RUNNER_TEMP/lean-ci-receipts" --kernel-only', "npm run test:phase1c", "verify:lean:coverage", "sha256sum --check"
   ]) assert.ok(code["lean-formal"].includes(fragment), fragment);
   for (const fragment of [
     "verify_ruta_a_controls.py --profile public", "--only-binary=:all:", "test_proximal_phase2a.py",
@@ -178,7 +179,9 @@ function workflowContract(text) {
     'QICN_LOTE_PYTHON="$venv_python" npm run test:paper4-paper10',
     '"$venv_python" -B scripts/paso4b/test_p2_p3_p4_complete.py',
     'QICN_LOTE_PYTHON="$venv_python" npm run test:p2-p3-p4',
-    "verify_camino_a2.py test_p0_ab_foundations.py test_p0_cd_foundations.py test_p1_paper1_basecore.py test_infimum_coverage.py test_sigma1_emergence.py test_paper4_paper10_validation.py test_p2_p3_p4_complete.py; do",
+    "verify_camino_a2.py test_p0_ab_foundations.py test_p0_cd_foundations.py test_p1_paper1_basecore.py test_infimum_coverage.py test_sigma1_emergence.py test_paper4_paper10_validation.py test_p2_p3_p4_complete.py test_veta2_veta3_research.py run_veta2_veta3_experiments.py; do",
+    '"$venv_python" -B scripts/paso4b/test_veta2_veta3_research.py',
+    'QICN_LOTE_PYTHON="$venv_python" npm run --silent test:veta2-veta3 | tee "$receipts/vetas.json"',
     "--profile public --control sha256", "--profile full --output", "-S -B", "BLOCKED_PYTHON_ENV",
     "verify_closed_loop_hysteresis_controls.py --help", "verify_camino_a2.py --help"
   ]) assert.ok(code["python-controls"].includes(fragment), fragment);
@@ -230,6 +233,10 @@ function receiptControls(work) {
   put("node-policy-input.json", policy);
   invoke("node-canon", 0);
   record("expected_policy_block_required");
+  const vetas = { verdict: "VETA2_VETA3_PASS", checked_kernel: true, checked_experiment: false,
+    direct_mathlib: 94, files: 130, audited: 504, crlf: true,
+    boundary: "BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO_REGISTERED_HUMAN_REVIEWER · external_support_certified=false · external_holdout_used=false · human_review_signed=false · internal_synthetic_controlled_experiment", ...BOUNDARY };
+  put("vetas.json", vetas);
   const coverage = {
     passed: true, public_lean_declarations: 1612, targets: 462, ...BOUNDARY,
     counts: { EXACT_MATCH: 250, FINITE_OR_PARTIAL_KERNEL: 26, PENDING_MATHLIB: 170, EMPIRICAL_OR_PROTOCOL_BOUNDED: 16 }
@@ -237,11 +244,11 @@ function receiptControls(work) {
   put("lean-coverage.json", coverage);
   const axioms = ["Classical.choice", "Quot.sound", "propext"];
   const receipt = {
-    verdict: "PASS", mode: "lake-build", modules: Array.from({ length: 127 }, () => ({ cache_hit: false })),
+    verdict: "PASS", mode: "kernel-only", modules: Array.from({ length: 130 }, () => ({ cache_hit: false })),
     libraries: {
       QICNLean: { source_files: 113, aggregate_audited: true, public_declarations: 3096, kernel_symbols_audited: 4466, axioms },
-      QICNLeanV2: { source_files: 14, aggregate_audited: true, public_declarations: 443, kernel_symbols_audited: 562, axioms }
-    }, historical_v2_declarations_audited: 432, sorry: 0, extra_axioms: 0, ...BOUNDARY
+      QICNLeanV2: { source_files: 17, aggregate_audited: true, public_declarations: 515, kernel_symbols_audited: 648, axioms }
+    }, historical_v2_declarations_audited: 504, sorry: 0, extra_axioms: 0, ...BOUNDARY
   };
   put("summary.json", { ...receipt, sorry: 1 });
   invoke("lean-formal", 1);
@@ -256,6 +263,12 @@ function receiptControls(work) {
     }
   }
   for (const delta of [-1, 1]) {
+    put("summary.json", receipt);
+    for (const key of ["files", "audited", "direct_mathlib"]) {
+      put("vetas.json", { ...vetas, [key]: vetas[key] + delta });
+      invoke("lean-formal", 1);
+    }
+    put("vetas.json", vetas);
     put("summary.json", { ...receipt,
       historical_v2_declarations_audited: receipt.historical_v2_declarations_audited + delta });
     invoke("lean-formal", 1);
@@ -280,6 +293,7 @@ function receiptControls(work) {
   put("summary.json", receipt);
   invoke("lean-formal", 0);
   record("lean_counts_and_zero_extra_axioms");
+  put("vetas.json", { ...vetas, checked_kernel: false, checked_experiment: true });
   const verdicts = {
     passivity_sign: "BLOCKED_PASSIVITY_CERTIFICATE", kyp_or_energy: "BLOCKED_PASSIVITY_CERTIFICATE",
     budget: "BLOCKED_HYSTERESIS_BUDGET", taps_symmetry: "BLOCKED_ASYMMETRIC_TAPS",
@@ -322,6 +336,8 @@ function main() {
   workflowContract(workflow);
   record("offline_workflow_contract");
   for (const [name, text] of [
+    ["serial_required", workflow.replace("--kernel-only", "")],
+    ["no_kernel_evidence", workflow.replace("QICN_VETAS_SUMMARY", "UNUSED")],
     ["duplicate_yaml_key", workflow.replace("permissions: {}", "permissions: {}\npermissions: {}")],
     ["write_permission", workflow.replace("{ contents: read }", "{ contents: write }")],
     ["mutable_action", workflow.replace(/actions\/checkout@[0-9a-f]{40}/u, "actions/checkout@v7")],
@@ -347,13 +363,13 @@ function main() {
     record("unknown_option_rejected");
     receiptControls(dir);
   });
-  console.log(JSON.stringify({ verdict: "PHASE_1D_CI_PASS", checks, ...BOUNDARY }));
+  console.log(JSON.stringify({ policy_boundary: POLICY_BOUNDARY, verdict: "PHASE_1D_CI_PASS", checks, ...BOUNDARY }));
 }
 
 try {
   main();
 } catch (error) {
   console.error(error.message);
-  console.log(JSON.stringify({ verdict: "PHASE_1D_CI_FAIL", checks, ...BOUNDARY }));
+  console.log(JSON.stringify({ policy_boundary: POLICY_BOUNDARY, verdict: "PHASE_1D_CI_FAIL", checks, ...BOUNDARY }));
   process.exitCode = 1;
 }

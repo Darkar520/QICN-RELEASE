@@ -1,5 +1,7 @@
 "use strict";
 
+const POLICY_BOUNDARY = "BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO_REGISTERED_HUMAN_REVIEWER · external_support_certified=false · external_holdout_used=false · human_review_signed=false";
+
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
@@ -72,7 +74,7 @@ function directImports(text) {
 
 function imports(extra = "") {
   const direct = new Set(directImports(extra));
-  for (const [lib, count] of [["QICNLean", 113], ["QICNLeanV2", 14]]) {
+  for (const [lib, count] of [["QICNLean", 113], ["QICNLeanV2", 17]]) {
     const dir = "lean/" + lib;
     const files = fs.readdirSync(path.join(FRAMEWORK, dir), { recursive: true })
       .filter(f => f.endsWith(".lean")).map(f => dir + "/" + f);
@@ -218,5 +220,5 @@ for (const id of Object.keys(exclusions)) {
   reject(() => coverage(raw, md.replace(id + "` |", id + "` |!")));
 }
 const result = python();
-console.log(JSON.stringify({ ...result, verdict: "PAPER4_PAPER10_VALIDATION_PASS",
+console.log(JSON.stringify({ policy_boundary: POLICY_BOUNDARY, ...result, verdict: "PAPER4_PAPER10_VALIDATION_PASS",
   direct_mathlib, rejected, crlf: true, exclusions: 4 }));

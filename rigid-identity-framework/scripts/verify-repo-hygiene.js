@@ -1,5 +1,7 @@
 "use strict";
 
+const POLICY_BOUNDARY = "BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO_REGISTERED_HUMAN_REVIEWER · external_support_certified=false · external_holdout_used=false · human_review_signed=false";
+
 const fs = require("node:fs");
 const path = require("node:path");
 const { createHash } = require("node:crypto");
@@ -135,7 +137,12 @@ function audits() {
   if (modules.length !== 113) errors.push(`expected 113 Lean sources, found ${modules.length}`);
   for (const file of undocumented(read(`${inner}/lean/README.md`), modules)) errors.push(`undocumented Lean source ${file}`);
   const v2 = ["QICNLeanV2.lean", ...list(`${inner}/lean/QICNLeanV2`, file => /\.lean$/.test(file))];
-  if (v2.length !== 14) errors.push(`expected 14 Lean V2 sources, found ${v2.length}`);
+  if (v2.length !== 17) errors.push(`expected 17 Lean V2 sources, found ${v2.length}`);
+  const readme = read(`${inner}/lean/README.md`);
+  for (const name of ["ConvexWipingOutGeometry", "EllipsoidSynchronization", "InvasivenessDualityAndNonlinearProbing"]) {
+    const file = `QICNLeanV2/${name}.lean`;
+    if (!v2.includes(`${inner}/lean/${file}`) || !readme.includes(`](${file})`)) errors.push(`missing V2 link or source ${file}`);
+  }
   return { pass: errors.length === 0, errors, totals: { portable_files: portable.length, link_documents: docs.length, fcr: total, theorems, proved, lean: modules.length } };
 }
 
@@ -155,6 +162,6 @@ function selfTest() {
 
 if (require.main === module) {
   const result = process.argv.includes("--self-test") ? selfTest() : audits();
-  console.log(JSON.stringify(result, null, 2));
+  console.log(JSON.stringify({ ...result, policy_boundary: POLICY_BOUNDARY }, null, 2));
   if (!result.pass) process.exitCode = 1;
 }

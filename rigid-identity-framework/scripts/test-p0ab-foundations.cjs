@@ -1,12 +1,14 @@
 #!/usr/bin/env node
 "use strict";
 
+const POLICY_BOUNDARY = "BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO_REGISTERED_HUMAN_REVIEWER · external_support_certified=false · external_holdout_used=false · human_review_signed=false";
+
 const assert = require("node:assert/strict");
 const { execFileSync } = require("node:child_process");
 const fs = require("node:fs");
 const path = require("node:path");
 const { FRAMEWORK, REPO, BOUNDARY, sha256, readJson, withTemporaryDirectory } = require("./lib/phase1b-runtime.cjs");
-const { evaluate, INVENTORY } = require("./verify-conservation-postmerge.cjs");
+const { evaluate, INVENTORY, V2_INDICES } = require("./verify-conservation-postmerge.cjs");
 const pins = require("./lib/phase1b-conservation-pins.json");
 
 const matrix = "docs/ai-platform-outputs/repair-plans/RUTA6_PAQUETE_LEAN_Y_MECANIZACION_2026-11-14/COVERAGE_MATRIX_419";
@@ -179,7 +181,7 @@ function checkModule(text, ns) {
 function checkImports(root) {
   let total = 0;
   const direct = new Set();
-  for (const [lib, count] of [["QICNLean", 113], ["QICNLeanV2", 14]]) {
+  for (const [lib, count] of [["QICNLean", 113], ["QICNLeanV2", 17]]) {
     const dir = path.join(root, "lean", lib);
     const files = fs.readdirSync(dir, { recursive: true }).filter(f => f.endsWith(".lean"));
     const sources = [read(dir + ".lean"), ...files.map(f => read(path.join(dir, f)))];
@@ -263,13 +265,13 @@ function coverage(root, suite) {
 function controls(temp, suite) {
   const { modules, targets } = suite;
   const root = path.join(temp, "rigid-identity-framework");
-  for (const file of [INVENTORY, ...Object.keys(readJson(path.join(REPO, INVENTORY)).files)]) {
+  for (const file of [INVENTORY, ...V2_INDICES, ...Object.keys(readJson(path.join(REPO, INVENTORY)).files)]) {
     if (file.includes("/monolithic/build/sections/")) continue;
     fs.mkdirSync(path.dirname(path.join(temp, file)), { recursive: true });
     fs.copyFileSync(path.join(REPO, file), path.join(temp, file));
   }
   assert.equal(pins.paper4_paper10_revision, "256de5ad7aeab5f75c2934b13ed68e52d81972ad");
-  assert.equal(pins.schema, "qicn.phase1b.conservation-pins.v9");
+  assert.equal(pins.schema, "qicn.phase1b.conservation-pins.v10");
   assert.equal(pins.lote_ab_revision, "a281c480c184c0e03512e1eecd29ab8f9ddec3ac");
   assert.equal(pins.p1_paper1_basecore_revision, "2552a8cab82ed63f2c6330b440082add591f85bd");
   assert.equal(pins.p0cd_revision, "2769f0f07b7279425512421032f417e0b26dcbf2");
@@ -310,7 +312,7 @@ function controls(temp, suite) {
     assert.ok(["EXACT_DISK_MATCH", "LF_NORMALIZED_MATCH"].includes(status));
     assert.equal(pin.approved_git_sha256, pins.authorized_paper4_paper10_upgrades[file].previous_git_sha256);
   }
-  assert.deepEqual([clean.tracked_immutable, clean.authorized_upgrades], [420, 13]);
+  assert.deepEqual([clean.tracked_immutable, clean.authorized_upgrades], [420, 15]);
   assert.equal(clean.authorized_p2_p3_p4_upgrades.length, 3);
   for (const { path: file, status, ...pin } of clean.authorized_p2_p3_p4_upgrades) {
     assert.deepEqual(pin, pins.authorized_p2_p3_p4_upgrades[file]);
@@ -382,7 +384,7 @@ function runFoundationSuite(suite) {
   const theorems = coverage(FRAMEWORK, suite);
   assert.equal(theorems, suite.expectedTheorems);
   const rejected = withTemporaryDirectory("qicn-p0-", temp => controls(temp, suite));
-  console.log(JSON.stringify({
+  console.log(JSON.stringify({ policy_boundary: POLICY_BOUNDARY,
     verdict: suite.verdict, promoted: suite.targets.length, modules: suite.modules.length,
     theorems, sources, mathlib_imports: 94, counts, rejected, ...BOUNDARY
   }));
@@ -390,5 +392,5 @@ function runFoundationSuite(suite) {
 
 module.exports = { runFoundationSuite };
 if (require.main === module) {
-  runFoundationSuite({ modules, targets, priority: 0, moduleCount: 5, targetCount: 29, expectedSources: 127, expectedTheorems: 131, verdict: "P0_AB_FOUNDATIONS_PASS" });
+  runFoundationSuite({ modules, targets, priority: 0, moduleCount: 5, targetCount: 29, expectedSources: 130, expectedTheorems: 131, verdict: "P0_AB_FOUNDATIONS_PASS" });
 }

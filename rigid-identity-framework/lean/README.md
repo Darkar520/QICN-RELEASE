@@ -351,7 +351,7 @@ La matriz registra 103/103 objetivos P0 como coincidencias exactas. Sobre los 46
 - [QICNBridgeCoverage](QICNLeanV2/QICNBridgeCoverage.lean) estudia las fibras engrosadas, la estabilidad de decisiones y la masa de sectores con deformación positiva.
 - [QICNSigma1Emergence](QICNLean/QICNSigma1Emergence.lean) separa los grados de automodelo y prueba la convergencia de la calibración bajo ganancia pequeña y β < 1. La equivariancia condicionada por el control no garantiza conmutación autónoma.
 
-La auditoría abarca 113 archivos de QICNLean (3096 declaraciones públicas y 4466 símbolos del kernel) y 14 de QICNLeanV2 (443 públicas, 562 símbolos y 432 declaraciones históricas auditadas). El inventario sintáctico de teoremas y lemas suma 1612. Se mantienen los 94 imports directos de Mathlib. Los controles sintéticos se reproducen con `npm run test:lote-ab:validation-sigma1` desde el directorio del marco. La correspondencia con el manuscrito sigue sujeta a revisión matemática independiente.
+La auditoría abarca 113 archivos de QICNLean (3096 declaraciones públicas y 4466 símbolos del kernel) y 17 de QICNLeanV2 (515 públicas, 648 símbolos y 504 declaraciones históricas auditadas). El inventario sintáctico de teoremas y lemas de la primera biblioteca suma 1612. Se mantienen los 94 imports directos de Mathlib. Los controles sintéticos se reproducen con `npm run test:lote-ab:validation-sigma1` desde el directorio del marco. La correspondencia con el manuscrito sigue sujeta a revisión matemática independiente.
 
 ### Papers IV y X · Validación e inferencia por bloques
 
@@ -396,3 +396,13 @@ desde el marco. Los ensayos sintéticos cubren las fronteras de decisión.
 El kernel y estos controles no aportan validación externa.
 
 BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO_REGISTERED_HUMAN_REVIEWER · external_support_certified=false · external_holdout_used=false · human_review_signed=false
+
+## Borrado, sincronización y límites de identificación
+
+- [ConvexWipingOutGeometry](QICNLeanV2/ConvexWipingOutGeometry.lean) caracteriza el borrado en un paso por el interior del cono normal. El factor R/ε es suficiente. La lente da un ejemplo estrictamente convexo con borrado. Para cuerpos suaves y estrictamente convexos, cada fibra queda cubierta por hasta 3^T rectas. Para el estadio se distingue el colapso de un rectángulo del borrado global en los dos primeros pasos. El caso T ≥ 3 queda abierto aquí.
+- [EllipsoidSynchronization](QICNLeanV2/EllipsoidSynchronization.lean) da una contracción por paso de factor 1/(1 + a(L − 2R)/(bR)) bajo cotas a, b del operador y una amplitud mínima L > 2R. La distancia puede tender a cero sin anularse en ningún horizonte finito.
+- [InvasivenessDualityAndNonlinearProbing](QICNLeanV2/InvasivenessDualityAndNonlinearProbing.lean) parte de reposo en equilibrio, pesos positivos, holgura y núcleo no trivial. La separación sobre la fibra importa para el error minimax y la masa condicional importa para el riesgo cuadrático. Las reversas identifican el estado reiniciado y, con la familia de consultas, los pesos canónicos. La cota esparsa limita incluso al mejor código posible.
+
+Véanse el [prerregistro](../docs/ai-platform-outputs/research/VETA2_VETA3_2026-12-30/PRERREGISTRO_ETAPA_0.md) y el [dossier con resultados](../docs/ai-platform-outputs/research/VETA2_VETA3_2026-12-30/DOSSIER_VETA2_VETA3.md). Desde el directorio del marco, `npm run test:veta2-veta3` reproduce los controles NumPy. Para validar el kernel en serie, ejecutar `python3 -B scripts/verify-lean.py --kernel-only --packages-dir "$PACKAGES" --receipt-dir "$RECEIPTS"` con dependencias preparadas y directorio de recibos externo vacío. Luego ejecutar `QICN_VETAS_SUMMARY="$RECEIPTS/summary.json" npm run test:veta2-veta3`. Cada perfil verifica por separado las fuentes LF y CRLF y la guarda sin paquetes.
+
+BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO_REGISTERED_HUMAN_REVIEWER · external_support_certified=false · external_holdout_used=false · human_review_signed=false · internal_synthetic_controlled_experiment

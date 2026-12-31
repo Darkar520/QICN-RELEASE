@@ -1,5 +1,7 @@
 "use strict";
 
+const POLICY_BOUNDARY = "BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO_REGISTERED_HUMAN_REVIEWER · external_support_certified=false · external_holdout_used=false · human_review_signed=false";
+
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
@@ -46,7 +48,7 @@ function validate(i, raw) {
 
 function imports(extra = "") {
   const direct = new Set();
-  for (const [lib, count] of [["QICNLean", 113], ["QICNLeanV2", 14]]) {
+  for (const [lib, count] of [["QICNLean", 113], ["QICNLeanV2", 17]]) {
     const dir = "lean/" + lib;
     const files = fs.readdirSync(path.join(FRAMEWORK, dir), { recursive: true })
       .filter(f => f.endsWith(".lean")).map(f => dir + "/" + f);
@@ -174,5 +176,5 @@ for (const key of Object.keys(targets)) {
 }
 python("test_infimum_coverage.py", "INFIMUM_COVERAGE_PASS");
 python("test_sigma1_emergence.py", "SIGMA1_EMERGENCE_PASS");
-console.log(JSON.stringify({ verdict: "LOTE_AB_VALIDATION_SIGMA1_PASS", direct_mathlib,
+console.log(JSON.stringify({ policy_boundary: POLICY_BOUNDARY, verdict: "LOTE_AB_VALIDATION_SIGMA1_PASS", direct_mathlib,
   rejected: mutations.length + 1 + Object.keys(targets).length, crlf: true, ...BOUNDARY }));

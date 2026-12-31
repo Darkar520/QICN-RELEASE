@@ -1,11 +1,13 @@
 "use strict";
 
+const POLICY_BOUNDARY = "BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO_REGISTERED_HUMAN_REVIEWER · external_support_certified=false · external_holdout_used=false · human_review_signed=false";
+
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const { FRAMEWORK, REPO, BOUNDARY, lfText, parseFlags, readJson, run, sha256, withTemporaryDirectory } =
   require("./lib/phase1b-runtime.cjs");
-const { INVENTORY, evaluate } = require("./verify-conservation-postmerge.cjs");
+const { INVENTORY, V2_INDICES, evaluate } = require("./verify-conservation-postmerge.cjs");
 const pins = require("./lib/phase1b-conservation-pins.json");
 const { extractFormalEnvironments, extractMacroDefinitions } = require("./registry-lib");
 
@@ -102,6 +104,7 @@ function auditControls() {
     }
   }
   const expected = declared.sort();
+  assert.equal(expected.length, 504);
   function verifyAudit(text) {
     const actual = names(text);
     assert.ok(initial.every(name => actual.includes(name)));
@@ -118,7 +121,7 @@ function auditControls() {
 
 function conservationControls(root) {
   const files = Object.keys(readJson(path.join(REPO, INVENTORY)).files);
-  for (const file of [INVENTORY, ...files]) {
+  for (const file of [INVENTORY, ...V2_INDICES, ...files]) {
     if (file.includes("/monolithic/build/sections/")) continue;
     const target = path.join(root, file);
     fs.mkdirSync(path.dirname(target), { recursive: true });
@@ -167,4 +170,4 @@ registryControls();
 const audited = auditControls();
 const rejected = withTemporaryDirectory("qicn-phase2a-", conservationControls);
 const numerical = numeric(options.numeric);
-console.log(JSON.stringify({ verdict: "PHASE_2A_MATH_BRIDGE_PASS", audited, rejected, numerical, ...BOUNDARY }));
+console.log(JSON.stringify({ policy_boundary: POLICY_BOUNDARY, verdict: "PHASE_2A_MATH_BRIDGE_PASS", audited, rejected, numerical, ...BOUNDARY }));

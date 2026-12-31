@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 "use strict";
 
+// BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO_REGISTERED_HUMAN_REVIEWER · external_support_certified=false · external_holdout_used=false · human_review_signed=false
+
 const { runFoundationSuite } = require("./test-p0ab-foundations.cjs");
 
 // Pin both the module and the theorem names independently of the matrix.
@@ -152,4 +154,4 @@ const targets = [
   ]],
 ];
 
-runFoundationSuite({ modules, targets, priority: 0, moduleCount: 5, targetCount: 33, expectedSources: 127, expectedTheorems: 89, verdict: "P0_CD_FOUNDATIONS_PASS" });
+runFoundationSuite({ modules, targets, priority: 0, moduleCount: 5, targetCount: 33, expectedSources: 130, expectedTheorems: 89, verdict: "P0_CD_FOUNDATIONS_PASS" });

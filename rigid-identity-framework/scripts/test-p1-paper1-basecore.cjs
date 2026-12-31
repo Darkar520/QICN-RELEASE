@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 "use strict";
 
+// BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO_REGISTERED_HUMAN_REVIEWER · external_support_certified=false · external_holdout_used=false · human_review_signed=false
+
 const assert = require("node:assert/strict");
 const { sha256 } = require("./lib/phase1b-runtime.cjs");
 const { runFoundationSuite } = require("./test-p0ab-foundations.cjs");
@@ -310,6 +312,6 @@ function scopeControls(reject) {
 }
 
 runFoundationSuite({
-  modules, targets, priority: 1, moduleCount: 6, targetCount: 56, expectedSources: 127, expectedTheorems: 162,
+  modules, targets, priority: 1, moduleCount: 6, targetCount: 56, expectedSources: 130, expectedTheorems: 162,
   checkScope, scopeControls, verdict: "P1_PAPER1_BASECORE_PASS"
 });

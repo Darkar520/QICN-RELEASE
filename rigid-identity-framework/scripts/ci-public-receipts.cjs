@@ -1,5 +1,7 @@
 "use strict";
 
+const POLICY_BOUNDARY = "BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO_REGISTERED_HUMAN_REVIEWER · external_support_certified=false · external_holdout_used=false · human_review_signed=false";
+
 const fs = require("node:fs");
 const path = require("node:path");
 const assert = require("node:assert/strict");
@@ -8,8 +10,8 @@ const { BOUNDARY } = require("./lib/phase1b-runtime.cjs");
 const JOBS = ["node-canon", "lean-formal", "python-controls"];
 const POLICY_REASONS = ["BLOCKED_FOUNDATION_FIRST_GATES", "BLOCKED_NO_REGISTERED_HUMAN_REVIEWER"];
 const AXIOMS = ["Classical.choice", "Quot.sound", "propext"];
-const PUBLIC_DECLARATIONS = { QICNLean: 3096, QICNLeanV2: 443 };
-const KERNEL_SYMBOLS = { QICNLean: 4466, QICNLeanV2: 562 };
+const PUBLIC_DECLARATIONS = { QICNLean: 3096, QICNLeanV2: 515 };
+const KERNEL_SYMBOLS = { QICNLean: 4466, QICNLeanV2: 648 };
 const PUBLIC_CONTROLS = {
   passivity_sign: "BLOCKED_PASSIVITY_CERTIFICATE",
   kyp_or_energy: "BLOCKED_PASSIVITY_CERTIFICATE",
@@ -66,6 +68,18 @@ function nodeReceipt(dir) {
   return { policy, legacy_regression: regression.verdict, v35_verdict: regression.v35_verdict };
 }
 
+function validateVetas(v, kernel) {
+  requireBoundary(v);
+  assert.equal(v.boundary, POLICY_BOUNDARY + " · internal_synthetic_controlled_experiment");
+  assert.equal(v.verdict, "VETA2_VETA3_PASS");
+  assert.equal(v.direct_mathlib, 94);
+  assert.equal(v.files, 130);
+  assert.equal(v.audited, 504);
+  assert.equal(v.crlf, true);
+  assert.equal(v.checked_kernel, kernel);
+  assert.equal(v.checked_experiment, !kernel);
+}
+
 function leanReceipt(dir) {
   const coverage = readJson(dir, "lean-coverage.json");
   const audit = readJson(dir, "summary.json");
@@ -78,20 +92,20 @@ function leanReceipt(dir) {
     EXACT_MATCH: 250, FINITE_OR_PARTIAL_KERNEL: 26, PENDING_MATHLIB: 170, EMPIRICAL_OR_PROTOCOL_BOUNDED: 16
   });
   assert.equal(audit.verdict, "PASS");
-  assert.ok(["lake-build", "kernel-only"].includes(audit.mode));
-  assert.equal(audit.modules.length, 127);
-  assert.equal(audit.historical_v2_declarations_audited, 432);
+  assert.equal(audit.mode, "kernel-only");
+  assert.equal(audit.modules.length, 130);
+  assert.equal(audit.historical_v2_declarations_audited, 504);
   assert.ok(audit.modules.every((row) => row.cache_hit === false));
   exactKeys(audit.libraries, Object.keys(PUBLIC_DECLARATIONS));
   for (const [name, data] of Object.entries(audit.libraries)) {
     assert.equal(data.aggregate_audited, true);
-    assert.equal(data.source_files, name === "QICNLean" ? 113 : 14);
+    assert.equal(data.source_files, name === "QICNLean" ? 113 : 17);
     assert.equal(data.public_declarations, PUBLIC_DECLARATIONS[name]);
     assert.equal(data.kernel_symbols_audited, KERNEL_SYMBOLS[name]);
     assert.deepEqual([...data.axioms].sort(), AXIOMS);
   }
   return {
-    mode: audit.mode,
+    vetas: readJson(dir, "vetas.json"), mode: audit.mode,
     syntactic_theorems_and_lemmas: coverage.public_lean_declarations,
     coverage_targets: coverage.targets,
     kernel_public_declarations: Object.fromEntries(Object.entries(audit.libraries)
@@ -108,7 +122,7 @@ function pythonReceipt(dir) {
   const ruta = readJson(dir, "ruta-a-public-input.json");
   requireBoundary(ruta);
   assert.equal(ruta.verdict, "PASS");
-  return { profile: ruta.profile, controls: Object.keys(ruta.controls).length, cli: Object.keys(ruta.cli).length,
+  return { vetas: readJson(dir, "vetas.json"), profile: ruta.profile, controls: Object.keys(ruta.controls).length, cli: Object.keys(ruta.cli).length,
     skipped_due_to_external_data: ruta.skipped_due_to_external_data,
     control_verdicts: ruta.controls, cli_verdicts: ruta.cli };
 }
@@ -126,17 +140,19 @@ function validateReceipt(job, receipt) {
       assert.equal(receipt.v35_verdict, "V35 all legacy verification: PASS; passed=6/6");
       break;
     case "lean-formal":
-      assert.ok(["lake-build", "kernel-only"].includes(receipt.mode));
+      validateVetas(receipt.vetas, true);
+      assert.equal(receipt.mode, "kernel-only");
       assert.equal(receipt.syntactic_theorems_and_lemmas, 1612);
       assert.equal(receipt.coverage_targets, 462);
       assert.deepEqual(receipt.kernel_public_declarations, PUBLIC_DECLARATIONS);
       assert.deepEqual(receipt.kernel_symbols_audited, KERNEL_SYMBOLS);
-      assert.equal(receipt.historical_v2_declarations_audited, 432);
+      assert.equal(receipt.historical_v2_declarations_audited, 504);
       assert.equal(receipt.sorry, 0);
       assert.equal(receipt.extra_axioms, 0);
       assert.deepEqual(receipt.axioms, AXIOMS);
       break;
     case "python-controls":
+      validateVetas(receipt.vetas, false);
       assert.equal(receipt.profile, "public");
       assert.deepEqual(receipt.skipped_due_to_external_data, ["sha256"]);
       assert.equal(receipt.controls, 9);
@@ -161,6 +177,7 @@ function render(report) {
   const describeCounts = (value) => "QICNLean " + value.QICNLean + ", QICNLeanV2 " + value.QICNLeanV2;
   return [
     "# QICN public verification",
+    "", POLICY_BOUNDARY + " · internal_synthetic_controlled_experiment",
     "",
     "| Profile | Job result | Receipt |",
     "|---|---|---|",
@@ -198,10 +215,10 @@ function aggregate(dir, env) {
     profiles[job] = profile;
   }
   const passed = JOBS.every((job) => profiles[job].result === "success" && profiles[job].receipt_status === "VERIFIED");
-  const report = { verdict: passed ? "PASS" : "FAIL", profiles, ...BOUNDARY };
+  const report = { policy_boundary: POLICY_BOUNDARY, verdict: passed ? "PASS" : "FAIL", profiles, ...BOUNDARY };
   writeJson(dir, "ci-science-summary.json", report);
   if (env.GITHUB_STEP_SUMMARY) fs.appendFileSync(env.GITHUB_STEP_SUMMARY, render(report));
-  console.log(JSON.stringify({ verdict: report.verdict, ...BOUNDARY }));
+  console.log(JSON.stringify({ policy_boundary: POLICY_BOUNDARY, verdict: report.verdict, ...BOUNDARY }));
   return passed ? 0 : 1;
 }
 
@@ -213,10 +230,10 @@ function main(args, env) {
   const dir = path.resolve(output);
   fs.mkdirSync(dir, { recursive: true });
   if (job === "summary") return aggregate(dir, env);
-  const receipt = { job, verdict: "PASS", ...COLLECT[job](dir), ...BOUNDARY };
+  const receipt = { job, policy_boundary: POLICY_BOUNDARY, verdict: "PASS", ...COLLECT[job](dir), ...BOUNDARY };
   validateReceipt(job, receipt);
   writeJson(dir, job + ".json", receipt);
-  console.log(JSON.stringify({ job, verdict: "PASS", ...BOUNDARY }));
+  console.log(JSON.stringify({ job, policy_boundary: POLICY_BOUNDARY, verdict: "PASS", ...BOUNDARY }));
   return 0;
 }
 

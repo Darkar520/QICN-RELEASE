@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 "use strict";
 
+const POLICY_BOUNDARY = "BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO_REGISTERED_HUMAN_REVIEWER · external_support_certified=false · external_holdout_used=false · human_review_signed=false";
+
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
@@ -101,8 +103,8 @@ const checkAudit = text => assert.deepEqual(
 const checkStop = text => assert.equal(sha(text.replace(/\r\n/gu, "\n")), stopSHA);
 const stop = read("QICNLeanV2/StopPassivity.lean");
 const sources = [...files("QICNLean").map(read), ...v2];
-assert.equal(sources.length, 127);
-assert.equal(expected.length, 432);
+assert.equal(sources.length, 130);
+assert.equal(expected.length, 504);
 assert.equal(new Set(expected).size, expected.length);
 assert.equal(expected.filter(name => name.startsWith(moduleName + ".")).length, 96);
 assert.ok(code(read("QICNLeanV2.lean")).split(/\r?\n/u).includes("import " + moduleName));
@@ -129,5 +131,5 @@ reject(() => checkStop(stop + "\n"));
 reject(() => checkStop(stop.replace("import ", "Import ")));
 reject(() => checkImports([...sources, "import Mathlib.Outside"]));
 reject(() => checkImports(sources.map(s => s.replaceAll("Mathlib.Tactic.Abel", "Mathlib.Outside"))));
-console.log(JSON.stringify({ verdict: "FASEM_LOTE2_M1_PASS", audited: expected.length,
+console.log(JSON.stringify({ policy_boundary: POLICY_BOUNDARY, verdict: "FASEM_LOTE2_M1_PASS", audited: expected.length,
   m1: 96, theorems: 57, direct_mathlib: 94, stop_sha256: stopSHA, ...BOUNDARY }));

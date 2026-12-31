@@ -1,15 +1,11 @@
+# BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO_REGISTERED_HUMAN_REVIEWER · external_support_certified=false · external_holdout_used=false · human_review_signed=false · internal_synthetic_controlled_experiment
 name: QICN Public Verification CI
 on:
   push:
     branches: [main, "codex/**"]
   pull_request:
     branches: [main]
-  workflow_dispatch:
-    inputs:
-      lean_kernel_only:
-        description: Use serial Lean elaboration on memory-constrained runners
-        type: boolean
-        default: false
+  workflow_dispatch: {}
 
 permissions: {}
 concurrency:
@@ -117,21 +113,19 @@ jobs:
           key: qicn-mathlib-${{ runner.os }}-${{ hashFiles('rigid-identity-framework/lean/lean-toolchain', 'rigid-identity-framework/lean/lakefile.toml', 'rigid-identity-framework/lean/lake-manifest.json') }}
       - name: Verify the external Mathlib cache and audit both libraries
         working-directory: rigid-identity-framework
-        env:
-          LEAN_KERNEL_ONLY: ${{ inputs.lean_kernel_only && 'true' || 'false' }}
         run: |
           receipts="$RUNNER_TEMP/ci-receipts"
           packages="$RUNNER_TEMP/qicn-lean-packages"
           mkdir -p "$receipts"
           python3 -B scripts/verify-lean.py --prepare-packages-dir "$packages"
-          mode=()
-          if [[ "$LEAN_KERNEL_ONLY" = true ]]; then mode=(--kernel-only); fi
           python3 -B scripts/verify-lean.py --packages-dir "$packages" \
-            --receipt-dir "$RUNNER_TEMP/lean-ci-receipts" "${mode[@]}"
+            --receipt-dir "$RUNNER_TEMP/lean-ci-receipts" --kernel-only
           npm run test:phase1c
           QICN_P234_SUMMARY="$RUNNER_TEMP/lean-ci-receipts/summary.json" npm run test:p2-p3-p4
+          QICN_VETAS_SUMMARY="$RUNNER_TEMP/lean-ci-receipts/summary.json" npm run --silent test:veta2-veta3 | tee "$receipts/vetas.json"
           npm run --silent verify:lean:coverage | tee "$receipts/lean-coverage.json"
           cp "$RUNNER_TEMP/lean-ci-receipts/summary.json" "$receipts/summary.json"
+          cp "$RUNNER_TEMP/lean-ci-receipts"/QICNLean*.receipt.json "$receipts/"
           node scripts/ci-public-receipts.cjs lean-formal "$receipts"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -139,6 +133,7 @@ jobs:
           path: |
             ${{ runner.temp }}/ci-receipts/lean-formal.json
             ${{ runner.temp }}/ci-receipts/summary.json
+            ${{ runner.temp }}/ci-receipts/QICNLean*.receipt.json
           retention-days: 14
           if-no-files-found: error
 
@@ -170,7 +165,7 @@ jobs:
           python3 -B scripts/verify-math-regressions.py
           python3 -B scripts/verify-prose-sync.py
           python3 -B scripts/verify-lean-coverage.py
-          for program in verify_ruta_a_controls.py verify_closed_loop_hysteresis_controls.py verify_camino_a2.py test_p0_ab_foundations.py test_p0_cd_foundations.py test_p1_paper1_basecore.py test_infimum_coverage.py test_sigma1_emergence.py test_paper4_paper10_validation.py test_p2_p3_p4_complete.py; do
+          for program in verify_ruta_a_controls.py verify_closed_loop_hysteresis_controls.py verify_camino_a2.py test_p0_ab_foundations.py test_p0_cd_foundations.py test_p1_paper1_basecore.py test_infimum_coverage.py test_sigma1_emergence.py test_paper4_paper10_validation.py test_p2_p3_p4_complete.py test_veta2_veta3_research.py run_veta2_veta3_experiments.py; do
             code=0
             python3 -S -B "scripts/paso4b/$program" > "$RUNNER_TEMP/f10.out" 2> "$RUNNER_TEMP/f10.err" || code=$?
             test "$code" -eq 2
@@ -201,6 +196,8 @@ jobs:
           QICN_LOTE_PYTHON="$venv_python" npm run test:paper4-paper10
           "$venv_python" -B scripts/paso4b/test_p2_p3_p4_complete.py
           QICN_LOTE_PYTHON="$venv_python" npm run test:p2-p3-p4
+          "$venv_python" -B scripts/paso4b/test_veta2_veta3_research.py
+          QICN_LOTE_PYTHON="$venv_python" npm run --silent test:veta2-veta3 | tee "$receipts/vetas.json"
           "$venv_python" -B scripts/paso4b/verify_ruta_a_controls.py --profile public \
             --output "$RUNNER_TEMP/ruta-a-public" --python-without-deps "$(command -v python3)"
           expect_data_block() {

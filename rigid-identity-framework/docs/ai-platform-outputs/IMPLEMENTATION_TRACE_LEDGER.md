@@ -11970,3 +11970,27 @@ Riesgo detectado entre las líneas 655, 785 y 806 de Paper II. Verificar la
 premisa de separación antes de cambiar cobertura. Publicación pendiente de las compuertas.
 
 BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO_REGISTERED_HUMAN_REVIEWER · external_support_certified=false · external_holdout_used=false · human_review_signed=false
+
+### 2026-12-30 · Codex · P234 · Parada editorial de Paper II
+
+Prerregistro f119cfd372ce898530045663d9de82aa04c51fb6. Verificación de
+paper2/main.tex 655, 785 y 805–811 y de la dependencia thm-loss de la matriz.
+Se añaden DamageCounterexample.lean, damage_control.py y DICTAMEN.md en
+repair-plans/P234_LEAN_256de5ad y esta entrada. El dictamen reproduce
+comandos y resultados. Lean 4.31.0 serial estricto y consultas de axiomas
+exit 0. Python racional exit 0, cuts=65 comparisons=402 displacement=1
+damage=0 visible_damage=1. El desplazamiento solo no demuestra daño.
+SHA-256 de Lean a74f5291c5689b1a6ee76ee538cdc7b2e672f04549e1d89144955d216abd6977
+y de Python 1debaa9e282796fd4c88843ec5a58d16e153622d1f547a7b233a5191b911cc14.
+
+node scripts/verify-canonical-integrity.cjs, verify-claim-registry.cjs y
+verify-canonical-release.cjs dieron PASS (0), audit-public-release-reproducibility.cjs
+PASS_WITH_TRACKED_GAPS (0). npm run verify:release PASS (0),
+POSTMERGE_CONSERVATION_PASS v8, LEGACY_EXACT_TUPLE_REGRESSION_PASS 6/6.
+node scripts/verify-policy-and-regression.cjs --strict-policy dio BLOCKED_POLICY (2).
+Salidas locales en _build/P234-f119cfd/gates.txt desde raíz. Sin regresión
+observada en esas pruebas. Por la regla de parada se preservan las 67 filas,
+las fuentes y CI. Quedan pendientes la precisión editorial, los lotes de cierre,
+la auditoría global y la publicación. Sin push ni PR en esta fase.
+
+BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO_REGISTERED_HUMAN_REVIEWER · external_support_certified=false · external_holdout_used=false · human_review_signed=false

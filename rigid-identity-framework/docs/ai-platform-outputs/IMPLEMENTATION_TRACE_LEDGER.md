@@ -12142,3 +12142,16 @@ P0AB, P0CD, P1, lote AB, IV/X y P234. Los recibos completos de publicación qued
 la construcción local. Pendientes la edición del texto y la revisión matemática independiente.
 
 BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO_REGISTERED_HUMAN_REVIEWER · external_support_certified=false · external_holdout_used=false · human_review_signed=false
+
+### 2026-12-30 · Codex · Vetas 2/3 · Etapa 0
+
+Por encargo de geometría y sondeo, lectura de AGENTS, canon raíz y fronteras,
+INSTRUCCIONES, ROADMAP, lean/README, firmas M1–M4 de los seis módulos del encargo,
+verify-lean y conservación. git fetch origin main codex/p2-p3-p4-complete-lean
+y git switch -c desde 9fa12ba8a074f37ad3086649b7d46adec4b2c475 dieron 0.
+lean --version 4.31.0, NumPy 2.3.5, 94 imports presentes. Sin cambio canónico.
+Solo ledger y research/VETA2_VETA3_2026-12-30/PRERREGISTRO_ETAPA_0.md.
+La lectura detectó que el umbral M4 depende de la proyección y que Bayes
+admite igualdad. Pendientes pruebas, controles y revisión de prioridad.
+
+BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO_REGISTERED_HUMAN_REVIEWER · external_support_certified=false · external_holdout_used=false · human_review_signed=false

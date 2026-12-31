@@ -129,6 +129,7 @@ jobs:
           python3 -B scripts/verify-lean.py --packages-dir "$packages" \
             --receipt-dir "$RUNNER_TEMP/lean-ci-receipts" "${mode[@]}"
           npm run test:phase1c
+          QICN_P234_SUMMARY="$RUNNER_TEMP/lean-ci-receipts/summary.json" npm run test:p2-p3-p4
           npm run --silent verify:lean:coverage | tee "$receipts/lean-coverage.json"
           cp "$RUNNER_TEMP/lean-ci-receipts/summary.json" "$receipts/summary.json"
           node scripts/ci-public-receipts.cjs lean-formal "$receipts"
@@ -169,7 +170,7 @@ jobs:
           python3 -B scripts/verify-math-regressions.py
           python3 -B scripts/verify-prose-sync.py
           python3 -B scripts/verify-lean-coverage.py
-          for program in verify_ruta_a_controls.py verify_closed_loop_hysteresis_controls.py verify_camino_a2.py test_p0_ab_foundations.py test_p0_cd_foundations.py test_p1_paper1_basecore.py test_infimum_coverage.py test_sigma1_emergence.py test_paper4_paper10_validation.py; do
+          for program in verify_ruta_a_controls.py verify_closed_loop_hysteresis_controls.py verify_camino_a2.py test_p0_ab_foundations.py test_p0_cd_foundations.py test_p1_paper1_basecore.py test_infimum_coverage.py test_sigma1_emergence.py test_paper4_paper10_validation.py test_p2_p3_p4_complete.py; do
             code=0
             python3 -S -B "scripts/paso4b/$program" > "$RUNNER_TEMP/f10.out" 2> "$RUNNER_TEMP/f10.err" || code=$?
             test "$code" -eq 2
@@ -198,6 +199,8 @@ jobs:
           QICN_LOTE_PYTHON="$venv_python" npm run test:lote-ab:validation-sigma1
           "$venv_python" -B scripts/paso4b/test_paper4_paper10_validation.py
           QICN_LOTE_PYTHON="$venv_python" npm run test:paper4-paper10
+          "$venv_python" -B scripts/paso4b/test_p2_p3_p4_complete.py
+          QICN_LOTE_PYTHON="$venv_python" npm run test:p2-p3-p4
           "$venv_python" -B scripts/paso4b/verify_ruta_a_controls.py --profile public \
             --output "$RUNNER_TEMP/ruta-a-public" --python-without-deps "$(command -v python3)"
           expect_data_block() {

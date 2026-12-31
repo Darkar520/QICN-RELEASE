@@ -2,14 +2,14 @@
   "schema_version": 1,
   "scope": "462 active source targets after Frente A.",
   "registry_sha256": "32939c2202316b099f50ff6534d5ed9af203c63e2fbed6789dcb31338ce3d032",
-  "source_revision": "Papers IV y X. Doce coincidencias exactas adicionales y dos implicaciones parciales.",
+  "source_revision": "Papers II, III y IV sobre 256de5ad. Se añaden 66 coincidencias y se conserva un objetivo pendiente de precisión editorial.",
   "lean_package_path": "rigid-identity-framework/lean",
   "lean_version": "4.31.0",
   "classification_method": "Registry dependencies and typed topic obligations, plus explicit reviewed Lean links. Only adjudicated full source-equivalence annotations receive EXACT_MATCH. A link to a module proves component availability, not full manuscript coverage.",
   "counts": {
-    "EXACT_MATCH": 183,
-    "FINITE_OR_PARTIAL_KERNEL": 32,
-    "PENDING_MATHLIB": 231,
+    "EXACT_MATCH": 249,
+    "FINITE_OR_PARTIAL_KERNEL": 26,
+    "PENDING_MATHLIB": 171,
     "EMPIRICAL_OR_PROTOCOL_BOUNDED": 16
   },
   "rows": [
@@ -9106,10 +9106,19 @@
       "source_statement_tex": "\\begin{proposition}[No identification with experience]\\label{prop:no-experience-identification}\nThe formal apparatus of this paper does not define a map from\n$\\mathcal{E}_{\\mathrm{str}}$ to human experience, phenomenal consciousness,\nqualia, or subjective reports.\n\\end{proposition}",
       "source_statement_sha256": "02172d9fec4a32a8ccdbfc8a88647ed211b943da8bfa7d4d64fa084a8327f55f",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Formalize the actual plant/support, all conjunctive predicates, decoder/rival grammar, information and cost contract. Existing finite calculations must be linked to the full same-system certificate before exact coverage is claimed.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "SOURCE_EQUIVALENT_GENERAL_KERNEL",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNPaper2BranchesAndDichotomy",
+          "symbol": "QICNLean.Paper2.external_labels"
+        },
+        {
+          "module": "QICNLean.QICNPaper2BranchesAndDichotomy",
+          "symbol": "QICNLean.Paper2.no_intrinsic_label"
+        }
+      ],
+      "fidelity_notes": "La firma estructural admite interpretaciones externas incompatibles sobre el mismo valor. Una etiqueta externa no puede ser intrínseca si toda permutación de ese tipo sin estructura preserva la firma. No se excluyen funciones externas elegidas.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -9119,9 +9128,7 @@
       ],
       "topic": "certificate-model",
       "priority": 1,
-      "remaining_obligations": [
-        "Formalize the actual plant/support, all conjunctive predicates, decoder/rival grammar, information and cost contract. Existing finite calculations must be linked to the full same-system certificate before exact coverage is claimed."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -9177,10 +9184,19 @@
       "source_statement_tex": "\\begin{proposition}[Uniqueness and Uniform Error of the Limit Assignment]\\label{prop:unique-phi}\nUnder Axiom~\\ref{ax:e1} in the declared complete metric codomain, each trajectory has a unique limit assignment and\n\\[\nd_{\\mathcal E}\\bigl(\\Phi(x),\\phi_n(p_nx)\\bigr)\\leq A_n\n\\quad\\text{for all }x\\in\\mathcal I.\n\\]\n\\end{proposition}",
       "source_statement_sha256": "c4ac1aba06498a56fff5b4fc3e725da52faeb8442f35ac18b9b344b36f3cd5dc",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Etapa 1 strengthened or typed this manuscript result and supplied/expanded its source proof. No source-equivalent Lean proof is claimed. Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "SOURCE_EQUIVALENT_GENERAL_KERNEL",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNPaper2AssignmentAndContinuity",
+          "symbol": "QICNLean.Paper2.uniform_limit"
+        },
+        {
+          "module": "QICNLean.QICNP1BaseCoreReadoutsAndStability",
+          "symbol": "QICNLean.P1.BaseCoreReadoutsAndStability.prop_unique_phi"
+        }
+      ],
+      "fidelity_notes": "E1 en codominio completo da existencia y unicidad del límite de todas las trayectorias, con error uniforme acotado por la suma de la cola.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [
         "paper2:axiom:ax-e1"
@@ -9191,9 +9207,7 @@
       ],
       "topic": "logical-structural",
       "priority": 1,
-      "remaining_obligations": [
-        "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -9210,10 +9224,15 @@
       "source_statement_tex": "\\begin{theorem}[E0 is Necessary]\\label{thm:e0-necessary}\nIf $|\\mathcal{E}| = 1$, then every structural assignment is constant and no phenomenological classification is possible.\n\\end{theorem}",
       "source_statement_sha256": "e47d80c595bfe37cc2480060fcae05290cdbe012619c73155c1be5d631b5e6b1",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "SOURCE_EQUIVALENT_GENERAL_KERNEL",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNPaper2AssignmentAndContinuity",
+          "symbol": "QICNLean.Paper2.singleton"
+        }
+      ],
+      "fidelity_notes": "En un codominio unitario toda asignación coincide con la constante y por tanto factoriza.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -9222,9 +9241,7 @@
       ],
       "topic": "logical-structural",
       "priority": 1,
-      "remaining_obligations": [
-        "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -9241,10 +9258,19 @@
       "source_statement_tex": "\\begin{theorem}[Controlled Compatibility Is Sufficient]\\label{thm:e1-necessary}\nE1 guarantees existence of the limit with the error bound in Proposition~\\ref{prop:unique-phi}. Absolute summability is sufficient, not necessary for an arbitrary convergent family.\n\\end{theorem}",
       "source_statement_sha256": "307b51e7da459a4ff849f3c85c502bdad16866901353abc170de74602f59d697",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Encode the entire inverse system and product-subspace topology; prove compatibility, all-stage quantifiers and the claimed continuity/separation. A finite prefix, chosen lift or algebraic square is not the general topological statement.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "SOURCE_EQUIVALENT_GENERAL_KERNEL",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNPaper2AssignmentAndContinuity",
+          "symbol": "QICNLean.Paper2.uniform_limit"
+        },
+        {
+          "module": "QICNLean.QICNP0D2RegimeNullAndWitnessClosure",
+          "symbol": "QICNLean.P0D.RegimeNullAndWitnessClosure.altHarmonic_converges_without_summable_majorant"
+        }
+      ],
+      "fidelity_notes": "La suficiencia conserva el presupuesto de cada etapa. Las sumas alternantes convergen sin mayorante sumable de los incrementos absolutos.",
       "target_dependency_ids": [
         "paper2:proposition:prop-unique-phi"
       ],
@@ -9256,9 +9282,7 @@
       ],
       "topic": "projective-topology",
       "priority": 1,
-      "remaining_obligations": [
-        "Encode the entire inverse system and product-subspace topology; prove compatibility, all-stage quantifiers and the claimed continuity/separation. A finite prefix, chosen lift or algebraic square is not the general topological statement."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -9275,10 +9299,19 @@
       "source_statement_tex": "\\begin{theorem}[Non-Factorization Is an Independent Requirement]\\label{thm:e2-necessary}\nE2 excludes readouts determined by a single canonical finite cut. The inverse-limit construction and E1 alone do not imply E2.\n\\end{theorem}",
       "source_statement_sha256": "633c6461d6064bc3967ac94d84172ff0f848dbbc121a428db9e7213e84ce555c",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Encode the entire inverse system and product-subspace topology; prove compatibility, all-stage quantifiers and the claimed continuity/separation. A finite prefix, chosen lift or algebraic square is not the general topological statement.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "SOURCE_EQUIVALENT_GENERAL_KERNEL",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNPaper2InverseSystem",
+          "symbol": "QICNLean.Paper2.constant_control"
+        },
+        {
+          "module": "QICNLean.QICNPaper2InverseSystem",
+          "symbol": "QICNLean.Paper2.binary_realization"
+        }
+      ],
+      "fidelity_notes": "La familia constante satisface E1 con presupuesto cero y falla E2. La torre de prefijos exhibe el caso no factorizable.",
       "target_dependency_ids": [
         "paper2:theorem:thm-ternary-regime-realization"
       ],
@@ -9290,9 +9323,7 @@
       ],
       "topic": "projective-topology",
       "priority": 1,
-      "remaining_obligations": [
-        "Encode the entire inverse system and product-subspace topology; prove compatibility, all-stage quantifiers and the claimed continuity/separation. A finite prefix, chosen lift or algebraic square is not the general topological statement."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -9309,10 +9340,19 @@
       "source_statement_tex": "\\begin{theorem}[Logical Dependencies of the Assignment Conditions]\\label{thm:minimality}\nOn a nonempty trajectory domain, E2 implies E0. E1 does not imply E2. There exist assignments satisfying E0, the revised E1 and E2 simultaneously. Consequently these three conditions are not an independent minimal axiom basis as originally stated.\n\\end{theorem}",
       "source_statement_sha256": "56a868d1a42abbc5c413ae1851a2dad46abda56d697affed7808a299719cf958",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "SOURCE_EQUIVALENT_GENERAL_KERNEL",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNPaper2AssignmentAndContinuity",
+          "symbol": "QICNLean.Paper2.dependencies"
+        },
+        {
+          "module": "QICNLean.QICNPaper2JointTowers",
+          "symbol": "QICNLean.Paper2.Joint.interval_ternary"
+        }
+      ],
+      "fidelity_notes": "Una trayectoria permite deducir E0 de E2. El ejemplo constante y la realización ternaria completa separan las otras implicaciones.",
       "target_dependency_ids": [
         "paper2:theorem:thm-ternary-regime-realization"
       ],
@@ -9323,9 +9363,7 @@
       ],
       "topic": "logical-structural",
       "priority": 1,
-      "remaining_obligations": [
-        "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -9342,10 +9380,15 @@
       "source_statement_tex": "\\begin{proposition}[Exact Compatibility Forces Finite-Cut Factorization]\\label{prop:exact-e1-obstruction}\nOn a nonempty trajectory domain, if $\\phi_{t+1}(p_{t+1}x)=\\phi_t(p_tx)$ for every $x,t$, then the limit assignment satisfies $\\Phi=\\phi_0\\circ p_0$. It cannot satisfy E2. The controlled E1 above replaces that exact equality, rather than assuming it together with E2.\n\\end{proposition}",
       "source_statement_sha256": "98cb168485ba2b2f3db903a1f6be46bfef2ca28e78989335ba42c4e1cc928059",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Encode the entire inverse system and product-subspace topology; prove compatibility, all-stage quantifiers and the claimed continuity/separation. A finite prefix, chosen lift or algebraic square is not the general topological statement.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "SOURCE_EQUIVALENT_GENERAL_KERNEL",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNPaper2InverseSystem",
+          "symbol": "QICNLean.Paper2.exact_collapse"
+        }
+      ],
+      "fidelity_notes": "La igualdad sucesiva en todas las trayectorias fija el límite por la proyección inicial y excluye E2.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -9355,9 +9398,7 @@
       ],
       "topic": "projective-topology",
       "priority": 1,
-      "remaining_obligations": [
-        "Encode the entire inverse system and product-subspace topology; prove compatibility, all-stage quantifiers and the claimed continuity/separation. A finite prefix, chosen lift or algebraic square is not the general topological statement."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -9374,10 +9415,31 @@
       "source_statement_tex": "\\begin{theorem}[Ternary Realization of E0--E2]\\label{thm:ternary-regime-realization}\nLet $S_t=\\{0,1\\}^{t+1}$ with bonding maps that delete the last bit. Identify its inverse limit with $\\mathcal I=\\{0,1\\}^{\\mathbb N}$ and let $\\mathcal E=[0,1]$. Define\n\\[\n\\phi_t(b_0,\\ldots,b_t)=\\sum_{j=0}^t\\frac{2b_j}{3^{j+1}},\n\\qquad\n\\Phi(b)=\\sum_{j=0}^{\\infty}\\frac{2b_j}{3^{j+1}}.\n\\]\nThese assignments satisfy E0, controlled E1, and E2, with\n\\[\na_t=\\frac{2}{3^{t+2}},\\qquad\nA_t=\\frac{1}{3^{t+1}},\\qquad\n\\sup_b|\\Phi(b)-\\phi_t(p_tb)|=A_t.\n\\]\nFor distinct histories first differing at position $m$, put $d_{\\mathcal I}(b,c)=3^{-(m+1)}$, and put $d_{\\mathcal I}(b,b)=0$. Then\n\\[\nd_{\\mathcal I}(b,c)\\leq|\\Phi(b)-\\Phi(c)|\\leq3d_{\\mathcal I}(b,c).\n\\]\nThe domain is compact and complete, and the readout is injective and bi-Lipschitz onto its image. Thus a global lower bound is realized here rather than inserted without a witness.\n\\end{theorem}",
       "source_statement_sha256": "b725fc8509a169e16923be2e781e016e53ad5910f6609409306f4cf72527f680",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Define the declared weighted/sector metric, admissible transports and all infinite-tail/coercivity bounds; finite ordered inequalities alone do not establish topology, completeness or a global factorization gap.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "SOURCE_EQUIVALENT_GENERAL_KERNEL",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNPaper2InverseSystem",
+          "symbol": "QICNLean.Paper2.all_cuts"
+        },
+        {
+          "module": "QICNLean.QICNPaper2InverseSystem",
+          "symbol": "QICNLean.Paper2.binary_realization"
+        },
+        {
+          "module": "QICNLean.QICNPaper2JointTowers",
+          "symbol": "QICNLean.Paper2.Joint.interval_ternary"
+        },
+        {
+          "module": "QICNLean.QICNP0B2CircleTowersTernaryAndHilbertDissipation",
+          "symbol": "QICNLean.P0B.CircleTowersAndHilbertDissipation.thm_ternary_regime_realization"
+        },
+        {
+          "module": "QICNLean.QICNPaper2InverseSystem",
+          "symbol": "QICNLean.Paper2.uniform_error"
+        }
+      ],
+      "fidelity_notes": "El homeomorfismo de historias identifica todos los cortes con la cinta compacta y completa. La lectura en el intervalo es inyectiva, con constantes 1 y 3, presupuesto geométrico y error alcanzado.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -9387,9 +9449,7 @@
       ],
       "topic": "weighted-history",
       "priority": 1,
-      "remaining_obligations": [
-        "Define the declared weighted/sector metric, admissible transports and all infinite-tail/coercivity bounds; finite ordered inequalities alone do not establish topology, completeness or a global factorization gap."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -9406,10 +9466,19 @@
       "source_statement_tex": "\\begin{theorem}[Sharp Finite-Cut Approximation Error]\\label{thm:finite-cut-minimax}\nFor the ternary realization and an arbitrary decoder $g:S_t\\to\\mathbb R$, let\n\\[\nR_t(g)=\\sup_{b\\in\\mathcal I}|\\Phi(b)-g(p_tb)|.\n\\]\nThen the exact minimax value is\n\\[\n\\inf_g R_t(g)=\\frac{1}{2\\,3^{t+1}}.\n\\]\nIt is attained by $g_\\ast(s)=\\phi_t(s)+1/(2\\,3^{t+1})$.\n\\end{theorem}",
       "source_statement_sha256": "4b9972baddc0ff1e2898a0dd668ea8e529227ed00ba79aca1824c765a3c6fb66",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Formalize the actual plant/support, all conjunctive predicates, decoder/rival grammar, information and cost contract. Existing finite calculations must be linked to the full same-system certificate before exact coverage is claimed.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "SOURCE_EQUIVALENT_GENERAL_KERNEL",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNPaper2MinimaxAndTernary",
+          "symbol": "QICNLean.Paper2.minimax"
+        },
+        {
+          "module": "QICNLean.QICNP1BaseCoreFiniteCodesAndBridge",
+          "symbol": "QICNLean.P1.BaseCoreFiniteCodesAndBridge.thm_finite_cut_minimax"
+        }
+      ],
+      "fidelity_notes": "El riesgo supremo se minimiza sobre todos los decodificadores del corte. El punto medio alcanza la mitad de la cola.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -9419,9 +9488,7 @@
       ],
       "topic": "certificate-model",
       "priority": 1,
-      "remaining_obligations": [
-        "Formalize the actual plant/support, all conjunctive predicates, decoder/rival grammar, information and cost contract. Existing finite calculations must be linked to the full same-system certificate before exact coverage is claimed."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -9438,10 +9505,23 @@
       "source_statement_tex": "\\begin{proposition}[Sharp Error for Arbitrary Binary Codes]\\label{prop:ternary-arbitrary-code}\nFor the ternary assignment above, let an encoder choose at most $2^B$ states as an arbitrary function of the whole history, and let each state decode to any real number. The minimum worst-case absolute error is $1/(2\\cdot3^B)$ for every integer $B\\geq0$.\n\\end{proposition}",
       "source_statement_sha256": "82268a9fadf7a698823df59e25c782c10aa87c2ae865c7ac3b0a8093c45c0bf0",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "SOURCE_EQUIVALENT_GENERAL_KERNEL",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNPaper2MinimaxAndTernary",
+          "symbol": "QICNLean.Paper2.arbitrary_budget"
+        },
+        {
+          "module": "QICNLean.QICNP1BaseCoreFiniteCodesAndBridge",
+          "symbol": "QICNLean.P1.BaseCoreFiniteCodesAndBridge.risk_lower"
+        },
+        {
+          "module": "QICNLean.QICNP1BaseCoreFiniteCodesAndBridge",
+          "symbol": "QICNLean.P1.BaseCoreFiniteCodesAndBridge.optimal_prefix"
+        }
+      ],
+      "fidelity_notes": "Para cualquier alfabeto de cardinal a lo sumo dos elevado a B se prueba la cota y se construye el código óptimo, incluido B cero.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -9450,9 +9530,7 @@
       ],
       "topic": "logical-structural",
       "priority": 1,
-      "remaining_obligations": [
-        "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -9469,10 +9547,27 @@
       "source_statement_tex": "\\begin{theorem}[Uniform Approximation Does Not Protect E2]\\label{thm:uniform-e2-obstruction}\nOn the binary-prefix realization, let $F=\\Phi$ and $F_N=\\phi_N\\circ p_N$. Then $\\|F-F_N\\|_\\infty=3^{-(N+1)}$, while every $F_N$ factors through a finite cut and fails E2. Thus $F$ has zero uniform distance to the failure set of E2 in the declared class of continuous $[0,1]$-valued readings.\n\\end{theorem}",
       "source_statement_sha256": "e5325afd51d3b90977415d8d8a0e0fe10fdd1c1ddb2d8f8ec2d53de36b0f3bce",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Encode the entire inverse system and product-subspace topology; prove compatibility, all-stage quantifiers and the claimed continuity/separation. A finite prefix, chosen lift or algebraic square is not the general topological statement.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "SOURCE_EQUIVALENT_GENERAL_KERNEL",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNPaper2InverseSystem",
+          "symbol": "QICNLean.Paper2.uniform_error"
+        },
+        {
+          "module": "QICNLean.QICNPaper2InverseSystem",
+          "symbol": "QICNLean.Paper2.approx_continuous"
+        },
+        {
+          "module": "QICNLean.QICNPaper2InverseSystem",
+          "symbol": "QICNLean.Paper2.uniform_obstruction"
+        },
+        {
+          "module": "QICNLean.QICNPaper2BranchesAndDichotomy",
+          "symbol": "QICNLean.Paper2.continuous_motion"
+        }
+      ],
+      "fidelity_notes": "Las truncaciones continuas con valores en el intervalo fallan E2. Sus errores máximos exactos dan ínfimo cero en la clase de fallos.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -9482,9 +9577,7 @@
       ],
       "topic": "projective-topology",
       "priority": 1,
-      "remaining_obligations": [
-        "Encode the entire inverse system and product-subspace topology; prove compatibility, all-stage quantifiers and the claimed continuity/separation. A finite prefix, chosen lift or algebraic square is not the general topological statement."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -9501,75 +9594,15 @@
       "source_statement_tex": "\\begin{theorem}[Multiscale Protection of Non-Finite Determination]\\label{thm:multiscale-e2-protection}\nLet $(I,d)$ have a noninjective canonical cut $p_n$ for every $n$. Let $F,G:I\\to B$, where $B$ is a normed linear space and both readings meet the separately declared feasibility and codomain constraints. Suppose $\\|F(x)-F(y)\\|\\ge c d(x,y)$, $c>0$, and $L=\\operatorname{Lip}(G-F)<c$. Then\n\\[\n \\|G(x)-G(y)\\|\\ge(c-L)d(x,y),\n\\]\nso $G$ cannot factor through any $p_n$.\n\\end{theorem}",
       "source_statement_sha256": "e5c99b70d7db4a144c9b45443bc4ce61412db6c32146ca3b8cac4b628bb0ae90",
       "source_epistemic_status": "proved",
-      "classification": "FINITE_OR_PARTIAL_KERNEL",
-      "kernel_kind": "analytic_or_algebraic_components",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "SOURCE_EQUIVALENT_GENERAL_KERNEL",
       "lean_witnesses": [
         {
-          "module": "QICNLean.QICNEpistemicWitness",
-          "symbol": "QICNLean.EpistemicWitness.box_interval"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicWitness",
-          "symbol": "QICNLean.EpistemicWitness.constant_subspace_separation"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicWitness",
-          "symbol": "QICNLean.EpistemicWitness.finite_functional_bound"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicWitness",
-          "symbol": "QICNLean.EpistemicWitness.involution_trajectory"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicWitness",
-          "symbol": "QICNLean.EpistemicWitness.no_common_phase"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicWitness",
-          "symbol": "QICNLean.EpistemicWitness.no_eventual_null"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicWitness",
-          "symbol": "QICNLean.EpistemicWitness.null_D_escape"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicWitness",
-          "symbol": "QICNLean.EpistemicWitness.null_W_escape"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicWitness",
-          "symbol": "QICNLean.EpistemicWitness.null_prefix_head"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicWitness",
-          "symbol": "QICNLean.EpistemicWitness.paired_response"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicWitness",
-          "symbol": "QICNLean.EpistemicWitness.paired_trajectory"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicWitness",
-          "symbol": "QICNLean.EpistemicWitness.positive_gate_excluded"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicWitness",
-          "symbol": "QICNLean.EpistemicWitness.seven_min_zero"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicWitness",
-          "symbol": "QICNLean.EpistemicWitness.seven_product_zero"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicWitness",
-          "symbol": "QICNLean.EpistemicWitness.valuation_zero"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicWitness",
-          "symbol": "QICNLean.EpistemicWitness.witness_rational_margins"
+          "module": "QICNLean.QICNPaper2InverseSystem",
+          "symbol": "QICNLean.Paper2.multiscale"
         }
       ],
-      "fidelity_notes": "Encode the entire inverse system and product-subspace topology; prove compatibility, all-stage quantifiers and the claimed continuity/separation. A finite prefix, chosen lift or algebraic square is not the general topological statement.",
+      "fidelity_notes": "La desigualdad triangular inversa conserva la cota c menos L en el grupo normado y las fibras no triviales descartan toda factorización.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -9579,9 +9612,7 @@
       ],
       "topic": "projective-topology",
       "priority": 1,
-      "remaining_obligations": [
-        "Encode the entire inverse system and product-subspace topology; prove compatibility, all-stage quantifiers and the claimed continuity/separation. A finite prefix, chosen lift or algebraic square is not the general topological statement."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -9598,75 +9629,27 @@
       "source_statement_tex": "\\begin{proposition}[A Nonempty Protected Ternary Family]\\label{prop:protected-ternary-family}\nFor the ternary $F$ above, $G_e=(1-e)F$ with $0\\le e\\le1/6$ is $[0,1]$-valued and has lower separation at least $1-3e\\ge1/2$ in the declared prefix metric. The anchor at the zero history is unchanged. Although $F_N\\to F$ uniformly, $\\operatorname{Lip}(F-F_N)\\ge2$ for every $N$.\n\\end{proposition}",
       "source_statement_sha256": "16b12e4300c42e424d800ea46dd64cfe76c1ad43d52ab09d9151151531fac5bb",
       "source_epistemic_status": "proved",
-      "classification": "FINITE_OR_PARTIAL_KERNEL",
-      "kernel_kind": "analytic_or_algebraic_components",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "SOURCE_EQUIVALENT_GENERAL_KERNEL",
       "lean_witnesses": [
         {
-          "module": "QICNLean.QICNEpistemicWitness",
-          "symbol": "QICNLean.EpistemicWitness.box_interval"
+          "module": "QICNLean.QICNPaper2InverseSystem",
+          "symbol": "QICNLean.Paper2.protected_family"
         },
         {
-          "module": "QICNLean.QICNEpistemicWitness",
-          "symbol": "QICNLean.EpistemicWitness.constant_subspace_separation"
+          "module": "QICNLean.QICNPaper2InverseSystem",
+          "symbol": "QICNLean.Paper2.residual_lip"
         },
         {
-          "module": "QICNLean.QICNEpistemicWitness",
-          "symbol": "QICNLean.EpistemicWitness.finite_functional_bound"
+          "module": "QICNLean.QICNPaper2InverseSystem",
+          "symbol": "QICNLean.Paper2.uniform_error"
         },
         {
-          "module": "QICNLean.QICNEpistemicWitness",
-          "symbol": "QICNLean.EpistemicWitness.involution_trajectory"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicWitness",
-          "symbol": "QICNLean.EpistemicWitness.no_common_phase"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicWitness",
-          "symbol": "QICNLean.EpistemicWitness.no_eventual_null"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicWitness",
-          "symbol": "QICNLean.EpistemicWitness.null_D_escape"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicWitness",
-          "symbol": "QICNLean.EpistemicWitness.null_W_escape"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicWitness",
-          "symbol": "QICNLean.EpistemicWitness.null_prefix_head"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicWitness",
-          "symbol": "QICNLean.EpistemicWitness.paired_response"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicWitness",
-          "symbol": "QICNLean.EpistemicWitness.paired_trajectory"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicWitness",
-          "symbol": "QICNLean.EpistemicWitness.positive_gate_excluded"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicWitness",
-          "symbol": "QICNLean.EpistemicWitness.seven_min_zero"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicWitness",
-          "symbol": "QICNLean.EpistemicWitness.seven_product_zero"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicWitness",
-          "symbol": "QICNLean.EpistemicWitness.valuation_zero"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicWitness",
-          "symbol": "QICNLean.EpistemicWitness.witness_rational_margins"
+          "module": "QICNLean.QICNPaper2InverseSystem",
+          "symbol": "QICNLean.Paper2.limit_ternary"
         }
       ],
-      "fidelity_notes": "Encode the entire inverse system and product-subspace topology; prove compatibility, all-stage quantifiers and the claimed continuity/separation. A finite prefix, chosen lift or algebraic square is not the general topological statement.",
+      "fidelity_notes": "Se conserva el intervalo, el ancla y la separación de al menos un medio. Comparar la cinta de unos con su truncación fuerza constante residual al menos dos a toda escala.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -9676,9 +9659,7 @@
       ],
       "topic": "projective-topology",
       "priority": 1,
-      "remaining_obligations": [
-        "Encode the entire inverse system and product-subspace topology; prove compatibility, all-stage quantifiers and the claimed continuity/separation. A finite prefix, chosen lift or algebraic square is not the general topological statement."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -9695,10 +9676,59 @@
       "source_statement_tex": "\\begin{theorem}[Joint Realization of Transport and Controlled Readouts]\\label{thm:joint-transport-readout}\nUse circle-prefix stages $S_t=\\mathbb T\\times\\{0,1\\}^t$, stage metric $\\max(\\rho,\\mathbf{1}_{\\text{different prefix}})$, and weights $w_t=3^{-t}$, where $\\rho$ is circle distance with circumference one. Take the usual truncation tower $I_0$ and its variant $I_1$ with angle shift $-a$ at the single bonding level $k$, for $0<a<1/2$. Write $\\beta=3^{-(k+1)}$. In the common weighted history space put $Z=I_0\\cup I_1$. Let the complete codomain be $\\mathcal E=\\mathbb T^2\\times[0,1]$ with the maximum of the first circle distance, $\\beta$ times the second circle distance, and the absolute scalar difference. Define\n\\[\n F(x)=\\left(\\theta_0(x),\\theta_{k+1}(x),\\sum_{j\\geq1}2b_j(x)3^{-j}\\right).\n\\]\nThen $d_w(x,y)\\leq d_{\\mathcal E}(F(x),F(y))\\leq3d_w(x,y)$ on all of $Z$. On each tower the restriction satisfies E0--E2 with $a_t=2\\cdot3^{-(t+1)}$ and uniform tail $A_t=3^{-t}$. The coordinate homeomorphism $H:I_0\\to I_1$ shifts angles at stages $t>k$ by $a$. With projection-defect cost $E_w=3^{-k}a$, one has\n\\[\n d_w(x,Hx)=d_{\\mathcal E}(F(x),F(Hx))=\\beta a,\\qquad\n d_H(I_0,I_1)=\\frac{\\beta a}{1+\\beta}.\n\\]\n\\end{theorem}",
       "source_statement_sha256": "019e11c477313b16b0d140cb7da01bde801fc89ae139261453abe541bb0cf897",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Define the declared weighted/sector metric, admissible transports and all infinite-tail/coercivity bounds; finite ordered inequalities alone do not establish topology, completeness or a global factorization gap.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "SOURCE_EQUIVALENT_GENERAL_KERNEL",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNPaper2MinimaxAndTernary",
+          "symbol": "QICNLean.Paper2.Joint.coherent"
+        },
+        {
+          "module": "QICNLean.QICNPaper2JointTowers",
+          "symbol": "QICNLean.Paper2.Joint.recorded_prefix"
+        },
+        {
+          "module": "QICNLean.QICNPaper2JointTowers",
+          "symbol": "QICNLean.Paper2.Joint.phase"
+        },
+        {
+          "module": "QICNLean.QICNPaper2JointTowers",
+          "symbol": "QICNLean.Paper2.Joint.weighted_metric"
+        },
+        {
+          "module": "QICNLean.QICNPaper2MinimaxAndTernary",
+          "symbol": "QICNLean.Paper2.Joint.coordinate_transport"
+        },
+        {
+          "module": "QICNLean.QICNPaper2MinimaxAndTernary",
+          "symbol": "QICNLean.Paper2.Joint.preserves"
+        },
+        {
+          "module": "QICNLean.QICNPaper2JointTowers",
+          "symbol": "QICNLean.Paper2.Joint.codomain_complete"
+        },
+        {
+          "module": "QICNLean.QICNPaper2JointTowers",
+          "symbol": "QICNLean.Paper2.Joint.joint_e0"
+        },
+        {
+          "module": "QICNLean.QICNPaper2JointTowers",
+          "symbol": "QICNLean.Paper2.Joint.joint_e1"
+        },
+        {
+          "module": "QICNLean.QICNPaper2JointTowers",
+          "symbol": "QICNLean.Paper2.Joint.tail_control"
+        },
+        {
+          "module": "QICNLean.QICNPaper2JointTowers",
+          "symbol": "QICNLean.Paper2.Joint.defect"
+        },
+        {
+          "module": "QICNLean.QICNP0B2CircleTowersTernaryAndHilbertDissipation",
+          "symbol": "QICNLean.P0B.CircleTowersAndHilbertDissipation.thm_joint_transport_readout"
+        }
+      ],
+      "fidelity_notes": "La equivalencia con las historias coherentes y el supremo ponderado justifican la representación de dos fases. El transporte isométrico, el coste de la única unión, las cotas de lectura y la distancia de Hausdorff se refieren a las mismas torres.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -9708,9 +9738,7 @@
       ],
       "topic": "weighted-history",
       "priority": 1,
-      "remaining_obligations": [
-        "Define the declared weighted/sector metric, admissible transports and all infinite-tail/coercivity bounds; finite ordered inequalities alone do not establish topology, completeness or a global factorization gap."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -9727,10 +9755,19 @@
       "source_statement_tex": "\\begin{proposition}[Setwise Invariance Does Not Supply Continuity]\\label{prop:readout-continuity-control}\nControlled E1 and E2 can hold for a discontinuous assignment, even if the identity domain is fixed under every declared intervention.\n\\end{proposition}",
       "source_statement_sha256": "039f3bdb23d517675c5ec390e5f60b2b6acbf799238be657d025305b0c5de3dc",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "SOURCE_EQUIVALENT_GENERAL_KERNEL",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNPaper2AssignmentAndContinuity",
+          "symbol": "QICNLean.Paper2.jump_control"
+        },
+        {
+          "module": "QICNLean.QICNP1BaseCoreReadoutsAndStability",
+          "symbol": "QICNLean.P1.BaseCoreReadoutsAndStability.prop_readout_continuity_control"
+        }
+      ],
+      "fidelity_notes": "El salto escalar más la lectura ternaria cumple los controles de incrementos y no factorización en el intervalo. La identidad deja el dominio fijo pese a la discontinuidad.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -9739,9 +9776,7 @@
       ],
       "topic": "logical-structural",
       "priority": 1,
-      "remaining_obligations": [
-        "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -9758,10 +9793,15 @@
       "source_statement_tex": "\\begin{proposition}[Setwise and Pointwise Transport Are Distinct]\\label{prop:transport-control}\nPreserving an identity domain as a set does not guarantee equal values of a common readout on transported states.\n\\end{proposition}",
       "source_statement_sha256": "a997420c5cb54665aa19544feaa28b95a03a913d6e9626c4beee896f3dea3bbd",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Encode the entire inverse system and product-subspace topology; prove compatibility, all-stage quantifiers and the claimed continuity/separation. A finite prefix, chosen lift or algebraic square is not the general topological statement.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "SOURCE_EQUIVALENT_GENERAL_KERNEL",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNPaper2InverseSystem",
+          "symbol": "QICNLean.Paper2.setwise_control"
+        }
+      ],
+      "fidelity_notes": "La permutación de dos estados conserva el conjunto y altera ambos valores de la lectura identidad.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -9771,9 +9811,7 @@
       ],
       "topic": "projective-topology",
       "priority": 1,
-      "remaining_obligations": [
-        "Encode the entire inverse system and product-subspace topology; prove compatibility, all-stage quantifiers and the claimed continuity/separation. A finite prefix, chosen lift or algebraic square is not the general topological statement."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -9790,10 +9828,27 @@
       "source_statement_tex": "\\begin{theorem}[Metric Data Required by Quantitative Formulas]\\label{thm:h3-necessary}\nThe distance-based fragmentation and loss functionals used here require a declared metric, or a pseudometric with a stated quotient convention. Topological continuity can be defined without a metric. Completeness is used for the Cauchy-limit guarantee of E1.\n\\end{theorem}",
       "source_statement_sha256": "5d4805774e031ed95ae14de845124b99cbf70eeadc4a2073b91ebfa940583155",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Declare the probability/model and independent unit, loss, conditioning/coupling, leakage and coverage assumptions. Mechanize the conditional bound; dataset admissibility, calibration and external replication remain separate.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "SOURCE_EQUIVALENT_GENERAL_KERNEL",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNPaper2LossAndStability",
+          "symbol": "QICNLean.Paper2.quotient_convention"
+        },
+        {
+          "module": "QICNLean.QICNP1BaseCoreReadoutsAndStability",
+          "symbol": "QICNLean.P1.BaseCoreReadoutsAndStability.thm_h3_necessary"
+        },
+        {
+          "module": "QICNLean.QICNPaper2AssignmentAndContinuity",
+          "symbol": "QICNLean.Paper2.incomplete_control"
+        },
+        {
+          "module": "QICNLean.QICNPaper2AssignmentAndContinuity",
+          "symbol": "QICNLean.Paper2.uniform_limit"
+        }
+      ],
+      "fidelity_notes": "Las preimágenes abiertas definen continuidad sin métrica. La escala afecta la pérdida y el cociente identifica exactamente la distancia cero. La completitud interviene en la garantía de límite.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -9803,9 +9858,7 @@
       ],
       "topic": "statistical-identification",
       "priority": 1,
-      "remaining_obligations": [
-        "Declare the probability/model and independent unit, loss, conditioning/coupling, leakage and coverage assumptions. Mechanize the conditional bound; dataset admissibility, calibration and external replication remain separate."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -9822,10 +9875,15 @@
       "source_statement_tex": "\\begin{proposition}[Completeness and Existence of Limits]\\label{prop:complete-necessary}\nWithout completeness, the conclusion that every E1-type Cauchy family has its limit in the declared codomain can fail. Completeness is not necessary for a family whose limit is already known to belong to that codomain.\n\\end{proposition}",
       "source_statement_sha256": "88692a229bfebb39426d0f94d479e4e9f3c7f453eec75e754d47947497645fb1",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "SOURCE_EQUIVALENT_GENERAL_KERNEL",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNPaper2AssignmentAndContinuity",
+          "symbol": "QICNLean.Paper2.incomplete_control"
+        }
+      ],
+      "fidelity_notes": "En el semieje abierto positivo, lecturas geométricas constantes por etapa son de Cauchy sin límite interno. Las familias constantes en tiempo sí convergen.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -9834,9 +9892,7 @@
       ],
       "topic": "logical-structural",
       "priority": 1,
-      "remaining_obligations": [
-        "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -9853,10 +9909,23 @@
       "source_statement_tex": "\\begin{proposition}[Continuity from Controlled Finite Readouts]\\label{prop:metric-compat}\nWrite $g_n=\\phi_n\\circ p_n$. Under E1,\n\\[\nd_{\\mathcal E}(\\Phi(x),\\Phi(y))\\leq2A_n+d_{\\mathcal E}(g_n(x),g_n(y)).\n\\]\nContinuous $g_n$ give a continuous $\\Phi$; a common $L$-Lipschitz bound gives\nthe same bound for $\\Phi$. On a compact metric history domain, put\n\\[\n \\omega_n(r)=\\sup_{d_w(x,y)\\leq r}d_{\\mathcal E}(g_n(x),g_n(y)),\\qquad\n \\omega(r)=\\inf_n\\{2A_n+\\omega_n(r)\\}.\n\\]\nIf the $g_n$ are continuous, $\\omega$ is a finite nondecreasing modulus tending\nto zero at zero and bounds the limiting readout uniformly. No common\nLipschitz constant for the finite readouts is required for this conclusion.\n\\end{proposition}",
       "source_statement_sha256": "8965d8dd6bb3ce8412cdacf45890b73db0e84efdd71b9063ad13ccf8dab7fcd4",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Etapa 1 strengthened or typed this manuscript result and supplied/expanded its source proof. No source-equivalent Lean proof is claimed. Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "SOURCE_EQUIVALENT_GENERAL_KERNEL",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNPaper2AssignmentAndContinuity",
+          "symbol": "QICNLean.Paper2.metric_control"
+        },
+        {
+          "module": "QICNLean.QICNPaper2AssignmentAndContinuity",
+          "symbol": "QICNLean.Paper2.forced_continuity"
+        },
+        {
+          "module": "QICNLean.QICNPaper2AssignmentAndContinuity",
+          "symbol": "QICNLean.Paper2.projection_continuous"
+        }
+      ],
+      "fidelity_notes": "El control uniforme de colas da la desigualdad de dos puntos, continuidad, conservación de la constante común y el módulo por ínfimo en el caso compacto.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -9865,9 +9934,7 @@
       ],
       "topic": "logical-structural",
       "priority": 1,
-      "remaining_obligations": [
-        "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -9884,10 +9951,15 @@
       "source_statement_tex": "\\begin{theorem}[Fragmentation under an Audited Displacement]\\label{thm:fragmentation}\nLet an assignment satisfy E0--E2. Assume the positive-displacement branch of Hypothesis~\\ref{hyp:audited-comparison} and a lower Lipschitz constant $C>0$ for $F$ on its common comparison domain. Then, for the witnessing pair,\n\\[\nd_{\\mathcal E}(\\Phi(x),\\Phi_\\varepsilon(h_\\varepsilon x))\\geq C d_Z(x,h_\\varepsilon x)>0.\n\\]\nThus the assignment is fragmentable. This applies to a finite-$M_\\Omega$ model when that model supplies the stated comparison data.\n\\end{theorem}",
       "source_statement_sha256": "27b3883f7fa17492b91784ae9e155f2fa05df9e27702ecfd6d0301c468eb1079",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "SOURCE_EQUIVALENT_GENERAL_KERNEL",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNPaper2BranchesAndDichotomy",
+          "symbol": "QICNLean.Paper2.fragmentation"
+        }
+      ],
+      "fidelity_notes": "El coste finito y la cota inferior común transforman el desplazamiento positivo de un testigo en separación de lecturas.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [
         "paper2:hypothesis:hyp-audited-comparison"
@@ -9898,9 +9970,7 @@
       ],
       "topic": "logical-structural",
       "priority": 1,
-      "remaining_obligations": [
-        "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -9917,10 +9987,15 @@
       "source_statement_tex": "\\begin{corollary}[Fragmentability and Continuity Are Distinct]\nThe positive-displacement conclusion does not establish a topological discontinuity. A continuous assignment may be fragmentable under a state-changing intervention.\n\\end{corollary}",
       "source_statement_sha256": "1206e5913f11edbd67df764d06bbf21364ba0434a96f239c65abdceaae915bfe",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "SOURCE_EQUIVALENT_GENERAL_KERNEL",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNPaper2BranchesAndDichotomy",
+          "symbol": "QICNLean.Paper2.continuous_motion"
+        }
+      ],
+      "fidelity_notes": "La lectura ternaria continua cambia al invertir el primer bit. La fragmentabilidad admite continuidad topológica.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -9929,9 +10004,7 @@
       ],
       "topic": "logical-structural",
       "priority": 1,
-      "remaining_obligations": [
-        "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -9948,10 +10021,19 @@
       "source_statement_tex": "\\begin{theorem}[Continuity and Conditional Perturbation Invariance]\\label{thm:forced-continuity}\nUnder E1, if each finite readout $g_n=\\phi_n\\circ p_n$ is continuous, then $\\Phi$ is continuous, irrespective of $M_\\Omega$. Under the zero-displacement branch of Hypothesis~\\ref{hyp:audited-comparison},\n\\[\n\\Phi_\\varepsilon(h_\\varepsilon x)=\\Phi(x)\n\\qquad(\\varepsilon\\in\\mathcal V,\\ x\\in\\mathcal I).\n\\]\nFor a CCR model the invariance conclusion therefore holds when its finite-cost interventions admit that branch. CCR alone is not a proof of continuity or of readout naturality.\n\\end{theorem}",
       "source_statement_sha256": "92db44353b293f47b7130886172dcfc7d974d734e168b0eeb185470a295ad66d",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "SOURCE_EQUIVALENT_GENERAL_KERNEL",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNPaper2AssignmentAndContinuity",
+          "symbol": "QICNLean.Paper2.forced_continuity"
+        },
+        {
+          "module": "QICNLean.QICNPaper2AssignmentAndContinuity",
+          "symbol": "QICNLean.Paper2.uniform_limit"
+        }
+      ],
+      "fidelity_notes": "La convergencia uniforme sobre el subespacio producto preserva continuidad. La invariancia usa por separado el transporte fijo.",
       "target_dependency_ids": [
         "paper2:proposition:prop-metric-compat"
       ],
@@ -9964,9 +10046,7 @@
       ],
       "topic": "logical-structural",
       "priority": 1,
-      "remaining_obligations": [
-        "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -9983,10 +10063,19 @@
       "source_statement_tex": "\\begin{corollary}[Invariance on the Audited Zero-Displacement Branch]\nA CCR model satisfying the zero-displacement comparison hypothesis has invariant assignment values under all interventions in its declared finite-cost class.\n\\end{corollary}",
       "source_statement_sha256": "93e176ac5f0b33076ebab4ab41213259170baecf28eb2f2c8c6e38c79c3ac73c",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Formalize the actual plant/support, all conjunctive predicates, decoder/rival grammar, information and cost contract. Existing finite calculations must be linked to the full same-system certificate before exact coverage is claimed.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "SOURCE_EQUIVALENT_GENERAL_KERNEL",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNPaper2BranchesAndDichotomy",
+          "symbol": "QICNLean.Paper2.rigid_fixed"
+        },
+        {
+          "module": "QICNLean.QICNPaper2InverseSystem",
+          "symbol": "QICNLean.Paper2.fixed_comparison"
+        }
+      ],
+      "fidelity_notes": "La igualdad puntual da invariancia de la lectura común en todo el sector declarado, incluido el caso CCR con esa hipótesis.",
       "target_dependency_ids": [
         "paper2:theorem:thm-forced-continuity"
       ],
@@ -9998,9 +10087,7 @@
       ],
       "topic": "certificate-model",
       "priority": 1,
-      "remaining_obligations": [
-        "Formalize the actual plant/support, all conjunctive predicates, decoder/rival grammar, information and cost contract. Existing finite calculations must be linked to the full same-system certificate before exact coverage is claimed."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -10017,10 +10104,19 @@
       "source_statement_tex": "\\begin{theorem}[Conditional Classification by Audited Branches]\\label{thm:dichotomy}\nSuppose a model supplies the positive-displacement branch and lower bound whenever $M_\\Omega<\\infty$, and supplies continuous finite readouts and the zero-displacement branch whenever $M_\\Omega=+\\infty$. Then its finite regime is fragmentable and its infinite regime has a continuous, perturbation-invariant assignment. The mass cases are exclusive; fragmentability and topological continuity need not be exclusive properties.\n\\end{theorem}",
       "source_statement_sha256": "c4b70ec8ce0db101a8e33606d3c696a2639c950cd0a919d33d5b8f0e841fa05e",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Formalize the actual plant/support, all conjunctive predicates, decoder/rival grammar, information and cost contract. Existing finite calculations must be linked to the full same-system certificate before exact coverage is claimed.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "SOURCE_EQUIVALENT_GENERAL_KERNEL",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNPaper2BranchesAndDichotomy",
+          "symbol": "QICNLean.Paper2.classification"
+        },
+        {
+          "module": "QICNLean.QICNPaper2BranchesAndDichotomy",
+          "symbol": "QICNLean.Paper2.continuous_motion"
+        }
+      ],
+      "fidelity_notes": "La asignación y los enlaces de cada rama con la masa son explícitos. La exclusión afecta a los valores de masa y admite lecturas continuas fragmentables.",
       "target_dependency_ids": [
         "paper2:theorem:thm-forced-continuity",
         "paper2:theorem:thm-fragmentation"
@@ -10033,9 +10129,7 @@
       ],
       "topic": "certificate-model",
       "priority": 1,
-      "remaining_obligations": [
-        "Formalize the actual plant/support, all conjunctive predicates, decoder/rival grammar, information and cost contract. Existing finite calculations must be linked to the full same-system certificate before exact coverage is claimed."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -10052,10 +10146,19 @@
       "source_statement_tex": "\\begin{proposition}[The Mass Label Does Not Define Assignment Existence]\nFor fixed identity domain, codomain and readout family, the class defined by E0--E2 is independent of a numerical label $M_\\Omega$. A claim that $M_\\Omega=0$ excludes assignments needs an additional link to the domain or admissible readouts.\n\\end{proposition}",
       "source_statement_sha256": "5c703aa68cbcdb255848643208aa674fda777f87fa7e40fd928bcab5930e207b",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "SOURCE_EQUIVALENT_GENERAL_KERNEL",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNP1BaseCoreReadoutsAndStability",
+          "symbol": "QICNLean.P1.BaseCoreReadoutsAndStability.mass_label_independence"
+        },
+        {
+          "module": "QICNLean.QICNPaper2BranchesAndDichotomy",
+          "symbol": "QICNLean.Paper2.no_domain"
+        }
+      ],
+      "fidelity_notes": "Cambiar la etiqueta de masa preserva la clase de asignaciones. La vacuidad del dominio impide E2 bajo una premisa distinta.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -10064,9 +10167,7 @@
       ],
       "topic": "logical-structural",
       "priority": 1,
-      "remaining_obligations": [
-        "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -10083,10 +10184,15 @@
       "source_statement_tex": "\\begin{proposition}[Deformable Branch with Comparison Data]\nFor $0<M_\\Omega<\\infty$, the positive-displacement and lower-bound hypotheses of Theorem~\\ref{thm:fragmentation} imply fragmentability.\n\\end{proposition}",
       "source_statement_sha256": "c6ea84f8eda5f815bb3360db9c88be00a0e16d07bfe5785f1015114a1b25cada",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "SOURCE_EQUIVALENT_GENERAL_KERNEL",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNPaper2BranchesAndDichotomy",
+          "symbol": "QICNLean.Paper2.deformable"
+        }
+      ],
+      "fidelity_notes": "En masa positiva finita el enlace con el testigo y la cota común produce un cambio de lectura de coste finito.",
       "target_dependency_ids": [
         "paper2:theorem:thm-fragmentation"
       ],
@@ -10097,9 +10203,7 @@
       ],
       "topic": "logical-structural",
       "priority": 1,
-      "remaining_obligations": [
-        "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -10116,10 +10220,19 @@
       "source_statement_tex": "\\begin{proposition}[Rigid Branch with Comparison Data]\nFor $M_\\Omega=+\\infty$, continuous finite readouts under E1 imply continuity, and the zero-displacement branch implies perturbation invariance. These are the respective hypotheses of Theorem~\\ref{thm:forced-continuity}.\n\\end{proposition}",
       "source_statement_sha256": "e1686b9e7b1e2539820f835cd99c0c42a1f1be65928a66abdb7823e66e38d300",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "SOURCE_EQUIVALENT_GENERAL_KERNEL",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNPaper2BranchesAndDichotomy",
+          "symbol": "QICNLean.Paper2.rigid_continuity"
+        },
+        {
+          "module": "QICNLean.QICNPaper2BranchesAndDichotomy",
+          "symbol": "QICNLean.Paper2.rigid_fixed"
+        }
+      ],
+      "fidelity_notes": "En particular para masa infinita, continuidad bajo E1 y lectura finita continua, e invariancia bajo transporte fijo, son implicaciones separadas.",
       "target_dependency_ids": [
         "paper2:theorem:thm-forced-continuity"
       ],
@@ -10130,9 +10243,7 @@
       ],
       "topic": "logical-structural",
       "priority": 1,
-      "remaining_obligations": [
-        "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -10149,10 +10260,23 @@
       "source_statement_tex": "\\begin{theorem}[Loss Capacity under the Audited Branches]\\label{thm:loss}\nUnder the positive-displacement and lower-bound hypotheses of Theorem~\\ref{thm:fragmentation}, $R(\\Phi)>0$. Under the zero-displacement branch of Hypothesis~\\ref{hyp:audited-comparison}, $R(\\Phi)=0$. Associating these branches with finite mass and CCR requires the model link declared in Theorem~\\ref{thm:dichotomy}.\n\\end{theorem}",
       "source_statement_sha256": "1300ce79f864a485f6cd211451068e8fa8f1aa78e3dd88a8a97292949d6d482f",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Declare the probability/model and independent unit, loss, conditioning/coupling, leakage and coverage assumptions. Mechanize the conditional bound; dataset admissibility, calibration and external replication remain separate.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "SOURCE_EQUIVALENT_GENERAL_KERNEL",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNPaper2LossAndStability",
+          "symbol": "QICNLean.Paper2.positive_loss"
+        },
+        {
+          "module": "QICNLean.QICNPaper2LossAndStability",
+          "symbol": "QICNLean.Paper2.zero_loss"
+        },
+        {
+          "module": "QICNLean.QICNPaper2LossAndStability",
+          "symbol": "QICNLean.Paper2.possible"
+        }
+      ],
+      "fidelity_notes": "El supremo iterado en reales extendidos es positivo con testigo coercivo y cero bajo transporte fijo, incluso con familia vacía.",
       "target_dependency_ids": [
         "paper2:theorem:thm-dichotomy",
         "paper2:theorem:thm-fragmentation"
@@ -10167,9 +10291,7 @@
       ],
       "topic": "statistical-identification",
       "priority": 1,
-      "remaining_obligations": [
-        "Declare the probability/model and independent unit, loss, conditioning/coupling, leakage and coverage assumptions. Mechanize the conditional bound; dataset admissibility, calibration and external replication remain separate."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -10187,9 +10309,14 @@
       "source_statement_sha256": "66df8dc1f12c41cd829fa756694f5ab256a9ffc52965f8d989b0248eff9a82cc",
       "source_epistemic_status": "proved",
       "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Etapa 1 strengthened or typed this manuscript result and supplied/expanded its source proof. No source-equivalent Lean proof is claimed. Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate.",
+      "kernel_kind": "EDITORIAL_QUARANTINE",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNPaper2LossAndStability",
+          "symbol": "QICNLean.Paper2.zero_loss"
+        }
+      ],
+      "fidelity_notes": "Cuarentena editorial. La rama de desplazamiento positivo de la línea 655 permite daño cero. El testigo completo está en P234_LEAN_256de5ad. La prueba citada requiere además la cota inferior común.",
       "target_dependency_ids": [
         "paper2:theorem:thm-loss"
       ],
@@ -10203,7 +10330,7 @@
       "topic": "logical-structural",
       "priority": 1,
       "remaining_obligations": [
-        "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate."
+        "Explicitar la cota inferior sobre el dominio común de la rama positiva antes de promover este ID."
       ],
       "empirical_or_external_obligations": []
     },
@@ -10221,10 +10348,15 @@
       "source_statement_tex": "\\begin{theorem}[Quantitative Stability of Audited Readout Loss]\\label{thm:readout-loss-stability}\nLet $Z$ be a compact metric space, $X\\subseteq Z$ a nonempty compact set,\n$\\Theta$ a nonempty compact control space, and $h:\\Theta\\times X\\to Z$\ncontinuous. Let $F:Z\\to\\mathcal E$ be continuous into a metric space.\nFor $r\\geq0$ define its uniform modulus and the comparison quantities\n\\[\n\\begin{aligned}\n \\omega_F(r)&=\\sup_{d_Z(z,z')\\leq r}d_{\\mathcal E}(Fz,Fz'),\\\\\n \\Delta&=\\max_{\\theta\\in\\Theta,\\,x\\in X}d_Z(x,h_\\theta x),\\\\\n R(F,h)&=\\max_{\\theta,x}d_{\\mathcal E}(Fx,F(h_\\theta x)),\\qquad\n P(F,h)=\\frac{r_0}{r_0+R(F,h)},\\quad r_0>0.\n\\end{aligned}\n\\]\nThese maxima are finite, and $\\omega_F(r)\\to0$ as $r\\downarrow0$. If a\nlower bound $d_{\\mathcal E}(Fx,F(h_\\theta x))\\geq C d_Z(x,h_\\theta x)$\nholds on these compared pairs, then\n\\[\n C\\Delta\\leq R(F,h)\\leq\\omega_F(\\Delta).\n\\]\nFor another readout $G:Z\\to\\mathcal E$ and transport family $h'$ on the same\ndomains, suppose, with $\\eta,\\zeta\\geq0$,\n\\[\n \\sup_{z\\in Z}d_{\\mathcal E}(Fz,Gz)\\leq\\eta,\n \\qquad \\sup_{\\theta,x}d_Z(h_\\theta x,h'_\\theta x)\\leq\\zeta.\n\\]\nUsing a supremum for $R(G,h')$ if a maximum is not attained, one has\n\\[\n\\begin{aligned}\n |R(F,h)-R(G,h')|&\\leq2\\eta+\\omega_F(\\zeta),\\\\\n |P(F,h)-P(G,h')|&\\leq\\frac{2\\eta+\\omega_F(\\zeta)}{r_0}.\n\\end{aligned}\n\\]\nIn particular $R(F,h)\\geq C\\delta$ for any witnessed displacement\n$d_Z(x,h_\\theta x)\\geq\\delta>0$. Such positivity survives a comparison\nerror smaller than $C\\delta$. No scalar mass label supplies the common\ndomain, lower bound, transport or uniform approximation hypotheses.\n\\end{theorem}",
       "source_statement_sha256": "72bab048ff62e62813c1516a2159b884496a2952fa36af19a6be2deac5212bd8",
       "source_epistemic_status": "conditional",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "MANUSCRIPT_CONDITIONAL_RESULT_NOT_MECHANIZED",
-      "lean_witnesses": [],
-      "fidelity_notes": "Mechanize compact readout moduli, extrema, suprema and the uniform transport/readout error estimate, including the dimensional normalization r0. The source proof does not calibrate a physical readout or infer a mass-to-branch link.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "SOURCE_EQUIVALENT_GENERAL_KERNEL",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNPaper2LossAndStability",
+          "symbol": "QICNLean.Paper2.compact_stability"
+        }
+      ],
+      "fidelity_notes": "Sobre el producto compacto de controles y estados se alcanzan ambos máximos. La lectura perturbada sólo requiere cota uniforme, con control de pérdida, protección y persistencia.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -10235,9 +10367,7 @@
       ],
       "topic": "etapa1-foundations",
       "priority": 1,
-      "remaining_obligations": [
-        "Mechanize compact readout moduli, extrema, suprema and the uniform transport/readout error estimate, including the dimensional normalization r0. The source proof does not calibrate a physical readout or infer a mass-to-branch link."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": [
         "Physical measurement identification, admissibility/calibration and independent review remain separate."
       ]
@@ -10256,10 +10386,23 @@
       "source_statement_tex": "\\begin{corollary}[Protection under the Audited Branches]\\label{cor:protection}\nThe zero-displacement branch has $P=1$; the positive-displacement branch with a lower readout bound has $P<1$. For a mass-based classification these conclusions require the corresponding hypotheses of Theorem~\\ref{thm:dichotomy}.\n\\end{corollary}",
       "source_statement_sha256": "51e9eb4c9aee81fba42274b3ed0662defd3b3a69c662069ca03922c583a244be",
       "source_epistemic_status": "conditional",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "SOURCE_EQUIVALENT_GENERAL_KERNEL",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNPaper2LossAndStability",
+          "symbol": "QICNLean.Paper2.protection_iff"
+        },
+        {
+          "module": "QICNLean.QICNPaper2LossAndStability",
+          "symbol": "QICNLean.Paper2.positive_loss"
+        },
+        {
+          "module": "QICNLean.QICNPaper2LossAndStability",
+          "symbol": "QICNLean.Paper2.zero_loss"
+        }
+      ],
+      "fidelity_notes": "Para toda escala positiva, la normalización da uno exactamente en pérdida cero y es estrictamente menor bajo pérdida positiva, incluida la infinita.",
       "target_dependency_ids": [
         "paper2:theorem:thm-dichotomy",
         "paper2:theorem:thm-loss"
@@ -10271,9 +10414,7 @@
       ],
       "topic": "logical-structural",
       "priority": 1,
-      "remaining_obligations": [
-        "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -10290,10 +10431,15 @@
       "source_statement_tex": "\\begin{theorem}[Conditional Structural Asymmetry]\\label{thm:asymmetry}\nWhen a rigidity model establishes the branch hypotheses in Theorem~\\ref{thm:dichotomy}, its finite branch has $R>0$ and $P<1$, while its infinite branch has $R=0$ and $P=1$. This is an asymmetry of the declared comparison model, not a conclusion about all systems sharing a numerical mass label.\n\\end{theorem}",
       "source_statement_sha256": "71b82a66e60f62f559a4d76dc43fac55f11b60b2e4773aefa86ac61d0ea5d248",
       "source_epistemic_status": "conditional",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "SOURCE_EQUIVALENT_GENERAL_KERNEL",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNPaper2LossAndStability",
+          "symbol": "QICNLean.Paper2.asymmetry"
+        }
+      ],
+      "fidelity_notes": "Los enlaces explícitos de ambas ramas con la masa producen las desigualdades conjuntas de capacidad y protección.",
       "target_dependency_ids": [
         "paper2:theorem:thm-dichotomy",
         "paper2:theorem:thm-loss"
@@ -10307,9 +10453,7 @@
       ],
       "topic": "logical-structural",
       "priority": 1,
-      "remaining_obligations": [
-        "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -10326,10 +10470,23 @@
       "source_statement_tex": "\\begin{corollary}[Conditional Possibility of Loss]\\label{cor:loss-possibility}\\leavevmode\\par\nLoss is possible on the positive-displacement/coercive-readout branch and absent on the fixed-transport/common-readout branch. Extending this claim to all finite-mass or all CCR systems requires proving those branch conditions for the intended class.\n\\end{corollary}",
       "source_statement_sha256": "2b2cf05e5179ca2a9ae11ded7058944f7ba187baaba8f56da769c1df360ffac4",
       "source_epistemic_status": "conditional",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Etapa 1 strengthened or typed this manuscript result and supplied/expanded its source proof. No source-equivalent Lean proof is claimed. Define the declared weighted/sector metric, admissible transports and all infinite-tail/coercivity bounds; finite ordered inequalities alone do not establish topology, completeness or a global factorization gap.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "SOURCE_EQUIVALENT_GENERAL_KERNEL",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNPaper2LossAndStability",
+          "symbol": "QICNLean.Paper2.possible"
+        },
+        {
+          "module": "QICNLean.QICNPaper2LossAndStability",
+          "symbol": "QICNLean.Paper2.positive_loss"
+        },
+        {
+          "module": "QICNLean.QICNPaper2LossAndStability",
+          "symbol": "QICNLean.Paper2.zero_loss"
+        }
+      ],
+      "fidelity_notes": "La positividad del supremo equivale a un cambio observado. Los dos conjuntos de premisas determinan su posibilidad.",
       "target_dependency_ids": [
         "paper2:theorem:thm-loss"
       ],
@@ -10341,9 +10498,7 @@
       ],
       "topic": "weighted-history",
       "priority": 1,
-      "remaining_obligations": [
-        "Define the declared weighted/sector metric, admissible transports and all infinite-tail/coercivity bounds; finite ordered inequalities alone do not establish topology, completeness or a global factorization gap."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -10360,10 +10515,15 @@
       "source_statement_tex": "\\begin{lemma}[Inheritance under Audited Fixed Transport]\nAn assignment satisfying the zero-displacement comparison branch inherits invariance under that declared intervention class. This applies to CCR realizations only after checking that branch.\n\\end{lemma}",
       "source_statement_sha256": "a76000167560d2f75979576289471c83905608d690ec095e99cbf7f89a4c4057",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Encode the entire inverse system and product-subspace topology; prove compatibility, all-stage quantifiers and the claimed continuity/separation. A finite prefix, chosen lift or algebraic square is not the general topological statement.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "SOURCE_EQUIVALENT_GENERAL_KERNEL",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNPaper2InverseSystem",
+          "symbol": "QICNLean.Paper2.fixed_comparison"
+        }
+      ],
+      "fidelity_notes": "Cada transporte de desplazamiento cero fija la lectura en el dominio auditado.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -10373,9 +10533,7 @@
       ],
       "topic": "projective-topology",
       "priority": 1,
-      "remaining_obligations": [
-        "Encode the entire inverse system and product-subspace topology; prove compatibility, all-stage quantifiers and the claimed continuity/separation. A finite prefix, chosen lift or algebraic square is not the general topological statement."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -10501,23 +10659,23 @@
       "source_statement_tex": "\\begin{theorem}[Finite Representation Budget]\\label{thm:nonsim}\nFix a finite test set $A\\subseteq Z$ with $\\dE(\\Phi(x),\\Phi(y))\\geq\\delta>0$ for every distinct $x,y\\in A$. An encoder $q:A\\to Q$ with $|Q|<|A|$ and any decoder $g:Q\\to\\E$ incur worst-case error at least $\\delta/2$. Finite real dimension alone is not this cardinal budget.\n\\end{theorem}",
       "source_statement_sha256": "573f90db171be3e28168d2bafaacc2c4e89b31dc55b5695a1abdf7c440525265",
       "source_epistemic_status": "conditional",
-      "classification": "FINITE_OR_PARTIAL_KERNEL",
-      "kernel_kind": "analytic_or_algebraic_components",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "SOURCE_EQUIVALENT_GENERAL_KERNEL",
       "lean_witnesses": [
         {
-          "module": "QICNLean.QICNObservationBudget",
-          "symbol": "QICNLean.code_collision_of_binary_budget"
+          "module": "QICNLean.QICNPaper3SpectralAndBudget",
+          "symbol": "QICNLean.Paper3.finite_budget"
         },
         {
-          "module": "QICNLean.QICNObservationBudget",
-          "symbol": "QICNLean.exact_response_obstruction"
+          "module": "QICNLean.QICNPaper3SpectralAndBudget",
+          "symbol": "QICNLean.Paper3.certified_budget"
         },
         {
-          "module": "QICNLean.QICNObservationBudget",
-          "symbol": "QICNLean.no_injective_fin_successor_code"
+          "module": "QICNLean.QICNPaper3SpectralAndBudget",
+          "symbol": "QICNLean.Paper3.dimension_control"
         }
       ],
-      "fidelity_notes": "Formalize the actual plant/support, all conjunctive predicates, decoder/rival grammar, information and cost contract. Existing finite calculations must be linked to the full same-system certificate before exact coverage is claimed.",
+      "fidelity_notes": "La colisión da la mitad de la separación para cualquier decodificador. La especialización usa el soporte certificado, la trayectoria y el decodificador reales, información y coste fijados para la gramática rival. Una coordenada real exacta no impone presupuesto cardinal.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -10527,9 +10685,7 @@
       ],
       "topic": "certificate-model",
       "priority": 1,
-      "remaining_obligations": [
-        "Formalize the actual plant/support, all conjunctive predicates, decoder/rival grammar, information and cost contract. Existing finite calculations must be linked to the full same-system certificate before exact coverage is claimed."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -10546,10 +10702,15 @@
       "source_statement_tex": "\\begin{theorem}[Audited Linear Coupling]\\label{thm:spectral}\nIf an audited linear readout $T$ from a nonzero finite-dimensional Euclidean space to another Euclidean space is injective, then its least singular value is positive and $\\|T(x-y)\\|\\geq\\sigma_{\\min}(T)\\|x-y\\|$. A nonlinear readout requires a separate lower-bound proof; a named spectral gap does not supply one.\n\\end{theorem}",
       "source_statement_sha256": "58674ba37f68821853ed07e9d8336d784c4a1dedc549a2c6dce257ef4fb6c272",
       "source_epistemic_status": "conditional",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Type the complete ambient space, nonempty closed convex set and operator/forcing hypotheses. Prove the exact universal conclusion; distinguish anti-constant premises and compact parameter hypotheses from their derivation.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "SOURCE_EQUIVALENT_GENERAL_KERNEL",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNPaper3SpectralAndBudget",
+          "symbol": "QICNLean.Paper3.spectral"
+        }
+      ],
+      "fidelity_notes": "El mínimo de la norma del operador sobre la esfera unitaria es alcanzado y positivo por inyectividad. Escalar la diferencia da la cota singular.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -10559,9 +10720,7 @@
       ],
       "topic": "hilbert-projection",
       "priority": 1,
-      "remaining_obligations": [
-        "Type the complete ambient space, nonempty closed convex set and operator/forcing hypotheses. Prove the exact universal conclusion; distinguish anti-constant premises and compact parameter hypotheses from their derivation."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -10578,10 +10737,15 @@
       "source_statement_tex": "\\begin{theorem}[Continuity under Controlled Approximation]\\label{thm:cont}\nIn a complete metric codomain, suppose finite continuous readouts $f_n$ satisfy $d(f_{n+1}(z),f_n(z))\\leq a_n$ uniformly, with $\\sum_n a_n<\\infty$. Their limit $\\Phi$ is continuous. The mass label is not sufficient by itself.\n\\end{theorem}",
       "source_statement_sha256": "bbd2540f9f5cab4da4facbf1f3f6de73b491d0fbb0a4f1d6ab3993896fe54ed3",
       "source_epistemic_status": "conditional",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "SOURCE_EQUIVALENT_GENERAL_KERNEL",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNPaper3ClosureAndMinimality",
+          "symbol": "QICNLean.Paper3.continuous_limit"
+        }
+      ],
+      "fidelity_notes": "Las cotas sumables de incrementos dan límite uniforme con cola explícita y continuidad en todo el dominio.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -10590,9 +10754,7 @@
       ],
       "topic": "logical-structural",
       "priority": 1,
-      "remaining_obligations": [
-        "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -10609,10 +10771,15 @@
       "source_statement_tex": "\\begin{lemma}[Well-Posedness of (C3)]\nContinuity and a positive lower bound are jointly realizable; for example $Z=\\E=[0,1]$ with the ordinary metric and $\\Phi(x)=x$ satisfies both with $C=1$.\n\\end{lemma}",
       "source_statement_sha256": "b140e4c5e9965b5d2462530f28764b61edc7c5351e410026f773f30ae697e023",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "SOURCE_EQUIVALENT_GENERAL_KERNEL",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNPaper3C3AndObstructions",
+          "symbol": "QICNLean.Paper3.c3_interval"
+        }
+      ],
+      "fidelity_notes": "La identidad continua en el intervalo realiza C3 global con constante uno.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -10621,9 +10788,7 @@
       ],
       "topic": "logical-structural",
       "priority": 1,
-      "remaining_obligations": [
-        "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -10700,10 +10865,15 @@
       "source_statement_tex": "\\begin{lemma}[Bridge Lemma]\\label{lem:bridge}\nFor any defined $e=\\Phi(z)\\in\\E$, $\\dE(e,\\nullphi)=0$ implies $e=\\nullphi$. No CCR assumption is required.\n\\end{lemma}",
       "source_statement_sha256": "50c4630e97f3c1e16846c2d8c879b59fca9b3104d4126401c30ae316cde63113",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "SOURCE_EQUIVALENT_GENERAL_KERNEL",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNPaper3C3AndObstructions",
+          "symbol": "QICNLean.Paper3.bridge"
+        }
+      ],
+      "fidelity_notes": "Separación métrica para el valor definido de la lectura, sin premisa CCR.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -10712,9 +10882,7 @@
       ],
       "topic": "logical-structural",
       "priority": 1,
-      "remaining_obligations": [
-        "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -10731,10 +10899,19 @@
       "source_statement_tex": "\\begin{theorem}[Conditional Null-Separation Under an Admissible Extension Witness]\\label{thm:instability}\nLet $\\Phi:Z\\to\\E$ be defined on a declared separated witness pair $(z_0,z_1)$ with $d_Z(z_0,z_1)=\\epsilon>0$ and $\\dE(\\Phi(z_0),\\Phi(z_1))\\geq C\\epsilon$, $C>0$. Then\n\\[\n\\neg(\\Phi(z_0)=\\nullphi\\ \\wedge\\ \\Phi(z_1)=\\nullphi),\\qquad\n\\max_{i=0,1}\\dE(\\Phi(z_i),\\nullphi)\\geq C\\epsilon/2.\n\\]\nThis applies to a CCR channel if it supplies these data; CCR is unnecessary for the metric conclusion. It excludes joint exact null assignment, not a single stable null endpoint.\n\\end{theorem}",
       "source_statement_sha256": "0c9c65d3e58e13b25ebf963d5f25a3729149ee0ec419191780fc63ee808426d0",
       "source_epistemic_status": "conditional",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Define the declared weighted/sector metric, admissible transports and all infinite-tail/coercivity bounds; finite ordered inequalities alone do not establish topology, completeness or a global factorization gap.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "SOURCE_EQUIVALENT_GENERAL_KERNEL",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNPaper3C3AndObstructions",
+          "symbol": "QICNLean.Paper3.separation"
+        },
+        {
+          "module": "QICNLean.QICNPaper3ProfiniteAndSymbolic",
+          "symbol": "QICNLean.Paper3.anchored"
+        }
+      ],
+      "fidelity_notes": "La cota inferior en el par separado excluye nulidad conjunta y obliga al máximo radial a alcanzar la mitad del margen.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -10744,9 +10921,7 @@
       ],
       "topic": "weighted-history",
       "priority": 1,
-      "remaining_obligations": [
-        "Define the declared weighted/sector metric, admissible transports and all infinite-tail/coercivity bounds; finite ordered inequalities alone do not establish topology, completeness or a global factorization gap."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -10763,10 +10938,27 @@
       "source_statement_tex": "\\begin{corollary}[Finite Approximation and Robust Witness Separation]\\label{cor:robust-approximation-null-separation}\nOn one common comparison domain let the continuous finite readouts of\nTheorem~\\ref{thm:cont} approximate $\\Phi$ with uniform tail\n$A_N=\\sum_{n\\geq N}a_n$. Suppose measured values $y_{i,N}$ at a separated\nwitness satisfy $\\dE(y_{i,N},f_N(z_i))\\leq\\nu$, and its true image separation\nis at least $C\\epsilon>0$. Put $\\eta=A_N+\\nu$. Then\n\\[\n\\begin{aligned}\n \\dE(y_{0,N},y_{1,N})&\\geq C\\epsilon-2\\eta,\\\\\n \\max_{i=0,1}\\dE(y_{i,N},\\nullphi)&\\geq C\\epsilon/2-\\eta.\n\\end{aligned}\n\\]\nIf $\\eta<C\\epsilon/4$, the first quantity is greater than $C\\epsilon/2$\nand the second greater than $C\\epsilon/4$. If a true endpoint is anchored at\nnull, the other measured endpoint has null distance at least $C\\epsilon-\\eta$.\nFor a finite test set with true image separation $\\delta$, the finite-code\nlower bound of Theorem~\\ref{thm:nonsim} transfers to proxy readouts with\nuniform error $\\eta$ as a worst-case error of at least $\\delta/2-\\eta$.\nAn audited injective Euclidean linear readout may supply\n$C=\\sigma_{\\min}(T)$ by Theorem~\\ref{thm:spectral}; a nonlinear or uncalibrated\nreadout needs its own lower-bound proof, such as the explicit hypotheses of\nTheorem~\\ref{thm:channel-projection-detectability}.\n\\end{corollary}",
       "source_statement_sha256": "516ef9653f63d1f9822d55677e46f6a5f97bec53b0d6b6e2714a2c9dd3cbd3b8",
       "source_epistemic_status": "conditional",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "MANUSCRIPT_CONDITIONAL_RESULT_NOT_MECHANIZED",
-      "lean_witnesses": [],
-      "fidelity_notes": "Mechanize the full metric triangle/collision bounds with a summable uniform approximation tail and explicit measurement radius, then instantiate only with a separately certified lower constant. No empirical margin is inferred from the source proof.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "SOURCE_EQUIVALENT_GENERAL_KERNEL",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNPaper3ClosureAndMinimality",
+          "symbol": "QICNLean.Paper3.continuous_limit"
+        },
+        {
+          "module": "QICNLean.QICNPaper3ClosureAndMinimality",
+          "symbol": "QICNLean.Paper3.robust_approximation"
+        },
+        {
+          "module": "QICNLean.QICNPaper3SpectralAndBudget",
+          "symbol": "QICNLean.Paper3.proxy_budget"
+        },
+        {
+          "module": "QICNLean.QICNPaper3SpectralAndBudget",
+          "symbol": "QICNLean.Paper3.spectral"
+        }
+      ],
+      "fidelity_notes": "La cola y el error instrumental se suman por extremo. Se prueban márgenes estrictos, ambos casos anclados y la pérdida de un radio en la cota cardinal.",
       "target_dependency_ids": [
         "paper3:theorem:thm-channel-projection-detectability",
         "paper3:theorem:thm-cont",
@@ -10783,9 +10975,7 @@
       ],
       "topic": "etapa1-foundations",
       "priority": 1,
-      "remaining_obligations": [
-        "Mechanize the full metric triangle/collision bounds with a summable uniform approximation tail and explicit measurement radius, then instantiate only with a separately certified lower constant. No empirical margin is inferred from the source proof."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": [
         "Physical measurement identification, admissibility/calibration and independent review remain separate."
       ]
@@ -10804,10 +10994,15 @@
       "source_statement_tex": "\\begin{corollary}[Conditional Forced Non-Nullity]\\label{cor:forced}\nIf a CCR channel admits an admissible extension witness for $\\Phi$ and if $\\Phi(z_1)=\\nullphi$ for the witness object, then $\\Phi(z_0)\\neq\\nullphi$. Symmetrically, if $\\Phi(z_0)=\\nullphi$, then $\\Phi(z_1)\\neq\\nullphi$.\n\\end{corollary}",
       "source_statement_sha256": "fae8c7e0d0ee1127c2f73e7463ef93a34368a79bdb25ad5ed9af24b5b268c7ca",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "SOURCE_EQUIVALENT_GENERAL_KERNEL",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNPaper3ProfiniteAndSymbolic",
+          "symbol": "QICNLean.Paper3.anchored"
+        }
+      ],
+      "fidelity_notes": "Si se fija el ancla en cualquiera de los extremos, el otro es distinto del nulo.",
       "target_dependency_ids": [
         "paper3:theorem:thm-instability"
       ],
@@ -10818,9 +11013,7 @@
       ],
       "topic": "logical-structural",
       "priority": 1,
-      "remaining_obligations": [
-        "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -10837,10 +11030,19 @@
       "source_statement_tex": "\\begin{lemma}[Witness-Relative No-Minimum Collapse]\\label{lem:no-collapse}\nThe finite positive witness image $A=\\{\\Phi(z_0),\\Phi(z_1)\\}\\setminus\\{\\nullphi\\}$ is non-empty. Its infimum, if one exists in the ambient poset, need not be positive or belong to $A$.\n\\end{lemma}",
       "source_statement_sha256": "d2dd8b8d6eaa132b601a5d1705e7ad4ffc44f26cb5e86cf46bd875fec850328e",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "SOURCE_EQUIVALENT_GENERAL_KERNEL",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNPaper3ClosureAndMinimality",
+          "symbol": "QICNLean.Paper3.closure"
+        },
+        {
+          "module": "QICNLean.QICNPaper3ClosureAndMinimality",
+          "symbol": "QICNLean.Paper3.diamond"
+        }
+      ],
+      "fidelity_notes": "La imagen positiva del par no es vacía. Dos ejes incomparables del producto ordenado tienen ínfimo nulo externo a la pareja.",
       "target_dependency_ids": [
         "paper3:theorem:thm-instability"
       ],
@@ -10851,9 +11053,7 @@
       ],
       "topic": "logical-structural",
       "priority": 1,
-      "remaining_obligations": [
-        "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -10870,10 +11070,19 @@
       "source_statement_tex": "\\begin{theorem}[Witness-Relative Minimal Positive Regime]\\label{thm:minimal}\nThe finite non-empty positive witness image $A$ has at least one minimal element in its inherited partial order. If its two possible elements are comparable, it has a unique least element. These statements require no ambient infimum or order completeness; they concern $A$, not all of $\\Eplus$.\n\\end{theorem}",
       "source_statement_sha256": "68f5f06378a46d9f0b67884bef7e845bf66d4048b8e4b79c006ced76abff13bc",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "SOURCE_EQUIVALENT_GENERAL_KERNEL",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNPaper3ClosureAndMinimality",
+          "symbol": "QICNLean.Paper3.closure"
+        },
+        {
+          "module": "QICNLean.QICNP1BaseCoreNullAndSymbolicWitnesses",
+          "symbol": "QICNLean.P1.BaseCoreNullAndSymbolicWitnesses.thm_minimal_positive_regime"
+        }
+      ],
+      "fidelity_notes": "La imagen positiva de a lo sumo dos miembros tiene un minimal. La comparabilidad permite demostrar existencia y unicidad del menor.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -10882,9 +11091,7 @@
       ],
       "topic": "logical-structural",
       "priority": 1,
-      "remaining_obligations": [
-        "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -10901,10 +11108,19 @@
       "source_statement_tex": "\\begin{corollary}[Witness-Relative Positive Intensity]\\label{cor:intensity}\nFor a minimal positive member $e$ of the finite witness image $A$ and $A_0=A\\cup\\{\\nullphi\\}$, $\\iota_{A_0}(e)=r(e)>0$. The global $\\iota(e)$ need not be positive.\n\\end{corollary}",
       "source_statement_sha256": "1c967768f5a16a967fa029a413372ab6c3e28501db9a2de5dd59b484f5a1e934",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "SOURCE_EQUIVALENT_GENERAL_KERNEL",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNPaper3ClosureAndMinimality",
+          "symbol": "QICNLean.Paper3.relative_intensity"
+        },
+        {
+          "module": "QICNLean.QICNP0D2RegimeNullAndWitnessClosure",
+          "symbol": "QICNLean.P0D.RegimeNullAndWitnessClosure.thm_universal_intensity_bound"
+        }
+      ],
+      "fidelity_notes": "El único inferior estricto auditado de un minimal positivo es el nulo. En el intervalo el salto global en uno es cero.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -10913,9 +11129,7 @@
       ],
       "topic": "logical-structural",
       "priority": 1,
-      "remaining_obligations": [
-        "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -10932,75 +11146,15 @@
       "source_statement_tex": "\\begin{theorem}[Witness Intensity Bound]\\label{thm:bound}\nUnder the hypotheses of Theorem~\\ref{thm:instability}, if exactly one of $\\Phi(z_0)$ and $\\Phi(z_1)$ is null, then the non-null witness image $e$ satisfies\n\\[\n\\dE(e,\\nullphi)\\geq C\\epsilon>0.\n\\]\n\\end{theorem}",
       "source_statement_sha256": "fffc67af5f5238fd0918270000a2920599b7a8b1bdd2bc26aa89499e2072ed4e",
       "source_epistemic_status": "proved",
-      "classification": "FINITE_OR_PARTIAL_KERNEL",
-      "kernel_kind": "analytic_or_algebraic_components",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "SOURCE_EQUIVALENT_GENERAL_KERNEL",
       "lean_witnesses": [
         {
-          "module": "QICNLean.QICNEpistemicWitness",
-          "symbol": "QICNLean.EpistemicWitness.box_interval"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicWitness",
-          "symbol": "QICNLean.EpistemicWitness.constant_subspace_separation"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicWitness",
-          "symbol": "QICNLean.EpistemicWitness.finite_functional_bound"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicWitness",
-          "symbol": "QICNLean.EpistemicWitness.involution_trajectory"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicWitness",
-          "symbol": "QICNLean.EpistemicWitness.no_common_phase"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicWitness",
-          "symbol": "QICNLean.EpistemicWitness.no_eventual_null"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicWitness",
-          "symbol": "QICNLean.EpistemicWitness.null_D_escape"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicWitness",
-          "symbol": "QICNLean.EpistemicWitness.null_W_escape"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicWitness",
-          "symbol": "QICNLean.EpistemicWitness.null_prefix_head"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicWitness",
-          "symbol": "QICNLean.EpistemicWitness.paired_response"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicWitness",
-          "symbol": "QICNLean.EpistemicWitness.paired_trajectory"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicWitness",
-          "symbol": "QICNLean.EpistemicWitness.positive_gate_excluded"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicWitness",
-          "symbol": "QICNLean.EpistemicWitness.seven_min_zero"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicWitness",
-          "symbol": "QICNLean.EpistemicWitness.seven_product_zero"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicWitness",
-          "symbol": "QICNLean.EpistemicWitness.valuation_zero"
-        },
-        {
-          "module": "QICNLean.QICNEpistemicWitness",
-          "symbol": "QICNLean.EpistemicWitness.witness_rational_margins"
+          "module": "QICNLean.QICNPaper3ProfiniteAndSymbolic",
+          "symbol": "QICNLean.Paper3.anchored"
         }
       ],
-      "fidelity_notes": "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate.",
+      "fidelity_notes": "Las dos orientaciones del ancla conservan íntegro el margen positivo certificado.",
       "target_dependency_ids": [
         "paper3:theorem:thm-instability"
       ],
@@ -11011,9 +11165,7 @@
       ],
       "topic": "logical-structural",
       "priority": 1,
-      "remaining_obligations": [
-        "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -11030,10 +11182,19 @@
       "source_statement_tex": "\\begin{proposition}[Conditional Profinite Bound]\nFor a profinite family with a verified extension witness of separation $\\epsilon$, one endpoint fixed at $\\nullphi$, and an independently certified witness-level lower constant $C_{\\mathrm{prof}}>0$, the witness image separation satisfies\n\\[\n\\dE(e,\\nullphi)\\geq C_{\\mathrm{prof}}\\epsilon.\n\\]\n\\end{proposition}",
       "source_statement_sha256": "cc80fec9cf798cef49d07de69e4993f856383c58f6f6c60dd4227086d15ec933",
       "source_epistemic_status": "conditional",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "SOURCE_EQUIVALENT_GENERAL_KERNEL",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNPaper3ProfiniteAndSymbolic",
+          "symbol": "QICNLean.Paper3.profinite"
+        },
+        {
+          "module": "QICNLean.QICNPaper3ProfiniteAndSymbolic",
+          "symbol": "QICNLean.Paper3.calibrated_pair"
+        }
+      ],
+      "fidelity_notes": "La serie de observables de las coordenadas coherentes es sumable. La cota profinita se exige sobre el par certificado y el ancla puede ocupar cualquier extremo.",
       "target_dependency_ids": [
         "paper3:theorem:thm-bound"
       ],
@@ -11044,9 +11205,7 @@
       ],
       "topic": "logical-structural",
       "priority": 1,
-      "remaining_obligations": [
-        "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -11063,10 +11222,19 @@
       "source_statement_tex": "\\begin{proposition}[Conditional Symbolic Bound]\nFor a symbolic family with a verified extension witness of separation $\\epsilon$, one endpoint fixed at $\\nullphi$, and an independently certified witness-level lower constant $C_{\\mathrm{sym}}>0$, the witness image separation satisfies\n\\[\n\\dE(e,\\nullphi)\\geq C_{\\mathrm{sym}}\\epsilon.\n\\]\n\\end{proposition}",
       "source_statement_sha256": "ee77bc854f12f939bf3002492c0c0d45833fcecb67f2c1c0ae022f3f01fef536",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "SOURCE_EQUIVALENT_GENERAL_KERNEL",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNPaper3ProfiniteAndSymbolic",
+          "symbol": "QICNLean.Paper3.symbolic"
+        },
+        {
+          "module": "QICNLean.QICNPaper3ProfiniteAndSymbolic",
+          "symbol": "QICNLean.Paper3.calibrated_pair"
+        }
+      ],
+      "fidelity_notes": "Las series bilaterales sobre transiciones admisibles usan la cota simbólica declarada, con las dos posiciones posibles del ancla.",
       "target_dependency_ids": [
         "paper3:theorem:thm-bound"
       ],
@@ -11077,9 +11245,7 @@
       ],
       "topic": "logical-structural",
       "priority": 1,
-      "remaining_obligations": [
-        "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -11096,10 +11262,15 @@
       "source_statement_tex": "\\begin{proposition}[Certificate sufficiency]\nIf a conclusion-independent witness certificate exists for $(z_0,z_1)$, and both endpoints are assigned to $\\nullphi$, then the certificate is inconsistent.\n\\end{proposition}",
       "source_statement_sha256": "79f3ab48766baf9f423d837efffbbfe2ef5e537431148a53287b2945c4828007",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Formalize the actual plant/support, all conjunctive predicates, decoder/rival grammar, information and cost contract. Existing finite calculations must be linked to the full same-system certificate before exact coverage is claimed.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "SOURCE_EQUIVALENT_GENERAL_KERNEL",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNPaper3C3AndObstructions",
+          "symbol": "QICNLean.Paper3.certificate_sufficiency"
+        }
+      ],
+      "fidelity_notes": "La selección congelada depende del registro de procedencia. Con comparación tipada, separación y cota certificada, dos valores nulos son inconsistentes.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -11109,9 +11280,7 @@
       ],
       "topic": "certificate-model",
       "priority": 1,
-      "remaining_obligations": [
-        "Formalize the actual plant/support, all conjunctive predicates, decoder/rival grammar, information and cost contract. Existing finite calculations must be linked to the full same-system certificate before exact coverage is claimed."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -11128,10 +11297,23 @@
       "source_statement_tex": "\\begin{proposition}[Noise-robust null exclusion]\\label{prop:noise-margin}\\leavevmode\\par\nLet $e_i=\\Phi(z_i)$ and estimates $\\widehat e_i$ satisfy $\\dE(e_i,\\widehat e_i)\\leq\\eta_i$, $i=0,1$. Let $m=C\\epsilon$ be a certified true separation. Then\n\\[\n\\dE(\\widehat e_0,\\widehat e_1)\\geq m-\\eta_0-\\eta_1.\n\\]\nPositive estimated separation follows from $m>\\eta_0+\\eta_1$. If null acceptance instead means $\\dE(\\widehat e_i,\\nullphi)\\leq r_i$, both estimates cannot be accepted as null when\n\\[\nm>\\eta_0+\\eta_1+r_0+r_1.\n\\]\nFor equal estimation and acceptance radii $\\eta$, this sufficient condition is $m>4\\eta$, not merely $m>2\\eta$.\n\\end{proposition}",
       "source_statement_sha256": "3ccd2f54589dac57fe97bcbd9e392ee0ec5c256800eecb9d35b29424a4353863",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Etapa 1 strengthened or typed this manuscript result and supplied/expanded its source proof. No source-equivalent Lean proof is claimed. Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "SOURCE_EQUIVALENT_GENERAL_KERNEL",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNPaper3C3AndObstructions",
+          "symbol": "QICNLean.Paper3.noise_margin"
+        },
+        {
+          "module": "QICNLean.QICNPaper3C3AndObstructions",
+          "symbol": "QICNLean.Paper3.equal_radii"
+        },
+        {
+          "module": "QICNLean.QICNPaper3C3AndObstructions",
+          "symbol": "QICNLean.Paper3.sharp_boundary"
+        }
+      ],
+      "fidelity_notes": "La desigualdad triangular resta ambos radios instrumentales y los dos de aceptación. En igualdad con cuatro radios la doble aceptación aún es posible.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -11140,9 +11322,7 @@
       ],
       "topic": "logical-structural",
       "priority": 1,
-      "remaining_obligations": [
-        "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -11159,10 +11339,23 @@
       "source_statement_tex": "\\begin{theorem}[Conditional Phenomenological Closure]\\label{thm:closure}\nA declared separated, detected pair has a non-empty positive image and the unanchored lower bound $\\max_i r(\\Phi(z_i))\\geq C\\epsilon/2$. Its finite positive image has a minimal member; uniqueness requires comparability. If one endpoint is null, the other is the unique positive witness image, with relative gap and null distance at least $C\\epsilon$. Temporal stability, global minimal positivity, and physical CCR realizability are not consequences.\n\\end{theorem}",
       "source_statement_sha256": "18356d88bcaa7ea64d9940e84c30484b8bf6f937462ec89fe869c81259ecdcd8",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "SOURCE_EQUIVALENT_GENERAL_KERNEL",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNPaper3ClosureAndMinimality",
+          "symbol": "QICNLean.Paper3.closure"
+        },
+        {
+          "module": "QICNLean.QICNPaper3ClosureAndMinimality",
+          "symbol": "QICNLean.Paper3.relative_intensity"
+        },
+        {
+          "module": "QICNLean.QICNPaper3ClosureAndMinimality",
+          "symbol": "QICNLean.Paper3.diamond"
+        }
+      ],
+      "fidelity_notes": "Imagen positiva no vacía, mínimo relativo, cota radial y unicidad bajo ancla se prueban en el mismo par. La incomparabilidad limita la unicidad.",
       "target_dependency_ids": [
         "paper3:corollary:cor-intensity",
         "paper3:theorem:thm-bound",
@@ -11176,9 +11369,7 @@
       ],
       "topic": "logical-structural",
       "priority": 1,
-      "remaining_obligations": [
-        "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -11195,10 +11386,15 @@
       "source_statement_tex": "\\begin{proposition}[Null-fiber exclusion on detected pairs]\nLet $W$ be a witness class on which $\\Phi$ is witness-detecting with constant $C_W>0$. If $(x,y)\\in W$ and $d_Z(x,y)>0$, then $(x,y)$ cannot both lie in $\\mathcal{N}_\\Phi$.\n\\end{proposition}",
       "source_statement_sha256": "2b7f8fb4e800fbfb5f03694dad909c0a40f8c1e200be1a769d66bdce38bd5189",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "SOURCE_EQUIVALENT_GENERAL_KERNEL",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNPaper3C3AndObstructions",
+          "symbol": "QICNLean.Paper3.exclusion"
+        }
+      ],
+      "fidelity_notes": "Un par detectado a distancia positiva no puede estar contenido en la fibra nula.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -11207,9 +11403,7 @@
       ],
       "topic": "logical-structural",
       "priority": 1,
-      "remaining_obligations": [
-        "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -11226,10 +11420,15 @@
       "source_statement_tex": "\\begin{corollary}[Diameter obstruction]\nIf a subset $A\\subseteq Z$ contains a detected witness pair $(x,y)$ with $d_Z(x,y)>0$, then $A$ cannot be contained in $\\mathcal{N}_\\Phi$.\n\\end{corollary}",
       "source_statement_sha256": "00b8718dd29e3e4dec59b0987f9d92bdc87b82a8ac09021ca8f5c41d5b4d250b",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Define the declared weighted/sector metric, admissible transports and all infinite-tail/coercivity bounds; finite ordered inequalities alone do not establish topology, completeness or a global factorization gap.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "SOURCE_EQUIVALENT_GENERAL_KERNEL",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNPaper3C3AndObstructions",
+          "symbol": "QICNLean.Paper3.diameter_obstruction"
+        }
+      ],
+      "fidelity_notes": "La inclusión de los dos extremos en el subconjunto contradice su inclusión en la fibra nula.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -11239,9 +11438,7 @@
       ],
       "topic": "weighted-history",
       "priority": 1,
-      "remaining_obligations": [
-        "Define the declared weighted/sector metric, admissible transports and all infinite-tail/coercivity bounds; finite ordered inequalities alone do not establish topology, completeness or a global factorization gap."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -11258,10 +11455,15 @@
       "source_statement_tex": "\\begin{proposition}[Quotient obstruction]\nSuppose $\\Phi=h\\circ q$ and $q(x)=q(y)$ while $d_Z(x,y)>0$. Then no constant $C>0$ can satisfy\n\\[\n\\dE(\\Phi(x),\\Phi(y))\\geq C\\,d_Z(x,y).\n\\]\n\\end{proposition}",
       "source_statement_sha256": "0285adb5fb16114402b7f69ba979b83dfc95d6b239f96f1940bbb11517c012b1",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "SOURCE_EQUIVALENT_GENERAL_KERNEL",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNPaper3C3AndObstructions",
+          "symbol": "QICNLean.Paper3.quotient_obstruction"
+        }
+      ],
+      "fidelity_notes": "Una colisión en el cociente impide cualquier cota inferior positiva sobre ese par separado.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -11270,9 +11472,7 @@
       ],
       "topic": "logical-structural",
       "priority": 1,
-      "remaining_obligations": [
-        "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -11289,10 +11489,15 @@
       "source_statement_tex": "\\begin{proposition}[Minimum over a finite witness ledger]\nLet $m\\geq1$ and let $W_0=\\{(x_i,y_i)\\}_{i=1}^m$ be a finite ledger of separated witness pairs. Suppose each pair has a certified lower constant $C_i>0$:\n\\[\n\\dE(\\Phi(x_i),\\Phi(y_i))\\geq C_i\\,d_Z(x_i,y_i).\n\\]\nThen $C_*=\\min_i C_i>0$ is a valid lower constant for the finite ledger.\n\\end{proposition}",
       "source_statement_sha256": "6d942ffe3eb96ce5080fdf5a0a61a8e15edac36744cfa6e72476b2a7ab1db3d4",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "SOURCE_EQUIVALENT_GENERAL_KERNEL",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNPaper3C3AndObstructions",
+          "symbol": "QICNLean.Paper3.ledger_minimum"
+        }
+      ],
+      "fidelity_notes": "Se elige un índice minimizador en un registro no vacío y su constante positiva sirve para todos los pares.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -11301,9 +11506,7 @@
       ],
       "topic": "logical-structural",
       "priority": 1,
-      "remaining_obligations": [
-        "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -11320,10 +11523,19 @@
       "source_statement_tex": "\\begin{proposition}[Strict margin persistence]\nLet $\\widehat m>0$ be a certified lower bound on the current estimated pair distance. If a further perturbation changes that distance by at most $\\rho<\\widehat m$, the estimates remain separated. From true margin $m=C\\epsilon$ and estimator radii, one may use $\\widehat m=m-\\eta_0-\\eta_1$ only when it is positive.\n\\end{proposition}",
       "source_statement_sha256": "fd1a353d51a019d04c80c2829ecd4ac3918f783473bca0578d6d0e06dc3d0ee2",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Formalize the actual plant/support, all conjunctive predicates, decoder/rival grammar, information and cost contract. Existing finite calculations must be linked to the full same-system certificate before exact coverage is claimed.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "SOURCE_EQUIVALENT_GENERAL_KERNEL",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNPaper3C3AndObstructions",
+          "symbol": "QICNLean.Paper3.persistence"
+        },
+        {
+          "module": "QICNLean.QICNPaper3C3AndObstructions",
+          "symbol": "QICNLean.Paper3.noise_margin"
+        }
+      ],
+      "fidelity_notes": "Un cambio estrictamente menor que el margen positivo conserva separación. El margen estimado se deduce de los radios.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -11333,9 +11545,7 @@
       ],
       "topic": "certificate-model",
       "priority": 1,
-      "remaining_obligations": [
-        "Formalize the actual plant/support, all conjunctive predicates, decoder/rival grammar, information and cost contract. Existing finite calculations must be linked to the full same-system certificate before exact coverage is claimed."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -11352,10 +11562,15 @@
       "source_statement_tex": "\\begin{proposition}\nSummable coordinate-change costs do not certify CCR. If an admitted transformation changes infinitely many coordinates and costs $\\sum_{n\\in J}w_n$ with $\\sum_n w_n<\\infty$, its cost is finite.\n\\end{proposition}",
       "source_statement_sha256": "238ac76e8eb8a546d7c110011f084a72a9822fb5f23aa9449fe804a67f733a01",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "SOURCE_EQUIVALENT_GENERAL_KERNEL",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNPaper3ProfiniteAndSymbolic",
+          "symbol": "QICNLean.Paper3.finite_changes"
+        }
+      ],
+      "fidelity_notes": "Toda subserie de pesos no negativos sumables tiene coste finito, incluso si el conjunto de coordenadas modificadas es infinito.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -11364,9 +11579,7 @@
       ],
       "topic": "logical-structural",
       "priority": 1,
-      "remaining_obligations": [
-        "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -11383,10 +11596,19 @@
       "source_statement_tex": "\\begin{theorem}[Certified Profinite Witness Bound]\nAssume that the chosen profinite readout has been certified on the audited witness class by a positive lower constant $C_{\\mathrm{prof}}>0$:\n\\[\n\\dE(\\Phi_f(x), \\Phi_f(\\tilde{x})) \\geq C_{\\mathrm{prof}} \\cdot d_G(x, \\tilde{x})\n\\]\nfor the witness pair or witness neighborhood under review. Then any witness pair with $d_G(x,\\tilde{x})=\\epsilon>0$ satisfies\n\\[\n\\dE(\\Phi_f(x),\\Phi_f(\\tilde{x}))\\geq C_{\\mathrm{prof}}\\epsilon.\n\\]\n\\end{theorem}",
       "source_statement_sha256": "91e5341edd29db30ba09f2ad3177c2de80781090a6534036394befab3f621978",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "SOURCE_EQUIVALENT_GENERAL_KERNEL",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNPaper3ProfiniteAndSymbolic",
+          "symbol": "QICNLean.Paper3.profinite"
+        },
+        {
+          "module": "QICNLean.QICNPaper3ProfiniteAndSymbolic",
+          "symbol": "QICNLean.Paper3.series_exists"
+        }
+      ],
+      "fidelity_notes": "Se aplica la cota certificada del observable de serie sobre el límite de grupos a la distancia ponderada efectiva del par.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -11395,9 +11617,7 @@
       ],
       "topic": "logical-structural",
       "priority": 1,
-      "remaining_obligations": [
-        "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -11414,10 +11634,23 @@
       "source_statement_tex": "\\begin{proposition}\nSymbolic compactness and summable coordinate weights do not certify CCR under coordinate-change cost.\n\\end{proposition}",
       "source_statement_sha256": "90a86b82295f367089376853cf4a5faf50f3e90d73f456401b248ae8b235c47f",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "SOURCE_EQUIVALENT_GENERAL_KERNEL",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNPaper3ProfiniteAndSymbolic",
+          "symbol": "QICNLean.Paper3.shift_control"
+        },
+        {
+          "module": "QICNLean.QICNPaper3ProfiniteAndSymbolic",
+          "symbol": "QICNLean.Paper3.finite_changes"
+        },
+        {
+          "module": "QICNLean.QICNP1BaseCoreNullAndSymbolicWitnesses",
+          "symbol": "QICNLean.P1.BaseCoreNullAndSymbolicWitnesses.full_shift_unchanged"
+        }
+      ],
+      "fidelity_notes": "El complemento bilateral cambia todos los símbolos con masa finita para comparación de estados. Su imagen como conjunto queda fija, por lo que la misma inferencia no vale con distancia de Hausdorff.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -11426,9 +11659,7 @@
       ],
       "topic": "logical-structural",
       "priority": 1,
-      "remaining_obligations": [
-        "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -11445,10 +11676,19 @@
       "source_statement_tex": "\\begin{theorem}[Certified Symbolic Witness Bound]\nAssume that the chosen symbolic readout has been certified on the audited witness class by a positive lower constant $C_{\\mathrm{sym}}>0$:\n\\[\n\\dE(\\Phi_g(x), \\Phi_g(\\tilde{x})) \\geq C_{\\mathrm{sym}} \\cdot d_B(x, \\tilde{x})\n\\]\nfor the witness pair or witness neighborhood under review. Then any witness pair with $d_B(x,\\tilde{x})=\\epsilon>0$ satisfies\n\\[\n\\dE(\\Phi_g(x),\\Phi_g(\\tilde{x}))\\geq C_{\\mathrm{sym}}\\epsilon.\n\\]\n\\end{theorem}",
       "source_statement_sha256": "4548fd5f23b40435a8e1f4a2c914b7ce6b79818ca3541ec39ddccdf240e6fbf8",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "SOURCE_EQUIVALENT_GENERAL_KERNEL",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNPaper3ProfiniteAndSymbolic",
+          "symbol": "QICNLean.Paper3.symbolic"
+        },
+        {
+          "module": "QICNLean.QICNPaper3ProfiniteAndSymbolic",
+          "symbol": "QICNLean.Paper3.series_exists"
+        }
+      ],
+      "fidelity_notes": "En el subshift bilateral, la lectura de cilindros sumables tiene la separación declarada en el par bajo su certificado.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -11457,9 +11697,7 @@
       ],
       "topic": "logical-structural",
       "priority": 1,
-      "remaining_obligations": [
-        "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -11476,10 +11714,19 @@
       "source_statement_tex": "\\begin{theorem}[Rigidity Inheritance]\nSuppose a readout $\\Phi:Z\\to\\E$ has lower constant $C$ on a declared pair class. Let $a:Z'\\to Z$ and $b:\\E\\to\\E'$ satisfy lower bounds with constants $c_a,c_b>0$, and set $\\Phi'=b\\circ\\Phi\\circ a$. Then $\\Phi'$ has lower constant $c_ac_bC$ on the pulled-back class. To inherit CCR additionally require that every finite-cost positive deformation in the new sector pulls back to a finite-cost positive deformation in the original sector. Summability alone supplies neither assumption.\n\\end{theorem}",
       "source_statement_sha256": "ff735e879a83a7e44f156318909b2a41787382cddd13298557bef06294b9c1a2",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "SOURCE_EQUIVALENT_GENERAL_KERNEL",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNPaper3UniversalityAndRigidity",
+          "symbol": "QICNLean.Paper3.inheritance"
+        },
+        {
+          "module": "QICNLean.QICNP1BaseCoreNullAndSymbolicWitnesses",
+          "symbol": "QICNLean.P1.BaseCoreNullAndSymbolicWitnesses.resistance_pullback"
+        }
+      ],
+      "fidelity_notes": "La cota se multiplica en la preimagen de la clase de pares. La herencia de masa infinita exige el retorno de cada deformación positiva de coste finito.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -11488,9 +11735,7 @@
       ],
       "topic": "logical-structural",
       "priority": 1,
-      "remaining_obligations": [
-        "Translate the stated objects, quantifiers and structural premises explicitly; discharge the manuscript implication/countermodel rather than assuming its conclusion in a new predicate."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -11507,10 +11752,23 @@
       "source_statement_tex": "\\begin{theorem}[Categorical Universality]\nIf $\\Phi:Z\\to\\E$ has a positive global lower bound, it is injective. For any $\\Psi:Z\\to F$ there is a unique factor map $u:\\Phi(Z)\\to F$ with $u\\circ\\Phi=\\Psi$. If $\\Psi$ is $L$-Lipschitz, $u$ is $L/C$-Lipschitz. No unique extension to all of $\\E$ follows.\n\\end{theorem}",
       "source_statement_sha256": "74d5b6aca718367deea1fa288d1ddd5cb8180d451a0ae1645cd21eb64821ceb6",
       "source_epistemic_status": "proved",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Encode the entire inverse system and product-subspace topology; prove compatibility, all-stage quantifiers and the claimed continuity/separation. A finite prefix, chosen lift or algebraic square is not the general topological statement.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "SOURCE_EQUIVALENT_GENERAL_KERNEL",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNPaper3UniversalityAndRigidity",
+          "symbol": "QICNLean.Paper3.universal"
+        },
+        {
+          "module": "QICNLean.QICNP1BaseCoreNullAndSymbolicWitnesses",
+          "symbol": "QICNLean.P1.BaseCoreNullAndSymbolicWitnesses.image_lipschitz"
+        },
+        {
+          "module": "QICNLean.QICNPaper3UniversalityAndRigidity",
+          "symbol": "QICNLean.Paper3.no_unique_extension"
+        }
+      ],
+      "fidelity_notes": "La cota global implica inyectividad, factorización única sobre la imagen y cota Lipschitz por división. Dos extensiones continuas coinciden en una imagen propia.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -11520,9 +11778,7 @@
       ],
       "topic": "projective-topology",
       "priority": 1,
-      "remaining_obligations": [
-        "Encode the entire inverse system and product-subspace topology; prove compatibility, all-stage quantifiers and the claimed continuity/separation. A finite prefix, chosen lift or algebraic square is not the general topological statement."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -11539,10 +11795,19 @@
       "source_statement_tex": "\\begin{theorem}[Simulation Lower Bound]\\label{thm:sim-cond}\nFor the fixed target and prefix class above,\n\\[\n\\operatorname{err}_N=\\frac{1}{2\\,3^{N+1}}>0,\\qquad \\lim_{N\\to\\infty}\\operatorname{err}_N=0.\n\\]\nThus exact reconstruction fails at every fixed prefix budget, while arbitrarily accurate approximation is possible as the budget grows.\n\\end{theorem}",
       "source_statement_sha256": "54bda24a8faf2d0c755688466912401f12953290ebf8fc0937c41ceeaf0a8715",
       "source_epistemic_status": "conditional",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Encode the entire inverse system and product-subspace topology; prove compatibility, all-stage quantifiers and the claimed continuity/separation. A finite prefix, chosen lift or algebraic square is not the general topological statement.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "SOURCE_EQUIVALENT_GENERAL_KERNEL",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNPaper3SpectralAndBudget",
+          "symbol": "QICNLean.Paper3.simulation"
+        },
+        {
+          "module": "QICNLean.QICNPaper2MinimaxAndTernary",
+          "symbol": "QICNLean.Paper2.minimax"
+        }
+      ],
+      "fidelity_notes": "El riesgo óptimo del prefijo fijo es positivo a cada profundidad y tiende a cero.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -11552,9 +11817,7 @@
       ],
       "topic": "projective-topology",
       "priority": 1,
-      "remaining_obligations": [
-        "Encode the entire inverse system and product-subspace topology; prove compatibility, all-stage quantifiers and the claimed continuity/separation. A finite prefix, chosen lift or algebraic square is not the general topological statement."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -11571,10 +11834,19 @@
       "source_statement_tex": "\\begin{corollary}\nIn this prefix model, worst-case error at most $\\varepsilon$ requires $1/(2\\,3^{N+1})\\leq\\varepsilon$. Hence $N$ must diverge as $\\varepsilon\\downarrow0$. This does not forbid a real-valued encoding with unbounded precision.\n\\end{corollary}",
       "source_statement_sha256": "61df35cdbc0130bf15fdd7cf2f0fc78f300178e4ac69cb95026d4eccfce424d0",
       "source_epistemic_status": "conditional",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Encode the entire inverse system and product-subspace topology; prove compatibility, all-stage quantifiers and the claimed continuity/separation. A finite prefix, chosen lift or algebraic square is not the general topological statement.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "SOURCE_EQUIVALENT_GENERAL_KERNEL",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNPaper3SpectralAndBudget",
+          "symbol": "QICNLean.Paper3.necessary_budget"
+        },
+        {
+          "module": "QICNLean.QICNPaper3SpectralAndBudget",
+          "symbol": "QICNLean.Paper3.diverging_budget"
+        }
+      ],
+      "fidelity_notes": "Para cualquier familia de decodificadores con tolerancia tendente a cero el presupuesto de prefijo tiende a infinito.",
       "target_dependency_ids": [
         "paper3:theorem:thm-sim-cond"
       ],
@@ -11586,9 +11858,7 @@
       ],
       "topic": "projective-topology",
       "priority": 1,
-      "remaining_obligations": [
-        "Encode the entire inverse system and product-subspace topology; prove compatibility, all-stage quantifiers and the claimed continuity/separation. A finite prefix, chosen lift or algebraic square is not the general topological statement."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -11605,10 +11875,15 @@
       "source_statement_tex": "\\begin{theorem}[Closure by Non-Alternatives]\nThe following obligations are jointly sufficient for the corresponding structural conclusions: an admitted separated pair with a certified lower constant gives joint null exclusion; a null anchor gives the stronger anchored bound; faithful global readout gives image factorization; declared prefix access gives the approximation bound above; and the explicit pullback conditions of Appendix~\\ref{app:hereditary-rigidity} give inheritance. A competing model satisfying those same obligations obeys those same conclusions. Neither CCR realizability nor satisfaction of all obligations is inferred from canonical topology alone.\n\\end{theorem}",
       "source_statement_sha256": "5eeb7779ced8e74392f4fb14e6b1c554aa3dc7182b9144ec468e28d4d94dd40f",
       "source_epistemic_status": "conditional",
-      "classification": "PENDING_MATHLIB",
-      "kernel_kind": "not_yet_connected_to_a_verified_Lean_statement",
-      "lean_witnesses": [],
-      "fidelity_notes": "Encode the entire inverse system and product-subspace topology; prove compatibility, all-stage quantifiers and the claimed continuity/separation. A finite prefix, chosen lift or algebraic square is not the general topological statement.",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "SOURCE_EQUIVALENT_GENERAL_KERNEL",
+      "lean_witnesses": [
+        {
+          "module": "QICNLean.QICNPaper3UniversalityAndRigidity",
+          "symbol": "QICNLean.Paper3.alternatives"
+        }
+      ],
+      "fidelity_notes": "Las implicaciones universales conservan por separado par, ancla, lectura fiel, acceso por prefijos y retorno de deformaciones.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [
@@ -11621,9 +11896,7 @@
       ],
       "topic": "projective-topology",
       "priority": 1,
-      "remaining_obligations": [
-        "Encode the entire inverse system and product-subspace topology; prove compatibility, all-stage quantifiers and the claimed continuity/separation. A finite prefix, chosen lift or algebraic square is not the general topological statement."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": []
     },
     {
@@ -11680,15 +11953,19 @@
       "source_statement_tex": "\\begin{proposition}[Integrity-First Inference]\nIf admissibility fails, inferential significance is non-actionable.\n\\end{proposition}",
       "source_statement_sha256": "b8f63fed1a89939deb95aeb9bcbe8d3f3b0f0acf87639d459c2fb57b6e158f57",
       "source_epistemic_status": "conditional",
-      "classification": "FINITE_OR_PARTIAL_KERNEL",
-      "kernel_kind": "GENERAL_OR_FINITE_COMPONENTS_EXPLICIT_SCOPE",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "SOURCE_EQUIVALENT_GENERAL_KERNEL",
       "lean_witnesses": [
         {
-          "module": "QICNLean.QICNPaper4Validation",
-          "symbol": "QICNLean.Paper4.integrity_first"
+          "module": "QICNLean.QICNPaper4BaseCoreBridge",
+          "symbol": "QICNLean.Paper4.Bridge.authorize_iff"
+        },
+        {
+          "module": "QICNLean.QICNPaper4BaseCoreBridge",
+          "symbol": "QICNLean.Paper4.Bridge.integrity_first_inference"
         }
       ],
-      "fidelity_notes": "Si falla el indicador booleano de admisibilidad, el producto de autorización es cero para cualquier significación.",
+      "fidelity_notes": "Cada control del paquete, incluido el replay cuando se reclama, interviene en el indicador. Un fallo anula tanto la acción estadística como el soporte.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -11697,9 +11974,7 @@
       ],
       "topic": "logical-structural",
       "priority": 2,
-      "remaining_obligations": [
-        "Derivar el indicador de admisibilidad de BaseCore a partir de cada control obligatorio del paquete y conectar el producto con la regla de autorización de soporte."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": [
         "Independent identification of (e_i, phi_i), calibration K_i/omega_i/epsilon_i/Delta*, admissibility and independent review are not inferred from a proof."
       ]
@@ -11718,20 +11993,27 @@
       "source_statement_tex": "\\begin{corollary}\nIf QICN FULL does not reliably exceed ABLATION QICN POLICY OFF, integration-level claims are weakened and cannot be escalated.\n\\end{corollary}",
       "source_statement_sha256": "77d8d1d2ed3b0494cc6545a19f2f0ca0da5fdafd30113ed2bfed246cd39a3016",
       "source_epistemic_status": "conditional",
-      "classification": "FINITE_OR_PARTIAL_KERNEL",
-      "kernel_kind": "GENERAL_OR_FINITE_COMPONENTS_EXPLICIT_SCOPE",
+      "classification": "EXACT_MATCH",
+      "kernel_kind": "SOURCE_EQUIVALENT_GENERAL_KERNEL",
       "lean_witnesses": [
         {
-          "module": "QICNLean.QICNPaper4Validation",
-          "symbol": "QICNLean.Paper4.escalate",
-          "kind": "definition"
+          "module": "QICNLean.QICNPaper4BaseCoreBridge",
+          "symbol": "QICNLean.Paper4.Bridge.Design.stays"
         },
         {
-          "module": "QICNLean.QICNPaper4Validation",
-          "symbol": "QICNLean.Paper4.policy_off"
+          "module": "QICNLean.QICNPaper4BaseCoreBridge",
+          "symbol": "QICNLean.Paper4.Bridge.Design.decision"
+        },
+        {
+          "module": "QICNLean.QICNPaper4BaseCoreBridge",
+          "symbol": "QICNLean.Paper4.Bridge.Design.eligibility"
+        },
+        {
+          "module": "QICNLean.QICNPaper4BaseCoreBridge",
+          "symbol": "QICNLean.Paper4.Bridge.Design.policy_off_blocks"
         }
       ],
-      "fidelity_notes": "escalate define la conjunción y policy_off prueba que el fallo del contraste impide escalar. Debilitamiento significa aquí perder esa vía de apoyo.",
+      "fidelity_notes": "Una misma planta y soporte, seis predicados, decodificador, gramática, información y coste fijan ambos brazos. La autorización exige elegibilidad, dirección, significación ajustada, efecto e intervalo fuera de la banda.",
       "target_dependency_ids": [],
       "other_registry_dependency_ids": [],
       "source_refs_outside_formal_registry": [],
@@ -11741,9 +12023,7 @@
       ],
       "topic": "certificate-model",
       "priority": 2,
-      "remaining_obligations": [
-        "Vincular FULL y POLICY OFF al certificado del mismo sistema de BaseCore con planta, soporte, decodificador, gramática rival, información y coste comunes. Derivar elegibilidad, dirección, significación y efecto con los umbrales fijados."
-      ],
+      "remaining_obligations": [],
       "empirical_or_external_obligations": [
         "Independent identification of (e_i, phi_i), calibration K_i/omega_i/epsilon_i/Delta*, admissibility and independent review are not inferred from a proof."
       ]
@@ -19701,5 +19981,5 @@
   "baseline_target_count": 419,
   "target_count": 462,
   "source_base_revision": "5aa5da2b64fc30265f88b8aeaa4c5b443c221df9",
-  "note": "Papers IV y X. Doce coincidencias exactas adicionales y dos implicaciones parciales. Se conserva el registro de 462 objetivos. La revisión de correspondencia es interna."
+  "note": "Papers II, III y IV sobre 256de5ad. Se añaden 66 coincidencias y se conserva un objetivo pendiente de precisión editorial. Revisión interna. BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO_REGISTERED_HUMAN_REVIEWER · external_support_certified=false · external_holdout_used=false · human_review_signed=false"
 }

@@ -24,7 +24,7 @@ const code = file => read(file).replace(/\/-[\s\S]*?-\/|--[^\n]*/gu, "");
 const proofs = new Set(Array.from(code("lean/QICNLean/QICNM5ExactMatchBridge.lean")
   .matchAll(/^theorem (\w+)/gmu), m => ns + m[1]));
 const counts = {
-  EXACT_MATCH: 183, FINITE_OR_PARTIAL_KERNEL: 32, PENDING_MATHLIB: 231, EMPIRICAL_OR_PROTOCOL_BOUNDED: 16
+  EXACT_MATCH: 249, FINITE_OR_PARTIAL_KERNEL: 26, PENDING_MATHLIB: 171, EMPIRICAL_OR_PROTOCOL_BOUNDED: 16
 };
 
 function coverage(matrix) {
@@ -102,7 +102,8 @@ function conservationControls(root) {
     fs.mkdirSync(path.dirname(dest), { recursive: true });
     fs.copyFileSync(path.join(REPO, file), dest);
   }
-  assert.equal(pins.schema, "qicn.phase1b.conservation-pins.v8");
+  assert.equal(pins.paper4_paper10_revision, "256de5ad7aeab5f75c2934b13ed68e52d81972ad");
+  assert.equal(pins.schema, "qicn.phase1b.conservation-pins.v9");
   assert.equal(pins.lote_ab_revision, "a281c480c184c0e03512e1eecd29ab8f9ddec3ac");
   assert.equal(pins.p1_paper1_basecore_revision, "2552a8cab82ed63f2c6330b440082add591f85bd");
   assert.equal(pins.p0cd_revision, "2769f0f07b7279425512421032f417e0b26dcbf2");
@@ -116,13 +117,14 @@ function conservationControls(root) {
   for (const file of upgrades) {
     const chain = [pins.authorized_phaseM_lote1_upgrades, pins.authorized_p0ab_upgrades,
       pins.authorized_p0cd_upgrades, pins.authorized_p1_paper1_basecore_upgrades, pins.authorized_lote_ab_upgrades,
-      pins.authorized_paper4_paper10_upgrades];
+      pins.authorized_paper4_paper10_upgrades, pins.authorized_p2_p3_p4_upgrades];
     for (let i = 1; i < chain.length; i++) {
       assert.equal(chain[i][file].previous_git_sha256, chain[i - 1][file].approved_git_sha256);
       assert.equal(chain[i][file].previous_disk_sha256, chain[i - 1][file].approved_disk_sha256);
     }
   }
   assert.equal(upgrades.length, 3);
+  assert.deepEqual(Object.keys(pins.authorized_p2_p3_p4_upgrades).sort(), upgrades.slice().sort());
   const latest = Object.keys(pins.authorized_paper4_paper10_upgrades);
   assert.deepEqual(latest.slice().sort(), [...upgrades, "rigid-identity-framework/scripts/lib/independent-block-inference.js"].sort());
   const frozen = "rigid-identity-framework/lean/QICNLean/QICNTypedBanachWitness.lean";
@@ -130,7 +132,7 @@ function conservationControls(root) {
   for (const stage of [pins.authorized_phase1_upgrades, pins.authorized_phase2_upgrades,
     pins.authorized_phaseM_lote1_upgrades, pins.authorized_p0ab_upgrades,
       pins.authorized_p0cd_upgrades, pins.authorized_p1_paper1_basecore_upgrades, pins.authorized_lote_ab_upgrades,
-      pins.authorized_paper4_paper10_upgrades]) assert.ok(!Object.hasOwn(stage, frozen));
+      pins.authorized_paper4_paper10_upgrades, pins.authorized_p2_p3_p4_upgrades]) assert.ok(!Object.hasOwn(stage, frozen));
   let rejected = 0;
   for (const eol of ["\n", "\r\n"]) {
     for (const file of latest) {
@@ -159,6 +161,14 @@ function conservationControls(root) {
     for (const { path: file, status, ...pin } of clean.authorized_lote_ab_upgrades) {
       assert.deepEqual(pin, pins.authorized_lote_ab_upgrades[file]);
       assert.equal(status, eol === "\n" ? "EXACT_DISK_MATCH" : "LF_NORMALIZED_MATCH");
+    }
+    assert.equal(clean.authorized_p2_p3_p4_upgrades.length, 3);
+    for (const { path: file, status, ...pin } of clean.authorized_p2_p3_p4_upgrades) {
+      assert.deepEqual(pin, pins.authorized_p2_p3_p4_upgrades[file]);
+      const previous = pins.authorized_paper4_paper10_upgrades[file];
+      assert.equal(pin.previous_git_sha256, previous.approved_git_sha256);
+      assert.equal(pin.previous_disk_sha256, previous.approved_disk_sha256);
+      assert.ok(["EXACT_DISK_MATCH", "LF_NORMALIZED_MATCH"].includes(status));
     }
     assert.equal(clean.authorized_paper4_paper10_upgrades.length, 4);
     for (const { path: file, status, ...pin } of clean.authorized_paper4_paper10_upgrades) {

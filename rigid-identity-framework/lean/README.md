@@ -343,7 +343,7 @@ Cierre exacto de los dos P0 restantes y predicados operacionales de Paper V dent
 - [QICNP1BaseCoreReadoutsAndStability](QICNLean/QICNP1BaseCoreReadoutsAndStability.lean) estudia los módulos de continuidad, la estabilidad de la pérdida, las ramas de rigidez y las hipótesis necesarias.
 - [QICNP1BaseCoreOperationalCertificates](QICNLean/QICNP1BaseCoreOperationalCertificates.lean) prueba las reglas de soporte común, legibilidad, ruptura, compresión y estabilidad de los márgenes.
 
-La matriz registra 103/103 objetivos P0 como coincidencias exactas. Sobre los 462 objetivos hay 183 coincidencias exactas, 32 resultados parciales, 231 pendientes y 16 objetivos empíricos o de protocolo. P1. Paper 1 alcanza 49/49 con precisiones de alcance sobre la cuña y R0. BaseCore alcanza 104/104 formalizables y conserva tres objetivos de carácter empírico o de protocolo. El kernel verifica los enunciados formales. Su correspondencia con los textos requiere revisión matemática. Se mantienen `external_support_certified=false`, `external_holdout_used=false` y `human_review_signed=false`.
+La matriz registra 103/103 objetivos P0 como coincidencias exactas. Sobre los 462 objetivos hay 249 coincidencias exactas, 26 resultados parciales, 171 pendientes y 16 objetivos empíricos o de protocolo. Quedan tres objetivos P1 pendientes, en Papers II, V y IX. Paper 1 alcanza 49/49 con precisiones de alcance sobre la cuña y R0. BaseCore alcanza 104/104 formalizables y conserva tres objetivos de carácter empírico o de protocolo. El kernel verifica los enunciados formales. Su correspondencia con los textos requiere revisión matemática. Se mantienen `external_support_certified=false`, `external_holdout_used=false` y `human_review_signed=false`.
 
 ### Cobertura del ínfimo y emergencia de Σ1
 
@@ -351,7 +351,7 @@ La matriz registra 103/103 objetivos P0 como coincidencias exactas. Sobre los 46
 - [QICNBridgeCoverage](QICNLeanV2/QICNBridgeCoverage.lean) estudia las fibras engrosadas, la estabilidad de decisiones y la masa de sectores con deformación positiva.
 - [QICNSigma1Emergence](QICNLean/QICNSigma1Emergence.lean) separa los grados de automodelo y prueba la convergencia de la calibración bajo ganancia pequeña y β < 1. La equivariancia condicionada por el control no garantiza conmutación autónoma.
 
-La auditoría abarca 100 archivos de QICNLean y 14 de QICNLeanV2. Los controles sintéticos se reproducen con `npm run test:lote-ab:validation-sigma1` desde el directorio del marco. La correspondencia con el manuscrito sigue sujeta a revisión matemática independiente.
+La auditoría abarca 112 archivos de QICNLean (3073 declaraciones públicas y 4438 símbolos del kernel) y 14 de QICNLeanV2 (443 públicas, 562 símbolos y 432 declaraciones históricas auditadas). El inventario sintáctico de teoremas y lemas suma 1600. Se mantienen los 94 imports directos de Mathlib. Los controles sintéticos se reproducen con `npm run test:lote-ab:validation-sigma1` desde el directorio del marco. La correspondencia con el manuscrito sigue sujeta a revisión matemática independiente.
 
 ### Papers IV y X · Validación e inferencia por bloques
 
@@ -363,4 +363,31 @@ La auditoría abarca 100 archivos de QICNLean y 14 de QICNLeanV2. Los controles 
 - [QICNPaper10Certification](QICNLean/QICNPaper10Certification.lean) conecta bloques ternarios iid con la ley de conteos. El testigo `inward_rounding` conserva el contraejemplo racional del cálculo anterior.
 - [QICNPaper10Density](QICNLean/QICNPaper10Density.lean) deriva la densidad estacionaria AR(1) mediante la transformación de innovaciones.
 
-La integridad y el contraste FULL frente a POLICY OFF siguen parciales. Falta vincular las reglas lógicas a la admisibilidad de BaseCore y al certificado del mismo sistema. Desde el directorio del marco, `npm run test:paper4-paper10` comprueba los controles sintéticos y los intervalos de JavaScript. Las pruebas formales no certifican el muestreo real ni una campaña externa.
+Desde el directorio del marco, `npm run test:paper4-paper10` comprueba los controles sintéticos y los intervalos de JavaScript. Las pruebas formales no certifican el muestreo real ni una campaña externa.
+
+### Papers II, III y IV · Comparaciones y límites de inferencia
+
+Las 66 correspondencias nuevas cubren 33 objetivos de II, 31 de III y dos de IV.
+En II queda pendiente `prop-damage-char`. Un desplazamiento positivo puede
+conservar el valor observado incluso bajo E0–E2. El [dictamen](../docs/ai-platform-outputs/repair-plans/P234_LEAN_256de5ad/DICTAMEN.md)
+identifica la cota que se usa en la demostración y el contraejemplo reproducible.
+La revisión interna conserva los enunciados y los identificadores del registro.
+
+- [QICNPaper4BaseCoreBridge](QICNLean/QICNPaper4BaseCoreBridge.lean) deriva la autorización de cada control y aplica el contraste a dos brazos de un sistema certificado.
+- [QICNPaper2InverseSystem](QICNLean/QICNPaper2InverseSystem.lean) identifica la cinta con las historias coherentes y distingue control uniforme y control Lipschitz.
+- [QICNPaper2AssignmentAndContinuity](QICNLean/QICNPaper2AssignmentAndContinuity.lean) prueba la continuidad en el subespacio producto y separa las condiciones E0–E2.
+- [QICNPaper2LossAndStability](QICNLean/QICNPaper2LossAndStability.lean) trata el supremo extendido y la estabilidad sobre productos compactos.
+- [QICNPaper2BranchesAndDichotomy](QICNLean/QICNPaper2BranchesAndDichotomy.lean) separa desplazamiento, invariancia, etiquetas de masa e interpretación externa.
+- [QICNPaper2MinimaxAndTernary](QICNLean/QICNPaper2MinimaxAndTernary.lean) prueba el minimax y construye el transporte entre torres circulares.
+- [QICNPaper2JointTowers](QICNLean/QICNPaper2JointTowers.lean) reconstruye las fases y los prefijos a toda profundidad y calcula la distancia y el coste.
+- [QICNPaper3C3AndObstructions](QICNLean/QICNPaper3C3AndObstructions.lean) prueba exclusión por pares, márgenes de ruido y obstrucciones de cociente.
+- [QICNPaper3ProfiniteAndSymbolic](QICNLean/QICNPaper3ProfiniteAndSymbolic.lean) especializa la detección al límite profinito y al subshift bilateral.
+- [QICNPaper3SpectralAndBudget](QICNLean/QICNPaper3SpectralAndBudget.lean) deriva el presupuesto cardinal, la ganancia singular y el error de prefijo.
+- [QICNPaper3ClosureAndMinimality](QICNLean/QICNPaper3ClosureAndMinimality.lean) prueba minimalidad relativa y transferencia a lecturas aproximadas.
+- [QICNPaper3UniversalityAndRigidity](QICNLean/QICNPaper3UniversalityAndRigidity.lean) separa factorización en la imagen, herencia métrica y herencia de resistencia.
+
+Ejecutar `npm run test:p2-p3-p4` y `python3 -B scripts/paso4b/test_p2_p3_p4_complete.py`
+desde el marco. Los ensayos sintéticos cubren las fronteras de decisión.
+El kernel y estos controles no aportan validación externa.
+
+BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO_REGISTERED_HUMAN_REVIEWER · external_support_certified=false · external_holdout_used=false · human_review_signed=false

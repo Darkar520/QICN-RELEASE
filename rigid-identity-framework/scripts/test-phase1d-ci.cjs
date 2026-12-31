@@ -160,6 +160,7 @@ function workflowContract(text) {
   assert.match(code["lean-formal"], /packages="\$RUNNER_TEMP\/qicn-lean-packages"/u);
   for (const fragment of [
     '--prepare-packages-dir "$packages"', '--packages-dir "$packages"',
+    'QICN_P234_SUMMARY="$RUNNER_TEMP/lean-ci-receipts/summary.json" npm run test:p2-p3-p4',
     "--kernel-only", "npm run test:phase1c", "verify:lean:coverage", "sha256sum --check"
   ]) assert.ok(code["lean-formal"].includes(fragment), fragment);
   for (const fragment of [
@@ -175,7 +176,9 @@ function workflowContract(text) {
     'QICN_LOTE_PYTHON="$venv_python" npm run test:lote-ab:validation-sigma1',
     '"$venv_python" -B scripts/paso4b/test_paper4_paper10_validation.py',
     'QICN_LOTE_PYTHON="$venv_python" npm run test:paper4-paper10',
-    "verify_camino_a2.py test_p0_ab_foundations.py test_p0_cd_foundations.py test_p1_paper1_basecore.py test_infimum_coverage.py test_sigma1_emergence.py test_paper4_paper10_validation.py; do",
+    '"$venv_python" -B scripts/paso4b/test_p2_p3_p4_complete.py',
+    'QICN_LOTE_PYTHON="$venv_python" npm run test:p2-p3-p4',
+    "verify_camino_a2.py test_p0_ab_foundations.py test_p0_cd_foundations.py test_p1_paper1_basecore.py test_infimum_coverage.py test_sigma1_emergence.py test_paper4_paper10_validation.py test_p2_p3_p4_complete.py; do",
     "--profile public --control sha256", "--profile full --output", "-S -B", "BLOCKED_PYTHON_ENV",
     "verify_closed_loop_hysteresis_controls.py --help", "verify_camino_a2.py --help"
   ]) assert.ok(code["python-controls"].includes(fragment), fragment);
@@ -228,15 +231,15 @@ function receiptControls(work) {
   invoke("node-canon", 0);
   record("expected_policy_block_required");
   const coverage = {
-    passed: true, public_lean_declarations: 1492, targets: 462, ...BOUNDARY,
-    counts: { EXACT_MATCH: 183, FINITE_OR_PARTIAL_KERNEL: 32, PENDING_MATHLIB: 231, EMPIRICAL_OR_PROTOCOL_BOUNDED: 16 }
+    passed: true, public_lean_declarations: 1600, targets: 462, ...BOUNDARY,
+    counts: { EXACT_MATCH: 249, FINITE_OR_PARTIAL_KERNEL: 26, PENDING_MATHLIB: 171, EMPIRICAL_OR_PROTOCOL_BOUNDED: 16 }
   };
   put("lean-coverage.json", coverage);
   const axioms = ["Classical.choice", "Quot.sound", "propext"];
   const receipt = {
-    verdict: "PASS", mode: "lake-build", modules: Array.from({ length: 114 }, () => ({ cache_hit: false })),
+    verdict: "PASS", mode: "lake-build", modules: Array.from({ length: 126 }, () => ({ cache_hit: false })),
     libraries: {
-      QICNLean: { source_files: 100, aggregate_audited: true, public_declarations: 2801, kernel_symbols_audited: 4050, axioms },
+      QICNLean: { source_files: 112, aggregate_audited: true, public_declarations: 3073, kernel_symbols_audited: 4438, axioms },
       QICNLeanV2: { source_files: 14, aggregate_audited: true, public_declarations: 443, kernel_symbols_audited: 562, axioms }
     }, historical_v2_declarations_audited: 432, sorry: 0, extra_axioms: 0, ...BOUNDARY
   };

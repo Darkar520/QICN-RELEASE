@@ -12078,3 +12078,29 @@ por ID, los recuentos del kernel, las pruebas de mutación y las compuertas
 de publicación se comprueban conjuntamente en el lote 4.
 
 BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO_REGISTERED_HUMAN_REVIEWER · external_support_certified=false · external_holdout_used=false · human_review_signed=false
+
+### 2026-12-30 · Papers II a IV · Lote 4
+
+| Fecha | Lectura y alcance | Cambios | Evidencia | Deuda |
+|---|---|---|---|---|
+| 2026-12-30 | Prerregistro P234, dictamen, matrices Ruta 6, registro, fuentes y recibos Lean, conservación v8 y pruebas CI | Matrices JSON y Markdown, agregador, README Lean, higiene, pines y verificador v9, package.json, recibos CI, flujo qicn-ci, controles de fases 1B y 1D, Fase M, P0AB, lote AB, IV/X y suites P234 de Node y Python | 66 promociones de 67. Paper II 34/35, III 34/34, IV 7/7. Se preservan 395 filas completas y los 462 enunciados. | Suspensión de prop:damage-char según el dictamen. Pendiente revisión matemática independiente. |
+
+Las doce compilaciones individuales con `lean -j 1 -DwarningAsError=true`
+devolvieron 0 sin salida. El verificador completo se ejecutó en serie con
+`python3 -B scripts/verify-lean.py --kernel-only --packages-dir "$cache" --receipt-dir "$receipts"`
+sobre dependencias precompiladas externas. Salida 0. Extracto de campos del recibo
+
+```json
+{"QICNLean":{"aggregate_audited":true,"axioms":["Classical.choice","Quot.sound","propext"],"kernel_symbols_audited":4438,"modules":111,"public_declarations":3073,"source_files":112},"QICNLeanV2":{"aggregate_audited":true,"axioms":["Classical.choice","Quot.sound","propext"],"kernel_symbols_audited":562,"modules":13,"public_declarations":443,"source_files":14}}
+```
+
+PASS en 126 archivos sin reutilizar recibos. 432 declaraciones históricas de V2,
+sorry=0 y extra_axioms=0. El inventario sintáctico de verify-lean-coverage.py
+dio 1600 teoremas y lemas. El conjunto de 94 importaciones directas conserva su digest.
+La suite `npm run test:p2-p3-p4` devolvió 0 y P234_CONTROLS_PASS, con 35 mutaciones
+rechazadas y 47 al indicar QICN_P234_SUMMARY. Git reprodujo la lectura CRLF.
+Las pruebas finitas y las comparaciones de sumas de control son controles internos.
+Las compuertas de publicación se registran con sus salidas en la copia local
+de construcción y sus veredictos en la solicitud de revisión.
+
+BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO_REGISTERED_HUMAN_REVIEWER · external_support_certified=false · external_holdout_used=false · human_review_signed=false

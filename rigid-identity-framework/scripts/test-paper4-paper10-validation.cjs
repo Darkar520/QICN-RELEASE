@@ -7,8 +7,9 @@ const { execFileSync, spawnSync } = require("node:child_process");
 const { sha256, FRAMEWORK, BOUNDARY, withTemporaryDirectory } = require("./lib/phase1b-runtime.cjs");
 const lf = text => text.replace(/\r\n/gu, "\n");
 const read = file => lf(fs.readFileSync(path.join(FRAMEWORK, file), "utf8"));
-// LF digests of the seven proofs at 03a62bd2de64, including hypotheses and proof terms.
+// LF digests of the seven original modules and the common certificate bridge.
 const modulesByName = {
+  "QICNPaper4BaseCoreBridge": "bd3b28646abe3df6da5764abf064a7aa20c590e76171411c4d25bd2105160d86",
   "QICNPaper4Validation": "b874940b80eb8ecb8a0cad1e462fe5ca623f75a2e780d26e9e978892e0f80442",
   "QICNPaper4Concentration": "ebdbe3360a2705d9938d6aba1d1e7390292e4c9d4b7fa0d7278b12ef4861ab84",
   "QICNPaper10Adjudication": "acc37a6d215e6cfe76aef13df89ede3ef8e2ac569929957b29f2f66ef51ecb93",
@@ -27,8 +28,8 @@ const witnesses = {
   "paper10:proposition:prop-block-label-permutation": "single_orbit exchangeable_test coverage_fixed superuniform",
   "paper10:theorem:thm-stationary-ar1-likelihood-gls": "innovation_det precision_det precision_inverse precision_positive quadratic stationary_likelihood likelihood_ratio gls_unique stationary_ar1_gls_unique product_density transform_volume stationary_density",
   "paper4:proposition:evaluator-specificity-l185": "evaluator_specificity quarantine_counterexample",
-  "paper4:proposition:integrity-first-inference-l229": "integrity_first",
-  "paper4:corollary:corollary-l273": "escalate policy_off",
+  "paper4:proposition:integrity-first-inference-l229": "Bridge.authorize_iff Bridge.integrity_first_inference",
+  "paper4:corollary:corollary-l273": "Bridge.Design.stays Bridge.Design.decision Bridge.Design.eligibility Bridge.Design.policy_off_blocks",
   "paper4:theorem:thm-campaign-block-sign-test": "trials_mono sign_domination iid_payoff sign_test power threshold_twenty shared_bit",
   "paper4:proposition:prop-campaign-pathology-inflation": "inflation independent_test_union test_union_bound strict_inflation",
   "paper4:theorem:thm-external-interface-falsation-bound": "bounded_mgf hoeffding_upper hoeffding_lower radius_tail calibrated_null calibrated_power sufficient_size falsation alternative_power",
@@ -53,7 +54,7 @@ const exclusions = {
     "552081db685985288b0a90a99f9f29e706d5a530a7ea2413a7489f1b774bb03d"
   ]
 };
-const partial = new Set(["paper4:proposition:integrity-first-inference-l229", "paper4:corollary:corollary-l273"]);
+const bridged = new Set(["paper4:proposition:integrity-first-inference-l229", "paper4:corollary:corollary-l273"]);
 const umbrella = read("lean/QICNLean.lean").split("\n");
 const sources = Object.fromEntries(Object.keys(modulesByName).map(name => [name, read("lean/QICNLean/" + name + ".lean")]));
 const js = read("scripts/lib/independent-block-inference.js");
@@ -71,7 +72,7 @@ function directImports(text) {
 
 function imports(extra = "") {
   const direct = new Set(directImports(extra));
-  for (const [lib, count] of [["QICNLean", 100], ["QICNLeanV2", 14]]) {
+  for (const [lib, count] of [["QICNLean", 112], ["QICNLeanV2", 14]]) {
     const dir = "lean/" + lib;
     const files = fs.readdirSync(path.join(FRAMEWORK, dir), { recursive: true })
       .filter(f => f.endsWith(".lean")).map(f => dir + "/" + f);
@@ -90,8 +91,8 @@ function imports(extra = "") {
 function coverage(raw, md) {
   const { rows, counts } = JSON.parse(raw);
   assert.equal(rows.length, 462);
-  assert.deepEqual(counts, { EXACT_MATCH: 183, FINITE_OR_PARTIAL_KERNEL: 32,
-    PENDING_MATHLIB: 231, EMPIRICAL_OR_PROTOCOL_BOUNDED: 16 });
+  assert.deepEqual(counts, { EXACT_MATCH: 249, FINITE_OR_PARTIAL_KERNEL: 26,
+    PENDING_MATHLIB: 171, EMPIRICAL_OR_PROTOCOL_BOUNDED: 16 });
   const lines = md.split("\n");
   function pair(id) {
     const matched = rows.filter(r => r.registry_id === id);
@@ -102,13 +103,11 @@ function coverage(raw, md) {
   }
   for (const [id, names] of Object.entries(witnesses)) {
     const [r, line] = pair(id);
-    const state = partial.has(id) ? "FINITE_OR_PARTIAL_KERNEL" : "EXACT_MATCH";
-    assert.equal(r.classification, state);
-    assert.equal(line.split(" | ")[2], state);
-    assert.equal(r.remaining_obligations.length, partial.has(id) ? 1 : 0);
-    if (partial.has(id)) {
-      assert.match(r.remaining_obligations[0], /BaseCore/u);
-      assert.ok(line.includes(r.remaining_obligations[0]));
+    assert.equal(r.classification, "EXACT_MATCH");
+    assert.equal(line.split(" | ")[2], "EXACT_MATCH");
+    assert.deepEqual(r.remaining_obligations, []);
+    if (bridged.has(id)) {
+      assert.ok(r.lean_witnesses.every(w => w.module === "QICNLean.QICNPaper4BaseCoreBridge"));
     }
     if (id.endsWith("evaluator-specificity-l185")) {
       assert.ok(r.fidelity_notes.includes("exclusión del soporte de todos los artefactos inválidos enumerados, incluida cuarentena por semilla"));
@@ -203,12 +202,13 @@ for (const id of Object.keys(witnesses)) {
   row.lean_witnesses.pop();
   reject(() => coverage(JSON.stringify(data, null, 2), md));
 }
-for (const id of partial) {
+for (const id of bridged) {
   const data = JSON.parse(raw);
   const row = data.rows.find(r => r.registry_id === id);
-  row.remaining_obligations = [];
+  row.remaining_obligations = ["missing certificate"];
   reject(() => coverage(JSON.stringify(data, null, 2), md));
-  row.classification = "EXACT_MATCH";
+  row.remaining_obligations = [];
+  row.classification = "FINITE_OR_PARTIAL_KERNEL";
   reject(() => coverage(JSON.stringify(data, null, 2), md));
 }
 for (const id of Object.keys(exclusions)) {

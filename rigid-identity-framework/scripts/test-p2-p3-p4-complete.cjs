@@ -10,6 +10,7 @@ const lf = s => s.replace(/\r\n/gu, "\n");
 const read = file => lf(fs.readFileSync(path.join(FRAMEWORK, file), "utf8"));
 const base = "docs/ai-platform-outputs/repair-plans/RUTA6_PAQUETE_LEAN_Y_MECANIZACION_2026-11-14/COVERAGE_MATRIX_419";
 const modules = {
+  "QICNPaper2DamageChar": "f661b1919b354853fc60321c2c995c0b94cb56d69142ee1aeece4d57c0859238",
   "QICNPaper4BaseCoreBridge": "bd3b28646abe3df6da5764abf064a7aa20c590e76171411c4d25bd2105160d86",
   "QICNPaper2InverseSystem": "be10f638508fffb2c43a2a6dcda3a19951a8ebfb60418c0aba231adb33296525",
   "QICNPaper2AssignmentAndContinuity": "f02d395fa7ed8f07a9d10b4947dfc51f4dbd9736bc780a42ba077e05c2baaeaf",
@@ -24,16 +25,16 @@ const modules = {
   "QICNPaper3UniversalityAndRigidity": "345ceb37245948d4df5fa1cd83d697c18a09000e223afca41a5b224b11f31db5"
 };
 const matrices = {
-  "json": "9b595532b8c2bdbb24c9fcb883fd982e65978453889ccfdce1346b0fa10ba528",
-  "md": "58a7c7a53437cc0112d9ea2c3bf3d0ec8b9f6a89f037f72be413759a58b23f9a"
+  "json": "566870b105b4c37de61968fa029a5931190b77b598f6dca10269500a2cfee33e",
+  "md": "db7e91c084e9a13412cf7f65c94a30d5f5e63297215dcaafa87594460cafe471"
 };
 const exclusions = "5ec67ae313ff8fccc7a98a9c3146afe5e446db3207892622dcbf7d5a362c7507";
-const counts = { EXACT_MATCH: 249, FINITE_OR_PARTIAL_KERNEL: 26,
-  PENDING_MATHLIB: 171, EMPIRICAL_OR_PROTOCOL_BOUNDED: 16 };
+const counts = { EXACT_MATCH: 250, FINITE_OR_PARTIAL_KERNEL: 26,
+  PENDING_MATHLIB: 170, EMPIRICAL_OR_PROTOCOL_BOUNDED: 16 };
 const boundary = "BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO_REGISTERED_HUMAN_REVIEWER · external_support_certified=false · external_holdout_used=false · human_review_signed=false";
-const blocked = "paper2:proposition:prop-damage-char";
+const damageId = "paper2:proposition:prop-damage-char";
 const expected = {
-  QICNLean: [112, 3073, 4438],
+  QICNLean: [113, 3096, 4466],
   QICNLeanV2: [14, 443, 562]
 };
 
@@ -65,7 +66,7 @@ function imports(text) {
     .map(m => m[1]);
 }
 const umbrella = read("lean/QICNLean.lean").split("\n");
-assert.equal(Object.keys(modules).length, 12);
+assert.equal(Object.keys(modules).length, 13);
 for (const [name, digest] of Object.entries(modules)) {
   const s = read("lean/QICNLean/" + name + ".lean");
   checkText(s, digest);
@@ -136,8 +137,25 @@ for (let i = 0; i < excluded.length; ++i) {
   copy[i] = mutate(copy[i]);
   reject(() => frozen(copy));
 }
+const reading = String.raw`Under the positive-displacement and common-domain lower-bound hypotheses of Theorem~\ref{thm:fragmentation}, $\sup_\varepsilon D_\varepsilon(\Phi)>0$.`;
+const damageWitnesses = ["damage_char", "HiddenTag.literal_counterexample"].map(name => ({
+  module: "QICNLean.QICNPaper2DamageChar", symbol: "QICNLean.Paper2." + name
+}));
+function checkDamage(row) {
+  assert.equal(row.classification, "EXACT_MATCH");
+  assert.equal(row.source_statement_sha256, "66df8dc1f12c41cd829fa756694f5ab256a9ffc52965f8d989b0248eff9a82cc");
+  assert.deepEqual(row.lean_witnesses, damageWitnesses);
+  assert.ok(row.fidelity_notes.includes(reading));
+  assert.ok(row.fidelity_notes.includes("Subfase 2B"));
+  assert.ok(lineFor(damageId).includes(row.fidelity_notes));
+}
+const damageRow = data.rows.find(r => r.registry_id === damageId);
+checkDamage(damageRow);
+for (const w of damageWitnesses) reject(() => checkDamage({ ...damageRow, lean_witnesses: [w] }));
+reject(() => checkDamage({ ...damageRow, fidelity_notes: damageRow.fidelity_notes.replace(reading, "") }));
+
 const promoted = new Set();
-for (const [paper, total, exact] of [["paper2", 35, 34], ["paper3", 34, 34], ["paper4", 7, 7]]) {
+for (const [paper, total, exact] of [["paper2", 35, 35], ["paper3", 34, 34], ["paper4", 7, 7]]) {
   const rows = data.rows.filter(r => r.paper === paper);
   assert.equal(rows.length, total);
   assert.equal(rows.filter(r => r.classification === "EXACT_MATCH").length, exact);
@@ -145,12 +163,6 @@ for (const [paper, total, exact] of [["paper2", 35, 34], ["paper3", 34, 34], ["p
     assert.equal(r.source_statement_sha256, sha256(r.source_statement_tex));
     const line = lineFor(r.registry_id);
     assert.equal(line.split(" | ")[2], r.classification);
-    if (r.registry_id === blocked) {
-      assert.equal(r.classification, "PENDING_MATHLIB");
-      assert.equal(r.kernel_kind, "EDITORIAL_QUARANTINE");
-      assert.equal(r.remaining_obligations.length, 1);
-      continue;
-    }
     assert.deepEqual(r.remaining_obligations, []);
     assert.ok(r.lean_witnesses.length > 0);
     for (const w of r.lean_witnesses) {
@@ -159,11 +171,11 @@ for (const [paper, total, exact] of [["paper2", 35, 34], ["paper3", 34, 34], ["p
     }
   }
 }
-assert.equal(promoted.size, 66);
+assert.equal(promoted.size, 67);
 // Independent projections from 256de5ad. Preserve the source order, statements
 // and every field of the 395 rows outside the preregistered targets.
 const source = data.rows.map(r => [r.registry_id, r.source_statement_sha256, r.source_statement_tex]);
-const unchanged = data.rows.filter(r => !promoted.has(r.registry_id) && r.registry_id !== blocked);
+const unchanged = data.rows.filter(r => !promoted.has(r.registry_id));
 assert.equal(unchanged.length, 395);
 for (const [rows, digest] of [
   [source, "5a4cefbd68ee4b6ea36230eb3cbc01bb37bae45e33ee2916d5b2a43ed2093739"],
@@ -174,7 +186,7 @@ for (const [rows, digest] of [
   reject(() => assert.equal(sha256(mutate(packed)), digest));
 }
 assert.deepEqual(data.rows.filter(r => r.priority === 1 && r.classification === "PENDING_MATHLIB")
-  .map(r => r.paper).sort(), ["paper2", "paper5", "paper9"]);
+  .map(r => r.paper).sort(), ["paper5", "paper9"]);
 
 function audit(summary) {
   assert.equal(summary.verdict, "PASS");
@@ -182,8 +194,8 @@ function audit(summary) {
   assert.equal(summary.sorry, 0);
   assert.equal(summary.extra_axioms, 0);
   assert.equal(summary.historical_v2_declarations_audited, 432);
-  assert.equal(summary.modules.length, 126);
-  assert.equal(new Set(summary.modules.map(r => r.module)).size, 126);
+  assert.equal(summary.modules.length, 127);
+  assert.equal(new Set(summary.modules.map(r => r.module)).size, 127);
   assert.ok(summary.modules.every(r => r.cache_hit === false));
   for (const [name, totals] of Object.entries(expected)) {
     const lib = summary.libraries[name];
@@ -221,14 +233,24 @@ function run(args, code) {
   return lf(result.stdout);
 }
 const inventory = JSON.parse(run(["-B", "scripts/verify-lean-coverage.py"], 0));
-assert.equal(inventory.public_lean_declarations, 1600);
-assert.deepEqual(inventory.counts, counts);
+function checkInventory(result) {
+  assert.equal(result.public_lean_declarations, 1612);
+  assert.deepEqual(result.counts, counts);
+}
+checkInventory(inventory);
+for (const delta of [-1, 1]) {
+  reject(() => checkInventory({ ...inventory, public_lean_declarations: inventory.public_lean_declarations + delta }));
+  for (const key of Object.keys(counts)) {
+    reject(() => checkInventory({ ...inventory, counts: { ...inventory.counts, [key]: counts[key] + delta } }));
+  }
+}
 if (!receipt) {
   const test = ["-B", "scripts/paso4b/test_p2_p3_p4_complete.py"];
   assert.equal(run(["-S", ...test], 2), "BLOCKED_PYTHON_ENV\n");
   assert.deepEqual(JSON.parse(run(test, 0)), { packet_cases: 512, policy_cases: 14,
-    histories: 64, prefix_budgets: 9, radius_cases: 256, boundary });
+    histories: 64, prefix_budgets: 9, radius_cases: 256, cuts: 65, comparisons: 402,
+    displacement: 1, damage: 0, visible_damage: 1, boundary });
 }
 console.log(JSON.stringify({ verdict: "P234_CONTROLS_PASS", promoted: promoted.size,
-  quarantine: blocked, direct_mathlib, counts, rejected, crlf: true,
+  editorial_reading: damageId, direct_mathlib, counts, rejected, crlf: true,
   kernel_receipt_checked: Boolean(receipt), boundary, ...BOUNDARY }));

@@ -8,8 +8,8 @@ const { BOUNDARY } = require("./lib/phase1b-runtime.cjs");
 const JOBS = ["node-canon", "lean-formal", "python-controls"];
 const POLICY_REASONS = ["BLOCKED_FOUNDATION_FIRST_GATES", "BLOCKED_NO_REGISTERED_HUMAN_REVIEWER"];
 const AXIOMS = ["Classical.choice", "Quot.sound", "propext"];
-const PUBLIC_DECLARATIONS = { QICNLean: 3073, QICNLeanV2: 443 };
-const KERNEL_SYMBOLS = { QICNLean: 4438, QICNLeanV2: 562 };
+const PUBLIC_DECLARATIONS = { QICNLean: 3096, QICNLeanV2: 443 };
+const KERNEL_SYMBOLS = { QICNLean: 4466, QICNLeanV2: 562 };
 const PUBLIC_CONTROLS = {
   passivity_sign: "BLOCKED_PASSIVITY_CERTIFICATE",
   kyp_or_energy: "BLOCKED_PASSIVITY_CERTIFICATE",
@@ -72,20 +72,20 @@ function leanReceipt(dir) {
   requireBoundary(audit);
   assert.equal(coverage.passed, true);
   assert.equal(coverage.external_support_certified, false);
-  assert.equal(coverage.public_lean_declarations, 1600);
+  assert.equal(coverage.public_lean_declarations, 1612);
   assert.equal(coverage.targets, 462);
   assert.deepEqual(coverage.counts, {
-    EXACT_MATCH: 249, FINITE_OR_PARTIAL_KERNEL: 26, PENDING_MATHLIB: 171, EMPIRICAL_OR_PROTOCOL_BOUNDED: 16
+    EXACT_MATCH: 250, FINITE_OR_PARTIAL_KERNEL: 26, PENDING_MATHLIB: 170, EMPIRICAL_OR_PROTOCOL_BOUNDED: 16
   });
   assert.equal(audit.verdict, "PASS");
   assert.ok(["lake-build", "kernel-only"].includes(audit.mode));
-  assert.equal(audit.modules.length, 126);
+  assert.equal(audit.modules.length, 127);
   assert.equal(audit.historical_v2_declarations_audited, 432);
   assert.ok(audit.modules.every((row) => row.cache_hit === false));
   exactKeys(audit.libraries, Object.keys(PUBLIC_DECLARATIONS));
   for (const [name, data] of Object.entries(audit.libraries)) {
     assert.equal(data.aggregate_audited, true);
-    assert.equal(data.source_files, name === "QICNLean" ? 112 : 14);
+    assert.equal(data.source_files, name === "QICNLean" ? 113 : 14);
     assert.equal(data.public_declarations, PUBLIC_DECLARATIONS[name]);
     assert.equal(data.kernel_symbols_audited, KERNEL_SYMBOLS[name]);
     assert.deepEqual([...data.axioms].sort(), AXIOMS);
@@ -127,7 +127,7 @@ function validateReceipt(job, receipt) {
       break;
     case "lean-formal":
       assert.ok(["lake-build", "kernel-only"].includes(receipt.mode));
-      assert.equal(receipt.syntactic_theorems_and_lemmas, 1600);
+      assert.equal(receipt.syntactic_theorems_and_lemmas, 1612);
       assert.equal(receipt.coverage_targets, 462);
       assert.deepEqual(receipt.kernel_public_declarations, PUBLIC_DECLARATIONS);
       assert.deepEqual(receipt.kernel_symbols_audited, KERNEL_SYMBOLS);

@@ -124,7 +124,7 @@ const targets = [
   ]],
 ];
 const counts = {
-  EXACT_MATCH: 249, FINITE_OR_PARTIAL_KERNEL: 26, PENDING_MATHLIB: 171, EMPIRICAL_OR_PROTOCOL_BOUNDED: 16
+  EXACT_MATCH: 250, FINITE_OR_PARTIAL_KERNEL: 26, PENDING_MATHLIB: 170, EMPIRICAL_OR_PROTOCOL_BOUNDED: 16
 };
 const stopSHA = "8c2194a3a7440a68c8733b5fe318499eda52cf8fdd1586a4f2ff1b74757d53f2";
 const importsSHA = "275abda62fb9403544bacfdd4d99011bcf3b6b722c45cd73082b6016a0cf47a2";
@@ -177,12 +177,14 @@ function checkModule(text, ns) {
 }
 
 function checkImports(root) {
+  let total = 0;
   const direct = new Set();
-  for (const [lib, count] of [["QICNLean", 112], ["QICNLeanV2", 14]]) {
+  for (const [lib, count] of [["QICNLean", 113], ["QICNLeanV2", 14]]) {
     const dir = path.join(root, "lean", lib);
     const files = fs.readdirSync(dir, { recursive: true }).filter(f => f.endsWith(".lean"));
     const sources = [read(dir + ".lean"), ...files.map(f => read(path.join(dir, f)))];
     assert.equal(sources.length, count);
+    total += sources.length;
     for (const text of sources) {
       const pattern = /^\s*(?:(?:public|private|meta)\s+)*import\s+(?:all\s+)?(Mathlib[\w.]*)\b/gmu;
       for (const [, name] of code(text).matchAll(pattern)) direct.add(name);
@@ -192,6 +194,7 @@ function checkImports(root) {
   assert.equal(sha256([...direct].sort().join("\n")), importsSHA);
   const stop = read(path.join(root, "lean/QICNLeanV2/StopPassivity.lean"));
   assert.equal(sha256(stop.replace(/\r\n/gu, "\n")), stopSHA);
+  return total;
 }
 
 // Normalize only a Windows checkout. A versioned CR must fail even there.
@@ -374,17 +377,18 @@ function controls(temp, suite) {
 }
 
 function runFoundationSuite(suite) {
-  checkImports(FRAMEWORK);
+  const sources = checkImports(FRAMEWORK);
+  assert.equal(sources, suite.expectedSources);
   const theorems = coverage(FRAMEWORK, suite);
   assert.equal(theorems, suite.expectedTheorems);
   const rejected = withTemporaryDirectory("qicn-p0-", temp => controls(temp, suite));
   console.log(JSON.stringify({
     verdict: suite.verdict, promoted: suite.targets.length, modules: suite.modules.length,
-    theorems, mathlib_imports: 94, counts, rejected, ...BOUNDARY
+    theorems, sources, mathlib_imports: 94, counts, rejected, ...BOUNDARY
   }));
 }
 
 module.exports = { runFoundationSuite };
 if (require.main === module) {
-  runFoundationSuite({ modules, targets, priority: 0, moduleCount: 5, targetCount: 29, expectedTheorems: 131, verdict: "P0_AB_FOUNDATIONS_PASS" });
+  runFoundationSuite({ modules, targets, priority: 0, moduleCount: 5, targetCount: 29, expectedSources: 127, expectedTheorems: 131, verdict: "P0_AB_FOUNDATIONS_PASS" });
 }

@@ -12104,3 +12104,41 @@ Las compuertas de publicación se registran con sus salidas en la copia local
 de construcción y sus veredictos en la solicitud de revisión.
 
 BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO_REGISTERED_HUMAN_REVIEWER · external_support_certified=false · external_holdout_used=false · human_review_signed=false
+
+### 2026-12-30 · Paper II · Precisión autorizada en PR 15
+
+| Fecha | Base y fuentes | Alcance y predicción | Controles y parada |
+|---|---|---|---|
+| 2026-12-30 | cd7bb6f, DICTAMEN.md, DamageCounterexample.lean, damage_control.py, Paper II líneas 655, 785 y 805–811, LossAndStability, matrices y pines v9 | La cota inferior común estrictamente positiva junto con el desplazamiento implica daño positivo. El transporte fijo implica daño cero en cada intervención. Promover solo prop-damage-char bajo la lectura autorizada, con edición del manuscrito diferida a Subfase 2B. | La torre con etiqueta oculta debe dar desplazamiento 1 y daño 0, el control visible daño 1. Detener ante discrepancias, imports adicionales, cambios de fuentes o fallo de auditoría. |
+
+BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO_REGISTERED_HUMAN_REVIEWER · external_support_certified=false · external_holdout_used=false · human_review_signed=false
+
+**Resultados de la precisión autorizada** · La enmienda de la primera oración, diferida a Subfase 2B, se interpreta así
+
+> Under the positive-displacement and common-domain lower-bound hypotheses of Theorem~\ref{thm:fragmentation}, $\sup_\varepsilon D_\varepsilon(\Phi)>0$.
+
+Se incorpora QICNPaper2DamageChar al agregador sin cambiar los doce módulos anteriores.
+La demostración `damage_char` conserva la segunda rama sin premisa de cota inferior.
+`HiddenTag.literal_counterexample` verifica E0–E2 y las dos intervenciones de coste finito
+sobre el límite inverso completo. Ambas conclusiones usan la función `Paper2.damage`.
+Se actualizaron las dos matrices, README Lean, higiene, los tres digests aprobados v9,
+los recibos CI, fase 1D, Fase M 1–4, P0AB, P0CD, P1, lote AB, IV/X y P234 en Node y Python.
+Se cotejaron los 462 enunciados y hashes. Se mantiene el resto de las filas, 461 frente
+a cd7bb6f y 395 frente a 256de5ad. La torre suma 236/236 y quedan dos P1 en V y IX.
+
+Desde lean, `lean -j 1 -DwarningAsError=true QICNLean/QICNPaper2DamageChar.lean`
+devolvió 0 sin salida. Desde el marco, `python3 -B scripts/verify-lean.py --kernel-only --packages-dir "$cache" --receipt-dir "$receipts"`
+devolvió 0, PASS en 127 archivos y cero aciertos de recibos. QICNLean 113/3096/4466 y
+V2 14/443/562 en fuentes, declaraciones públicas y símbolos auditados, con 432 históricos.
+El módulo nuevo aporta 23 públicas y 28 símbolos. Para ambos testigos se registraron
+`["Classical.choice","Quot.sound","propext"]`. Cero sorry y cero axiomas extra.
+`python3 -B scripts/verify-lean-coverage.py` dio 1612 declaraciones sintácticas y
+250/26/170/16. `npm run test:p2-p3-p4` dio P234_CONTROLS_PASS, 67 promociones, 94 imports,
+49 mutaciones rechazadas y 61 con QICN_P234_SUMMARY. El control sintético racional
+`python3 -B scripts/paso4b/test_p2_p3_p4_complete.py` devolvió 0 con 65 cortes,
+402 comparaciones, desplazamiento 1, daño 0 y daño visible 1.
+En copia aislada dieron 0 conservación v9, higiene y autoprueba, fase 1D, Fase M 1–4,
+P0AB, P0CD, P1, lote AB, IV/X y P234. Los recibos completos de publicación quedan en
+la construcción local. Pendientes la edición del texto y la revisión matemática independiente.
+
+BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO_REGISTERED_HUMAN_REVIEWER · external_support_certified=false · external_holdout_used=false · human_review_signed=false

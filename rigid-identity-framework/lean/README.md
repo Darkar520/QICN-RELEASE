@@ -343,7 +343,7 @@ Cierre exacto de los dos P0 restantes y predicados operacionales de Paper V dent
 - [QICNP1BaseCoreReadoutsAndStability](QICNLean/QICNP1BaseCoreReadoutsAndStability.lean) estudia los módulos de continuidad, la estabilidad de la pérdida, las ramas de rigidez y las hipótesis necesarias.
 - [QICNP1BaseCoreOperationalCertificates](QICNLean/QICNP1BaseCoreOperationalCertificates.lean) prueba las reglas de soporte común, legibilidad, ruptura, compresión y estabilidad de los márgenes.
 
-La matriz registra 103/103 objetivos P0 como coincidencias exactas. Sobre los 462 objetivos hay 249 coincidencias exactas, 26 resultados parciales, 171 pendientes y 16 objetivos empíricos o de protocolo. Quedan tres objetivos P1 pendientes, en Papers II, V y IX. Paper 1 alcanza 49/49 con precisiones de alcance sobre la cuña y R0. BaseCore alcanza 104/104 formalizables y conserva tres objetivos de carácter empírico o de protocolo. El kernel verifica los enunciados formales. Su correspondencia con los textos requiere revisión matemática. Se mantienen `external_support_certified=false`, `external_holdout_used=false` y `human_review_signed=false`.
+La matriz registra 103/103 objetivos P0 como coincidencias exactas. Sobre los 462 objetivos hay 250 coincidencias exactas, 26 resultados parciales, 170 pendientes y 16 objetivos empíricos o de protocolo. Quedan dos objetivos P1 pendientes, en Papers V y IX. Paper 1 alcanza 49/49 con precisiones de alcance sobre la cuña y R0. BaseCore alcanza 104/104 formalizables y conserva tres objetivos de carácter empírico o de protocolo. El kernel verifica los enunciados formales. Su correspondencia con los textos requiere revisión matemática. Se mantienen `external_support_certified=false`, `external_holdout_used=false` y `human_review_signed=false`.
 
 ### Cobertura del ínfimo y emergencia de Σ1
 
@@ -351,7 +351,7 @@ La matriz registra 103/103 objetivos P0 como coincidencias exactas. Sobre los 46
 - [QICNBridgeCoverage](QICNLeanV2/QICNBridgeCoverage.lean) estudia las fibras engrosadas, la estabilidad de decisiones y la masa de sectores con deformación positiva.
 - [QICNSigma1Emergence](QICNLean/QICNSigma1Emergence.lean) separa los grados de automodelo y prueba la convergencia de la calibración bajo ganancia pequeña y β < 1. La equivariancia condicionada por el control no garantiza conmutación autónoma.
 
-La auditoría abarca 112 archivos de QICNLean (3073 declaraciones públicas y 4438 símbolos del kernel) y 14 de QICNLeanV2 (443 públicas, 562 símbolos y 432 declaraciones históricas auditadas). El inventario sintáctico de teoremas y lemas suma 1600. Se mantienen los 94 imports directos de Mathlib. Los controles sintéticos se reproducen con `npm run test:lote-ab:validation-sigma1` desde el directorio del marco. La correspondencia con el manuscrito sigue sujeta a revisión matemática independiente.
+La auditoría abarca 113 archivos de QICNLean (3096 declaraciones públicas y 4466 símbolos del kernel) y 14 de QICNLeanV2 (443 públicas, 562 símbolos y 432 declaraciones históricas auditadas). El inventario sintáctico de teoremas y lemas suma 1612. Se mantienen los 94 imports directos de Mathlib. Los controles sintéticos se reproducen con `npm run test:lote-ab:validation-sigma1` desde el directorio del marco. La correspondencia con el manuscrito sigue sujeta a revisión matemática independiente.
 
 ### Papers IV y X · Validación e inferencia por bloques
 
@@ -367,12 +367,17 @@ Desde el directorio del marco, `npm run test:paper4-paper10` comprueba los contr
 
 ### Papers II, III y IV · Comparaciones y límites de inferencia
 
-Las 66 correspondencias nuevas cubren 33 objetivos de II, 31 de III y dos de IV.
-En II queda pendiente `prop-damage-char`. Un desplazamiento positivo puede
-conservar el valor observado incluso bajo E0–E2. El [dictamen](../docs/ai-platform-outputs/repair-plans/P234_LEAN_256de5ad/DICTAMEN.md)
-identifica la cota que se usa en la demostración y el contraejemplo reproducible.
-La revisión interna conserva los enunciados y los identificadores del registro.
+Las 67 correspondencias nuevas cubren 34 objetivos de II, 31 de III y dos de IV.
+Paper II alcanza 35/35, Paper III 34/34 y Paper IV 7/7. La torre suma 236/236.
+Para `prop-damage-char` se adopta la lectura editorial autorizada del
+[dictamen](../docs/ai-platform-outputs/repair-plans/P234_LEAN_256de5ad/DICTAMEN.md).
 
+> Under the positive-displacement and common-domain lower-bound hypotheses of Theorem~\ref{thm:fragmentation}, $\sup_\varepsilon D_\varepsilon(\Phi)>0$.
+
+El texto y su hash se conservan hasta la Subfase 2B. La rama fija se mantiene intacta.
+Un desplazamiento positivo por sí solo puede conservar el valor observado incluso bajo E0–E2.
+
+- [QICNPaper2DamageChar](QICNLean/QICNPaper2DamageChar.lean) prueba ambas ramas y refuta la lectura literal con una torre inversa de etiqueta oculta.
 - [QICNPaper4BaseCoreBridge](QICNLean/QICNPaper4BaseCoreBridge.lean) deriva la autorización de cada control y aplica el contraste a dos brazos de un sistema certificado.
 - [QICNPaper2InverseSystem](QICNLean/QICNPaper2InverseSystem.lean) identifica la cinta con las historias coherentes y distingue control uniforme y control Lipschitz.
 - [QICNPaper2AssignmentAndContinuity](QICNLean/QICNPaper2AssignmentAndContinuity.lean) prueba la continuidad en el subespacio producto y separa las condiciones E0–E2.

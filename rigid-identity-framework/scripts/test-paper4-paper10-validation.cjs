@@ -72,7 +72,7 @@ function directImports(text) {
 
 function imports(extra = "") {
   const direct = new Set(directImports(extra));
-  for (const [lib, count] of [["QICNLean", 112], ["QICNLeanV2", 14]]) {
+  for (const [lib, count] of [["QICNLean", 113], ["QICNLeanV2", 14]]) {
     const dir = "lean/" + lib;
     const files = fs.readdirSync(path.join(FRAMEWORK, dir), { recursive: true })
       .filter(f => f.endsWith(".lean")).map(f => dir + "/" + f);
@@ -91,8 +91,8 @@ function imports(extra = "") {
 function coverage(raw, md) {
   const { rows, counts } = JSON.parse(raw);
   assert.equal(rows.length, 462);
-  assert.deepEqual(counts, { EXACT_MATCH: 249, FINITE_OR_PARTIAL_KERNEL: 26,
-    PENDING_MATHLIB: 171, EMPIRICAL_OR_PROTOCOL_BOUNDED: 16 });
+  assert.deepEqual(counts, { EXACT_MATCH: 250, FINITE_OR_PARTIAL_KERNEL: 26,
+    PENDING_MATHLIB: 170, EMPIRICAL_OR_PROTOCOL_BOUNDED: 16 });
   const lines = md.split("\n");
   function pair(id) {
     const matched = rows.filter(r => r.registry_id === id);

@@ -24,7 +24,7 @@ const code = file => read(file).replace(/\/-[\s\S]*?-\/|--[^\n]*/gu, "");
 const proofs = new Set(Array.from(code("lean/QICNLean/QICNM5ExactMatchBridge.lean")
   .matchAll(/^theorem (\w+)/gmu), m => ns + m[1]));
 const counts = {
-  EXACT_MATCH: 249, FINITE_OR_PARTIAL_KERNEL: 26, PENDING_MATHLIB: 171, EMPIRICAL_OR_PROTOCOL_BOUNDED: 16
+  EXACT_MATCH: 250, FINITE_OR_PARTIAL_KERNEL: 26, PENDING_MATHLIB: 170, EMPIRICAL_OR_PROTOCOL_BOUNDED: 16
 };
 
 function coverage(matrix) {

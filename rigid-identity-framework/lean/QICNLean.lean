@@ -102,6 +102,7 @@ import QICNLean.QICNPaper4BaseCoreBridge
 import QICNLean.QICNPaper2InverseSystem
 import QICNLean.QICNPaper2AssignmentAndContinuity
 import QICNLean.QICNPaper2LossAndStability
+import QICNLean.QICNPaper2DamageChar
 import QICNLean.QICNPaper2BranchesAndDichotomy
 import QICNLean.QICNPaper2MinimaxAndTernary
 import QICNLean.QICNPaper2JointTowers

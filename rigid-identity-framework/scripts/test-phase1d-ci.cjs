@@ -231,15 +231,15 @@ function receiptControls(work) {
   invoke("node-canon", 0);
   record("expected_policy_block_required");
   const coverage = {
-    passed: true, public_lean_declarations: 1600, targets: 462, ...BOUNDARY,
-    counts: { EXACT_MATCH: 249, FINITE_OR_PARTIAL_KERNEL: 26, PENDING_MATHLIB: 171, EMPIRICAL_OR_PROTOCOL_BOUNDED: 16 }
+    passed: true, public_lean_declarations: 1612, targets: 462, ...BOUNDARY,
+    counts: { EXACT_MATCH: 250, FINITE_OR_PARTIAL_KERNEL: 26, PENDING_MATHLIB: 170, EMPIRICAL_OR_PROTOCOL_BOUNDED: 16 }
   };
   put("lean-coverage.json", coverage);
   const axioms = ["Classical.choice", "Quot.sound", "propext"];
   const receipt = {
-    verdict: "PASS", mode: "lake-build", modules: Array.from({ length: 126 }, () => ({ cache_hit: false })),
+    verdict: "PASS", mode: "lake-build", modules: Array.from({ length: 127 }, () => ({ cache_hit: false })),
     libraries: {
-      QICNLean: { source_files: 112, aggregate_audited: true, public_declarations: 3073, kernel_symbols_audited: 4438, axioms },
+      QICNLean: { source_files: 113, aggregate_audited: true, public_declarations: 3096, kernel_symbols_audited: 4466, axioms },
       QICNLeanV2: { source_files: 14, aggregate_audited: true, public_declarations: 443, kernel_symbols_audited: 562, axioms }
     }, historical_v2_declarations_audited: 432, sorry: 0, extra_axioms: 0, ...BOUNDARY
   };

@@ -12275,3 +12275,18 @@ NiTi. Sin entrenamiento previo. Se crea solo el protocolo y esta entrada.
 Queda verificar las conjeturas, la portabilidad y las compuertas del encargo.
 
 BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO_REGISTERED_HUMAN_REVIEWER · external_support_certified=false · external_holdout_used=false · human_review_signed=false
+
+### 2026-12-31 · Codex · Prove gap-aware noisy M4 recovery and sharp uniform minimax collisions
+
+Tras 2ee4857 se revisaron GlobalIdentifiabilityAndZonotopes, MultivariableStopPassivity,
+LureSmallGain y la geometría de la sonda. Se crea lean/QICNLeanV2/NoisyM4Identifiability.lean
+y se actualizan QICNLeanV2.lean y AuditQICNLeanV2.lean.
+Lean 4.31.0 -j 1 -DwarningAsError=true con opciones de lakefile, salida 0,
+stdout y stderr vacíos en la versión final. Se corrigieron ruta de objetos
+de desarrollo, sintaxis y estilo en intentos previos. Contacto exacto h=Δ,
+mezcla 10/3 al cruzar, constante 4 para la carga en semisuma y 2 para
+soporte. Par explícito en toda la semirrecta. Las dos ramas crudas disponen
+de otro piso demostrado ε/(2Δ), sin pretensión de optimalidad de ese piso.
+Auditoría completa pendiente. No se alteran las declaraciones anteriores.
+
+BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO_REGISTERED_HUMAN_REVIEWER · external_support_certified=false · external_holdout_used=false · human_review_signed=false

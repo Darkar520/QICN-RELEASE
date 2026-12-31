@@ -14,6 +14,7 @@ import QICNLeanV2.QICNBridgeCoverage
 import QICNLeanV2.InvasivenessDualityAndNonlinearProbing
 import QICNLeanV2.ConvexWipingOutGeometry
 import QICNLeanV2.EllipsoidSynchronization
+import QICNLeanV2.NoisyM4Identifiability
 
 /-!
 Copyright (c) 2026 QICN-FRAMEWORK. All rights reserved.

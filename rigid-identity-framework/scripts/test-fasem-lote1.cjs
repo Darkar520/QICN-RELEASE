@@ -79,11 +79,12 @@ function auditControls() {
   expected.sort();
   const later = ["MultivariableStopPassivity", "ProbingObstructions", "PassiveOpacityAndHomotopy",
     "WipingOutAndSynchronization", "GlobalIdentifiabilityAndZonotopes", "InfimumCoverage", "QICNBridgeCoverage",
-    "ConvexWipingOutGeometry", "EllipsoidSynchronization", "InvasivenessDualityAndNonlinearProbing"];
+    "ConvexWipingOutGeometry", "EllipsoidSynchronization", "InvasivenessDualityAndNonlinearProbing",
+    "NoisyM4Identifiability", "MultiRateSeparation"];
   const historical = expected.filter(name =>
     !later.some(moduleName => name.startsWith("QICNLeanV2." + moduleName + ".")));
   assert.equal(historical.length, 178);
-  assert.equal(expected.length, 504);
+  assert.equal(expected.length, 548);
   assert.equal(new Set(expected).size, expected.length);
   const added = expected.filter(name => name.startsWith("QICNLeanV2.PureIntegratorStopPassivity."));
   assert.equal(added.length, 47);
@@ -106,7 +107,7 @@ function conservationControls(root) {
     fs.copyFileSync(path.join(REPO, file), dest);
   }
   assert.equal(pins.paper4_paper10_revision, "256de5ad7aeab5f75c2934b13ed68e52d81972ad");
-  assert.equal(pins.schema, "qicn.phase1b.conservation-pins.v10");
+  assert.equal(pins.schema, "qicn.phase1b.conservation-pins.v11");
   assert.equal(pins.lote_ab_revision, "a281c480c184c0e03512e1eecd29ab8f9ddec3ac");
   assert.equal(pins.p1_paper1_basecore_revision, "2552a8cab82ed63f2c6330b440082add591f85bd");
   assert.equal(pins.p0cd_revision, "2769f0f07b7279425512421032f417e0b26dcbf2");
@@ -181,6 +182,10 @@ function conservationControls(root) {
     assert.equal(clean.authorized_phaseM_lote1_upgrades.length, 3);
     assert.ok(clean.authorized_phaseM_lote1_upgrades.every(row =>
       row.status === (eol === "\n" ? "EXACT_DISK_MATCH" : "LF_NORMALIZED_MATCH")));
+    assert.equal(clean.authorized_veta1_upgrades.length, 4);
+    for (const row of clean.authorized_veta1_upgrades) {
+      assert.equal(row.status, eol === "\n" ? "EXACT_DISK_MATCH" : "LF_NORMALIZED_MATCH");
+    }
     assert.equal(clean.authorized_veta2_veta3_upgrades.length, 4);
     for (const row of clean.authorized_veta2_veta3_upgrades) {
       assert.equal(row.status, eol === "\n" ? "EXACT_DISK_MATCH" : "LF_NORMALIZED_MATCH");

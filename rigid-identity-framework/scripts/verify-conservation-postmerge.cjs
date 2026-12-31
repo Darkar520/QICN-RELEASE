@@ -21,13 +21,14 @@ const PHASE_P1_P1B = pins.authorized_p1_paper1_basecore_upgrades;
 const LOTE_AB = pins.authorized_lote_ab_upgrades;
 const PAPER4_PAPER10 = pins.authorized_paper4_paper10_upgrades;
 const P234 = pins.authorized_p2_p3_p4_upgrades;
+const VETA1 = pins.authorized_veta1_upgrades;
 const VETAS = pins.authorized_veta2_veta3_upgrades;
 // SHA256_PRE places these in authorized_instrumentation, outside its 445 files.
 // Bind the original CRLF digests, the approved Lote AB checkpoint and the new blobs.
 const V2_INDICES = ["rigid-identity-framework/lean/QICNLeanV2.lean",
   "rigid-identity-framework/lean/AuditQICNLeanV2.lean"];
 const INSTRUMENTATION = pins.lote_ab_instrumentation;
-const UPGRADE_PINS = { ...pins.authorized_phase1_upgrades, ...PHASE2, ...PHASE_M, ...PHASE_P0AB, ...PHASE_P0CD, ...PHASE_P1_P1B, ...LOTE_AB, ...PAPER4_PAPER10, ...P234, ...VETAS };
+const UPGRADE_PINS = { ...pins.authorized_phase1_upgrades, ...PHASE2, ...PHASE_M, ...PHASE_P0AB, ...PHASE_P0CD, ...PHASE_P1_P1B, ...LOTE_AB, ...PAPER4_PAPER10, ...P234, ...VETAS, ...VETA1 };
 const PHASE_M_FILES = [
   "rigid-identity-framework/lean/QICNLean.lean",
   "rigid-identity-framework/lean/README.md",
@@ -56,7 +57,7 @@ function verifyGit(root, expectedTracked, generated, allowDetachedArchive, failu
     return "UNVERIFIED";
   }
 
-  for (const sha of [pins.historical_merge_base, pins.ruta_a_revision, pins.phase1_revision, pins.phase2a_revision, pins.phaseM_revision, pins.p0ab_revision, pins.p0cd_revision, pins.p1_paper1_basecore_revision, pins.lote_ab_revision, pins.paper4_paper10_revision, pins.p2_p3_p4_revision]) {
+  for (const sha of [pins.historical_merge_base, pins.ruta_a_revision, pins.phase1_revision, pins.phase2a_revision, pins.phaseM_revision, pins.p0ab_revision, pins.p0cd_revision, pins.p1_paper1_basecore_revision, pins.lote_ab_revision, pins.paper4_paper10_revision, pins.p2_p3_p4_revision, pins.veta2_veta3_revision]) {
     const ancestor = run("git", ["merge-base", "--is-ancestor", sha, "HEAD"], root);
     if (ancestor.status !== 0) failures.push({ reason: "REQUIRED_ANCESTOR_MISSING", commit: sha });
   }
@@ -135,6 +136,10 @@ function verifyGit(root, expectedTracked, generated, allowDetachedArchive, failu
         checkBlob(file, pins.p2_p3_p4_revision, VETAS[file].previous_git_sha256, "VETAS_UNCHANGED_BLOB");
       }
     }
+    if (VETA1[file]) {
+      checkBlob(file, pins.veta2_veta3_revision, VETAS[file].approved_git_sha256, "VETAS_APPROVED_BLOB");
+      checkBlob(file, pins.veta2_veta3_revision, VETA1[file].previous_git_sha256, "VETA1_PREVIOUS_BLOB");
+    }
     checkBlob(file, "HEAD", pin.approved_git_sha256, "AUTHORIZED_APPROVED_BLOB");
   }
   return failures.length ? "GIT_CHECK_FAILED" : "VERIFIED_ANCESTORS";
@@ -156,7 +161,10 @@ function evaluate(root, allowDetachedArchive) {
   for (const file of V2_INDICES) baseline[file] = inventory.authorized_instrumentation[file];
   const upgrades = tracked.filter((file) => Object.hasOwn(UPGRADE_PINS, file));
   const immutable = tracked.filter((file) => !Object.hasOwn(UPGRADE_PINS, file));
-  if (pins.schema !== "qicn.phase1b.conservation-pins.v10"
+  if (pins.schema !== "qicn.phase1b.conservation-pins.v11"
+      || pins.veta2_veta3_revision !== "026574caa479f7593b3b6743b3610d605bcf26c3"
+      || Object.keys(VETA1).length !== 4
+      || !Object.keys(VETAS).every(file => Object.hasOwn(VETA1, file))
       || pins.p2_p3_p4_revision !== "9fa12ba8a074f37ad3086649b7d46adec4b2c475"
       || Object.keys(INSTRUMENTATION).length !== 2
       || !V2_INDICES.every(file => !files.includes(file) && DIGEST.test(baseline[file])
@@ -199,6 +207,7 @@ function evaluate(root, allowDetachedArchive) {
   const authorized_phaseM_lote1_upgrades = [];
   const authorized_p0ab_upgrades = [];
   const authorized_p0cd_upgrades = [];
+  const authorized_veta1_upgrades = [];
   const authorized_veta2_veta3_upgrades = [];
   const authorized_p2_p3_p4_upgrades = [];
   const authorized_paper4_paper10_upgrades = [];
@@ -217,7 +226,8 @@ function evaluate(root, allowDetachedArchive) {
       ["PHASE_P0AB", PHASE_P0AB[file]], ["PHASE_P0CD", PHASE_P0CD[file]],
       ["PHASE_P1_P1B", PHASE_P1_P1B[file]], ["LOTE_AB", LOTE_AB[file]],
       ["PAPER4_PAPER10", PAPER4_PAPER10[file]], ["P234", P234[file]],
-      ["LOTE_AB_INSTRUMENTATION", INSTRUMENTATION[file]], ["VETA2_VETA3", VETAS[file]]]) {
+      ["LOTE_AB_INSTRUMENTATION", INSTRUMENTATION[file]], ["VETA2_VETA3", VETAS[file]],
+      ["VETA1", VETA1[file]]]) {
       if (!entry) continue;
       if (entry.previous_disk_sha256 !== disk || entry.previous_git_sha256 !== git
           || !DIGEST.test(entry.approved_git_sha256) || entry.approved_disk_sha256 !== entry.approved_git_sha256
@@ -248,6 +258,7 @@ function evaluate(root, allowDetachedArchive) {
       if (PHASE_M[file]) authorized_phaseM_lote1_upgrades.push({ path: file, status, ...PHASE_M[file] });
       if (PHASE_P0AB[file]) authorized_p0ab_upgrades.push({ path: file, status, ...PHASE_P0AB[file] });
       if (PHASE_P0CD[file]) authorized_p0cd_upgrades.push({ path: file, status, ...PHASE_P0CD[file] });
+      if (VETA1[file]) authorized_veta1_upgrades.push({ path: file, status, ...VETA1[file] });
       if (VETAS[file]) authorized_veta2_veta3_upgrades.push({ path: file, status, ...VETAS[file] });
       if (P234[file]) authorized_p2_p3_p4_upgrades.push({ path: file, status, ...P234[file] });
       if (PAPER4_PAPER10[file]) authorized_paper4_paper10_upgrades.push({ path: file, status, ...PAPER4_PAPER10[file] });
@@ -286,6 +297,7 @@ function evaluate(root, allowDetachedArchive) {
   return {
     verdict: failures.length ? "POSTMERGE_CONSERVATION_FAIL" : "POSTMERGE_CONSERVATION_PASS",
     schema: pins.schema, policy_boundary: pins.policy_boundary, authorized_veta2_veta3_upgrades,
+    veta2_veta3_revision: pins.veta2_veta3_revision, authorized_veta1_upgrades,
     ancestry, ...counts, authorized_phase1_upgrades, authorized_phase2_upgrades, authorized_phaseM_lote1_upgrades,
     authorized_p0ab_upgrades, authorized_p0cd_upgrades, authorized_p1_paper1_basecore_upgrades, authorized_lote_ab_upgrades,
     authorized_paper4_paper10_upgrades, authorized_p2_p3_p4_upgrades, generated_sections, failures, ...BOUNDARY

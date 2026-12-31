@@ -351,7 +351,7 @@ La matriz registra 103/103 objetivos P0 como coincidencias exactas. Sobre los 46
 - [QICNBridgeCoverage](QICNLeanV2/QICNBridgeCoverage.lean) estudia las fibras engrosadas, la estabilidad de decisiones y la masa de sectores con deformación positiva.
 - [QICNSigma1Emergence](QICNLean/QICNSigma1Emergence.lean) separa los grados de automodelo y prueba la convergencia de la calibración bajo ganancia pequeña y β < 1. La equivariancia condicionada por el control no garantiza conmutación autónoma.
 
-La auditoría abarca 113 archivos de QICNLean (3096 declaraciones públicas y 4466 símbolos del kernel) y 17 de QICNLeanV2 (515 públicas, 648 símbolos y 504 declaraciones históricas auditadas). El inventario sintáctico de teoremas y lemas de la primera biblioteca suma 1612. Se mantienen los 94 imports directos de Mathlib. Los controles sintéticos se reproducen con `npm run test:lote-ab:validation-sigma1` desde el directorio del marco. La correspondencia con el manuscrito sigue sujeta a revisión matemática independiente.
+La auditoría abarca 113 archivos de QICNLean (3096 declaraciones públicas y 4466 símbolos del kernel) y 19 de QICNLeanV2 (559 públicas, 699 símbolos y 548 declaraciones históricas auditadas). El inventario sintáctico de teoremas y lemas de la primera biblioteca suma 1612. Se mantienen los 94 imports directos de Mathlib. Los controles sintéticos se reproducen con `npm run test:lote-ab:validation-sigma1` desde el directorio del marco. La correspondencia con el manuscrito sigue sujeta a revisión matemática independiente.
 
 ### Papers IV y X · Validación e inferencia por bloques
 
@@ -406,3 +406,11 @@ BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO_REGISTERED_HUMAN_
 Véanse el [prerregistro](../docs/ai-platform-outputs/research/VETA2_VETA3_2026-12-30/PRERREGISTRO_ETAPA_0.md) y el [dossier con resultados](../docs/ai-platform-outputs/research/VETA2_VETA3_2026-12-30/DOSSIER_VETA2_VETA3.md). Desde el directorio del marco, `npm run test:veta2-veta3` reproduce los controles NumPy. Para validar el kernel en serie, ejecutar `python3 -B scripts/verify-lean.py --kernel-only --packages-dir "$PACKAGES" --receipt-dir "$RECEIPTS"` con dependencias preparadas y directorio de recibos externo vacío. Luego ejecutar `QICN_VETAS_SUMMARY="$RECEIPTS/summary.json" npm run test:veta2-veta3`. Cada perfil verifica por separado las fuentes LF y CRLF y la guarda sin paquetes.
 
 BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO_REGISTERED_HUMAN_REVIEWER · external_support_certified=false · external_holdout_used=false · human_review_signed=false · internal_synthetic_controlled_experiment
+
+## Veta 1 · Identificación con ruido y separación temporal
+
+[NoisyM4Identifiability](QICNLeanV2/NoisyM4Identifiability.lean) precisa cuándo una segunda diferencia aísla un peso canónico, incluyendo el contacto con el quiebre vecino. En la carga combinada con error por lectura ε, la pérdida máxima de la plantilla es 4ε/h. Dos curvas a distancia ≤2ε dan un piso de 4ε/Δ para la sonda combinada en la clase construida. Para ramas crudas se demuestra aparte un piso de ε/(2Δ).
+
+[MultiRateSeparation](QICNLeanV2/MultiRateSeparation.lean) conserva la memoria en pausas, acota el error del rival contractivo y separa lecturas estáticas, acumuladores y un stop de umbral libre mediante reversas anidadas. Las restricciones del rival importan. Un integrador persistente reproduce una pausa.
+
+El [prerregistro](../docs/ai-platform-outputs/research/VETA1_2026-12-31/PRERREGISTRO_ETAPA_0.md) y el [dossier](../docs/ai-platform-outputs/research/VETA1_2026-12-31/DOSSIER_VETA1.md) distinguen el ensayo sintético M3, la custodia de EMPS y las mediciones NiTi. Desde el marco, `npm run test:veta1` usa Python con NumPy y SciPy. Tras la auditoría completa de ambas bibliotecas, `QICN_VETA1_SUMMARY="$RECEIPTS/summary.json" npm run test:veta1` verifica las fuentes y los recibos. En ambos perfiles se rechazan mutaciones y se comprueba CRLF generado por Git.

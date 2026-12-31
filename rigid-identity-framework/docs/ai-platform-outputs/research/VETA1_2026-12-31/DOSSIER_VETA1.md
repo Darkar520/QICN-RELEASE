@@ -468,4 +468,152 @@ Se perturbó el futuro con +999 sin afectar la salida legítima. Al introducir l
 | R_leaky | 1.5260630140346503e-10 |
 | R_narx | 1.5176606557405691e-10 |
 
+## Índice completo de las declaraciones nuevas
+
+Los enlaces apuntan a cada enunciado. La auditoría individual de las 44 declaraciones se añade a [AuditQICNLeanV2](../../../../lean/AuditQICNLeanV2.lean). Las definiciones auxiliares públicas se distinguen de los 32 resultados demostrados, incluidos los cuatro contraejemplos.
+
+| Módulo | Clase | Declaración |
+|---|---|---|
+| A1 | Definición | [`weightEstimate`](../../../../lean/QICNLeanV2/NoisyM4Identifiability.lean#L20) |
+| A1 | Teorema | [`stencil_error`](../../../../lean/QICNLeanV2/NoisyM4Identifiability.lean#L22) |
+| A1 | Teorema | [`stencil_sharp`](../../../../lean/QICNLeanV2/NoisyM4Identifiability.lean#L31) |
+| A1 | Teorema | [`branch_noise`](../../../../lean/QICNLeanV2/NoisyM4Identifiability.lean#L37) |
+| A1 | Definición | [`separated`](../../../../lean/QICNLeanV2/NoisyM4Identifiability.lean#L91) |
+| A1 | Definición | [`load`](../../../../lean/QICNLeanV2/NoisyM4Identifiability.lean#L95) |
+| A1 | Teorema | [`gap_formula`](../../../../lean/QICNLeanV2/NoisyM4Identifiability.lean#L97) |
+| A1 | Teorema | [`noisy_second_difference_recovers_canonicalWeight`](../../../../lean/QICNLeanV2/NoisyM4Identifiability.lean#L135) |
+| A1 | Teorema | [`noisy_zonotope_support_recovers_axisYieldForce`](../../../../lean/QICNLeanV2/NoisyM4Identifiability.lean#L142) |
+| A1 | Definición | [`reversePort`](../../../../lean/QICNLeanV2/NoisyM4Identifiability.lean#L161) |
+| A1 | Teorema | [`port_residual`](../../../../lean/QICNLeanV2/NoisyM4Identifiability.lean#L164) |
+| A1 | Teorema | [`imperfect_reversal`](../../../../lean/QICNLeanV2/NoisyM4Identifiability.lean#L177) |
+| A1 | Teorema | [`shortfall`](../../../../lean/QICNLeanV2/NoisyM4Identifiability.lean#L193) |
+| A1 | Contraejemplo | [`ce_v1_undersaturated_reversal_biases_loading`](../../../../lean/QICNLeanV2/NoisyM4Identifiability.lean#L200) |
+| A1 | Teorema | [`step_optimum`](../../../../lean/QICNLeanV2/NoisyM4Identifiability.lean#L206) |
+| A1 | Definición | [`loadA`](../../../../lean/QICNLeanV2/NoisyM4Identifiability.lean#L213) |
+| A1 | Definición | [`loadB`](../../../../lean/QICNLeanV2/NoisyM4Identifiability.lean#L216) |
+| A1 | Definición | [`weightA`](../../../../lean/QICNLeanV2/NoisyM4Identifiability.lean#L220) |
+| A1 | Definición | [`weightB`](../../../../lean/QICNLeanV2/NoisyM4Identifiability.lean#L223) |
+| A1 | Teorema | [`uniform_collision`](../../../../lean/QICNLeanV2/NoisyM4Identifiability.lean#L238) |
+| A1 | Teorema | [`noisy_m4_minimax_lower_bound`](../../../../lean/QICNLeanV2/NoisyM4Identifiability.lean#L253) |
+| A1 | Contraejemplo | [`ce_v1_step_exceeds_gap_merges_thresholds`](../../../../lean/QICNLeanV2/NoisyM4Identifiability.lean#L274) |
+| A1 | Teorema | [`raw_branches_lower_bound`](../../../../lean/QICNLeanV2/NoisyM4Identifiability.lean#L283) |
+| A2 | Teorema | [`stopRollout_stutter_invariance`](../../../../lean/QICNLeanV2/MultiRateSeparation.lean#L22) |
+| A2 | Teorema | [`coupled_stutter_invariance`](../../../../lean/QICNLeanV2/MultiRateSeparation.lean#L33) |
+| A2 | Teorema | [`multirate_pause_separation_vs_leaky`](../../../../lean/QICNLeanV2/MultiRateSeparation.lean#L55) |
+| A2 | Teorema | [`pause_threshold`](../../../../lean/QICNLeanV2/MultiRateSeparation.lean#L82) |
+| A2 | Definición | [`firstPause`](../../../../lean/QICNLeanV2/MultiRateSeparation.lean#L90) |
+| A2 | Teorema | [`firstPause_spec`](../../../../lean/QICNLeanV2/MultiRateSeparation.lean#L93) |
+| A2 | Teorema | [`two_time_margin`](../../../../lean/QICNLeanV2/MultiRateSeparation.lean#L103) |
+| A2 | Contraejemplo | [`ce_v1_single_rate_no_pause_matches_leaky`](../../../../lean/QICNLeanV2/MultiRateSeparation.lean#L111) |
+| A2 | Contraejemplo | [`ce_v1_pause_only_evaded_by_persistent_integrator`](../../../../lean/QICNLeanV2/MultiRateSeparation.lean#L115) |
+| A2 | Definición | [`down`](../../../../lean/QICNLeanV2/MultiRateSeparation.lean#L123) |
+| A2 | Definición | [`nested`](../../../../lean/QICNLeanV2/MultiRateSeparation.lean#L125) |
+| A2 | Teorema | [`initialise`](../../../../lean/QICNLeanV2/MultiRateSeparation.lean#L128) |
+| A2 | Teorema | [`descending_steps`](../../../../lean/QICNLeanV2/MultiRateSeparation.lean#L137) |
+| A2 | Teorema | [`return_point`](../../../../lean/QICNLeanV2/MultiRateSeparation.lean#L147) |
+| A2 | Teorema | [`graded_reversal`](../../../../lean/QICNLeanV2/MultiRateSeparation.lean#L163) |
+| A2 | Teorema | [`nested_gap`](../../../../lean/QICNLeanV2/MultiRateSeparation.lean#L185) |
+| A2 | Teorema | [`static_reversal_margin`](../../../../lean/QICNLeanV2/MultiRateSeparation.lean#L200) |
+| A2 | Teorema | [`accumulator_reversal_margin`](../../../../lean/QICNLeanV2/MultiRateSeparation.lean#L214) |
+| A2 | Definición | [`rpmMargin`](../../../../lean/QICNLeanV2/MultiRateSeparation.lean#L226) |
+| A2 | Teorema | [`rpmMargin_pos`](../../../../lean/QICNLeanV2/MultiRateSeparation.lean#L229) |
+| A2 | Teorema | [`selective_erasure_rpm_separation`](../../../../lean/QICNLeanV2/MultiRateSeparation.lean#L236) |
+
+## Comparación descriptiva de los rivales
+
+Mediana sobre las tres semillas del máximo error absoluto por trayectoria. Valores redondeados a seis decimales, en unidades sintéticas de salida. El pulso único coincide con la pausa de longitud cero. Las filas completas, incluidos RMSE y error terminal, constan arriba. Las medianas resumen estos ajustes sin seleccionar la mejor semilla.
+
+| Canales | Protocolo | LINEAR_SS | R_leaky | R_gru | R_narx |
+|---|---|---|---|---|---|
+| 2 | single | 0.955358 | 1.213238 | 0.053120 | 0.075003 |
+| 2 | oscillation | 1.380261 | 2.494051 | 0.664569 | 0.583287 |
+| 2 | pause_0 | 0.955358 | 1.213238 | 0.053120 | 0.075003 |
+| 2 | pause_5 | 2.078743 | 1.863033 | 0.696839 | 0.780762 |
+| 2 | pause_20 | 2.717782 | 2.607087 | 0.971551 | 0.961649 |
+| 2 | pause_80 | 2.799132 | 2.799653 | 0.990651 | 0.997551 |
+| 2 | nested | 4.710716 | 1.249569 | 0.486875 | 1.029999 |
+| 3 | single | 0.744386 | 1.391129 | 0.442878 | 0.147744 |
+| 3 | oscillation | 1.553352 | 2.564799 | 0.707291 | 0.891627 |
+| 3 | pause_0 | 0.744386 | 1.391129 | 0.442878 | 0.147744 |
+| 3 | pause_5 | 2.817774 | 2.582340 | 1.381301 | 1.326441 |
+| 3 | pause_20 | 4.056304 | 3.946349 | 1.804969 | 1.436500 |
+| 3 | pause_80 | 4.294128 | 4.299364 | 1.901133 | 1.437152 |
+| 3 | nested | 5.788773 | 1.312318 | 0.619289 | 1.009484 |
+
+En las reversas anidadas de dos canales, el máximo mediano de R_gru es menor que el piso de 0.5 del stop escalar con lectura afín. La GRU no pertenece a esa familia. Este dato también muestra por qué el margen de un umbral no se debe extender a redes recurrentes arbitrarias.
+
+## Auditoría Lean y conservación
+
+Lean 4.31.0, Mathlib `fabf563a7c95a166b8d7b6efca11c8b4dc9d911f`. Los dos módulos compilaron individualmente con `-j 1 -DwarningAsError=true`, salida vacía y código 0. Una primera pasada integral se interrumpió por una pausa. La pasada que se informa aquí comenzó desde cero, en serie, con `python3 -B scripts/verify-lean.py --kernel-only --packages-dir "$PACKAGES" --receipt-dir "$RECEIPTS"`. Código 0, PASS, sin reutilizar recibos. SHA-256 local de summary.json `3efb835227ced36a62975cc1a3c9976cf4fb71377d8548f51c2e3fa8c9990f4e`. Los tiempos y el uso de memoria son específicos de la ejecución.
+
+| Alcance | Fuentes con agregador | Declaraciones públicas | Símbolos del kernel |
+|---|---:|---:|---:|
+| QICNLean | 113 | 3096 | 4466 |
+| QICNLeanV2 | 19 | 559 | 699 |
+| Total | 132 | 3655 | 5165 |
+| Dentro de V2, NoisyM4Identifiability | 1 | 23 | 28 |
+| Dentro de V2, MultiRateSeparation | 1 | 21 | 23 |
+
+El índice histórico de V2 tiene 548 consultas de axiomas distintas. El inventario de declaraciones públicas también cuenta declaraciones generadas. Cero sorry y cero axiomas adicionales. Solo Classical.choice, Quot.sound y propext. Los 94 imports directos de Mathlib conservan SHA-256 `275abda62fb9403544bacfdd4d99011bcf3b6b722c45cd73082b6016a0cf47a2`. `QICN_VETA1_SUMMARY="$RECEIPTS/summary.json" npm run test:veta1` comprobó cada recibo contra su fuente y dependencias, con 41 rechazos de control. El perfil experimental obtuvo 15. En Linux se cotejaron archivos CRLF escritos por Git y una lectura con finales mixtos simulados en memoria, con idéntico recibo experimental. Queda pendiente la ejecución nativa en Windows.
+
+La verificación de software se limita al alcance indicado. El kernel comprueba las pruebas formalizadas. La correspondencia con una adquisición real, el carácter original de los resultados y la revisión humana permanecen abiertos.
+
+### Compuertas de entrega
+
+Las cuatro primeras filas se ejecutan con Node desde la raíz. Desde el marco, los nombres con dos puntos corresponden a `npm run`. Las filas kernel repiten test:p2-p3-p4, test:veta2-veta3 y test:veta1 con el resumen recién emitido. La fila ctrl corresponde a `python -B scripts/paso4b/test_veta1_research.py`. Los nombres de los dos programas sin extensión corresponden a F10. Las cinco filas siguientes pasan cada argumento a `--negative`. La última ejecuta `node scripts/verify-policy-and-regression.cjs --strict-policy`. Se registran los códigos observados.
+
+~~~text
+verify-canonical-integrity 0
+verify-claim-registry 0
+verify-canonical-release 0
+audit-public-release-reproducibility 0
+verify:release 0
+verify:conservation:postmerge 0
+verify:hygiene 0
+test:hygiene 0
+verify:lean:coverage 0
+verify:math 0
+verify:prose 0
+test:front-d 0
+test:phase1a 0
+test:phase1b 0
+test:phase1c 0
+test:phase1d 0
+test:phase2a 0
+test:fasem:lote1 0
+test:fasem:lote2 0
+test:fasem:lote3 0
+test:fasem:lote4 0
+test:p0ab 0
+test:p0cd 0
+test:p1:paper1-basecore 0
+test:lote-ab:validation-sigma1 0
+test:paper4-paper10 0
+test:p2-p3-p4 0
+test:veta2-veta3 0
+test:veta1 0
+kernel-p234 0
+kernel-vetas 0
+kernel-veta1 0
+ctrl 0
+test_veta1_research 2
+run_veta1_experiments 2
+future 2
+params 2
+ops 2
+alpha 2
+prox 2
+strict 2
+~~~
+
+Canon y registro PASS. Reproducibilidad pública PASS_WITH_TRACKED_GAPS. Se conservan los hallazgos de la distribución preexistente.
+
+- `canon_manifest_has_pdf_only_sources`
+- `pdf_release_manifest_has_pdf_only_entries`
+- `pdf_release_manifest_has_dropped_entries`
+- `pdf_release_manifest_contains_local_build_paths`
+- `freeze_manifest_records_dirty_worktree_at_hardening_start`
+
+Perfil de software PASS. LEGACY_EXACT_TUPLE_REGRESSION_PASS, v35 6/6. POSTMERGE_CONSERVATION_PASS, qicn.phase1b.conservation-pins.v11, VERIFIED_ANCESTORS, 420 inmutables, 15 rutas de actualización acumuladas. Las cuatro rutas encadenadas desde 026574c dieron EXACT_DISK_MATCH y cada alteración de un byte produjo CONTENT_MISMATCH. Matriz sin cambios, 250 exactas, 26 finitas o parciales, 170 pendientes de Mathlib y 16 empíricas o limitadas al protocolo. Las 462 correspondencias son un control de inventario. La política sigue bloqueada.
+
 BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO_REGISTERED_HUMAN_REVIEWER · external_support_certified=false · external_holdout_used=false · human_review_signed=false

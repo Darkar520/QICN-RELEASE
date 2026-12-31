@@ -133,9 +133,9 @@ const audit = read("AuditQICNLeanV2.lean");
 const stop = read("QICNLeanV2/StopPassivity.lean");
 const checkAudit = text => assert.deepEqual(
   Array.from(code(text).matchAll(/^#print axioms (\S+)/gmu), m => m[1]).sort(), expected);
-assert.equal(sources.length, 130);
-assert.equal(expected.length, 504);
-assert.equal(new Set(expected).size, 504);
+assert.equal(sources.length, 132);
+assert.equal(expected.length, 548);
+assert.equal(new Set(expected).size, 548);
 
 const reject = fn => assert.throws(fn, assert.AssertionError);
 for (const [name, keys, count, theorems] of [

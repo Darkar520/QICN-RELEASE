@@ -121,8 +121,9 @@ function conservation(dir) {
   assert.deepEqual([local.tracked_immutable, local.authorized_upgrades], [420, 15]);
   const pins = require("./lib/phase1b-conservation-pins.json");
   assert.equal(pins.paper4_paper10_revision, "256de5ad7aeab5f75c2934b13ed68e52d81972ad");
+  assert.equal(pins.veta2_veta3_revision, "026574caa479f7593b3b6743b3610d605bcf26c3");
   assert.equal(pins.p2_p3_p4_revision, "9fa12ba8a074f37ad3086649b7d46adec4b2c475");
-  assert.equal(pins.schema, "qicn.phase1b.conservation-pins.v10");
+  assert.equal(pins.schema, "qicn.phase1b.conservation-pins.v11");
   assert.equal(pins.lote_ab_revision, "a281c480c184c0e03512e1eecd29ab8f9ddec3ac");
   assert.equal(pins.p1_paper1_basecore_revision, "2552a8cab82ed63f2c6330b440082add591f85bd");
   assert.equal(pins.p0cd_revision, "2769f0f07b7279425512421032f417e0b26dcbf2");
@@ -229,7 +230,18 @@ function conservation(dir) {
     "scripts/verify-repo-hygiene.js"].map(p => "rigid-identity-framework/" + p);
   assert.deepEqual(Object.keys(pins.authorized_veta2_veta3_upgrades).sort(), paths.slice().sort());
   for (const report of [local, detached]) {
-    assert.equal(report.schema, "qicn.phase1b.conservation-pins.v10");
+    assert.equal(report.schema, "qicn.phase1b.conservation-pins.v11");
+    assert.equal(report.veta2_veta3_revision, pins.veta2_veta3_revision);
+    assert.deepEqual(Object.keys(pins.authorized_veta1_upgrades).sort(), paths.slice().sort());
+    assert.deepEqual(report.authorized_veta1_upgrades.map(row => row.path).sort(), paths.slice().sort());
+    for (const { path: file, status, ...pin } of report.authorized_veta1_upgrades) {
+      assert.deepEqual(pin, pins.authorized_veta1_upgrades[file]);
+      const previous = pins.authorized_veta2_veta3_upgrades[file];
+      assert.equal(pin.previous_git_sha256, previous.approved_git_sha256);
+      assert.equal(pin.previous_disk_sha256, previous.approved_disk_sha256);
+      assert.notEqual(pin.approved_git_sha256, pin.previous_git_sha256);
+      assert.ok(["EXACT_DISK_MATCH", "LF_NORMALIZED_MATCH"].includes(status));
+    }
     assert.deepEqual(report.authorized_veta2_veta3_upgrades.map(row => row.path).sort(), paths.slice().sort());
     for (const { path: file, status, ...pin } of report.authorized_veta2_veta3_upgrades) {
       assert.deepEqual(pin, pins.authorized_veta2_veta3_upgrades[file]);
@@ -290,6 +302,7 @@ function conservation(dir) {
   record("archive_requires_explicit_opt_in", 1, unauthorized.verdict);
 
   for (const [name, file, offset = 0] of [
+    ...paths.map((file, i) => ["veta1_byte_change_" + i, file, 6]),
     ...paths.map((file, i) => ["veta2_veta3_byte_change_" + i, file, 5]),
     ["immutable_byte_change", "rigid-identity-framework/scripts/external-session-zero-adjudicator-v31.js"],
     ["approved_upgrade_byte_change", "rigid-identity-framework/scripts/verify-human-veto-signature-v28.js"],

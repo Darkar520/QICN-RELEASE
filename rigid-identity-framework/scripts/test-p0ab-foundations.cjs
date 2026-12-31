@@ -181,7 +181,7 @@ function checkModule(text, ns) {
 function checkImports(root) {
   let total = 0;
   const direct = new Set();
-  for (const [lib, count] of [["QICNLean", 113], ["QICNLeanV2", 17]]) {
+  for (const [lib, count] of [["QICNLean", 113], ["QICNLeanV2", 19]]) {
     const dir = path.join(root, "lean", lib);
     const files = fs.readdirSync(dir, { recursive: true }).filter(f => f.endsWith(".lean"));
     const sources = [read(dir + ".lean"), ...files.map(f => read(path.join(dir, f)))];
@@ -271,7 +271,7 @@ function controls(temp, suite) {
     fs.copyFileSync(path.join(REPO, file), path.join(temp, file));
   }
   assert.equal(pins.paper4_paper10_revision, "256de5ad7aeab5f75c2934b13ed68e52d81972ad");
-  assert.equal(pins.schema, "qicn.phase1b.conservation-pins.v10");
+  assert.equal(pins.schema, "qicn.phase1b.conservation-pins.v11");
   assert.equal(pins.lote_ab_revision, "a281c480c184c0e03512e1eecd29ab8f9ddec3ac");
   assert.equal(pins.p1_paper1_basecore_revision, "2552a8cab82ed63f2c6330b440082add591f85bd");
   assert.equal(pins.p0cd_revision, "2769f0f07b7279425512421032f417e0b26dcbf2");
@@ -392,5 +392,5 @@ function runFoundationSuite(suite) {
 
 module.exports = { runFoundationSuite };
 if (require.main === module) {
-  runFoundationSuite({ modules, targets, priority: 0, moduleCount: 5, targetCount: 29, expectedSources: 130, expectedTheorems: 131, verdict: "P0_AB_FOUNDATIONS_PASS" });
+  runFoundationSuite({ modules, targets, priority: 0, moduleCount: 5, targetCount: 29, expectedSources: 132, expectedTheorems: 131, verdict: "P0_AB_FOUNDATIONS_PASS" });
 }

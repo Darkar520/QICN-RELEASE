@@ -74,7 +74,7 @@ function directImports(text) {
 
 function imports(extra = "") {
   const direct = new Set(directImports(extra));
-  for (const [lib, count] of [["QICNLean", 113], ["QICNLeanV2", 17]]) {
+  for (const [lib, count] of [["QICNLean", 113], ["QICNLeanV2", 19]]) {
     const dir = "lean/" + lib;
     const files = fs.readdirSync(path.join(FRAMEWORK, dir), { recursive: true })
       .filter(f => f.endsWith(".lean")).map(f => dir + "/" + f);

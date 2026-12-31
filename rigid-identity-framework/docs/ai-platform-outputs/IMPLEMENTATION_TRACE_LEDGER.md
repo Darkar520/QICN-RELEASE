@@ -12329,3 +12329,43 @@ Sin evidencia de independencia de velocidad del material. Windows nativo y
 archivo EMPS pendientes. Siguiente fase, conservación y CI.
 
 BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO_REGISTERED_HUMAN_REVIEWER · external_support_certified=false · external_holdout_used=false · human_review_signed=false
+
+### 2026-12-31 · Codex · Veta 1 C · Conservación v11 y auditoría integral
+
+Sobre 7de1754, lectura de pines v10, blobs de 026574c, agregadores, README,
+higiene, suites, verificador de Lean, recibos y flujo de GitHub. Se encadenan
+las cuatro rutas autorizadas en phase1b-conservation-pins.json y se actualizan
+verify-conservation-postmerge, higiene, documentación, package.json, pruebas
+de conteo y CI. Se añade test-veta1-research.cjs y el índice del dossier.
+Sin cambios en papers, fuentes Lean anteriores, SHA256_PRE, matriz ni campañas.
+Tras una interrupción se descartaron 84 recibos parciales de la primera pasada.
+python3 -B scripts/verify-lean.py --kernel-only con dependencias fijadas y salida
+externa nueva dio 0 PASS. Sin reanudación ni aciertos de caché. QICNLean
+113/3096/4466 y QICNLeanV2 19/559/699, 548 consultas de axiomas, sorry=0,
+extra_axioms=0. SHA-256 del resumen en el dossier. npm run test:veta1 en
+ambos perfiles dio 0 VETA1_PASS. Controles de Git CRLF y finales mixtos en
+memoria, misma salida. ci-public-receipts.cjs lean-formal dio 0 PASS.
+El alcance sigue limitado por la ausencia del ZIP de EMPS y de Windows
+nativo. Solo se propone el Draft PR, sin publicar en main ni en GitLab.
+
+BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO_REGISTERED_HUMAN_REVIEWER · external_support_certified=false · external_holdout_used=false · human_review_signed=false
+
+### 2026-12-31 · Codex · Cierre de Veta 1
+
+Revisión del resumen y de los 132 recibos individuales, las cuatro rutas de
+conservación, las salidas de raíz y las pruebas interiores. Se cierra el dossier
+con el índice de declaraciones, la tabla de códigos y los hallazgos crudos.
+Código 0 en las tres comprobaciones canónicas y audit-public-release-reproducibility
+(PASS_WITH_TRACKED_GAPS, cinco hallazgos). npm run verify:release PASS con
+LEGACY_EXACT_TUPLE_REGRESSION_PASS 6/6 y verify:conservation:postmerge
+POSTMERGE_CONSERVATION_PASS v11 VERIFIED_ANCESTORS, 420 inmutables,
+cuatro mutaciones CONTENT_MISMATCH. Código 0 en higiene, cobertura 250/26/170/16,
+matemáticas, prosa, frente D, fases 1a–1d y 2a, lotes M1–4, P0ab, P0cd, P1,
+lote AB, Paper4–Paper10, P2–P4, Vetas 2–3 y Veta 1. Controles Python
+VETA1_CONTROLS_PASS. Código 2 y stderr vacío en F10, fuga, ambos excesos
+de coste y ambos controles de pasividad. Política estricta 2 BLOCKED_POLICY.
+Sin modificación de papers ni cierre teórico público. Prioridades pendientes
+para cualquier ampliación, revisión matemática independiente, ensayo real del
+integrador bajo custodia y replicación de los ajustes con nuevas adquisiciones.
+
+BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO_REGISTERED_HUMAN_REVIEWER · external_support_certified=false · external_holdout_used=false · human_review_signed=false

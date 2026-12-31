@@ -10,8 +10,8 @@ const { BOUNDARY } = require("./lib/phase1b-runtime.cjs");
 const JOBS = ["node-canon", "lean-formal", "python-controls"];
 const POLICY_REASONS = ["BLOCKED_FOUNDATION_FIRST_GATES", "BLOCKED_NO_REGISTERED_HUMAN_REVIEWER"];
 const AXIOMS = ["Classical.choice", "Quot.sound", "propext"];
-const PUBLIC_DECLARATIONS = { QICNLean: 3096, QICNLeanV2: 515 };
-const KERNEL_SYMBOLS = { QICNLean: 4466, QICNLeanV2: 648 };
+const PUBLIC_DECLARATIONS = { QICNLean: 3096, QICNLeanV2: 559 };
+const KERNEL_SYMBOLS = { QICNLean: 4466, QICNLeanV2: 699 };
 const PUBLIC_CONTROLS = {
   passivity_sign: "BLOCKED_PASSIVITY_CERTIFICATE",
   kyp_or_energy: "BLOCKED_PASSIVITY_CERTIFICATE",
@@ -68,16 +68,36 @@ function nodeReceipt(dir) {
   return { policy, legacy_regression: regression.verdict, v35_verdict: regression.v35_verdict };
 }
 
-function validateVetas(v, kernel) {
+function validateResearch(v, kernel, verdict, boundary) {
   requireBoundary(v);
-  assert.equal(v.boundary, POLICY_BOUNDARY + " · internal_synthetic_controlled_experiment");
-  assert.equal(v.verdict, "VETA2_VETA3_PASS");
+  assert.equal(v.boundary, boundary);
+  assert.equal(v.verdict, verdict);
   assert.equal(v.direct_mathlib, 94);
-  assert.equal(v.files, 130);
-  assert.equal(v.audited, 504);
+  assert.equal(v.files, 132);
+  assert.equal(v.audited, 548);
   assert.equal(v.crlf, true);
   assert.equal(v.checked_kernel, kernel);
   assert.equal(v.checked_experiment, !kernel);
+}
+
+function validateVetas(receipt, kernel) {
+  validateResearch(receipt.vetas, kernel, "VETA2_VETA3_PASS",
+    POLICY_BOUNDARY + " · internal_synthetic_controlled_experiment");
+  validateResearch(receipt.veta1, kernel, "VETA1_PASS", POLICY_BOUNDARY);
+  const r = receipt.veta1.experiment;
+  if (kernel) return assert.equal(r, null);
+  requireBoundary(r);
+  assert.equal(r.policy, POLICY_BOUNDARY);
+  assert.equal(r.verdict, "VETA1_CONTROLS_PASS");
+  assert.equal(r.fixture, "synthetic_integrator_dry_run");
+  assert.equal(r.deterministic, true);
+  assert.match(r.json_sha256, /^[0-9a-f]{64}$/u);
+  assert.ok(Number.isFinite(r.gradient_max) && r.gradient_max >= 0 && r.gradient_max < 1e-5);
+  assert.deepEqual([r.direct_runs, r.f10, r.m3_rows, r.m4_rows, r.rival_fits, r.rival_rows],
+    [2, 2, 6, 48, 24, 168]);
+  assert.deepEqual(r.controls, { future: "BLOCKED_VETA1_FUTURE_LEAK",
+    params: "BLOCKED_BUDGET_EXCEEDED", ops: "BLOCKED_BUDGET_EXCEEDED",
+    alpha: "BLOCKED_PASSIVITY", prox: "BLOCKED_PASSIVITY" });
 }
 
 function leanReceipt(dir) {
@@ -93,19 +113,19 @@ function leanReceipt(dir) {
   });
   assert.equal(audit.verdict, "PASS");
   assert.equal(audit.mode, "kernel-only");
-  assert.equal(audit.modules.length, 130);
-  assert.equal(audit.historical_v2_declarations_audited, 504);
+  assert.equal(audit.modules.length, 132);
+  assert.equal(audit.historical_v2_declarations_audited, 548);
   assert.ok(audit.modules.every((row) => row.cache_hit === false));
   exactKeys(audit.libraries, Object.keys(PUBLIC_DECLARATIONS));
   for (const [name, data] of Object.entries(audit.libraries)) {
     assert.equal(data.aggregate_audited, true);
-    assert.equal(data.source_files, name === "QICNLean" ? 113 : 17);
+    assert.equal(data.source_files, name === "QICNLean" ? 113 : 19);
     assert.equal(data.public_declarations, PUBLIC_DECLARATIONS[name]);
     assert.equal(data.kernel_symbols_audited, KERNEL_SYMBOLS[name]);
     assert.deepEqual([...data.axioms].sort(), AXIOMS);
   }
   return {
-    vetas: readJson(dir, "vetas.json"), mode: audit.mode,
+    vetas: readJson(dir, "vetas.json"), veta1: readJson(dir, "veta1.json"), mode: audit.mode,
     syntactic_theorems_and_lemmas: coverage.public_lean_declarations,
     coverage_targets: coverage.targets,
     kernel_public_declarations: Object.fromEntries(Object.entries(audit.libraries)
@@ -122,7 +142,7 @@ function pythonReceipt(dir) {
   const ruta = readJson(dir, "ruta-a-public-input.json");
   requireBoundary(ruta);
   assert.equal(ruta.verdict, "PASS");
-  return { vetas: readJson(dir, "vetas.json"), profile: ruta.profile, controls: Object.keys(ruta.controls).length, cli: Object.keys(ruta.cli).length,
+  return { vetas: readJson(dir, "vetas.json"), veta1: readJson(dir, "veta1.json"), profile: ruta.profile, controls: Object.keys(ruta.controls).length, cli: Object.keys(ruta.cli).length,
     skipped_due_to_external_data: ruta.skipped_due_to_external_data,
     control_verdicts: ruta.controls, cli_verdicts: ruta.cli };
 }
@@ -140,19 +160,19 @@ function validateReceipt(job, receipt) {
       assert.equal(receipt.v35_verdict, "V35 all legacy verification: PASS; passed=6/6");
       break;
     case "lean-formal":
-      validateVetas(receipt.vetas, true);
+      validateVetas(receipt, true);
       assert.equal(receipt.mode, "kernel-only");
       assert.equal(receipt.syntactic_theorems_and_lemmas, 1612);
       assert.equal(receipt.coverage_targets, 462);
       assert.deepEqual(receipt.kernel_public_declarations, PUBLIC_DECLARATIONS);
       assert.deepEqual(receipt.kernel_symbols_audited, KERNEL_SYMBOLS);
-      assert.equal(receipt.historical_v2_declarations_audited, 504);
+      assert.equal(receipt.historical_v2_declarations_audited, 548);
       assert.equal(receipt.sorry, 0);
       assert.equal(receipt.extra_axioms, 0);
       assert.deepEqual(receipt.axioms, AXIOMS);
       break;
     case "python-controls":
-      validateVetas(receipt.vetas, false);
+      validateVetas(receipt, false);
       assert.equal(receipt.profile, "public");
       assert.deepEqual(receipt.skipped_due_to_external_data, ["sha256"]);
       assert.equal(receipt.controls, 9);
@@ -188,6 +208,7 @@ function render(report) {
     "- Lean kernel public declarations: " + (lean ? describeCounts(lean.kernel_public_declarations) : "UNAVAILABLE"),
     "- Lean kernel symbols audited: " + (lean ? describeCounts(lean.kernel_symbols_audited) : "UNAVAILABLE"),
     "- Historical v2 declarations: " + (lean?.historical_v2_declarations_audited ?? "UNAVAILABLE"),
+    "- Veta 1 synthetic run SHA-256 " + (python?.veta1.experiment.json_sha256 ?? "UNAVAILABLE"),
     "- skipped_due_to_external_data: " + (python ? JSON.stringify(python.skipped_due_to_external_data) : "UNAVAILABLE"),
     ...Object.entries(BOUNDARY).map(([name, value]) => "- " + name + "=" + value),
     ""

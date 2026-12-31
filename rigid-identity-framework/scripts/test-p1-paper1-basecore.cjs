@@ -312,6 +312,6 @@ function scopeControls(reject) {
 }
 
 runFoundationSuite({
-  modules, targets, priority: 1, moduleCount: 6, targetCount: 56, expectedSources: 130, expectedTheorems: 162,
+  modules, targets, priority: 1, moduleCount: 6, targetCount: 56, expectedSources: 132, expectedTheorems: 162,
   checkScope, scopeControls, verdict: "P1_PAPER1_BASECORE_PASS"
 });

@@ -81,7 +81,7 @@ for (const [lib, [count]] of Object.entries(totals)) {
   assert.equal(files.length, count);
   for (const file of files) {
     modules.add(file.slice(0, -5).split(path.sep).join("."));
-    const code = lfText(read(path.join("lean", file))).replace(/\/-[\s\S]*?-\/|--[^\n]*/gu, "");
+    const code = read(path.join("lean", file)).toString("utf8").replace(/\r\n/gu, "\n").replace(/\/-[\s\S]*?-\/|--[^\n]*/gu, "");
     for (const [, imp] of code.matchAll(/^\s*(?:(?:public|private|meta)\s+)*import\s+(?:all\s+)?(Mathlib[\w.]*)\b/gmu)) {
       direct.add(imp);
     }

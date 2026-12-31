@@ -15,11 +15,13 @@ import QICNLeanV2.InvasivenessDualityAndNonlinearProbing
 import QICNLeanV2.ConvexWipingOutGeometry
 import QICNLeanV2.EllipsoidSynchronization
 import QICNLeanV2.NoisyM4Identifiability
+import QICNLeanV2.MultiRateSeparation
 
 /-!
 Copyright (c) 2026 QICN-FRAMEWORK. All rights reserved.
 
 # Foundational stability and inference modules for QICN v2
 
-BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO_REGISTERED_HUMAN_REVIEWER · external_support_certified=false · external_holdout_used=false · human_review_signed=false
+BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO_REGISTERED_HUMAN_REVIEWER ·
+external_support_certified=false · external_holdout_used=false · human_review_signed=false
 -/

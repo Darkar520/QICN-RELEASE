@@ -543,3 +543,25 @@ import QICNLeanV2
 #print axioms QICNLeanV2.NoisyM4Identifiability.noisy_m4_minimax_lower_bound
 #print axioms QICNLeanV2.NoisyM4Identifiability.ce_v1_step_exceeds_gap_merges_thresholds
 #print axioms QICNLeanV2.NoisyM4Identifiability.raw_branches_lower_bound
+
+#print axioms QICNLeanV2.MultiRateSeparation.stopRollout_stutter_invariance
+#print axioms QICNLeanV2.MultiRateSeparation.coupled_stutter_invariance
+#print axioms QICNLeanV2.MultiRateSeparation.multirate_pause_separation_vs_leaky
+#print axioms QICNLeanV2.MultiRateSeparation.pause_threshold
+#print axioms QICNLeanV2.MultiRateSeparation.firstPause
+#print axioms QICNLeanV2.MultiRateSeparation.firstPause_spec
+#print axioms QICNLeanV2.MultiRateSeparation.two_time_margin
+#print axioms QICNLeanV2.MultiRateSeparation.ce_v1_single_rate_no_pause_matches_leaky
+#print axioms QICNLeanV2.MultiRateSeparation.ce_v1_pause_only_evaded_by_persistent_integrator
+#print axioms QICNLeanV2.MultiRateSeparation.down
+#print axioms QICNLeanV2.MultiRateSeparation.nested
+#print axioms QICNLeanV2.MultiRateSeparation.initialise
+#print axioms QICNLeanV2.MultiRateSeparation.descending_steps
+#print axioms QICNLeanV2.MultiRateSeparation.return_point
+#print axioms QICNLeanV2.MultiRateSeparation.graded_reversal
+#print axioms QICNLeanV2.MultiRateSeparation.nested_gap
+#print axioms QICNLeanV2.MultiRateSeparation.static_reversal_margin
+#print axioms QICNLeanV2.MultiRateSeparation.accumulator_reversal_margin
+#print axioms QICNLeanV2.MultiRateSeparation.rpmMargin
+#print axioms QICNLeanV2.MultiRateSeparation.rpmMargin_pos
+#print axioms QICNLeanV2.MultiRateSeparation.selective_erasure_rpm_separation

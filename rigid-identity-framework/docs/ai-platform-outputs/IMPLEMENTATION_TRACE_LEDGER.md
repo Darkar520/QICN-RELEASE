@@ -12290,3 +12290,19 @@ de otro piso demostrado ε/(2Δ), sin pretensión de optimalidad de ese piso.
 Auditoría completa pendiente. No se alteran las declaraciones anteriores.
 
 BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO_REGISTERED_HUMAN_REVIEWER · external_support_certified=false · external_holdout_used=false · human_review_signed=false
+
+### 2026-12-31 · Codex · Separate leaky, static and single-threshold rivals by pauses and nested reversals
+
+Tras feab4cf se contrastaron PassiveOpacityAndHomotopy, StopPassivity y
+WipingOutAndSynchronization con el protocolo. Nuevo MultiRateSeparation.lean
+en lean/QICNLeanV2, importado y registrado en ambos índices. Lean 4.31.0
+-j 1 -DwarningAsError=true con opciones del proyecto dio 0 sin salida.
+Se corrigió la orientación de la combinación de errores en el argumento de
+la cuerda. La prueba cubre todas las pausas y el primer entero admisible.
+En el agregado se dividió la línea de frontera heredada por longitud. Recompilación estricta sin salida.
+El control de velocidad única empata y el acumulador evade la pausa.
+El límite de un umbral cubre estado inicial, ganancia y sesgo libres.
+No excluye redes recurrentes arbitrarias ni certifica RPM en datos reales.
+Siguiente paso, auditoría fresca en serie y validación controlada.
+
+BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO_REGISTERED_HUMAN_REVIEWER · external_support_certified=false · external_holdout_used=false · human_review_signed=false

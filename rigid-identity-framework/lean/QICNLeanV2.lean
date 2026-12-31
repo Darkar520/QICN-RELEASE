@@ -11,6 +11,7 @@ import QICNLeanV2.WipingOutAndSynchronization
 import QICNLeanV2.GlobalIdentifiabilityAndZonotopes
 import QICNLeanV2.InfimumCoverage
 import QICNLeanV2.QICNBridgeCoverage
+import QICNLeanV2.InvasivenessDualityAndNonlinearProbing
 import QICNLeanV2.ConvexWipingOutGeometry
 import QICNLeanV2.EllipsoidSynchronization
 

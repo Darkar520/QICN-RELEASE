@@ -12170,3 +12170,17 @@ Sin cambio de firmas previas. Falta auditoría integral y sigue abierto T≥3
 del estadio. Siguiente fase de dualidad según prerregistro.
 
 BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO_REGISTERED_HUMAN_REVIEWER · external_support_certified=false · external_holdout_used=false · human_review_signed=false
+
+### 2026-12-30 · Codex · Prove energy-limited opacity, invasive recovery and sparse decoder bounds
+
+Después de e36e423, inspección de ProbingObstructions, PassiveOpacityAndHomotopy,
+GlobalIdentifiabilityAndZonotopes, stops y proyección de Mathlib. Se añade
+InvasivenessDualityAndNonlinearProbing en lean/QICNLeanV2 con ambas altas
+en los índices y sin firmas previas alteradas. Lean 4.31.0 -j 1
+-DwarningAsError=true desde lean con opciones Lake dio 0, salida vacía.
+Los testigos cubren velocidad libre, pesos nulos, objetivo constante,
+eje ortogonal, borrado y lesión. La desigualdad dispersa es de capacidad
+en esfera completa y permite codificador arbitrario. El riesgo Bayes usa
+ley finita. Pendientes auditoría fresca, experimento y conservación.
+
+BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO_REGISTERED_HUMAN_REVIEWER · external_support_certified=false · external_holdout_used=false · human_review_signed=false

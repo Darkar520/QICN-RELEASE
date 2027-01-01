@@ -17,6 +17,7 @@ import QICNLeanV2.EllipsoidSynchronization
 import QICNLeanV2.NoisyM4Identifiability
 import QICNLeanV2.MultiRateSeparation
 import QICNLeanV2.C1WipingOutTrichotomy
+import QICNLeanV2.DestructiveReadoutAndAmortization
 
 /-!
 Copyright (c) 2026 QICN-FRAMEWORK. All rights reserved.

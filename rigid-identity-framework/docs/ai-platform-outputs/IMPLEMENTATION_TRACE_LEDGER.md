@@ -12390,3 +12390,16 @@ tras precisar simp y longitud de línea. Pruebas en Hilbert con plano testigo,
 estadio paramétrico, coste horizontal y controles lente/disco. No se infiere
 optimalidad de impulsos oblicuos. Ningún cambio a papers, A01–A37/B01–B15 o
 registro. Se difieren pines y examen agregado al quinto hito. Sigue B.
+
+### 2026-12-31 · Codex · Veta 4 B tras f69ee71
+
+Leídos los contratos de Veta 3, stop escalar, puerto acoplado, carga global y
+las firmas de continuidad y diámetro de Mathlib. Añadidos
+lean/QICNLeanV2/DestructiveReadoutAndAmortization.lean, import y 34 entradas
+en AuditQICNLeanV2. Lean 4.31.0 -j 1 -DwarningAsError=true con opciones lakefile
+salió 0 con 0 bytes tras ajustar testigos de imagen, orden, sintaxis y estilo.
+Minimax exacto con ruido, puerto general, contacto irreversible, control de
+unión de colas y sensor absoluto. Brecha óptima para dos ejes, caída de
+soporte en dominios conexos, margen, fuga y control de un eje. Top-1 duro
+puede alcanzar el óptimo. Sin transferencia a SAEs entrenados en datos reales.
+Agregado de 601 entradas en auditoría serial fresca. Sigue ensayo controlado.

@@ -16,6 +16,7 @@ import QICNLeanV2.ConvexWipingOutGeometry
 import QICNLeanV2.EllipsoidSynchronization
 import QICNLeanV2.NoisyM4Identifiability
 import QICNLeanV2.MultiRateSeparation
+import QICNLeanV2.C1WipingOutTrichotomy
 
 /-!
 Copyright (c) 2026 QICN-FRAMEWORK. All rights reserved.

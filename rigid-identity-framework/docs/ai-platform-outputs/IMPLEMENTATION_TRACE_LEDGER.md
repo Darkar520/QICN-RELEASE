@@ -12380,3 +12380,13 @@ git fetch origin main y rev-parse confirmaron 0b493f4567dd195dc41ecbdab7c94173cf
 ese SHA. Consulta de fuentes primarias y [prerregistro](research/VETA4_2026-12-31/PRERREGISTRO_ETAPA_0.md)
 antes de código y ensayos. Solo registro y ledger. Riesgos de confundir contacto
 con colapso y Top-1 con continuidad delimitados allí. Pendiente verificación A–B.
+
+### 2026-12-31 · Codex · Veta 4 A tras 6d2779e
+
+Añadidos lean/QICNLeanV2/C1WipingOutTrichotomy.lean, su import agregado y
+lista AuditQICNLeanV2 (19 entradas) tras cotejar geometría y proyección previas.
+Lean 4.31.0 -j 1 -DwarningAsError=true con opciones lakefile, salida 0 y 0 bytes
+tras precisar simp y longitud de línea. Pruebas en Hilbert con plano testigo,
+estadio paramétrico, coste horizontal y controles lente/disco. No se infiere
+optimalidad de impulsos oblicuos. Ningún cambio a papers, A01–A37/B01–B15 o
+registro. Se difieren pines y examen agregado al quinto hito. Sigue B.

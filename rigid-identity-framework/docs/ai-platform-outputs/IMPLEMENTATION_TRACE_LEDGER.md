@@ -12403,3 +12403,15 @@ unión de colas y sensor absoluto. Brecha óptima para dos ejes, caída de
 soporte en dominios conexos, margen, fuga y control de un eje. Top-1 duro
 puede alcanzar el óptimo. Sin transferencia a SAEs entrenados en datos reales.
 Agregado de 601 entradas en auditoría serial fresca. Sigue ensayo controlado.
+
+### 2026-12-31 · Codex · Veta 4 · NumPy tras cd627f6
+
+Leídos prerregistro y contratos de controles de Veta 1. Nuevos
+scripts/paso4b/{run_veta4_experiments,test_veta4_research}.py sin JAX.
+python -B scripts/paso4b/test_veta4_research.py, salida 0 VETA4_CONTROLS_PASS,
+filas 4/30/3, SHA-256 fe8ff0c269b56f8231c570a499dc50bd28bb70fff220ed40f645a048fa46391e
+en dos ejecuciones (NumPy 2.3.5). F10 doble, m0, absoluto y denso rechazados con
+2, stderr vacío. Se aceleró el barrido mediante cotas geométricas y se cotejó
+el diámetro con pares exhaustivos. Sin regresiones observadas. Solo datos
+sintéticos, precisión finita y tres semillas, sin extrapolación entre entornos.
+Sigue conservación v12 y expediente con valores por semilla.

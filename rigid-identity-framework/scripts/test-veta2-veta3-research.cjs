@@ -128,12 +128,14 @@ function audit(r) {
 
 const python = process.env.QICN_LOTE_PYTHON || (process.platform === "win32" ? "python" : "python3");
 function execute(args, exit) {
-  const child = run(python, args);
+  // run decodes pipes as UTF-8 even when Windows defaults to a legacy code page.
+  const child = run(python, args, FRAMEWORK, { ...process.env, PYTHONIOENCODING: "utf-8" });
   assert.equal(child.error, undefined);
   assert.equal(child.status, exit, child.stderr);
   assert.equal(child.stderr, "");
   return child.stdout.replace(/\r\n/gu, "\n");
 }
+assert.equal(execute(["-S", "-B", "-c", "print(chr(183))"], 0), "·\n");
 for (const file of Object.keys(pinned).filter(f => f.endsWith(".py"))) {
   assert.equal(execute(["-S", "-B", file], 2), "BLOCKED_PYTHON_ENV\n");
 }

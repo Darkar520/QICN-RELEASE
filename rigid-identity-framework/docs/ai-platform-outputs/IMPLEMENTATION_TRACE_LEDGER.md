@@ -12369,3 +12369,47 @@ para cualquier ampliación, revisión matemática independiente, ensayo real del
 integrador bajo custodia y replicación de los ajustes con nuevas adquisiciones.
 
 BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO_REGISTERED_HUMAN_REVIEWER · external_support_certified=false · external_holdout_used=false · human_review_signed=false
+
+## Vetas 2 y 3 · Transporte del recibo en Windows · 2026-12-31
+
+El PR #16 ya estaba integrado en 026574c. El PR #17 actualizó la base a
+0b493f4 y la conservación a v11. Se revisaron las reglas del repositorio,
+el canon, el prerregistro, el dossier, los módulos de ambas vetas, el flujo
+de CI, scripts/lib/phase1b-runtime.cjs y el control de Node. El único cambio
+ejecutable afecta a scripts/test-veta2-veta3-research.cjs.
+
+Antes del cambio, Python con stdout cp1252 dio VETA2_VETA3_CONTROLS_PASS
+pero npm run test:veta2-veta3 terminó en 1 al leer como UTF-8 el byte B7.
+Ahora el proceso hijo usa PYTHONIOENCODING=utf-8 y la prueba exige que
+chr(183) se reciba literalmente incluso con -S. No se relaja la igualdad.
+Con el padre en cp1252 se obtuvo VETA2_VETA3_PASS, 15 rechazos, 6 corridas,
+96 filas y guardas F10 con salida 2 sin stderr. Con QICN_VETAS_SUMMARY del
+run 53034574891 se obtuvo VETA2_VETA3_PASS, 42 rechazos, 132 fuentes,
+548 nombres del índice V2 y 94 imports directos. Se verificaron hashes de
+fuentes y recibos del kernel de la base, sin modificar Lean ni Python.
+
+El checkout CRLF falló en manifest_sha256_mismatch. El blob LF coincidió
+con el hash publicado y la única diferencia eran retornos de carro.
+En un checkout LF independiente las cuatro compuertas raíz dieron 0, al
+igual que verify:release, verify:conservation:postmerge, verify:hygiene,
+test:hygiene y verify:lean:coverage. Ninguna edición del corpus. El ajuste
+solo cubre los hijos del verificador de estas vetas. No añade evidencia
+experimental externa ni cambia los resultados matemáticos.
+
+verify:math (38 controles), verify:prose y test:front-d dieron 0. El primer
+test:phase1a coincidió con la limpieza de bytecode y falló el control del
+estado del árbol. Sin cambios concurrentes y con PYTHONDONTWRITEBYTECODE=1,
+test:phase1a a 1d, phase2a, los cuatro lotes M, P0AB, P0CD, P1, lote AB,
+Paper4–Paper10, P2–P4 y Vetas 2–3 dieron 0. La política estricta devolvió
+2 con ambos bloqueos esperados. No se cambió ninguna compuerta de política.
+
+La reproducción con Python 3.11.9 y NumPy 2.4.6 se comparó por fila y
+columna con las 281 líneas de tablas del dossier (incluidas cabeceras).
+Entre celdas convertibles directamente a float, 608 difirieron y 15
+superaron 1e−10 absoluto. Máximo 6.075103824887407e−6 en reconstrucción
+de prueba de SAE Top-2, erased_initial (1.0672366395277786 frente a
+1.0672305644239537). Se excluyen de ese recuento intervalos formateados.
+Las decisiones de los controles se reproducen. La igualdad numérica entre
+plataformas a tolerancia 1e−10 no se sostiene para todas las métricas.
+
+BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO_REGISTERED_HUMAN_REVIEWER · external_support_certified=false · external_holdout_used=false · human_review_signed=false · internal_synthetic_controlled_experiment

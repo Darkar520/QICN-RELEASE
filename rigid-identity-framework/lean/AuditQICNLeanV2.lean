@@ -618,3 +618,26 @@ import QICNLeanV2
 #print axioms QICNLeanV2.DestructiveReadoutAndAmortization.top_one_ambiguity
 #print axioms QICNLeanV2.DestructiveReadoutAndAmortization.stop_kink_lipschitz_cost
 #print axioms QICNLeanV2.DestructiveReadoutAndAmortization.soft_switch_gap
+
+#print axioms QICNLeanV2.PlasticDissipationIQC.convexStop_fir_residual
+#print axioms QICNLeanV2.PlasticDissipationIQC.convexStop_lag_iqc
+#print axioms QICNLeanV2.PlasticDissipationIQC.convexStop_difference_iqc
+#print axioms QICNLeanV2.PlasticDissipationIQC.convexStop_popov_iqc
+#print axioms QICNLeanV2.PlasticDissipationIQC.motion
+#print axioms QICNLeanV2.PlasticDissipationIQC.rayBound
+#print axioms QICNLeanV2.PlasticDissipationIQC.trace_rayBound
+#print axioms QICNLeanV2.PlasticDissipationIQC.synthesis_iff_rayBound
+#print axioms QICNLeanV2.PlasticDissipationIQC.coupledBank_difference_iqc
+#print axioms QICNLeanV2.PlasticDissipationIQC.huber
+#print axioms QICNLeanV2.PlasticDissipationIQC.rhoIn
+#print axioms QICNLeanV2.PlasticDissipationIQC.huber_quadratic_lower_bound
+#print axioms QICNLeanV2.PlasticDissipationIQC.huber_sharp
+#print axioms QICNLeanV2.PlasticDissipationIQC.ballStop_huber_iqc
+#print axioms QICNLeanV2.PlasticDissipationIQC.loss
+#print axioms QICNLeanV2.PlasticDissipationIQC.supply
+#print axioms QICNLeanV2.PlasticDissipationIQC.hybrid_step
+#print axioms QICNLeanV2.PlasticDissipationIQC.coupledBank_popov_huber_iqc
+#print axioms QICNLeanV2.PlasticDissipationIQC.regional
+#print axioms QICNLeanV2.PlasticDissipationIQC.regional_input_strict_passivity
+#print axioms QICNLeanV2.PlasticDissipationIQC.ce_v5_no_global_quadratic_input_passivity
+#print axioms QICNLeanV2.PlasticDissipationIQC.ce_v5_popov_difference_multiplier_fails_incrementally

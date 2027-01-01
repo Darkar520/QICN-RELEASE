@@ -12456,3 +12456,14 @@ cuatro trabajos correctos y los cuatro predecesores. Rama desde la base limpia.
 Consulta bibliográfica y [registro](research/VETA5_2026-12-31/PRERREGISTRO_ETAPA_0.md)
 antes de código. Solo registro y ledger. Riesgos de confundir región con
 garantía global y disipación individual con incremental. Sigue C1.
+
+### 2026-12-31 · Codex · Veta 5 · C1
+
+Tras cfe080b se cotejaron las tres bibliotecas de pasividad. Pruebas de
+proyección, FIR sobre el residuo, cota espectral equivalente, Huber para
+bolas, puerto y prefijos. Controles incremental y global. Se ajustaron la
+factorización de la rama exterior y estilo. Pendiente cerrar el balance de
+planta. El FIR no afirma positividad sin corrección del residuo.
+Nuevo lean/QICNLeanV2/PlasticDissipationIQC.lean, import agregado y entradas en
+AuditQICNLeanV2. Lean 4.31.0 -j 1 -DwarningAsError=true con opciones de lakefile,
+código 0 y cero bytes de salida. Se conserva el alcance interno de investigación.

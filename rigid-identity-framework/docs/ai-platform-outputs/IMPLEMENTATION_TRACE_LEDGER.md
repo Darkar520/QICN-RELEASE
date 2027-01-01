@@ -12369,3 +12369,14 @@ para cualquier ampliación, revisión matemática independiente, ensayo real del
 integrador bajo custodia y replicación de los ajustes con nuevas adquisiciones.
 
 BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO_REGISTERED_HUMAN_REVIEWER · external_support_certified=false · external_holdout_used=false · human_review_signed=false
+
+## 2026-12-31 · Codex · Veta 4 · etapa 0
+
+Misión de horizonte, lectura y amortización. Leídos AGENTS, cinco documentos
+de gobierno, INSTRUCCIONES, ROADMAP, ConvexWipingOutGeometry,
+InvasivenessDualityAndNonlinearProbing y WipingOutAndSynchronization.
+git fetch origin main y rev-parse confirmaron 0b493f4567dd195dc41ecbdab7c94173cf4fa8df,
+árbol limpio y sha256sum de los cuatro predecesores conforme. Rama nueva desde
+ese SHA. Consulta de fuentes primarias y [prerregistro](research/VETA4_2026-12-31/PRERREGISTRO_ETAPA_0.md)
+antes de código y ensayos. Solo registro y ledger. Riesgos de confundir contacto
+con colapso y Top-1 con continuidad delimitados allí. Pendiente verificación A–B.

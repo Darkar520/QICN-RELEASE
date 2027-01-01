@@ -48,7 +48,7 @@ function validate(i, raw) {
 
 function imports(extra = "") {
   const direct = new Set();
-  for (const [lib, count] of [["QICNLean", 113], ["QICNLeanV2", 19]]) {
+  for (const [lib, count] of [["QICNLean", 113], ["QICNLeanV2", 21]]) {
     const dir = "lean/" + lib;
     const files = fs.readdirSync(path.join(FRAMEWORK, dir), { recursive: true })
       .filter(f => f.endsWith(".lean")).map(f => dir + "/" + f);

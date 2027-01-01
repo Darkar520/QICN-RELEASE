@@ -154,4 +154,4 @@ const targets = [
   ]],
 ];
 
-runFoundationSuite({ modules, targets, priority: 0, moduleCount: 5, targetCount: 33, expectedSources: 132, expectedTheorems: 89, verdict: "P0_CD_FOUNDATIONS_PASS" });
+runFoundationSuite({ modules, targets, priority: 0, moduleCount: 5, targetCount: 33, expectedSources: 134, expectedTheorems: 89, verdict: "P0_CD_FOUNDATIONS_PASS" });

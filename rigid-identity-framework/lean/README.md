@@ -351,7 +351,7 @@ La matriz registra 103/103 objetivos P0 como coincidencias exactas. Sobre los 46
 - [QICNBridgeCoverage](QICNLeanV2/QICNBridgeCoverage.lean) estudia las fibras engrosadas, la estabilidad de decisiones y la masa de sectores con deformación positiva.
 - [QICNSigma1Emergence](QICNLean/QICNSigma1Emergence.lean) separa los grados de automodelo y prueba la convergencia de la calibración bajo ganancia pequeña y β < 1. La equivariancia condicionada por el control no garantiza conmutación autónoma.
 
-La auditoría abarca 113 archivos de QICNLean (3096 declaraciones públicas y 4466 símbolos del kernel) y 19 de QICNLeanV2 (559 públicas, 699 símbolos y 548 declaraciones históricas auditadas). El inventario sintáctico de teoremas y lemas de la primera biblioteca suma 1612. Se mantienen los 94 imports directos de Mathlib. Los controles sintéticos se reproducen con `npm run test:lote-ab:validation-sigma1` desde el directorio del marco. La correspondencia con el manuscrito sigue sujeta a revisión matemática independiente.
+La auditoría abarca 113 archivos de QICNLean (3096 declaraciones públicas y 4466 símbolos del kernel) y 21 de QICNLeanV2 (612 públicas, 762 símbolos y 601 declaraciones históricas auditadas). El inventario sintáctico de teoremas y lemas de la primera biblioteca suma 1612. Se mantienen los 94 imports directos de Mathlib. Los controles sintéticos se reproducen con `npm run test:lote-ab:validation-sigma1` desde el directorio del marco. La correspondencia con el manuscrito sigue sujeta a revisión matemática independiente.
 
 ### Papers IV y X · Validación e inferencia por bloques
 
@@ -399,7 +399,7 @@ BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO_REGISTERED_HUMAN_
 
 ## Borrado, sincronización y límites de identificación
 
-- [ConvexWipingOutGeometry](QICNLeanV2/ConvexWipingOutGeometry.lean) caracteriza el borrado en un paso por el interior del cono normal. El factor R/ε es suficiente. La lente da un ejemplo estrictamente convexo con borrado. Para cuerpos suaves y estrictamente convexos, cada fibra queda cubierta por hasta 3^T rectas. Para el estadio se distingue el colapso de un rectángulo del borrado global en los dos primeros pasos. El caso T ≥ 3 queda abierto aquí.
+- [ConvexWipingOutGeometry](QICNLeanV2/ConvexWipingOutGeometry.lean) caracteriza el borrado en un paso por el interior del cono normal. El factor R/ε es suficiente. La lente da un ejemplo estrictamente convexo con borrado. Para cuerpos suaves y estrictamente convexos, cada fibra queda cubierta por hasta 3^T rectas. Para el estadio se distingue el colapso de un rectángulo del borrado global en los dos primeros pasos. Veta 4 determina el horizonte exacto de esta familia.
 - [EllipsoidSynchronization](QICNLeanV2/EllipsoidSynchronization.lean) da una contracción por paso de factor 1/(1 + a(L − 2R)/(bR)) bajo cotas a, b del operador y una amplitud mínima L > 2R. La distancia puede tender a cero sin anularse en ningún horizonte finito.
 - [InvasivenessDualityAndNonlinearProbing](QICNLeanV2/InvasivenessDualityAndNonlinearProbing.lean) parte de reposo en equilibrio, pesos positivos, holgura y núcleo no trivial. La separación sobre la fibra importa para el error minimax y la masa condicional importa para el riesgo cuadrático. Las reversas identifican el estado reiniciado y, con la familia de consultas, los pesos canónicos. La cota esparsa limita incluso al mejor código posible.
 
@@ -414,3 +414,12 @@ BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO_REGISTERED_HUMAN_
 [MultiRateSeparation](QICNLeanV2/MultiRateSeparation.lean) conserva la memoria en pausas, acota el error del rival contractivo y separa lecturas estáticas, acumuladores y un stop de umbral libre mediante reversas anidadas. Las restricciones del rival importan. Un integrador persistente reproduce una pausa.
 
 El [prerregistro](../docs/ai-platform-outputs/research/VETA1_2026-12-31/PRERREGISTRO_ETAPA_0.md) y el [dossier](../docs/ai-platform-outputs/research/VETA1_2026-12-31/DOSSIER_VETA1.md) distinguen el ensayo sintético M3, la custodia de EMPS y las mediciones NiTi. Desde el marco, `npm run test:veta1` usa Python con NumPy y SciPy. Tras la auditoría completa de ambas bibliotecas, `QICN_VETA1_SUMMARY="$RECEIPTS/summary.json" npm run test:veta1` verifica las fuentes y los recibos. En ambos perfiles se rechazan mutaciones y se comprueba CRLF generado por Git.
+
+## Veta 4 · Horizonte, lectura del estado inicial y amortización
+
+- [C1WipingOutTrichotomy](QICNLeanV2/C1WipingOutTrichotomy.lean) excluye imágenes colineales de cuerpos suaves después de una traslación y proyección en Hilbert con dos direcciones independientes. El estadio con tramo plano positivo borra en tres pasos. Se acota el coste de comprimirlo horizontalmente. El disco no borra en tiempo finito.
+- [DestructiveReadoutAndAmortization](QICNLeanV2/DestructiveReadoutAndAmortization.lean) identifica el riesgo minimax de lectura diferencial con ruido acotado y da una cota para el puerto acoplado. En una curva de dos stops, separa el óptimo puntual del continuo con un solo activo. La continuidad se exige al código después de seleccionar.
+
+Desde el marco, `npm run test:veta4` ejecuta los controles sintéticos con NumPy. Tras la auditoría serial fresca, `QICN_VETA4_SUMMARY="$RECEIPTS/summary.json" npm run test:veta4` comprueba sus recibos. Véanse el [prerregistro](../docs/ai-platform-outputs/research/VETA4_2026-12-31/PRERREGISTRO_ETAPA_0.md) y el [dossier](../docs/ai-platform-outputs/research/VETA4_2026-12-31/DOSSIER_VETA4.md).
+
+BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO_REGISTERED_HUMAN_REVIEWER · external_support_certified=false · external_holdout_used=false · human_review_signed=false

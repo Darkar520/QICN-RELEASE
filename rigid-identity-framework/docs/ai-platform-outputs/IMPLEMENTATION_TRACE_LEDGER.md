@@ -12415,3 +12415,33 @@ en dos ejecuciones (NumPy 2.3.5). F10 doble, m0, absoluto y denso rechazados con
 el diámetro con pares exhaustivos. Sin regresiones observadas. Solo datos
 sintéticos, precisión finita y tres semillas, sin extrapolación entre entornos.
 Sigue conservación v12 y expediente con valores por semilla.
+
+### 2026-12-31 · Codex · Veta 4 · conservación v12 y revisión tras 84ab52f
+
+La misión exige conservar la base exacta y comprobar la evidencia de
+los cuatro hitos 6d2779e, f69ee71, cd627f6 y 84ab52f. La revisión de esta
+última fase se identifica con `git log -1 --format=%H --grep='^ci(veta4):'`.
+Leídos además SHA256_PRE, pines v11, documentación de Lean, verificador de
+kernel, cobertura, scripts de conservación, higiene y consumidores de CI.
+Actualizados lean/README.md, package.json, workflow qicn-ci, pines, verificación
+postmerge e higiene, recibos, pruebas 1b/1d/2a, lotes M 1–4, P0–P4, lote AB, papers
+4–10, Vetas 1–3. Nuevo test-veta4-research.cjs. Sin bajas ni renombrados.
+
+El [dossier](research/VETA4_2026-12-31/DOSSIER_VETA4.md) contiene los comandos,
+códigos, pruebas, salidas crudas, hipótesis y límites. Git, Node, Lean 4.31.0
+y Python en Linux. En la copia Git de verificación 1b falló primero al heredar
+Lean sin paquetes internos. Se separaron los entornos como en CI. Serie completa
+con 31 salidas 0 y 6 bloqueos previstos con 2. Verificación de raíz, release y
+regresión exacta 6/6. POSTMERGE_CONSERVATION_PASS, 420 inmutables y 15 cambios
+históricos autorizados. Cuatro mutaciones CONTENT_MISMATCH. Cobertura 250/26/170/16.
+Kernel serial sin reanudación PASS, 134 archivos, 3708 declaraciones, 5228
+símbolos, 601 registros V2 y 94 imports. Cuatro consumidores del resumen y
+recibos locales node-canon y lean-formal con código 0. Revisión de alcance por
+diff desde la base y comparación de hashes. Cero cambios a los papers, monolito,
+A01–A37/B01–B15 o fuentes selladas fuera de las cuatro autorizaciones.
+
+Se mantienen los cinco hallazgos de PASS_WITH_TRACKED_GAPS. CRLF ensayado
+con Git sobre Linux. Falta revisión independiente y replicación externa.
+Entrega limitada a la rama feature y solicitud de revisión en borrador.
+
+BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO_REGISTERED_HUMAN_REVIEWER · external_support_certified=false · external_holdout_used=false · human_review_signed=false

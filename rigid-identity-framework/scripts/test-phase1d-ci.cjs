@@ -163,6 +163,7 @@ function workflowContract(text) {
     'QICN_P234_SUMMARY="$RUNNER_TEMP/lean-ci-receipts/summary.json" npm run test:p2-p3-p4',
     'QICN_VETAS_SUMMARY="$RUNNER_TEMP/lean-ci-receipts/summary.json" npm run --silent test:veta2-veta3 | tee "$receipts/vetas.json"',
     'QICN_VETA1_SUMMARY="$RUNNER_TEMP/lean-ci-receipts/summary.json" npm run --silent test:veta1 | tee "$receipts/veta1.json"',
+    'QICN_VETA4_SUMMARY="$RUNNER_TEMP/lean-ci-receipts/summary.json" npm run --silent test:veta4 | tee "$receipts/veta4.json"',
     '--receipt-dir "$RUNNER_TEMP/lean-ci-receipts" --kernel-only', "npm run test:phase1c", "verify:lean:coverage", "sha256sum --check"
   ]) assert.ok(code["lean-formal"].includes(fragment), fragment);
   for (const fragment of [
@@ -180,11 +181,13 @@ function workflowContract(text) {
     'QICN_LOTE_PYTHON="$venv_python" npm run test:paper4-paper10',
     '"$venv_python" -B scripts/paso4b/test_p2_p3_p4_complete.py',
     'QICN_LOTE_PYTHON="$venv_python" npm run test:p2-p3-p4',
-    "verify_camino_a2.py test_p0_ab_foundations.py test_p0_cd_foundations.py test_p1_paper1_basecore.py test_infimum_coverage.py test_sigma1_emergence.py test_paper4_paper10_validation.py test_p2_p3_p4_complete.py test_veta2_veta3_research.py run_veta2_veta3_experiments.py test_veta1_research.py run_veta1_experiments.py; do",
+    "verify_camino_a2.py test_p0_ab_foundations.py test_p0_cd_foundations.py test_p1_paper1_basecore.py test_infimum_coverage.py test_sigma1_emergence.py test_paper4_paper10_validation.py test_p2_p3_p4_complete.py test_veta2_veta3_research.py run_veta2_veta3_experiments.py test_veta1_research.py run_veta1_experiments.py test_veta4_research.py run_veta4_experiments.py; do",
     '"$venv_python" -B scripts/paso4b/test_veta2_veta3_research.py',
     '"$venv_python" -B scripts/paso4b/test_veta1_research.py',
+    '"$venv_python" -B scripts/paso4b/test_veta4_research.py',
     'QICN_LOTE_PYTHON="$venv_python" npm run --silent test:veta2-veta3 | tee "$receipts/vetas.json"',
     'QICN_LOTE_PYTHON="$venv_python" npm run --silent test:veta1 | tee "$receipts/veta1.json"',
+    'QICN_LOTE_PYTHON="$venv_python" npm run --silent test:veta4 | tee "$receipts/veta4.json"',
     "--profile public --control sha256", "--profile full --output", "-S -B", "BLOCKED_PYTHON_ENV",
     "verify_closed_loop_hysteresis_controls.py --help", "verify_camino_a2.py --help"
   ]) assert.ok(code["python-controls"].includes(fragment), fragment);
@@ -237,12 +240,14 @@ function receiptControls(work) {
   invoke("node-canon", 0);
   record("expected_policy_block_required");
   const vetas = { verdict: "VETA2_VETA3_PASS", checked_kernel: true, checked_experiment: false,
-    direct_mathlib: 94, files: 132, audited: 548, crlf: true,
+    direct_mathlib: 94, files: 134, audited: 601, crlf: true,
     boundary: "BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO_REGISTERED_HUMAN_REVIEWER · external_support_certified=false · external_holdout_used=false · human_review_signed=false · internal_synthetic_controlled_experiment", ...BOUNDARY };
   put("vetas.json", vetas);
   const veta1 = { ...vetas, verdict: "VETA1_PASS", experiment: null,
     boundary: "BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO_REGISTERED_HUMAN_REVIEWER · external_support_certified=false · external_holdout_used=false · human_review_signed=false" };
   put("veta1.json", veta1);
+  const veta4 = { ...veta1, verdict: "VETA4_PASS" };
+  put("veta4.json", veta4);
   const coverage = {
     passed: true, public_lean_declarations: 1612, targets: 462, ...BOUNDARY,
     counts: { EXACT_MATCH: 250, FINITE_OR_PARTIAL_KERNEL: 26, PENDING_MATHLIB: 170, EMPIRICAL_OR_PROTOCOL_BOUNDED: 16 }
@@ -250,11 +255,11 @@ function receiptControls(work) {
   put("lean-coverage.json", coverage);
   const axioms = ["Classical.choice", "Quot.sound", "propext"];
   const receipt = {
-    verdict: "PASS", mode: "kernel-only", modules: Array.from({ length: 132 }, () => ({ cache_hit: false })),
+    verdict: "PASS", mode: "kernel-only", modules: Array.from({ length: 134 }, () => ({ cache_hit: false })),
     libraries: {
       QICNLean: { source_files: 113, aggregate_audited: true, public_declarations: 3096, kernel_symbols_audited: 4466, axioms },
-      QICNLeanV2: { source_files: 19, aggregate_audited: true, public_declarations: 559, kernel_symbols_audited: 699, axioms }
-    }, historical_v2_declarations_audited: 548, sorry: 0, extra_axioms: 0, ...BOUNDARY
+      QICNLeanV2: { source_files: 21, aggregate_audited: true, public_declarations: 612, kernel_symbols_audited: 762, axioms }
+    }, historical_v2_declarations_audited: 601, sorry: 0, extra_axioms: 0, ...BOUNDARY
   };
   put("summary.json", { ...receipt, sorry: 1 });
   invoke("lean-formal", 1);
@@ -280,6 +285,11 @@ function receiptControls(work) {
       invoke("lean-formal", 1);
     }
     put("veta1.json", veta1);
+    for (const key of ["files", "audited", "direct_mathlib"]) {
+      put("veta4.json", { ...veta4, [key]: veta4[key] + delta });
+      invoke("lean-formal", 1);
+    }
+    put("veta4.json", veta4);
     put("summary.json", { ...receipt,
       historical_v2_declarations_audited: receipt.historical_v2_declarations_audited + delta });
     invoke("lean-formal", 1);
@@ -313,6 +323,12 @@ function receiptControls(work) {
       alpha: "BLOCKED_PASSIVITY", prox: "BLOCKED_PASSIVITY" } };
   const pythonVeta1 = { ...veta1, checked_kernel: false, checked_experiment: true, experiment };
   put("veta1.json", pythonVeta1);
+  const pythonVeta4 = { ...veta4, checked_kernel: false, checked_experiment: true,
+    experiment: { ...BOUNDARY, verdict: "VETA4_CONTROLS_PASS", policy: veta4.boundary,
+      fixture: "synthetic_stop_bank", direct_runs: 2, f10: 2, deterministic: true, rows: [4, 30, 3],
+      json_sha256: sha256(Buffer.from("fixture4")), controls: { m0: "BLOCKED_VETA4_TARGET_LEAK",
+        absolute: "BLOCKED_VETA4_TARGET_LEAK", dense: "BLOCKED_VETA4_SPARSITY_VIOLATION" } } };
+  put("veta4.json", pythonVeta4);
   const verdicts = {
     passivity_sign: "BLOCKED_PASSIVITY_CERTIFICATE", kyp_or_energy: "BLOCKED_PASSIVITY_CERTIFICATE",
     budget: "BLOCKED_HYSTERESIS_BUDGET", taps_symmetry: "BLOCKED_ASYMMETRIC_TAPS",
@@ -339,6 +355,16 @@ function receiptControls(work) {
     }
   }
   put("veta1.json", pythonVeta1);
+  for (const delta of [-1, 1]) {
+    for (const key of ["direct_runs", "f10", 0, 1, 2]) {
+      const wrong = structuredClone(pythonVeta4);
+      if (typeof key === "number") wrong.experiment.rows[key] += delta;
+      else wrong.experiment[key] += delta;
+      put("veta4.json", wrong);
+      invoke("python-controls", 1);
+    }
+  }
+  put("veta4.json", pythonVeta4);
   invoke("python-controls", 0);
   record("public_exclusion_is_explicit");
 
@@ -364,6 +390,7 @@ function main() {
   for (const [name, text] of [
     ["serial_required", workflow.replace("--kernel-only", "")],
     ["no_veta1_kernel_evidence", workflow.replace("QICN_VETA1_SUMMARY", "UNUSED")],
+    ["no_veta4_kernel_evidence", workflow.replace("QICN_VETA4_SUMMARY", "UNUSED")],
     ["no_kernel_evidence", workflow.replace("QICN_VETAS_SUMMARY", "UNUSED")],
     ["duplicate_yaml_key", workflow.replace("permissions: {}", "permissions: {}\npermissions: {}")],
     ["write_permission", workflow.replace("{ contents: read }", "{ contents: write }")],

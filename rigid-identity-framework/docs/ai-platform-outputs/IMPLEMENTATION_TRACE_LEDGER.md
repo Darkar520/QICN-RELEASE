@@ -12445,3 +12445,14 @@ con Git sobre Linux. Falta revisión independiente y replicación externa.
 Entrega limitada a la rama feature y solicitud de revisión en borrador.
 
 BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO_REGISTERED_HUMAN_REVIEWER · external_support_certified=false · external_holdout_used=false · human_review_signed=false
+
+## 2026-12-31 · Codex · Veta 5 · prerregistro
+
+Misión del Frente C. Leídos AGENTS, cinco documentos canónicos en orden,
+INSTRUCCIONES, ROADMAP, StopPassivity, PureIntegratorStopPassivity,
+MultivariableStopPassivity y contratos M4. git fetch origin main, gh api y
+sha256sum confirmaron b4d0df6871848e02612a063b24177bf406e8699b, PR 19 integrado,
+cuatro trabajos correctos y los cuatro predecesores. Rama desde la base limpia.
+Consulta bibliográfica y [registro](research/VETA5_2026-12-31/PRERREGISTRO_ETAPA_0.md)
+antes de código. Solo registro y ledger. Riesgos de confundir región con
+garantía global y disipación individual con incremental. Sigue C1.

@@ -12523,3 +12523,9 @@ Linux. Se requiere revisión independiente, prueba de invariancia regional y
 replicación externa antes de ampliar las conclusiones. Solo rama y borrador.
 
 BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO_REGISTERED_HUMAN_REVIEWER · external_support_certified=false · external_holdout_used=false · human_review_signed=false
+
+### 2027-01-01 · Codex · Veta 6 · etapa 0
+
+Solicitud D1–D3. Lectura de AGENTS, canon, límites, interfaz, INSTRUCCIONES, ROADMAP, README Lean, pins v13, research-gate, módulos de disipación, lazo, M4, elipsoides, sondas y pasividad multivariable, dossier y simulador V5. git fetch origin main y git rev-parse origin/main dieron c59808f0b0c464135975cd0a99e1d625ebab8d44. Árbol limpio, rama de trabajo creada. Lean 4.31.0, NumPy 2.2.6 y SciPy 1.15.3 disponibles. Contraste bibliográfico y plan en [prerregistro](research/VETA6_2027-01-01/PRERREGISTRO_ETAPA_0.md). Sólo cambian ese documento y esta bitácora. Pendientes pruebas, mediciones y auditoría.
+
+BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO_REGISTERED_HUMAN_REVIEWER · external_support_certified=false · external_holdout_used=false · human_review_signed=false

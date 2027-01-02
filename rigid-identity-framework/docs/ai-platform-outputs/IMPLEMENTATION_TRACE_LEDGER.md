@@ -12467,3 +12467,16 @@ planta. El FIR no afirma positividad sin corrección del residuo.
 Nuevo lean/QICNLeanV2/PlasticDissipationIQC.lean, import agregado y entradas en
 AuditQICNLeanV2. Lean 4.31.0 -j 1 -DwarningAsError=true con opciones de lakefile,
 código 0 y cero bytes de salida. Se conserva el alcance interno de investigación.
+
+### 2027-01-01 · Codex · Veta 5 · C2 y C3
+
+Tras 647cfc8, leídos PlasticDissipationIQC, StopPassivity y verify-lean.py.
+Nuevo NonPassiveClosedLoopIQC.lean, índice de imports antes de la cabecera
+documental y 27 nombres nuevos en AuditQICNLeanV2, incluidos constructor y
+proyecciones de Loop. Dos compilaciones Lean 4.31.0 individuales con -j 1,
+warningAsError y opciones del proyecto, 0 bytes y código 0. Preauditoría
+del kernel por módulo, 22/25 y 27/32 declaraciones/símbolos. Se ajustaron
+reducciones y un parámetro innecesario. Balance firmado, existencia única,
+trabajo −2, producto ≥3, ganancia y contraejemplo de desplazamiento 2^t.
+La garantía regional exige verificar amplitudes. Sigue simulación sintética y
+auditoría fresca del conjunto. No hay cambios a las fuentes teóricas previas.

@@ -12535,3 +12535,9 @@ BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO_REGISTERED_HUMAN_
 D1–D2. Tras revisar Loop, hybrid_step, monotonía del puerto, pasividad incremental y sincronización, se añaden lean/QICNLeanV2/RegionalIncrementalStop.lean y esta fila. lean -j 1 -DwarningAsError=true con opciones Lake dio 0, salida de 0 bytes tras corregir estilo, elaboración y nombres de argumentos. Se ensayaron primero la salida en un paso, los residuos asimétricos y el ciclo. La preparación desde cero y la divergencia de la suma cuadrática son para ganancia 5. Pendientes instanciación robusta, M4 y auditoría integral.
 
 BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO_REGISTERED_HUMAN_REVIEWER · external_support_certified=false · external_holdout_used=false · human_review_signed=false
+
+### 2027-01-01 · Codex · Veta 6 · fase formal II
+
+D1 y D3. Lectura de RegionalIncrementalStop, resonator_popov_huber, resonator_step_unique, imperfect_reversal, shortfall, noisy_second_difference_recovers_canonicalWeight. Se añaden lean/QICNLeanV2/RobustForceSynthesis.lean y esta fila. lean -j 1 -DwarningAsError=true dio 0 y salida vacía tras corregir un identificador, simplificación y formato. Incluye contraejemplos de margen, comando y sonda. El certificado de dos comandos supone lectura exacta de posición e incremento y reinicio común. Pendientes ensayo y conservación.
+
+BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO_REGISTERED_HUMAN_REVIEWER · external_support_certified=false · external_holdout_used=false · human_review_signed=false

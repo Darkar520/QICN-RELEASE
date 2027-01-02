@@ -106,6 +106,21 @@ function validateVeta5Experiment(result) {
     shortage: "BLOCKED_VETA5_UNCOMPENSATED_SHORTAGE" });
 }
 
+function validateVeta6Experiment(result) {
+  requireBoundary(result);
+  assert.equal(result.policy, POLICY_BOUNDARY);
+  assert.equal(result.evidence, "internal_synthetic_controlled_experiment");
+  assert.equal(result.verdict, "VETA6_CONTROLS_PASS");
+  assert.equal(result.fixture, "uncertain_force_bank");
+  assert.equal(result.deterministic, true);
+  assert.match(result.json_sha256, /^[0-9a-f]{64}$/u);
+  assert.deepEqual([result.direct_runs, result.f10, result.rows], [2, 2, [4, 2, 27]]);
+  assert.deepEqual(result.controls, {
+    box: "BLOCKED_VETA6_BOX", energy: "BLOCKED_VETA6_ENERGY", fir: "BLOCKED_VETA6_FIR",
+    m0: "BLOCKED_VETA6_LEAK", ops: "BLOCKED_VETA6_BUDGET", params: "BLOCKED_VETA6_BUDGET",
+    plant: "BLOCKED_VETA6_LEAK", schur: "BLOCKED_VETA6_SCHUR" });
+}
+
 function validateVetas(receipt, kernel) {
   validateResearch(receipt.veta5, kernel, "VETA5_PASS", POLICY_BOUNDARY);
   if (kernel) assert.equal(receipt.veta5.experiment, null);
@@ -304,4 +319,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { validateVeta4Experiment, validateVeta5Experiment };
+module.exports = { validateVeta4Experiment, validateVeta5Experiment, validateVeta6Experiment };

@@ -12541,3 +12541,9 @@ BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO_REGISTERED_HUMAN_
 D1 y D3. Lectura de RegionalIncrementalStop, resonator_popov_huber, resonator_step_unique, imperfect_reversal, shortfall, noisy_second_difference_recovers_canonicalWeight. Se añaden lean/QICNLeanV2/RobustForceSynthesis.lean y esta fila. lean -j 1 -DwarningAsError=true dio 0 y salida vacía tras corregir un identificador, simplificación y formato. Incluye contraejemplos de margen, comando y sonda. El certificado de dos comandos supone lectura exacta de posición e incremento y reinicio común. Pendientes ensayo y conservación.
 
 BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO_REGISTERED_HUMAN_REVIEWER · external_support_certified=false · external_holdout_used=false · human_review_signed=false
+
+### 2027-01-01 · Codex · Veta 6 · experimento
+
+internal_synthetic_controlled_experiment. Lectura de las dos fuentes Lean nuevas, Loop e implicit de V5, research-gate, ci-public-receipts y controles previos. Añadidos run_veta6_control_synthesis.py, test_veta6_control_synthesis.py, test-veta6-control-synthesis.cjs. Modificados package.json, research-gate, ci-public-receipts y bitácora. python -B y npm run test:veta6 con entorno padre CP1252 dieron VETA6_CONTROLS_PASS y VETA6_PASS. Dos corridas iguales, SHA-256 c6316cd674ad4e3121e8ec13180d2c0e3ae93287ba73c682e98b323bd57733a3. Ocho negativos y dos F10 con código 2 y stderr vacío. Cuatro salidas originales, cero en zona certificada y en 648 pasos M4. El trabajo de puerto abierto se añadió como diagnóstico posterior al plan. La sonda excede la cota de energía genérica y usa el certificado por comando. Pendiente cadena de conservación y auditoría.
+
+BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO_REGISTERED_HUMAN_REVIEWER · external_support_certified=false · external_holdout_used=false · human_review_signed=false

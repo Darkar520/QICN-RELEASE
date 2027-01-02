@@ -12480,3 +12480,17 @@ reducciones y un parámetro innecesario. Balance firmado, existencia única,
 trabajo −2, producto ≥3, ganancia y contraejemplo de desplazamiento 2^t.
 La garantía regional exige verificar amplitudes. Sigue simulación sintética y
 auditoría fresca del conjunto. No hay cambios a las fuentes teóricas previas.
+
+### 2027-01-01 · Codex · Veta 5 · simulación tras 8bc1d27
+
+Leídos el prerregistro, balance de NonPassiveClosedLoopIQC, fórmula de
+reversa y stencil de NoisyM4Identifiability. Añadidos exclusivamente
+scripts/paso4b/{run_veta5_iqc_experiments,test_veta5_iqc_research}.py.
+python -B scripts/paso4b/test_veta5_iqc_research.py dio 0 VETA5_CONTROLS_PASS
+con NumPy 2.3.5 y 2.2.6, doble ejecución idéntica en cada entorno. SHA-256
+ef55eb1e55f07ad9f6d1006deed80e43322693c2c51ddd3871a357dd2c21fedb
+para el primero. Cinco mutaciones y dos F10 bloqueados con código 2 sin stderr.
+En el primer barrido el control de amplitud detuvo el ensayo. Se mantuvieron
+los cuatro prefijos truncados y se añadieron dos barridos de sensibilidad
+a menor amplitud, posteriores al registro. Sin generalizar fuera de región ni
+a hardware. Sigue integración v13 y dossier con métricas y límites.

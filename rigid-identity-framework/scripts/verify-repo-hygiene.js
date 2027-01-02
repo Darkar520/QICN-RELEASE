@@ -137,10 +137,11 @@ function audits() {
   if (modules.length !== 113) errors.push(`expected 113 Lean sources, found ${modules.length}`);
   for (const file of undocumented(read(`${inner}/lean/README.md`), modules)) errors.push(`undocumented Lean source ${file}`);
   const v2 = ["QICNLeanV2.lean", ...list(`${inner}/lean/QICNLeanV2`, file => /\.lean$/.test(file))];
-  if (v2.length !== 21) errors.push(`expected 21 Lean V2 sources, found ${v2.length}`);
+  if (v2.length !== 23) errors.push(`expected 23 Lean V2 sources, found ${v2.length}`);
   const readme = read(`${inner}/lean/README.md`);
   for (const name of ["ConvexWipingOutGeometry", "EllipsoidSynchronization", "InvasivenessDualityAndNonlinearProbing",
-    "NoisyM4Identifiability", "MultiRateSeparation", "C1WipingOutTrichotomy", "DestructiveReadoutAndAmortization"]) {
+    "NoisyM4Identifiability", "MultiRateSeparation", "C1WipingOutTrichotomy", "DestructiveReadoutAndAmortization",
+    "PlasticDissipationIQC", "NonPassiveClosedLoopIQC"]) {
     const file = `QICNLeanV2/${name}.lean`;
     if (!v2.includes(`${inner}/lean/${file}`) || !readme.includes(`](${file})`)) errors.push(`missing V2 link or source ${file}`);
   }

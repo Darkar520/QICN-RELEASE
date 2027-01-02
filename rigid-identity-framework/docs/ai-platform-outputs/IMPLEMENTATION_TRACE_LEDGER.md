@@ -12494,3 +12494,32 @@ En el primer barrido el control de amplitud detuvo el ensayo. Se mantuvieron
 los cuatro prefijos truncados y se añadieron dos barridos de sensibilidad
 a menor amplitud, posteriores al registro. Sin generalizar fuera de región ni
 a hardware. Sigue integración v13 y dossier con métricas y límites.
+
+### 2027-01-01 · Codex · Veta 5 · integración v13 tras 02919de
+
+Solicitud del Frente C, encadenar cuatro predecesores y comprobar la
+separación de certificados. Hitos cfe080b, 647cfc8, 8bc1d27 y 02919de.
+El SHA de este cierre se obtiene con `git log -1 --format=%H --grep='^ci(veta5):'`.
+Leídos SHA256_PRE, pines anteriores, verify-lean, manifiesto Lean y consumidores
+de CI. Actualizadas la guía Lean, higiene, pines, conservación, pruebas de fases
+1b, 1d, 2a, lotes M y AB, P0–P4, papers 4–10 y Vetas 1–4, recibos públicos,
+package.json y workflow. Nuevo control de Veta 5 con verificación común de
+las dos últimas Vetas en scripts/lib/research-gate.cjs para evitar duplicación.
+Sin bajas, movimientos ni cambios a los 20 módulos de V2 previos, los 113 de
+QICNLean, 77 archivos históricos de paso4b, TeX, registros, A01–A37/B01–B15
+o matriz. Diff de Git frente a la base y huellas SHA-256 verificados.
+
+[Dossier](research/VETA5_2026-12-31/DOSSIER_VETA5.md) con hipótesis, revisión,
+comandos y salidas. Se detuvo la primera prueba en copia por enlace al dossier
+ausente, se completó ese documento y se repitió la verificación. Se detectaron
+y resolvieron ocho proyecciones y un constructor contados por el
+kernel pero ausentes en el lector, y un literal v12 en P0. Copia Git completa
+con 39 códigos 0 y ocho bloqueos previstos de código 2, incluido BLOCKED_POLICY.
+verify:release PASS, regresión exacta 6/6. POSTMERGE_CONSERVATION_PASS, cuatro
+mutaciones CONTENT_MISMATCH. Kernel sin reanudación PASS, 136 fuentes, 3757
+declaraciones, 5285 símbolos, 650 nombres V2 y 94 imports. Cobertura 250/26/170/16.
+Siguen cinco hallazgos de PASS_WITH_TRACKED_GAPS. CRLF ensayado con Git en
+Linux. Se requiere revisión independiente, prueba de invariancia regional y
+replicación externa antes de ampliar las conclusiones. Solo rama y borrador.
+
+BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO_REGISTERED_HUMAN_REVIEWER · external_support_certified=false · external_holdout_used=false · human_review_signed=false

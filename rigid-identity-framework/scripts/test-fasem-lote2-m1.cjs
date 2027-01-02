@@ -3,6 +3,7 @@
 
 const POLICY_BOUNDARY = "BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO_REGISTERED_HUMAN_REVIEWER · external_support_certified=false · external_holdout_used=false · human_review_signed=false";
 
+const { loopDeclarations } = require("./lib/research-gate.cjs");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
@@ -41,7 +42,7 @@ function declarations(source) {
     assert.ok(ns);
     names.push(ns + "." + name);
   }
-  return names;
+  return names.concat(loopDeclarations(ns, cleaned));
 }
 
 function checkSignatures(source) {
@@ -103,8 +104,8 @@ const checkAudit = text => assert.deepEqual(
 const checkStop = text => assert.equal(sha(text.replace(/\r\n/gu, "\n")), stopSHA);
 const stop = read("QICNLeanV2/StopPassivity.lean");
 const sources = [...files("QICNLean").map(read), ...v2];
-assert.equal(sources.length, 134);
-assert.equal(expected.length, 601);
+assert.equal(sources.length, 136);
+assert.equal(expected.length, 650);
 assert.equal(new Set(expected).size, expected.length);
 assert.equal(expected.filter(name => name.startsWith(moduleName + ".")).length, 96);
 assert.ok(code(read("QICNLeanV2.lean")).split(/\r?\n/u).includes("import " + moduleName));

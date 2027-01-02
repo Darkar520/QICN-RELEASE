@@ -1,12 +1,10 @@
 "use strict";
 
-const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
-const { execFileSync } = require("node:child_process");
-const { FRAMEWORK, BOUNDARY, lfText, readJson, run, sha256, withTemporaryDirectory } =
-  require("./lib/phase1b-runtime.cjs");
+const { FRAMEWORK, lfText } = require("./lib/phase1b-runtime.cjs");
 const { validateVeta4Experiment } = require("./ci-public-receipts.cjs");
+const { researchGate } = require("./lib/research-gate.cjs");
 
 const boundary = "BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO_REGISTERED_HUMAN_REVIEWER · external_support_certified=false · external_holdout_used=false · human_review_signed=false";
 const pinned = {
@@ -15,172 +13,13 @@ const pinned = {
   "scripts/paso4b/run_veta4_experiments.py": "e67d6b523b1a2da1c47b8a2bff7f287f76fa1d932b4902bc8479ff92aa68465c",
   "scripts/paso4b/test_veta4_research.py": "9447fd6dce337c2ae8af2ec28e7d70ff7fe8c19d5d5e5f0a4804ae911c98eb73"
 };
-const read = file => fs.readFileSync(path.join(FRAMEWORK, file));
-const historical = file => read(file).toString("utf8").replace(/\r\n/gu, "\n");
-const audit = Array.from(historical("lean/AuditQICNLeanV2.lean")
-  .matchAll(/^#print axioms (\S+)/gmu), match => match[1]);
-assert.equal(audit.length, 601);
-assert.equal(new Set(audit).size, 601);
-const umbrella = historical("lean/QICNLeanV2.lean").split("\n");
-const names = mod => audit.filter(name => name.startsWith(mod + ".")).sort();
-let rejected = 0;
-function reject(check) {
-  assert.throws(check, assert.AssertionError);
-  rejected++;
-}
 
-function verifySource(file, bytes) {
-  const code = lfText(bytes);
-  assert.equal(typeof code, "string", file);
-  assert.equal(sha256(code), pinned[file], file);
-  assert.doesNotMatch(code, /(?:[a-z]:[\\/]+Users[\\/]|\/(?:home|Users|mnt|tmp)\/)/iu);
-  if (file.endsWith(".lean")) {
-    const mod = "QICNLeanV2." + path.basename(file, ".lean");
-    assert.doesNotMatch(code, /\b(?:sorry|sorryAx|admit|axiom|opaque|unsafe|native_decide|implemented_by|Metric\.diam)\b/u);
-    assert.equal(umbrella.filter(line => line === "import " + mod).length, 1);
-    assert.deepEqual(Array.from(code.matchAll(/^(?:def|theorem|lemma|abbrev|structure) (\S+)/gmu),
-      m => mod + "." + m[1]).sort(), names(mod));
-  }
-  return code;
-}
-
-withTemporaryDirectory("qicn-veta4-", dir => {
-  const git = (...args) => execFileSync("git", args, { cwd: dir, stdio: "pipe" });
-  git("init", "--quiet");
-  git("config", "core.autocrlf", "true");
-  for (const file of Object.keys(pinned)) {
-    const code = verifySource(file, read(file));
-    fs.writeFileSync(path.join(dir, path.basename(file)), code);
-    const mutated = Buffer.from(code);
-    mutated[0] ^= 1;
-    reject(() => verifySource(file, mutated));
-    reject(() => verifySource(file, Buffer.from(code.replace("\n", "\r\n"))));
-  }
-  git("add", "--", ...Object.keys(pinned).map(f => path.basename(f)));
-  git("checkout-index", "--prefix=windows/", "--all");
-  for (const file of Object.keys(pinned)) {
-    const bytes = fs.readFileSync(path.join(dir, "windows", path.basename(file)));
-    assert.ok(bytes.includes("\r\n"));
-    verifySource(file, bytes);
-  }
+// Historical mixed line endings are valid. Only pinned files use strict LF/CRLF.
+const historical = file => fs.readFileSync(path.join(FRAMEWORK, file)).toString("utf8").replace(/\r\n/gu, "\n");
+researchGate({
+  pinned, boundary, historical, strict: lfText, audited: 650,
+  counts: { QICNLean: [113, 3096, 4466], QICNLeanV2: [23, 661, 819] },
+  summary: process.env.QICN_VETA4_SUMMARY,
+  test: "scripts/paso4b/test_veta4_research.py",
+  validate: validateVeta4Experiment, verdict: "VETA4_PASS"
 });
-
-const counts = { QICNLean: [113, 3096, 4466], QICNLeanV2: [21, 612, 762] };
-const direct = new Set();
-const sources = new Map();
-for (const [lib, [count]] of Object.entries(counts)) {
-  const files = fs.readdirSync(path.join(FRAMEWORK, "lean", lib), { recursive: true })
-    .filter(f => f.endsWith(".lean")).map(f => path.join(lib, f));
-  files.push(lib + ".lean");
-  assert.equal(files.length, count);
-  for (const file of files) {
-    const source = path.join("lean", file);
-    sources.set(file.slice(0, -5).split(path.sep).join("."), source);
-    // Mixed EOL is possible in historical sources on an autocrlf checkout.
-    const code = historical(source).replace(/\/-[\s\S]*?-\/|--[^\n]*/gu, "");
-    for (const [, name] of code.matchAll(/^\s*(?:(?:public|private|meta)\s+)*import\s+(?:all\s+)?(Mathlib[\w.]*)\b/gmu)) {
-      direct.add(name);
-    }
-  }
-}
-function imports(set) {
-  assert.equal(set.size, 94);
-  assert.equal(sha256([...set].sort().join("\n")), "275abda62fb9403544bacfdd4d99011bcf3b6b722c45cd73082b6016a0cf47a2");
-}
-imports(direct);
-reject(() => imports(new Set([...direct, "Mathlib.Other"])));
-reject(() => imports(new Set([...direct].slice(1))));
-reject(() => imports(new Set([...direct].slice(1).concat("Mathlib.Other"))));
-
-function totals(r) {
-  assert.equal(r.verdict, "PASS");
-  assert.equal(r.mode, "kernel-only");
-  assert.match(r.lean_version, /^Lean \(version 4\.31\.0,/u);
-  assert.deepEqual([r.historical_v2_declarations_audited, r.sorry, r.extra_axioms, r.modules.length],
-    [601, 0, 0, 134]);
-  for (const [key, v] of Object.entries(BOUNDARY)) assert.equal(r[key], v);
-  assert.deepEqual(new Set(r.modules.map(m => m.module)), new Set(sources.keys()));
-  assert.deepEqual(Object.keys(r.libraries).sort(), Object.keys(counts));
-  for (const [name, [n, pub, symbols]] of Object.entries(counts)) {
-    const rows = r.modules.filter(m => m.library === name);
-    const lib = r.libraries[name];
-    assert.deepEqual([lib.modules, lib.source_files, lib.public_declarations, lib.kernel_symbols_audited],
-      [n - 1, n, pub, symbols]);
-    assert.equal(lib.aggregate_audited, true);
-    assert.deepEqual(lib.axioms, ["Classical.choice", "Quot.sound", "propext"]);
-    assert.equal(rows.length, n);
-    for (const key of ["public_declarations", "kernel_symbols_audited"]) {
-      assert.equal(rows.reduce((sum, m) => sum + m[key], 0), lib[key]);
-    }
-  }
-}
-
-function receipts(file) {
-  const summary = readJson(file);
-  totals(summary);
-  for (const delta of [-1, 1]) {
-    for (const lib of Object.keys(counts)) {
-      for (const key of ["modules", "source_files", "public_declarations", "kernel_symbols_audited"]) {
-        const wrong = structuredClone(summary);
-        wrong.libraries[lib][key] += delta;
-        reject(() => totals(wrong));
-      }
-    }
-    for (const key of ["historical_v2_declarations_audited", "sorry", "extra_axioms"]) {
-      reject(() => totals({ ...summary, [key]: summary[key] + delta }));
-    }
-    const modules = summary.modules.slice();
-    if (delta < 0) modules.pop();
-    else modules.push(modules[0]);
-    reject(() => totals({ ...summary, modules }));
-  }
-  const hashes = new Map(summary.modules.map(m => [m.module, m.receipt_sha256]));
-  const auditor = sha256(read("scripts/verify-lean.py"));
-  for (const row of summary.modules) {
-    const mod = row.module;
-    assert.equal(row.cache_hit, false);
-    const raw = fs.readFileSync(path.join(path.dirname(file), mod + ".receipt.json"));
-    assert.equal(sha256(raw), row.receipt_sha256);
-    const detail = JSON.parse(raw);
-    assert.equal(detail.source_sha256, sha256(read(sources.get(mod))));
-    assert.equal(detail.auditor_sha256, auditor);
-    assert.equal(detail.module, mod);
-    assert.equal(detail.library, mod.split(".")[0]);
-    assert.equal(detail.library, row.library);
-    assert.equal(detail.mode, summary.mode);
-    assert.equal(detail.lean_version, summary.lean_version);
-    for (const [dep, hash] of Object.entries(detail.dependency_receipts)) assert.equal(hash, hashes.get(dep));
-    const axioms = detail.axioms_by_declaration;
-    assert.equal(detail.declarations.length, row.public_declarations);
-    assert.equal(Object.keys(axioms).length, row.kernel_symbols_audited);
-    assert.deepEqual([...new Set(Object.values(axioms).flat())].sort(), row.axioms);
-    assert.ok(row.axioms.every(a => summary.libraries[row.library].axioms.includes(a)));
-    if (Object.hasOwn(pinned, sources.get(mod).split(path.sep).join("/"))) {
-      assert.deepEqual(detail.declarations.slice().sort(), names(mod));
-      raw[0] ^= 1;
-      reject(() => assert.equal(sha256(raw), row.receipt_sha256));
-    }
-  }
-}
-
-const python = process.env.QICN_LOTE_PYTHON || (process.platform === "win32" ? "python" : "python3");
-function invoke(args, status) {
-  const child = run(python, args);
-  assert.equal(child.error, undefined);
-  assert.equal(child.status, status, child.stderr);
-  assert.equal(child.stderr, "");
-  return child.stdout.replace(/\r\n/gu, "\n");
-}
-for (const file of Object.keys(pinned).filter(f => f.endsWith(".py"))) {
-  assert.equal(invoke(["-S", "-B", file], 2), "BLOCKED_PYTHON_ENV\n");
-}
-const summary = process.env.QICN_VETA4_SUMMARY;
-let experiment = null;
-if (summary) receipts(summary);
-else {
-  experiment = JSON.parse(invoke(["-B", "scripts/paso4b/test_veta4_research.py"], 0));
-  validateVeta4Experiment(experiment);
-}
-console.log(JSON.stringify({ verdict: "VETA4_PASS", direct_mathlib: direct.size, files: sources.size,
-  audited: audit.length, checked_kernel: Boolean(summary), checked_experiment: !summary, crlf: true,
-  rejected, experiment, boundary, ...BOUNDARY }));

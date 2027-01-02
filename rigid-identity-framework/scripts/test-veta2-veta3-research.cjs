@@ -17,7 +17,7 @@ const pinned = {
 };
 const totals = {
   QICNLean: [113, 3096, 4466],
-  QICNLeanV2: [21, 612, 762]
+  QICNLeanV2: [23, 661, 819]
 };
 const allowed = ["Classical.choice", "Quot.sound", "propext"];
 const read = file => fs.readFileSync(path.join(FRAMEWORK, file));
@@ -51,8 +51,8 @@ function checkFile(file, bytes) {
 const umbrella = lfText(read("lean/QICNLeanV2.lean")).split("\n");
 const audited = Array.from(lfText(read("lean/AuditQICNLeanV2.lean"))
   .matchAll(/^#print axioms (\S+)/gmu), m => m[1]);
-assert.equal(audited.length, 601);
-assert.equal(new Set(audited).size, 601);
+assert.equal(audited.length, 650);
+assert.equal(new Set(audited).size, 650);
 withTemporaryDirectory("qicn-vetas-", dir => {
   const git = args => execFileSync("git", args, { cwd: dir, stdio: "pipe" });
   git(["init", "--quiet"]);
@@ -103,8 +103,8 @@ function audit(r) {
   for (const [k, v] of Object.entries(BOUNDARY)) assert.equal(r[k], v);
   assert.equal(r.sorry, 0);
   assert.equal(r.extra_axioms, 0);
-  assert.equal(r.historical_v2_declarations_audited, 601);
-  assert.equal(r.modules.length, 134);
+  assert.equal(r.historical_v2_declarations_audited, 650);
+  assert.equal(r.modules.length, 136);
   assert.deepEqual(new Set(r.modules.map(row => row.module)), modules);
   assert.deepEqual(Object.keys(r.libraries).sort(), Object.keys(totals));
   for (const [name, [n, pub, symbols]] of Object.entries(totals)) {

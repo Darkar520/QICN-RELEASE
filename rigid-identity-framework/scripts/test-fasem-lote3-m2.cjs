@@ -4,6 +4,7 @@
 const POLICY_BOUNDARY = "BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO_REGISTERED_HUMAN_REVIEWER · external_support_certified=false · external_holdout_used=false · human_review_signed=false";
 
 // external_support_certified=false, external_holdout_used=false, human_review_signed=false
+const { loopDeclarations } = require("./lib/research-gate.cjs");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
@@ -44,7 +45,7 @@ function declarations(source) {
     assert.ok(ns);
     assert.match(name, /^\w+$/u);
     return ns + "." + name;
-  });
+  }).concat(loopDeclarations(ns, text));
 }
 
 const A = {
@@ -133,9 +134,9 @@ const audit = read("AuditQICNLeanV2.lean");
 const stop = read("QICNLeanV2/StopPassivity.lean");
 const checkAudit = text => assert.deepEqual(
   Array.from(code(text).matchAll(/^#print axioms (\S+)/gmu), m => m[1]).sort(), expected);
-assert.equal(sources.length, 134);
-assert.equal(expected.length, 601);
-assert.equal(new Set(expected).size, 601);
+assert.equal(sources.length, 136);
+assert.equal(expected.length, 650);
+assert.equal(new Set(expected).size, 650);
 
 const reject = fn => assert.throws(fn, assert.AssertionError);
 for (const [name, keys, count, theorems] of [

@@ -3,6 +3,7 @@
 
 const POLICY_BOUNDARY = "BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO_REGISTERED_HUMAN_REVIEWER · external_support_certified=false · external_holdout_used=false · human_review_signed=false";
 
+const { loopDeclarations } = require("./lib/research-gate.cjs");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
@@ -72,6 +73,7 @@ function auditControls() {
   for (const file of fs.readdirSync(path.join(FRAMEWORK, "lean/QICNLeanV2")).filter(s => s.endsWith(".lean"))) {
     const source = code("lean/QICNLeanV2/" + file);
     const namespace = source.match(/^namespace (\S+)/mu)[1];
+    expected.push(...loopDeclarations(namespace, source));
     for (const [, name] of source.matchAll(/^(?:noncomputable )?(?:theorem|lemma|def|abbrev|structure) (\w+)/gmu)) {
       expected.push(namespace + "." + name);
     }
@@ -80,11 +82,12 @@ function auditControls() {
   const later = ["MultivariableStopPassivity", "ProbingObstructions", "PassiveOpacityAndHomotopy",
     "WipingOutAndSynchronization", "GlobalIdentifiabilityAndZonotopes", "InfimumCoverage", "QICNBridgeCoverage",
     "ConvexWipingOutGeometry", "EllipsoidSynchronization", "InvasivenessDualityAndNonlinearProbing",
-    "NoisyM4Identifiability", "MultiRateSeparation", "C1WipingOutTrichotomy", "DestructiveReadoutAndAmortization"];
+    "NoisyM4Identifiability", "MultiRateSeparation", "C1WipingOutTrichotomy", "DestructiveReadoutAndAmortization",
+    "PlasticDissipationIQC", "NonPassiveClosedLoopIQC"];
   const historical = expected.filter(name =>
     !later.some(moduleName => name.startsWith("QICNLeanV2." + moduleName + ".")));
   assert.equal(historical.length, 178);
-  assert.equal(expected.length, 601);
+  assert.equal(expected.length, 650);
   assert.equal(new Set(expected).size, expected.length);
   const added = expected.filter(name => name.startsWith("QICNLeanV2.PureIntegratorStopPassivity."));
   assert.equal(added.length, 47);
@@ -107,7 +110,7 @@ function conservationControls(root) {
     fs.copyFileSync(path.join(REPO, file), dest);
   }
   assert.equal(pins.paper4_paper10_revision, "256de5ad7aeab5f75c2934b13ed68e52d81972ad");
-  assert.equal(pins.schema, "qicn.phase1b.conservation-pins.v12");
+  assert.equal(pins.schema, "qicn.phase1b.conservation-pins.v13");
   assert.equal(pins.lote_ab_revision, "a281c480c184c0e03512e1eecd29ab8f9ddec3ac");
   assert.equal(pins.p1_paper1_basecore_revision, "2552a8cab82ed63f2c6330b440082add591f85bd");
   assert.equal(pins.p0cd_revision, "2769f0f07b7279425512421032f417e0b26dcbf2");
@@ -182,6 +185,10 @@ function conservationControls(root) {
     assert.equal(clean.authorized_phaseM_lote1_upgrades.length, 3);
     assert.ok(clean.authorized_phaseM_lote1_upgrades.every(row =>
       row.status === (eol === "\n" ? "EXACT_DISK_MATCH" : "LF_NORMALIZED_MATCH")));
+    assert.equal(clean.authorized_veta5_upgrades.length, 4);
+    for (const row of clean.authorized_veta5_upgrades) {
+      assert.equal(row.status, eol === "\n" ? "EXACT_DISK_MATCH" : "LF_NORMALIZED_MATCH");
+    }
     assert.equal(clean.authorized_veta4_upgrades.length, 4);
     for (const row of clean.authorized_veta4_upgrades) {
       assert.equal(row.status, eol === "\n" ? "EXACT_DISK_MATCH" : "LF_NORMALIZED_MATCH");

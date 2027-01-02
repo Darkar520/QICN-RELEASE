@@ -4,6 +4,7 @@
 const POLICY_BOUNDARY = "BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO_REGISTERED_HUMAN_REVIEWER · external_support_certified=false · external_holdout_used=false · human_review_signed=false";
 
 // external_support_certified=false, external_holdout_used=false, human_review_signed=false
+const { loopDeclarations } = require("./lib/research-gate.cjs");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
@@ -44,7 +45,7 @@ function declarations(source) {
     assert.ok(ns);
     assert.match(name, /^\w+$/u);
     return ns + "." + name;
-  });
+  }).concat(loopDeclarations(ns, text));
 }
 
 const A = {
@@ -134,9 +135,9 @@ function checkAudit(text) {
   const lines = code(text).split("\n").map(s => s.trim()).filter(s => s.startsWith("#print"));
   assert.deepEqual(lines.sort(), expected.map(name => "#print axioms " + name));
 }
-assert.equal(sources.length, 134);
-assert.equal(expected.length, 601);
-assert.equal(new Set(expected).size, 601);
+assert.equal(sources.length, 136);
+assert.equal(expected.length, 650);
+assert.equal(new Set(expected).size, 650);
 
 const reject = fn => assert.throws(fn, assert.AssertionError);
 for (const [name, keys, count, theorems, fragment] of [

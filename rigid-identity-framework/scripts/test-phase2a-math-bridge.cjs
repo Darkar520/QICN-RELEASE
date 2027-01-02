@@ -2,6 +2,7 @@
 
 const POLICY_BOUNDARY = "BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO_REGISTERED_HUMAN_REVIEWER · external_support_certified=false · external_holdout_used=false · human_review_signed=false";
 
+const { loopDeclarations } = require("./lib/research-gate.cjs");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
@@ -99,12 +100,13 @@ function auditControls() {
     if (!file.endsWith(".lean")) continue;
     const text = read("lean/QICNLeanV2/" + file);
     const namespace = text.match(/^namespace (\S+)/mu)[1];
+    declared.push(...loopDeclarations(namespace, text));
     for (const [, name] of text.matchAll(/^(?:noncomputable )?(?:theorem|lemma|def|structure|abbrev) (\w+)/gmu)) {
       declared.push(namespace + "." + name);
     }
   }
   const expected = declared.sort();
-  assert.equal(expected.length, 601);
+  assert.equal(expected.length, 650);
   function verifyAudit(text) {
     const actual = names(text);
     assert.ok(initial.every(name => actual.includes(name)));
@@ -114,6 +116,9 @@ function auditControls() {
   const bridge = "#print axioms QICNLeanV2.StopPassivity.proximal_equation";
   assert.ok(text.includes(bridge));
   verifyAudit(text);
+  const projection = "#print axioms QICNLeanV2.NonPassiveClosedLoopIQC.Loop.plant";
+  assert.throws(() => verifyAudit(text.replace(projection, "")), assert.AssertionError);
+  assert.throws(() => verifyAudit(text + "\n" + projection), assert.AssertionError);
   assert.throws(() => verifyAudit(text.replace(bridge, "")), assert.AssertionError);
   assert.throws(() => verifyAudit(text + "\n" + bridge), assert.AssertionError);
   return expected.length;

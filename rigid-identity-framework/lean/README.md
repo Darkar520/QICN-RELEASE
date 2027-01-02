@@ -351,7 +351,7 @@ La matriz registra 103/103 objetivos P0 como coincidencias exactas. Sobre los 46
 - [QICNBridgeCoverage](QICNLeanV2/QICNBridgeCoverage.lean) estudia las fibras engrosadas, la estabilidad de decisiones y la masa de sectores con deformación positiva.
 - [QICNSigma1Emergence](QICNLean/QICNSigma1Emergence.lean) separa los grados de automodelo y prueba la convergencia de la calibración bajo ganancia pequeña y β < 1. La equivariancia condicionada por el control no garantiza conmutación autónoma.
 
-La auditoría abarca 113 archivos de QICNLean (3096 declaraciones públicas y 4466 símbolos del kernel) y 21 de QICNLeanV2 (612 públicas, 762 símbolos y 601 declaraciones históricas auditadas). El inventario sintáctico de teoremas y lemas de la primera biblioteca suma 1612. Se mantienen los 94 imports directos de Mathlib. Los controles sintéticos se reproducen con `npm run test:lote-ab:validation-sigma1` desde el directorio del marco. La correspondencia con el manuscrito sigue sujeta a revisión matemática independiente.
+La auditoría abarca 113 archivos de QICNLean (3096 declaraciones públicas y 4466 símbolos del kernel) y 23 de QICNLeanV2 (661 públicas, 819 símbolos y 650 declaraciones históricas auditadas). El inventario sintáctico de teoremas y lemas de la primera biblioteca suma 1612. Se mantienen los 94 imports directos de Mathlib. Los controles sintéticos se reproducen con `npm run test:lote-ab:validation-sigma1` desde el directorio del marco. La correspondencia con el manuscrito sigue sujeta a revisión matemática independiente.
 
 ### Papers IV y X · Validación e inferencia por bloques
 
@@ -421,5 +421,14 @@ El [prerregistro](../docs/ai-platform-outputs/research/VETA1_2026-12-31/PRERREGI
 - [DestructiveReadoutAndAmortization](QICNLeanV2/DestructiveReadoutAndAmortization.lean) identifica el riesgo minimax de lectura diferencial con ruido acotado y da una cota para el puerto acoplado. En una curva de dos stops, separa el óptimo puntual del continuo con un solo activo. La continuidad se exige al código después de seleccionar.
 
 Desde el marco, `npm run test:veta4` ejecuta los controles sintéticos con NumPy. Tras la auditoría serial fresca, `QICN_VETA4_SUMMARY="$RECEIPTS/summary.json" npm run test:veta4` comprueba sus recibos. Véanse el [prerregistro](../docs/ai-platform-outputs/research/VETA4_2026-12-31/PRERREGISTRO_ETAPA_0.md) y el [dossier](../docs/ai-platform-outputs/research/VETA4_2026-12-31/DOSSIER_VETA4.md).
+
+BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO_REGISTERED_HUMAN_REVIEWER · external_support_certified=false · external_holdout_used=false · human_review_signed=false
+
+## Veta 5 · Disipación plástica y criterios temporales
+
+- [PlasticDissipationIQC](QICNLeanV2/PlasticDissipationIQC.lean) establece la desigualdad de diferencias, la condición equivalente de Gram, una prueba FIR sobre el residuo de proyección y la cota regional óptima de Huber. La desigualdad de diferencias puede fallar entre dos trayectorias.
+- [NonPassiveClosedLoopIQC](QICNLeanV2/NonPassiveClosedLoopIQC.lean) compone el balance con la planta, obtiene ganancia de energía bajo margen positivo y verifica un ejemplo no pasivo, una separación de certificados y una trayectoria divergente.
+
+Desde el marco, `npm run test:veta5` comprueba el experimento NumPy. Con `QICN_VETA5_SUMMARY="$RECEIPTS/summary.json" npm run test:veta5` verifica la auditoría serial recién generada. [Prerregistro](../docs/ai-platform-outputs/research/VETA5_2026-12-31/PRERREGISTRO_ETAPA_0.md) y [dossier](../docs/ai-platform-outputs/research/VETA5_2026-12-31/DOSSIER_VETA5.md).
 
 BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO_REGISTERED_HUMAN_REVIEWER · external_support_certified=false · external_holdout_used=false · human_review_signed=false

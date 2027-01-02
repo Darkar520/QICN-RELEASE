@@ -125,6 +125,7 @@ jobs:
           QICN_VETAS_SUMMARY="$RUNNER_TEMP/lean-ci-receipts/summary.json" npm run --silent test:veta2-veta3 | tee "$receipts/vetas.json"
           QICN_VETA1_SUMMARY="$RUNNER_TEMP/lean-ci-receipts/summary.json" npm run --silent test:veta1 | tee "$receipts/veta1.json"
           QICN_VETA4_SUMMARY="$RUNNER_TEMP/lean-ci-receipts/summary.json" npm run --silent test:veta4 | tee "$receipts/veta4.json"
+          QICN_VETA5_SUMMARY="$RUNNER_TEMP/lean-ci-receipts/summary.json" npm run --silent test:veta5 | tee "$receipts/veta5.json"
           npm run --silent verify:lean:coverage | tee "$receipts/lean-coverage.json"
           cp "$RUNNER_TEMP/lean-ci-receipts/summary.json" "$receipts/summary.json"
           cp "$RUNNER_TEMP/lean-ci-receipts"/QICNLean*.receipt.json "$receipts/"
@@ -167,7 +168,7 @@ jobs:
           python3 -B scripts/verify-math-regressions.py
           python3 -B scripts/verify-prose-sync.py
           python3 -B scripts/verify-lean-coverage.py
-          for program in verify_ruta_a_controls.py verify_closed_loop_hysteresis_controls.py verify_camino_a2.py test_p0_ab_foundations.py test_p0_cd_foundations.py test_p1_paper1_basecore.py test_infimum_coverage.py test_sigma1_emergence.py test_paper4_paper10_validation.py test_p2_p3_p4_complete.py test_veta2_veta3_research.py run_veta2_veta3_experiments.py test_veta1_research.py run_veta1_experiments.py test_veta4_research.py run_veta4_experiments.py; do
+          for program in verify_ruta_a_controls.py verify_closed_loop_hysteresis_controls.py verify_camino_a2.py test_p0_ab_foundations.py test_p0_cd_foundations.py test_p1_paper1_basecore.py test_infimum_coverage.py test_sigma1_emergence.py test_paper4_paper10_validation.py test_p2_p3_p4_complete.py test_veta2_veta3_research.py run_veta2_veta3_experiments.py test_veta1_research.py run_veta1_experiments.py test_veta4_research.py run_veta4_experiments.py test_veta5_iqc_research.py run_veta5_iqc_experiments.py; do
             code=0
             python3 -S -B "scripts/paso4b/$program" > "$RUNNER_TEMP/f10.out" 2> "$RUNNER_TEMP/f10.err" || code=$?
             test "$code" -eq 2
@@ -201,9 +202,11 @@ jobs:
           "$venv_python" -B scripts/paso4b/test_veta2_veta3_research.py
           "$venv_python" -B scripts/paso4b/test_veta1_research.py
           "$venv_python" -B scripts/paso4b/test_veta4_research.py
+          "$venv_python" -B scripts/paso4b/test_veta5_iqc_research.py
           QICN_LOTE_PYTHON="$venv_python" npm run --silent test:veta2-veta3 | tee "$receipts/vetas.json"
           QICN_LOTE_PYTHON="$venv_python" npm run --silent test:veta1 | tee "$receipts/veta1.json"
           QICN_LOTE_PYTHON="$venv_python" npm run --silent test:veta4 | tee "$receipts/veta4.json"
+          QICN_LOTE_PYTHON="$venv_python" npm run --silent test:veta5 | tee "$receipts/veta5.json"
           "$venv_python" -B scripts/paso4b/verify_ruta_a_controls.py --profile public \
             --output "$RUNNER_TEMP/ruta-a-public" --python-without-deps "$(command -v python3)"
           expect_data_block() {

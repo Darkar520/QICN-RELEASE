@@ -8,8 +8,8 @@ const { researchGate } = require("./lib/research-gate.cjs");
 
 const boundary = "BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO_REGISTERED_HUMAN_REVIEWER · external_support_certified=false · external_holdout_used=false · human_review_signed=false";
 const pinned = {
-  "lean/QICNLeanV2/RegionalIncrementalStop.lean": "964e0dd1c2f7b512d11a007ac137b73d1990ae993a3c94869c216ec4acbf5518",
-  "lean/QICNLeanV2/RobustForceSynthesis.lean": "7bf193b6e46726f355df1f0b999b2e35bf852df70967ef552ec246634ebbf1bf",
+  "lean/QICNLeanV2/RegionalIncrementalStop.lean": "642194555c03ec3ef7aad66cfd6d69446cb731ad12f1cc8d3a7b590164ac9d54",
+  "lean/QICNLeanV2/RobustForceSynthesis.lean": "d9b0167233ef2079693828059d29a7b27b716cd32fb48fadb6cd162a610084ac",
   "scripts/paso4b/run_veta6_control_synthesis.py": "b5dc47cdc45bfb6152ce40d34d2663ae5c808d7ca35288b35f1fa8752aea02d9",
   "scripts/paso4b/test_veta6_control_synthesis.py": "a2ca66ae313f51c7baa801251133fb0c10c7fa23476cd1b83c54cd6ceb41e7cb"
 };

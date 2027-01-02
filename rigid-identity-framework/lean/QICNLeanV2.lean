@@ -20,6 +20,8 @@ import QICNLeanV2.C1WipingOutTrichotomy
 import QICNLeanV2.DestructiveReadoutAndAmortization
 import QICNLeanV2.PlasticDissipationIQC
 import QICNLeanV2.NonPassiveClosedLoopIQC
+import QICNLeanV2.RegionalIncrementalStop
+import QICNLeanV2.RobustForceSynthesis
 
 /-!
 Copyright (c) 2026 QICN-FRAMEWORK. All rights reserved.

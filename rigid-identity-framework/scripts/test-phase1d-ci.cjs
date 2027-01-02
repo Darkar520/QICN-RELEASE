@@ -165,6 +165,7 @@ function workflowContract(text) {
     'QICN_VETA1_SUMMARY="$RUNNER_TEMP/lean-ci-receipts/summary.json" npm run --silent test:veta1 | tee "$receipts/veta1.json"',
     'QICN_VETA4_SUMMARY="$RUNNER_TEMP/lean-ci-receipts/summary.json" npm run --silent test:veta4 | tee "$receipts/veta4.json"',
     'QICN_VETA5_SUMMARY="$RUNNER_TEMP/lean-ci-receipts/summary.json" npm run --silent test:veta5 | tee "$receipts/veta5.json"',
+    'QICN_VETA6_SUMMARY="$RUNNER_TEMP/lean-ci-receipts/summary.json" npm run --silent test:veta6 | tee "$receipts/veta6.json"',
     '--receipt-dir "$RUNNER_TEMP/lean-ci-receipts" --kernel-only', "npm run test:phase1c", "verify:lean:coverage", "sha256sum --check"
   ]) assert.ok(code["lean-formal"].includes(fragment), fragment);
   for (const fragment of [
@@ -182,15 +183,17 @@ function workflowContract(text) {
     'QICN_LOTE_PYTHON="$venv_python" npm run test:paper4-paper10',
     '"$venv_python" -B scripts/paso4b/test_p2_p3_p4_complete.py',
     'QICN_LOTE_PYTHON="$venv_python" npm run test:p2-p3-p4',
-    "verify_camino_a2.py test_p0_ab_foundations.py test_p0_cd_foundations.py test_p1_paper1_basecore.py test_infimum_coverage.py test_sigma1_emergence.py test_paper4_paper10_validation.py test_p2_p3_p4_complete.py test_veta2_veta3_research.py run_veta2_veta3_experiments.py test_veta1_research.py run_veta1_experiments.py test_veta4_research.py run_veta4_experiments.py test_veta5_iqc_research.py run_veta5_iqc_experiments.py; do",
+    "verify_camino_a2.py test_p0_ab_foundations.py test_p0_cd_foundations.py test_p1_paper1_basecore.py test_infimum_coverage.py test_sigma1_emergence.py test_paper4_paper10_validation.py test_p2_p3_p4_complete.py test_veta2_veta3_research.py run_veta2_veta3_experiments.py test_veta1_research.py run_veta1_experiments.py test_veta4_research.py run_veta4_experiments.py test_veta5_iqc_research.py run_veta5_iqc_experiments.py test_veta6_control_synthesis.py run_veta6_control_synthesis.py; do",
     '"$venv_python" -B scripts/paso4b/test_veta2_veta3_research.py',
     '"$venv_python" -B scripts/paso4b/test_veta1_research.py',
     '"$venv_python" -B scripts/paso4b/test_veta4_research.py',
     '"$venv_python" -B scripts/paso4b/test_veta5_iqc_research.py',
+    '"$venv_python" -B scripts/paso4b/test_veta6_control_synthesis.py',
     'QICN_LOTE_PYTHON="$venv_python" npm run --silent test:veta2-veta3 | tee "$receipts/vetas.json"',
     'QICN_LOTE_PYTHON="$venv_python" npm run --silent test:veta1 | tee "$receipts/veta1.json"',
     'QICN_LOTE_PYTHON="$venv_python" npm run --silent test:veta4 | tee "$receipts/veta4.json"',
     'QICN_LOTE_PYTHON="$venv_python" npm run --silent test:veta5 | tee "$receipts/veta5.json"',
+    'QICN_LOTE_PYTHON="$venv_python" npm run --silent test:veta6 | tee "$receipts/veta6.json"',
     "--profile public --control sha256", "--profile full --output", "-S -B", "BLOCKED_PYTHON_ENV",
     "verify_closed_loop_hysteresis_controls.py --help", "verify_camino_a2.py --help"
   ]) assert.ok(code["python-controls"].includes(fragment), fragment);
@@ -243,12 +246,14 @@ function receiptControls(work) {
   invoke("node-canon", 0);
   record("expected_policy_block_required");
   const vetas = { verdict: "VETA2_VETA3_PASS", checked_kernel: true, checked_experiment: false,
-    direct_mathlib: 94, files: 136, audited: 650, crlf: true,
+    direct_mathlib: 94, files: 138, audited: 700, crlf: true,
     boundary: "BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO_REGISTERED_HUMAN_REVIEWER · external_support_certified=false · external_holdout_used=false · human_review_signed=false · internal_synthetic_controlled_experiment", ...BOUNDARY };
   put("vetas.json", vetas);
   const veta1 = { ...vetas, verdict: "VETA1_PASS", experiment: null,
     boundary: "BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO_REGISTERED_HUMAN_REVIEWER · external_support_certified=false · external_holdout_used=false · human_review_signed=false" };
   put("veta1.json", veta1);
+  const veta6 = { ...veta1, verdict: "VETA6_PASS" };
+  put("veta6.json", veta6);
   const veta5 = { ...veta1, verdict: "VETA5_PASS" };
   put("veta5.json", veta5);
   const veta4 = { ...veta1, verdict: "VETA4_PASS" };
@@ -260,11 +265,11 @@ function receiptControls(work) {
   put("lean-coverage.json", coverage);
   const axioms = ["Classical.choice", "Quot.sound", "propext"];
   const receipt = {
-    verdict: "PASS", mode: "kernel-only", modules: Array.from({ length: 136 }, () => ({ cache_hit: false })),
+    policy_boundary: veta6.boundary, verdict: "PASS", mode: "kernel-only", modules: Array.from({ length: 138 }, () => ({ cache_hit: false })),
     libraries: {
       QICNLean: { source_files: 113, aggregate_audited: true, public_declarations: 3096, kernel_symbols_audited: 4466, axioms },
-      QICNLeanV2: { source_files: 23, aggregate_audited: true, public_declarations: 661, kernel_symbols_audited: 819, axioms }
-    }, historical_v2_declarations_audited: 650, sorry: 0, extra_axioms: 0, ...BOUNDARY
+      QICNLeanV2: { source_files: 25, aggregate_audited: true, public_declarations: 711, kernel_symbols_audited: 878, axioms }
+    }, historical_v2_declarations_audited: 700, sorry: 0, extra_axioms: 0, ...BOUNDARY
   };
   put("summary.json", { ...receipt, sorry: 1 });
   invoke("lean-formal", 1);
@@ -290,6 +295,11 @@ function receiptControls(work) {
       invoke("lean-formal", 1);
     }
     put("veta1.json", veta1);
+    for (const key of ["files", "audited", "direct_mathlib"]) {
+      put("veta6.json", { ...veta6, [key]: veta6[key] + delta });
+      invoke("lean-formal", 1);
+    }
+    put("veta6.json", veta6);
     for (const key of ["files", "audited", "direct_mathlib"]) {
       put("veta5.json", { ...veta5, [key]: veta5[key] + delta });
       invoke("lean-formal", 1);
@@ -347,6 +357,15 @@ function receiptControls(work) {
         params: "BLOCKED_VETA5_BUDGET", ops: "BLOCKED_VETA5_BUDGET",
         shortage: "BLOCKED_VETA5_UNCOMPENSATED_SHORTAGE" } } };
   put("veta5.json", pythonVeta5);
+  const pythonVeta6 = { ...veta6, checked_kernel: false, checked_experiment: true,
+    experiment: { ...BOUNDARY, verdict: "VETA6_CONTROLS_PASS", policy: veta6.boundary,
+      fixture: "uncertain_force_bank", evidence: "internal_synthetic_controlled_experiment",
+      direct_runs: 2, f10: 2, deterministic: true, rows: [4, 2, 27],
+      json_sha256: sha256(Buffer.from("fixture6")), controls: {
+        box: "BLOCKED_VETA6_BOX", energy: "BLOCKED_VETA6_ENERGY", fir: "BLOCKED_VETA6_FIR",
+        m0: "BLOCKED_VETA6_LEAK", ops: "BLOCKED_VETA6_BUDGET", params: "BLOCKED_VETA6_BUDGET",
+        plant: "BLOCKED_VETA6_LEAK", schur: "BLOCKED_VETA6_SCHUR" } } };
+  put("veta6.json", pythonVeta6);
   const verdicts = {
     passivity_sign: "BLOCKED_PASSIVITY_CERTIFICATE", kyp_or_energy: "BLOCKED_PASSIVITY_CERTIFICATE",
     budget: "BLOCKED_HYSTERESIS_BUDGET", taps_symmetry: "BLOCKED_ASYMMETRIC_TAPS",
@@ -373,6 +392,16 @@ function receiptControls(work) {
     }
   }
   put("veta1.json", pythonVeta1);
+  for (const delta of [-1, 1]) {
+    for (const key of ["direct_runs", "f10", 0, 1, 2]) {
+      const wrong = structuredClone(pythonVeta6);
+      if (typeof key === "number") wrong.experiment.rows[key] += delta;
+      else wrong.experiment[key] += delta;
+      put("veta6.json", wrong);
+      invoke("python-controls", 1);
+    }
+  }
+  put("veta6.json", pythonVeta6);
   for (const delta of [-1, 1]) {
     for (const key of ["direct_runs", "f10", 0, 1, 2]) {
       const wrong = structuredClone(pythonVeta5);
@@ -420,6 +449,7 @@ function main() {
     ["no_veta1_kernel_evidence", workflow.replace("QICN_VETA1_SUMMARY", "UNUSED")],
     ["no_veta4_kernel_evidence", workflow.replace("QICN_VETA4_SUMMARY", "UNUSED")],
     ["no_veta5_kernel_evidence", workflow.replace("QICN_VETA5_SUMMARY", "UNUSED")],
+    ["no_veta6_kernel_evidence", workflow.replace("QICN_VETA6_SUMMARY", "UNUSED")],
     ["no_kernel_evidence", workflow.replace("QICN_VETAS_SUMMARY", "UNUSED")],
     ["duplicate_yaml_key", workflow.replace("permissions: {}", "permissions: {}\npermissions: {}")],
     ["write_permission", workflow.replace("{ contents: read }", "{ contents: write }")],

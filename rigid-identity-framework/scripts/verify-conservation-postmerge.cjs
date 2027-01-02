@@ -21,6 +21,7 @@ const PHASE_P1_P1B = pins.authorized_p1_paper1_basecore_upgrades;
 const LOTE_AB = pins.authorized_lote_ab_upgrades;
 const PAPER4_PAPER10 = pins.authorized_paper4_paper10_upgrades;
 const P234 = pins.authorized_p2_p3_p4_upgrades;
+const VETA6 = pins.authorized_veta6_upgrades;
 const VETA5 = pins.authorized_veta5_upgrades;
 const VETA4 = pins.authorized_veta4_upgrades;
 const VETA1 = pins.authorized_veta1_upgrades;
@@ -30,7 +31,7 @@ const VETAS = pins.authorized_veta2_veta3_upgrades;
 const V2_INDICES = ["rigid-identity-framework/lean/QICNLeanV2.lean",
   "rigid-identity-framework/lean/AuditQICNLeanV2.lean"];
 const INSTRUMENTATION = pins.lote_ab_instrumentation;
-const UPGRADE_PINS = { ...pins.authorized_phase1_upgrades, ...PHASE2, ...PHASE_M, ...PHASE_P0AB, ...PHASE_P0CD, ...PHASE_P1_P1B, ...LOTE_AB, ...PAPER4_PAPER10, ...P234, ...VETAS, ...VETA1, ...VETA4, ...VETA5 };
+const UPGRADE_PINS = { ...pins.authorized_phase1_upgrades, ...PHASE2, ...PHASE_M, ...PHASE_P0AB, ...PHASE_P0CD, ...PHASE_P1_P1B, ...LOTE_AB, ...PAPER4_PAPER10, ...P234, ...VETAS, ...VETA1, ...VETA4, ...VETA5, ...VETA6 };
 const PHASE_M_FILES = [
   "rigid-identity-framework/lean/QICNLean.lean",
   "rigid-identity-framework/lean/README.md",
@@ -59,7 +60,7 @@ function verifyGit(root, expectedTracked, generated, allowDetachedArchive, failu
     return "UNVERIFIED";
   }
 
-  for (const sha of [pins.historical_merge_base, pins.ruta_a_revision, pins.phase1_revision, pins.phase2a_revision, pins.phaseM_revision, pins.p0ab_revision, pins.p0cd_revision, pins.p1_paper1_basecore_revision, pins.lote_ab_revision, pins.paper4_paper10_revision, pins.p2_p3_p4_revision, pins.veta2_veta3_revision, pins.veta1_revision, pins.veta4_revision]) {
+  for (const sha of [pins.historical_merge_base, pins.ruta_a_revision, pins.phase1_revision, pins.phase2a_revision, pins.phaseM_revision, pins.p0ab_revision, pins.p0cd_revision, pins.p1_paper1_basecore_revision, pins.lote_ab_revision, pins.paper4_paper10_revision, pins.p2_p3_p4_revision, pins.veta2_veta3_revision, pins.veta1_revision, pins.veta4_revision, pins.veta5_revision]) {
     const ancestor = run("git", ["merge-base", "--is-ancestor", sha, "HEAD"], root);
     if (ancestor.status !== 0) failures.push({ reason: "REQUIRED_ANCESTOR_MISSING", commit: sha });
   }
@@ -142,6 +143,10 @@ function verifyGit(root, expectedTracked, generated, allowDetachedArchive, failu
       checkBlob(file, pins.veta2_veta3_revision, VETAS[file].approved_git_sha256, "VETAS_APPROVED_BLOB");
       checkBlob(file, pins.veta2_veta3_revision, VETA1[file].previous_git_sha256, "VETA1_PREVIOUS_BLOB");
     }
+    if (VETA6[file]) {
+      checkBlob(file, pins.veta5_revision, VETA5[file].approved_git_sha256, "VETA5_APPROVED_BLOB");
+      checkBlob(file, pins.veta5_revision, VETA6[file].previous_git_sha256, "VETA6_PREVIOUS_BLOB");
+    }
     if (VETA5[file]) {
       checkBlob(file, pins.veta4_revision, VETA4[file].approved_git_sha256, "VETA4_APPROVED_BLOB");
       checkBlob(file, pins.veta4_revision, VETA5[file].previous_git_sha256, "VETA5_PREVIOUS_BLOB");
@@ -171,7 +176,10 @@ function evaluate(root, allowDetachedArchive) {
   for (const file of V2_INDICES) baseline[file] = inventory.authorized_instrumentation[file];
   const upgrades = tracked.filter((file) => Object.hasOwn(UPGRADE_PINS, file));
   const immutable = tracked.filter((file) => !Object.hasOwn(UPGRADE_PINS, file));
-  if (pins.schema !== "qicn.phase1b.conservation-pins.v13"
+  if (pins.schema !== "qicn.phase1b.conservation-pins.v14"
+      || pins.veta5_revision !== "c59808f0b0c464135975cd0a99e1d625ebab8d44"
+      || Object.keys(VETA6).length !== 4
+      || !Object.keys(VETA5).every(file => Object.hasOwn(VETA6, file))
       || pins.veta4_revision !== "b4d0df6871848e02612a063b24177bf406e8699b"
       || Object.keys(VETA5).length !== 4
       || !Object.keys(VETA4).every(file => Object.hasOwn(VETA5, file))
@@ -223,6 +231,7 @@ function evaluate(root, allowDetachedArchive) {
   const authorized_phaseM_lote1_upgrades = [];
   const authorized_p0ab_upgrades = [];
   const authorized_p0cd_upgrades = [];
+  const authorized_veta6_upgrades = [];
   const authorized_veta5_upgrades = [];
   const authorized_veta4_upgrades = [];
   const authorized_veta1_upgrades = [];
@@ -245,7 +254,7 @@ function evaluate(root, allowDetachedArchive) {
       ["PHASE_P1_P1B", PHASE_P1_P1B[file]], ["LOTE_AB", LOTE_AB[file]],
       ["PAPER4_PAPER10", PAPER4_PAPER10[file]], ["P234", P234[file]],
       ["LOTE_AB_INSTRUMENTATION", INSTRUMENTATION[file]], ["VETA2_VETA3", VETAS[file]],
-      ["VETA1", VETA1[file]], ["VETA4", VETA4[file]], ["VETA5", VETA5[file]]]) {
+      ["VETA1", VETA1[file]], ["VETA4", VETA4[file]], ["VETA5", VETA5[file]], ["VETA6", VETA6[file]]]) {
       if (!entry) continue;
       if (entry.previous_disk_sha256 !== disk || entry.previous_git_sha256 !== git
           || !DIGEST.test(entry.approved_git_sha256) || entry.approved_disk_sha256 !== entry.approved_git_sha256
@@ -276,6 +285,7 @@ function evaluate(root, allowDetachedArchive) {
       if (PHASE_M[file]) authorized_phaseM_lote1_upgrades.push({ path: file, status, ...PHASE_M[file] });
       if (PHASE_P0AB[file]) authorized_p0ab_upgrades.push({ path: file, status, ...PHASE_P0AB[file] });
       if (PHASE_P0CD[file]) authorized_p0cd_upgrades.push({ path: file, status, ...PHASE_P0CD[file] });
+      if (VETA6[file]) authorized_veta6_upgrades.push({ path: file, status, ...VETA6[file] });
       if (VETA5[file]) authorized_veta5_upgrades.push({ path: file, status, ...VETA5[file] });
       if (VETA4[file]) authorized_veta4_upgrades.push({ path: file, status, ...VETA4[file] });
       if (VETA1[file]) authorized_veta1_upgrades.push({ path: file, status, ...VETA1[file] });
@@ -317,6 +327,7 @@ function evaluate(root, allowDetachedArchive) {
   return {
     verdict: failures.length ? "POSTMERGE_CONSERVATION_FAIL" : "POSTMERGE_CONSERVATION_PASS",
     schema: pins.schema, policy_boundary: pins.policy_boundary, authorized_veta2_veta3_upgrades,
+    veta5_revision: pins.veta5_revision, authorized_veta6_upgrades,
     veta4_revision: pins.veta4_revision, authorized_veta5_upgrades,
     veta1_revision: pins.veta1_revision, authorized_veta4_upgrades,
     veta2_veta3_revision: pins.veta2_veta3_revision, authorized_veta1_upgrades,

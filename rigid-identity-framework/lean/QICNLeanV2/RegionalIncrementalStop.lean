@@ -3,7 +3,7 @@ import QICNLeanV2.EllipsoidSynchronization
 
 set_option linter.style.header false in
 /-!
-BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO_REGISTERED_HUMAN_REVIEWER · 
+BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO_REGISTERED_HUMAN_REVIEWER ·
 external_support_certified=false · external_holdout_used=false · human_review_signed=false
 -/
 namespace QICNLeanV2.RegionalIncrementalStop
@@ -87,7 +87,7 @@ theorem forced_cycle (t : ℕ) :
           let b := orbit j (t + 1)
           |a.2| ≤ 1 ∧ b.2 = stopStep 1 a.2 (travel j t) ∧
             b.1 = plant 0 1 5 a.1 0 (-b.2) (-a.2) (drive t)) ∧
-    1 / 16 ≤ (travel true t - travel false t) ^ 2 := by
+    25 / 256 ≤ (travel true t - travel false t) ^ 2 := by
   have e : (t + 1) % 6 = (t % 6 + 1) % 6 := by omega
   have f : t % 6 = 0 ∨ t % 6 = 1 ∨ t % 6 = 2 ∨ t % 6 = 3 ∨ t % 6 = 4 ∨ t % 6 = 5 := by omega
   rcases f with h|h|h|h|h|h <;>
@@ -95,12 +95,26 @@ theorem forced_cycle (t : ℕ) :
       LureSmallGain.clamp, min_def, max_def, Matrix.cons_val]
 
 theorem incremental_energy_growth (T : ℕ) :
-    (T : ℝ) / 16 ≤ ∑ t ∈ range T, (travel true t - travel false t) ^ 2 := by
+    let q := fun t => (travel true t - travel false t) ^ 2
+    25 * (T : ℝ) / 256 ≤ ∑ t ∈ range T, q t ∧
+    ∑ t ∈ range (6 * T), q t = 11275 * (T : ℝ) / 64 := by
+  intro q
+  have period : ∑ t ∈ range 6, q t = 11275 / 64 := by
+    norm_num [sum_range_succ, q, travel, orbit, Matrix.cons_val]
   induction T with
   | zero => simp
   | succ t ih =>
-    rw [sum_range_succ, Nat.cast_succ]
-    linarith [(forced_cycle t).2]
+    have per (j : Bool) (i : ℕ) : orbit j (6 * t + i) = orbit j i := by
+      unfold orbit
+      simp
+    have shift (i : ℕ) : q (6 * t + i) = q i := by
+      simp only [q, travel, Nat.add_assoc, per]
+    rw [sum_range_succ, Nat.cast_succ, Nat.mul_succ, sum_range_add, ih.2]
+    simp only [shift, period]
+    constructor
+    · have e : 25 / 256 ≤ q t := (forced_cycle t).2
+      linarith [ih.1]
+    · ring
 
 theorem convex_exact [CompleteSpace H] {K : Set H} (hne : K.Nonempty)
     (hc : IsClosed K) (hv : Convex ℝ K) (x y d e : H) :

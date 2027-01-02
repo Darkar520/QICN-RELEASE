@@ -351,7 +351,7 @@ La matriz registra 103/103 objetivos P0 como coincidencias exactas. Sobre los 46
 - [QICNBridgeCoverage](QICNLeanV2/QICNBridgeCoverage.lean) estudia las fibras engrosadas, la estabilidad de decisiones y la masa de sectores con deformación positiva.
 - [QICNSigma1Emergence](QICNLean/QICNSigma1Emergence.lean) separa los grados de automodelo y prueba la convergencia de la calibración bajo ganancia pequeña y β < 1. La equivariancia condicionada por el control no garantiza conmutación autónoma.
 
-La auditoría abarca 113 archivos de QICNLean (3096 declaraciones públicas y 4466 símbolos del kernel) y 23 de QICNLeanV2 (661 públicas, 819 símbolos y 650 declaraciones históricas auditadas). El inventario sintáctico de teoremas y lemas de la primera biblioteca suma 1612. Se mantienen los 94 imports directos de Mathlib. Los controles sintéticos se reproducen con `npm run test:lote-ab:validation-sigma1` desde el directorio del marco. La correspondencia con el manuscrito sigue sujeta a revisión matemática independiente.
+La auditoría abarca 113 archivos de QICNLean (3096 declaraciones públicas y 4466 símbolos del kernel) y 25 de QICNLeanV2 (711 públicas, 878 símbolos y 700 declaraciones históricas auditadas). El inventario sintáctico de teoremas y lemas de la primera biblioteca suma 1612. Se mantienen los 94 imports directos de Mathlib. Los controles sintéticos se reproducen con `npm run test:lote-ab:validation-sigma1` desde el directorio del marco. La correspondencia con el manuscrito sigue sujeta a revisión matemática independiente.
 
 ### Papers IV y X · Validación e inferencia por bloques
 
@@ -432,3 +432,12 @@ BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO_REGISTERED_HUMAN_
 Desde el marco, `npm run test:veta5` comprueba el experimento NumPy. Con `QICN_VETA5_SUMMARY="$RECEIPTS/summary.json" npm run test:veta5` verifica la auditoría serial recién generada. [Prerregistro](../docs/ai-platform-outputs/research/VETA5_2026-12-31/PRERREGISTRO_ETAPA_0.md) y [dossier](../docs/ai-platform-outputs/research/VETA5_2026-12-31/DOSSIER_VETA5.md).
 
 BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO_REGISTERED_HUMAN_REVIEWER · external_support_certified=false · external_holdout_used=false · human_review_signed=false
+
+## Veta 6 · Invariancia, incrementos y control por fuerza
+
+- [RegionalIncrementalStop](QICNLeanV2/RegionalIncrementalStop.lean) deduce el tubo por prefijos, distingue el balance entre pares de la estabilidad ordinaria y exhibe dos ciclos alcanzables con fuerza común.
+- [RobustForceSynthesis](QICNLeanV2/RobustForceSynthesis.lean) aplica el criterio de Schur al resonador, acota el almacenamiento con perturbaciones persistentes y enlaza el comando nominal con la recuperación de pesos M4.
+
+Desde el marco se ejecuta `npm run test:veta6` con NumPy y SciPy. Para verificar recibos nuevos se usa `QICN_VETA6_SUMMARY="$RECEIPTS/summary.json" npm run test:veta6`. Véanse el [prerregistro](../docs/ai-platform-outputs/research/VETA6_2027-01-01/PRERREGISTRO_ETAPA_0.md) y el [dossier](../docs/ai-platform-outputs/research/VETA6_2027-01-01/DOSSIER_VETA6.md).
+
+BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO_REGISTERED_HUMAN_REVIEWER · external_support_certified=false · external_holdout_used=false · human_review_signed=false · internal_synthetic_controlled_experiment

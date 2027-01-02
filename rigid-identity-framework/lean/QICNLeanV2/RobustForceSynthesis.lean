@@ -3,7 +3,7 @@ import QICNLeanV2.NoisyM4Identifiability
 
 set_option linter.style.header false in
 /-!
-BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO_REGISTERED_HUMAN_REVIEWER · 
+BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO_REGISTERED_HUMAN_REVIEWER ·
 external_support_certified=false · external_holdout_used=false · human_review_signed=false
 -/
 namespace QICNLeanV2.RobustForceSynthesis
@@ -49,22 +49,6 @@ theorem schur_iff {a g : ℝ} (hg : 0 < g) :
 
 variable (ha : ∀ i ∈ I, 0 ≤ α i) (hb : 0 ≤ B)
 include ha hb
-
-theorem robust_design {Kmax pmax : ℝ} (hk : K ≤ Kmax) (hp : p ≤ pmax)
-    (hg : 0 < g) (hd : 0 < D) (hl : 0 < L)
-    (schur : 1 < 4 * g * (margin I α r Kmax pmax B D - η))
-    (hm : ∀ i ∈ I, |m i| ≤ r i) (x v w : ℝ) :
-    (∃! d, x + d = plant p K B x v
-      (-bankPort I α (fun i => stopStep (r i) (m i) d)) (-bankPort I α m) w) ∧
-    η < margin I α r K p B D ∧ 0 < D ^ 2 / (2 * L) ∧
-    ∀ u z : ℝ, u ≠ 0 ∨ z ≠ 0 →
-      0 < (margin I α r K p B D - η) * u ^ 2 - z * u + g * z ^ 2 := by
-  have s : 1 < 4 * g * (margin I α r K p B D - η) := schur.trans_le
-    (mul_le_mul_of_nonneg_left (by unfold margin; linarith) (by positivity))
-  refine ⟨resonator_step_unique p K B x v w hb I α r m ha hm, ?_, by positivity,
-    (schur_iff hg).mpr s⟩
-  by_contra! h
-  linarith [mul_nonpos_of_nonneg_of_nonpos hg.le (sub_nonpos.mpr h)]
 
 theorem predictor (hk : 0 ≤ K) (hp : 0 ≤ p) (hg : 0 < g)
     (hl : 0 < L) (slope : K + p + B * ∑ i ∈ I, α i + 1 / (2 * g) ≤ L)
@@ -146,6 +130,32 @@ theorem resonator_invariance (hk : 0 ≤ K) (hp : 0 ≤ p) (hg : 0 < g) (hd : 0 
   rw [shift, sq_abs]
   exact (le_add_of_nonneg_right (by positivity : 0 ≤ p / 2 * (U (t + 1) - U t) ^ 2)).trans
     (regional_decay ha hb hd hg cert (run t) ht)
+
+theorem robust_design {Kmax pmax : ℝ} (hk : K ≤ Kmax) (hp : p ≤ pmax)
+    (hg : 0 < g) (hd : 0 < D) (hl : 0 < L)
+    (schur : 1 < 4 * g * (margin I α r Kmax pmax B D - η))
+    (k0 : 0 ≤ K) (p0 : 0 ≤ p) (pos : 0 < η)
+    (slope : Kmax + pmax + B * ∑ i ∈ I, α i + 1 / (2 * g) ≤ L)
+    (hm : ∀ i ∈ I, |m i| ≤ r i) (x v w : ℝ) :
+    (∃! d, x + d = plant p K B x v
+      (-bankPort I α (fun i => stopStep (r i) (m i) d)) (-bankPort I α m) w) ∧
+    η < margin I α r K p B D ∧ 0 < D ^ 2 / (2 * L) ∧
+    (∀ u z : ℝ, u ≠ 0 ∨ z ≠ 0 →
+      0 < (margin I α r K p B D - η) * u ^ 2 - z * u + g * z ^ 2) ∧
+    ∀ (X U F : ℕ → ℝ) (M : ℕ → ι → ℝ),
+      (∀ t, step I α r K p B (X t) (U t) (F t) (U (t + 1)) (M t) (M (t + 1))) →
+      (∀ t, X (t + 1) = X t + U (t + 1)) → ∀ T : ℕ,
+      V I α K p B (X 0) (U 0) (M 0) + g * ∑ t ∈ range T, (F t) ^ 2 ≤ D ^ 2 / (2 * L) →
+      (∀ t < T, |U (t + 1)| ≤ D) ∧
+      V I α K p B (X T) (U T) (M T) + η * ∑ t ∈ range T, |U (t + 1)| ^ 2 ≤
+        V I α K p B (X 0) (U 0) (M 0) + g * ∑ t ∈ range T, (F t) ^ 2 := by
+  have s : 1 < 4 * g * (margin I α r K p B D - η) := schur.trans_le
+    (mul_le_mul_of_nonneg_left (by unfold margin; linarith) (by positivity))
+  refine ⟨resonator_step_unique p K B x v w hb I α r m ha hm, ?_, by positivity,
+    (schur_iff hg).mpr s,
+    resonator_invariance ha hb k0 p0 hg hd hl (by linarith only [slope, hk, hp]) pos s.le⟩
+  by_contra! h
+  linarith [mul_nonpos_of_nonneg_of_nonpos hg.le (sub_nonpos.mpr h)]
 
 omit hb in
 theorem port_cap (hm : ∀ i ∈ I, |m i| ≤ r i) : |bankPort I α m| ≤ bankPort I α r := by
@@ -348,18 +358,69 @@ theorem ce_probe :
   refine ⟨⟨0, ?_⟩, by norm_num, by norm_num⟩
   norm_num [step, plant, bankPort, stopStep, LureSmallGain.clamp, min_def, max_def]
 
+/-- A bounded force perturbation moves both outer samples past the adjacent
+thresholds. Every actual displacement still lies inside the tube of radius eight. -/
 theorem ce_command_alias :
-    let y := loadB 1 1
-    let distorted := fun s => y (2 + 3 * (s - 2))
-    (∀ s : ℝ, -2 * s - 4 * (s - 2) = -2 * (2 + 3 * (s - 2))) ∧
-    weightB 1 1 = 0 ∧
-      weightEstimate (1/2) (distorted (5/2)) (distorted 2) (distorted (3/2)) = 10 := by
-  intro y distorted
-  obtain ⟨z, _, e⟩ := ce_v1_step_exceeds_gap_merges_thresholds
-  refine ⟨fun s => by ring, z, ?_⟩
-  unfold distorted y
-  norm_num [weightEstimate] at e ⊢
-  linarith
+    let a := fun i : Bool => if i then (6 : ℝ) else 4
+    let R := fun i : Bool => if i then (1 : ℝ) else 3
+    let y := fun s => loadB 1 1 (2 + 3 * (s - 2))
+    let K := (1001 : ℝ) / 10000
+    let p := (19 : ℝ) / 20
+    let b := (1 : ℝ) / 100
+    0 < margin univ a R K p b 8 ∧
+    (∀ s ∈ ({5/2, 2, 3/2} : Finset ℝ),
+      let u := -2 * (2 + 3 * (s - 2))
+      |u| ≤ 8 ∧ ∃ P N m n M N',
+        branch univ a R K p b K p 3 0 6 s 6 u P 0 m n ∧
+        branch univ a R K p b K p 3 0 (-6) s (-6) u N 0 M N' ∧
+        -(P + N) / 2 = y s) ∧
+    weightB 1 1 = 0 ∧ weightEstimate (1/2) (y (5/2)) (y 2) (y (3/2)) = 10 := by
+  intro a R y K p b
+  have hr (i : Bool) (_ : i ∈ univ) : 0 ≤ R i := by cases i <;> norm_num [R]
+  have hm (i : Bool) (hi : i ∈ univ) : |(0 : Bool → ℝ) i| ≤ R i := by
+    simpa using hr i hi
+  have ha' (i : Bool) (_ : i ∈ univ) : 0 ≤ a i := by cases i <;> norm_num [a]
+  let next := fun m d => coupledBankNext R m (fun _ => (1 : ℝ)) d
+  have update (m : Bool → ℝ) (d : ℝ) (i : Bool) : next m d i = stopStep (R i) (m i) d := by
+    simp [next, coupledBankNext, coupledStopStep]
+  have admiss (m : Bool → ℝ) (d : ℝ) (i : Bool) (hi : i ∈ univ) :
+      |next m d i| ≤ R i := by
+    rw [update]
+    exact PureIntegratorStopPassivity.stopStep_abs_le (hr i hi) _ _
+  have realize (m : Bool → ℝ) (mem : ∀ i ∈ univ, |m i| ≤ R i)
+      (x v t d : ℝ) (err : |d - t| ≤ 2) :
+      command univ a R K p b K p 3 x v t d m (next m d) := by
+    let e := d - t + b * (3 * bankPort univ a (next m d) - 2 * bankPort univ a m)
+    have st : step univ a R K p b x v (t + K * x - p * v + e) d m (next m d) := by
+      refine ⟨mem, fun i _ => update m d i, ?_⟩
+      unfold plant e
+      ring
+    have cap := feedback_cap ha' (by norm_num [b] : 0 ≤ b) st
+    have force : bankPort univ a R = 18 := by norm_num [bankPort, a, R, Fintype.sum_bool]
+    rw [force] at cap
+    refine ⟨e, ?_, st⟩
+    exact (abs_add_le _ _).trans ((add_le_add err cap).trans (by norm_num [b]))
+  obtain ⟨zero, _, bad⟩ := ce_v1_step_exceeds_gap_merges_thresholds
+  refine ⟨by norm_num [margin, K, p, b, a, R, Fintype.sum_bool, rhoIn], ?_, zero, ?_⟩
+  · intro s hs u
+    have h : |u| ≤ 8 ∧ |u - -2 * s| ≤ 2 := by
+      simp only [mem_insert, mem_singleton] at hs
+      rcases hs with rfl|rfl|rfl <;> norm_num [u]
+    let m := next 0 6
+    let M := next 0 (-6)
+    refine ⟨h.1, bankPort univ a (next m u), bankPort univ a (next M u),
+      m, next m u, M, next M u,
+      ⟨realize 0 hm 0 0 6 6 (by norm_num), realize m (admiss _ _) 6 6 _ _ h.2, by simp⟩,
+      ⟨realize 0 hm 0 0 (-6) (-6) (by norm_num),
+        realize M (admiss _ _) (-6) (-6) _ _ h.2, by simp⟩, ?_⟩
+    have eq := bank_reversal_recovers_loading univ a R (fun _ => (1 : ℝ)) hr 0 hm
+      6 (2 + 3 * (s - 2)) (by intro i _; cases i <;> norm_num [R])
+    simp only [coupledBankPort, smul_eq_mul, mul_one] at eq
+    simp only [bankPort, m, M, next, u, y, loadB, a, R, mul_one] at eq ⊢
+    linarith only [eq]
+  · unfold y
+    norm_num [weightEstimate] at bad ⊢
+    linarith
 
 include ha hb in
 theorem safe_identification

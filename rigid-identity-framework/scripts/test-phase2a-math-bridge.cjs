@@ -106,7 +106,7 @@ function auditControls() {
     }
   }
   const expected = declared.sort();
-  assert.equal(expected.length, 650);
+  assert.equal(expected.length, 700);
   function verifyAudit(text) {
     const actual = names(text);
     assert.ok(initial.every(name => actual.includes(name)));

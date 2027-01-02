@@ -10,8 +10,8 @@ const { BOUNDARY } = require("./lib/phase1b-runtime.cjs");
 const JOBS = ["node-canon", "lean-formal", "python-controls"];
 const POLICY_REASONS = ["BLOCKED_FOUNDATION_FIRST_GATES", "BLOCKED_NO_REGISTERED_HUMAN_REVIEWER"];
 const AXIOMS = ["Classical.choice", "Quot.sound", "propext"];
-const PUBLIC_DECLARATIONS = { QICNLean: 3096, QICNLeanV2: 661 };
-const KERNEL_SYMBOLS = { QICNLean: 4466, QICNLeanV2: 819 };
+const PUBLIC_DECLARATIONS = { QICNLean: 3096, QICNLeanV2: 711 };
+const KERNEL_SYMBOLS = { QICNLean: 4466, QICNLeanV2: 878 };
 const PUBLIC_CONTROLS = {
   passivity_sign: "BLOCKED_PASSIVITY_CERTIFICATE",
   kyp_or_energy: "BLOCKED_PASSIVITY_CERTIFICATE",
@@ -73,8 +73,8 @@ function validateResearch(v, kernel, verdict, boundary) {
   assert.equal(v.boundary, boundary);
   assert.equal(v.verdict, verdict);
   assert.equal(v.direct_mathlib, 94);
-  assert.equal(v.files, 136);
-  assert.equal(v.audited, 650);
+  assert.equal(v.files, 138);
+  assert.equal(v.audited, 700);
   assert.equal(v.crlf, true);
   assert.equal(v.checked_kernel, kernel);
   assert.equal(v.checked_experiment, !kernel);
@@ -122,6 +122,9 @@ function validateVeta6Experiment(result) {
 }
 
 function validateVetas(receipt, kernel) {
+  validateResearch(receipt.veta6, kernel, "VETA6_PASS", POLICY_BOUNDARY);
+  if (kernel) assert.equal(receipt.veta6.experiment, null);
+  else validateVeta6Experiment(receipt.veta6.experiment);
   validateResearch(receipt.veta5, kernel, "VETA5_PASS", POLICY_BOUNDARY);
   if (kernel) assert.equal(receipt.veta5.experiment, null);
   else validateVeta5Experiment(receipt.veta5.experiment);
@@ -151,6 +154,7 @@ function leanReceipt(dir) {
   const coverage = readJson(dir, "lean-coverage.json");
   const audit = readJson(dir, "summary.json");
   requireBoundary(audit);
+  assert.equal(audit.policy_boundary, POLICY_BOUNDARY);
   assert.equal(coverage.passed, true);
   assert.equal(coverage.external_support_certified, false);
   assert.equal(coverage.public_lean_declarations, 1612);
@@ -160,20 +164,20 @@ function leanReceipt(dir) {
   });
   assert.equal(audit.verdict, "PASS");
   assert.equal(audit.mode, "kernel-only");
-  assert.equal(audit.modules.length, 136);
-  assert.equal(audit.historical_v2_declarations_audited, 650);
+  assert.equal(audit.modules.length, 138);
+  assert.equal(audit.historical_v2_declarations_audited, 700);
   assert.ok(audit.modules.every((row) => row.cache_hit === false));
   exactKeys(audit.libraries, Object.keys(PUBLIC_DECLARATIONS));
   for (const [name, data] of Object.entries(audit.libraries)) {
     assert.equal(data.aggregate_audited, true);
-    assert.equal(data.source_files, name === "QICNLean" ? 113 : 23);
+    assert.equal(data.source_files, name === "QICNLean" ? 113 : 25);
     assert.equal(data.public_declarations, PUBLIC_DECLARATIONS[name]);
     assert.equal(data.kernel_symbols_audited, KERNEL_SYMBOLS[name]);
     assert.deepEqual([...data.axioms].sort(), AXIOMS);
   }
   return {
     vetas: readJson(dir, "vetas.json"), veta1: readJson(dir, "veta1.json"), veta4: readJson(dir, "veta4.json"),
-    veta5: readJson(dir, "veta5.json"), mode: audit.mode,
+    veta5: readJson(dir, "veta5.json"), veta6: readJson(dir, "veta6.json"), mode: audit.mode,
     syntactic_theorems_and_lemmas: coverage.public_lean_declarations,
     coverage_targets: coverage.targets,
     kernel_public_declarations: Object.fromEntries(Object.entries(audit.libraries)
@@ -191,7 +195,7 @@ function pythonReceipt(dir) {
   requireBoundary(ruta);
   assert.equal(ruta.verdict, "PASS");
   return { vetas: readJson(dir, "vetas.json"), veta1: readJson(dir, "veta1.json"), veta4: readJson(dir, "veta4.json"),
-    veta5: readJson(dir, "veta5.json"), profile: ruta.profile, controls: Object.keys(ruta.controls).length, cli: Object.keys(ruta.cli).length,
+    veta5: readJson(dir, "veta5.json"), veta6: readJson(dir, "veta6.json"), profile: ruta.profile, controls: Object.keys(ruta.controls).length, cli: Object.keys(ruta.cli).length,
     skipped_due_to_external_data: ruta.skipped_due_to_external_data,
     control_verdicts: ruta.controls, cli_verdicts: ruta.cli };
 }
@@ -215,7 +219,7 @@ function validateReceipt(job, receipt) {
       assert.equal(receipt.coverage_targets, 462);
       assert.deepEqual(receipt.kernel_public_declarations, PUBLIC_DECLARATIONS);
       assert.deepEqual(receipt.kernel_symbols_audited, KERNEL_SYMBOLS);
-      assert.equal(receipt.historical_v2_declarations_audited, 650);
+      assert.equal(receipt.historical_v2_declarations_audited, 700);
       assert.equal(receipt.sorry, 0);
       assert.equal(receipt.extra_axioms, 0);
       assert.deepEqual(receipt.axioms, AXIOMS);
@@ -257,6 +261,7 @@ function render(report) {
     "- Lean kernel public declarations: " + (lean ? describeCounts(lean.kernel_public_declarations) : "UNAVAILABLE"),
     "- Lean kernel symbols audited: " + (lean ? describeCounts(lean.kernel_symbols_audited) : "UNAVAILABLE"),
     "- Historical v2 declarations: " + (lean?.historical_v2_declarations_audited ?? "UNAVAILABLE"),
+    "- Veta 6 synthetic run SHA-256 " + (python?.veta6.experiment.json_sha256 ?? "UNAVAILABLE"),
     "- Veta 5 synthetic run SHA-256 " + (python?.veta5.experiment.json_sha256 ?? "UNAVAILABLE"),
     "- Veta 4 synthetic run SHA-256 " + (python?.veta4.experiment.json_sha256 ?? "UNAVAILABLE"),
     "- Veta 1 synthetic run SHA-256 " + (python?.veta1.experiment.json_sha256 ?? "UNAVAILABLE"),

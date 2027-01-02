@@ -12529,3 +12529,9 @@ BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO_REGISTERED_HUMAN_
 Solicitud D1–D3. Lectura de AGENTS, canon, límites, interfaz, INSTRUCCIONES, ROADMAP, README Lean, pins v13, research-gate, módulos de disipación, lazo, M4, elipsoides, sondas y pasividad multivariable, dossier y simulador V5. git fetch origin main y git rev-parse origin/main dieron c59808f0b0c464135975cd0a99e1d625ebab8d44. Árbol limpio, rama de trabajo creada. Lean 4.31.0, NumPy 2.2.6 y SciPy 1.15.3 disponibles. Contraste bibliográfico y plan en [prerregistro](research/VETA6_2027-01-01/PRERREGISTRO_ETAPA_0.md). Sólo cambian ese documento y esta bitácora. Pendientes pruebas, mediciones y auditoría.
 
 BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO_REGISTERED_HUMAN_REVIEWER · external_support_certified=false · external_holdout_used=false · human_review_signed=false
+
+### 2027-01-01 · Codex · Veta 6 · fase formal I
+
+D1–D2. Tras revisar Loop, hybrid_step, monotonía del puerto, pasividad incremental y sincronización, se añaden lean/QICNLeanV2/RegionalIncrementalStop.lean y esta fila. lean -j 1 -DwarningAsError=true con opciones Lake dio 0, salida de 0 bytes tras corregir estilo, elaboración y nombres de argumentos. Se ensayaron primero la salida en un paso, los residuos asimétricos y el ciclo. La preparación desde cero y la divergencia de la suma cuadrática son para ganancia 5. Pendientes instanciación robusta, M4 y auditoría integral.
+
+BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO_REGISTERED_HUMAN_REVIEWER · external_support_certified=false · external_holdout_used=false · human_review_signed=false

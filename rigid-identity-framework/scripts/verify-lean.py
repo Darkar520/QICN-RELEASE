@@ -17,6 +17,7 @@ FRAMEWORK = Path(__file__).resolve().parents[1]
 LIBRARIES = ("QICNLean", "QICNLeanV2")
 VERSION = "4.31.0"
 BOUNDARY = {
+    "policy_boundary": "BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO_REGISTERED_HUMAN_REVIEWER · external_support_certified=false · external_holdout_used=false · human_review_signed=false",
     "external_support_certified": False,
     "external_holdout_used": False,
     "human_review_signed": False,
@@ -478,7 +479,7 @@ def audit_project(args, receipts, work, report):
         stored = persisted / (name + ".olean")
         receipt = receipts / (name + ".receipt.json")
         key = {
-            **base_key, "module": name, "library": source.parts[0].removesuffix(".lean"),
+            **base_key, **BOUNDARY, "module": name, "library": source.parts[0].removesuffix(".lean"),
             "source_sha256": digest(raw), "dependency_receipts": {dep: compiled[dep] for dep in deps},
         }
         cache = None

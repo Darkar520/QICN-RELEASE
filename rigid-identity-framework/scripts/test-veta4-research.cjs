@@ -17,8 +17,8 @@ const pinned = {
 // Historical mixed line endings are valid. Only pinned files use strict LF/CRLF.
 const historical = file => fs.readFileSync(path.join(FRAMEWORK, file)).toString("utf8").replace(/\r\n/gu, "\n");
 researchGate({
-  pinned, boundary, historical, strict: lfText, audited: 650,
-  counts: { QICNLean: [113, 3096, 4466], QICNLeanV2: [23, 661, 819] },
+  pinned, boundary, historical, strict: lfText, audited: 700,
+  counts: { QICNLean: [113, 3096, 4466], QICNLeanV2: [25, 711, 878] },
   summary: process.env.QICN_VETA4_SUMMARY,
   test: "scripts/paso4b/test_veta4_research.py",
   validate: validateVeta4Experiment, verdict: "VETA4_PASS"

@@ -12523,3 +12523,39 @@ Linux. Se requiere revisión independiente, prueba de invariancia regional y
 replicación externa antes de ampliar las conclusiones. Solo rama y borrador.
 
 BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO_REGISTERED_HUMAN_REVIEWER · external_support_certified=false · external_holdout_used=false · human_review_signed=false
+
+### 2027-01-01 · Codex · Veta 6 · etapa 0
+
+Solicitud D1–D3. Lectura de AGENTS, canon, límites, interfaz, INSTRUCCIONES, ROADMAP, README Lean, pins v13, research-gate, módulos de disipación, lazo, M4, elipsoides, sondas y pasividad multivariable, dossier y simulador V5. git fetch origin main y git rev-parse origin/main dieron c59808f0b0c464135975cd0a99e1d625ebab8d44. Árbol limpio, rama de trabajo creada. Lean 4.31.0, NumPy 2.2.6 y SciPy 1.15.3 disponibles. Contraste bibliográfico y plan en [prerregistro](research/VETA6_2027-01-01/PRERREGISTRO_ETAPA_0.md). Sólo cambian ese documento y esta bitácora. Pendientes pruebas, mediciones y auditoría.
+
+BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO_REGISTERED_HUMAN_REVIEWER · external_support_certified=false · external_holdout_used=false · human_review_signed=false
+
+### 2027-01-01 · Codex · Veta 6 · fase formal I
+
+D1–D2. Tras revisar Loop, hybrid_step, monotonía del puerto, pasividad incremental y sincronización, se añaden lean/QICNLeanV2/RegionalIncrementalStop.lean y esta fila. lean -j 1 -DwarningAsError=true con opciones Lake dio 0, salida de 0 bytes tras corregir estilo, elaboración y nombres de argumentos. Se ensayaron primero la salida en un paso, los residuos asimétricos y el ciclo. La preparación desde cero y la divergencia de la suma cuadrática son para ganancia 5. Pendientes instanciación robusta, M4 y auditoría integral.
+
+BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO_REGISTERED_HUMAN_REVIEWER · external_support_certified=false · external_holdout_used=false · human_review_signed=false
+
+### 2027-01-01 · Codex · Veta 6 · fase formal II
+
+D1 y D3. Lectura de RegionalIncrementalStop, resonator_popov_huber, resonator_step_unique, imperfect_reversal, shortfall, noisy_second_difference_recovers_canonicalWeight. Se añaden lean/QICNLeanV2/RobustForceSynthesis.lean y esta fila. lean -j 1 -DwarningAsError=true dio 0 y salida vacía tras corregir un identificador, simplificación y formato. Incluye contraejemplos de margen, comando y sonda. El certificado de dos comandos supone lectura exacta de posición e incremento y reinicio común. Pendientes ensayo y conservación.
+
+BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO_REGISTERED_HUMAN_REVIEWER · external_support_certified=false · external_holdout_used=false · human_review_signed=false
+
+### 2027-01-01 · Codex · Veta 6 · experimento
+
+internal_synthetic_controlled_experiment. Lectura de las dos fuentes Lean nuevas, Loop e implicit de V5, research-gate, ci-public-receipts y controles previos. Añadidos run_veta6_control_synthesis.py, test_veta6_control_synthesis.py, test-veta6-control-synthesis.cjs. Modificados package.json, research-gate, ci-public-receipts y bitácora. python -B y npm run test:veta6 con entorno padre CP1252 dieron VETA6_CONTROLS_PASS y VETA6_PASS. Dos corridas iguales, SHA-256 c6316cd674ad4e3121e8ec13180d2c0e3ae93287ba73c682e98b323bd57733a3. Ocho negativos y dos F10 con código 2 y stderr vacío. Cuatro salidas originales, cero en zona certificada y en 648 pasos M4. El trabajo de puerto abierto se añadió como diagnóstico posterior al plan. La sonda excede la cota de energía genérica y usa el certificado por comando. Pendiente cadena de conservación y auditoría.
+
+BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO_REGISTERED_HUMAN_REVIEWER · external_support_certified=false · external_holdout_used=false · human_review_signed=false
+
+### 2027-01-01 · Codex · Veta 6 · integración v14
+
+Solicitud de cierre técnico de D1–D3. Se leyeron las dos fuentes nuevas, el agregado y auditoría V2, los pins v13, SHA256_PRE de Ruta A, scripts de conservación, higiene, CI y suites dependientes. Se modifican únicamente los cuatro archivos previstos del inventario (agregado y auditoría V2, README de Lean e higiene), pins, verificador de conservación, auditor de recibos, pruebas dependientes, flujo de GitHub, este ledger y [dossier con declaraciones, hashes, comandos y datos crudos](research/VETA6_2027-01-01/DOSSIER_VETA6.md). Se mantiene la base c59808f0b0c464135975cd0a99e1d625ebab8d44. Se corrigió una duplicación en el fixture de fase 1D durante la integración.
+
+Lean 4.31.0 con -j 1 y warningAsError produjo 0 bytes y código 0 por módulo. verify-lean.py --kernel-only desde cero dio PASS, 138 fuentes, 3807 declaraciones, 5344 símbolos, 700 entradas auditadas, cero recibos reutilizados, cero omisiones y cero axiomas adicionales. Se cotejaron hashes de fuentes, recibos y objetos. La copia de integración pasó las tres verificaciones raíz, verify:release (6/6), conservación, higiene, cobertura, matemática, prosa y suites enumeradas en el dossier. POSTMERGE_CONSERVATION_PASS, 4/4 pruebas de un byte rechazadas por CONTENT_MISMATCH, 61 controles 1B, 22 en 1C y 19 en 1D. VETA6_PASS con experimento y con recibo. Auditoría de reproducibilidad PASS_WITH_TRACKED_GAPS, cinco observaciones heredadas. Las 20 guardas F10 y los ocho negativos de V6 dieron 2 sin stderr. verify:policy:strict dio 2. Pendientes revisión matemática independiente, Windows nativo y validación externa. El ciclo B=5 no resuelve la ganancia universal de B=1. La sonda requiere reinicios y cinemática medida. Entrega por borrador sin fusión.
+
+BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO_REGISTERED_HUMAN_REVIEWER · external_support_certified=false · external_holdout_used=false · human_review_signed=false · internal_synthetic_controlled_experiment
+
+Refinamiento previo a la publicación del mismo hito de integración. La revisión completa con git diff --check detectó dos espacios al final de los encabezados. Se corrigieron y se reforzaron las dos fuentes nuevas, sus huellas en test-veta6-control-synthesis.cjs y el índice del dossier. Lean verificó la suma exacta 11275/64 por ciclo, el teorema robusto con invariancia incluida y las dos ramas de fuerza con perturbación ≤3 que inducen peso aparente 10 dentro del tubo. Se conservan los nombres y conteos. Los recibos de la primera pasada no se usan para la entrega, que requiere una nueva construcción serial limpia y repetición de las compuertas.
+
+BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO_REGISTERED_HUMAN_REVIEWER · external_support_certified=false · external_holdout_used=false · human_review_signed=false

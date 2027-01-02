@@ -41,7 +41,7 @@ function researchGate({ pinned, boundary, counts, audited, historical, strict,
     assert.doesNotMatch(code, /(?:[a-z]:[\\/]+Users[\\/]|\/(?:home|Users|mnt|tmp)\/)/iu);
     if (file.endsWith(".lean")) {
       const mod = "QICNLeanV2." + path.basename(file, ".lean");
-      assert.doesNotMatch(code, /\b(?:sorry|sorryAx|admit|axiom|opaque|unsafe|native_decide|implemented_by|Metric\.diam)\b/u);
+      assert.doesNotMatch(code, /\b(?:sorry|sorryAx|admit|axiom|opaque|unsafe|native_decide|implemented_by|extern|partial|Metric\.diam)\b/u);
       assert.equal(umbrella.filter(line => line === "import " + mod).length, 1);
       assert.deepEqual(Array.from(code.matchAll(/^(?:def|theorem|lemma|abbrev|structure) (\S+)/gmu),
         m => mod + "." + m[1]).concat(loopDeclarations(mod, code)).sort(), names(mod));
@@ -102,7 +102,7 @@ function researchGate({ pinned, boundary, counts, audited, historical, strict,
     assert.equal(r.mode, "kernel-only");
     assert.match(r.lean_version, /^Lean \(version 4\.31\.0,/u);
     assert.deepEqual([r.historical_v2_declarations_audited, r.sorry, r.extra_axioms, r.modules.length],
-      [audited, 0, 0, 136]);
+      [audited, 0, 0, 138]);
     for (const [key, v] of Object.entries(BOUNDARY)) assert.equal(r[key], v);
     assert.deepEqual(new Set(r.modules.map(m => m.module)), new Set(sources.keys()));
     assert.deepEqual(Object.keys(r.libraries).sort(), Object.keys(counts));
@@ -122,6 +122,7 @@ function researchGate({ pinned, boundary, counts, audited, historical, strict,
 
   function receipts(file) {
     const summary = readJson(file);
+    assert.equal(summary.policy_boundary, boundary);
     totals(summary);
     for (const delta of [-1, 1]) {
       for (const lib of Object.keys(counts)) {
@@ -147,6 +148,8 @@ function researchGate({ pinned, boundary, counts, audited, historical, strict,
       const raw = fs.readFileSync(path.join(path.dirname(file), mod + ".receipt.json"));
       assert.equal(sha256(raw), row.receipt_sha256);
       const detail = JSON.parse(raw);
+      assert.equal(detail.policy_boundary, boundary);
+      for (const [key, v] of Object.entries(BOUNDARY)) assert.equal(detail[key], v);
       assert.equal(detail.source_sha256, sha256(read(sources.get(mod))));
       assert.equal(detail.auditor_sha256, auditor);
       assert.equal(detail.module, mod);
@@ -170,12 +173,13 @@ function researchGate({ pinned, boundary, counts, audited, historical, strict,
 
   const python = process.env.QICN_LOTE_PYTHON || (process.platform === "win32" ? "python" : "python3");
   function invoke(args, status) {
-    const child = run(python, args);
+    const child = run(python, args, FRAMEWORK, { ...process.env, PYTHONIOENCODING: "utf-8" });
     assert.equal(child.error, undefined);
     assert.equal(child.status, status, child.stderr);
     assert.equal(child.stderr, "");
     return child.stdout.replace(/\r\n/gu, "\n");
   }
+  assert.equal(invoke(["-S", "-B", "-c", "print(chr(183))"], 0), "·\n");
   for (const file of Object.keys(pinned).filter(f => f.endsWith(".py"))) {
     assert.equal(invoke(["-S", "-B", file], 2), "BLOCKED_PYTHON_ENV\n");
   }

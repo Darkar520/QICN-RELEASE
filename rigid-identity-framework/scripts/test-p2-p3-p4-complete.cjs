@@ -35,7 +35,7 @@ const boundary = "BLOCKED_POLICY · BLOCKED_FOUNDATION_FIRST_GATES · BLOCKED_NO
 const damageId = "paper2:proposition:prop-damage-char";
 const expected = {
   QICNLean: [113, 3096, 4466],
-  QICNLeanV2: [23, 661, 819]
+  QICNLeanV2: [25, 711, 878]
 };
 
 let rejected = 0;
@@ -193,9 +193,9 @@ function audit(summary) {
   for (const [key, value] of Object.entries(BOUNDARY)) assert.equal(summary[key], value);
   assert.equal(summary.sorry, 0);
   assert.equal(summary.extra_axioms, 0);
-  assert.equal(summary.historical_v2_declarations_audited, 650);
-  assert.equal(summary.modules.length, 136);
-  assert.equal(new Set(summary.modules.map(r => r.module)).size, 136);
+  assert.equal(summary.historical_v2_declarations_audited, 700);
+  assert.equal(summary.modules.length, 138);
+  assert.equal(new Set(summary.modules.map(r => r.module)).size, 138);
   assert.ok(summary.modules.every(r => r.cache_hit === false));
   for (const [name, totals] of Object.entries(expected)) {
     const lib = summary.libraries[name];

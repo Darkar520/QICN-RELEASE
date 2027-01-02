@@ -104,8 +104,8 @@ const checkAudit = text => assert.deepEqual(
 const checkStop = text => assert.equal(sha(text.replace(/\r\n/gu, "\n")), stopSHA);
 const stop = read("QICNLeanV2/StopPassivity.lean");
 const sources = [...files("QICNLean").map(read), ...v2];
-assert.equal(sources.length, 136);
-assert.equal(expected.length, 650);
+assert.equal(sources.length, 138);
+assert.equal(expected.length, 700);
 assert.equal(new Set(expected).size, expected.length);
 assert.equal(expected.filter(name => name.startsWith(moduleName + ".")).length, 96);
 assert.ok(code(read("QICNLeanV2.lean")).split(/\r?\n/u).includes("import " + moduleName));
